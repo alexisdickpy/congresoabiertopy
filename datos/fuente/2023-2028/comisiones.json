@@ -47091,24 +47091,6 @@
     "_propio": {
       "orden": 1,
       "periodoParlamentario": "2026-2027",
-      "slug": "maria-rocio-abed-de-zacarias"
-    },
-    "apellidos": "ABED DE ZACARÍAS",
-    "appURL": "https://silpy.congreso.gov.py/comision/55",
-    "camaraComision": "CAMARA DE DIPUTADOS",
-    "esComisionActiva": "SI",
-    "idComision": 55,
-    "idLegislador": 101405,
-    "idPeriodoParlamentario": 100267,
-    "nombreComision": "EQUIDAD SOCIAL E IGUALDAD DE DERECHOS DEL HOMBRE Y LA MUJER.",
-    "nombres": "MARÍA ROCÍO",
-    "numeroComision": "24",
-    "tipoComision": "PERMANENTE"
-  },
-  {
-    "_propio": {
-      "orden": 2,
-      "periodoParlamentario": "2026-2027",
       "slug": "alejandro-dario-aguilera-elizaur"
     },
     "apellidos": "AGUILERA ELIZAUR",
@@ -47125,7 +47107,7 @@
   },
   {
     "_propio": {
-      "orden": 3,
+      "orden": 2,
       "periodoParlamentario": "2026-2027",
       "slug": "bettina-rosmary-aguilera-paniagua"
     },
@@ -47143,7 +47125,7 @@
   },
   {
     "_propio": {
-      "orden": 4,
+      "orden": 3,
       "periodoParlamentario": "2026-2027",
       "slug": "miguel-angel-del-puerto-silva"
     },
@@ -47161,7 +47143,7 @@
   },
   {
     "_propio": {
-      "orden": 5,
+      "orden": 4,
       "periodoParlamentario": "2026-2027",
       "slug": "rodrigo-daniel-gamarra-krayacich"
     },
@@ -47179,7 +47161,7 @@
   },
   {
     "_propio": {
-      "orden": 6,
+      "orden": 5,
       "periodoParlamentario": "2026-2027",
       "slug": "carmen-dejesus-gimenez-de-ovando"
     },
@@ -47197,7 +47179,7 @@
   },
   {
     "_propio": {
-      "orden": 7,
+      "orden": 6,
       "periodoParlamentario": "2026-2027",
       "slug": "jazmin-narvaez-osorio"
     },
@@ -47215,7 +47197,7 @@
   },
   {
     "_propio": {
-      "orden": 8,
+      "orden": 7,
       "periodoParlamentario": "2026-2027",
       "slug": "maria-fabiana-souto-de-alliana"
     },
@@ -47233,7 +47215,7 @@
   },
   {
     "_propio": {
-      "orden": 9,
+      "orden": 8,
       "periodoParlamentario": "2026-2027",
       "slug": "roya-nigsa-torres-baez"
     },
@@ -47251,7 +47233,7 @@
   },
   {
     "_propio": {
-      "orden": 10,
+      "orden": 9,
       "periodoParlamentario": "2026-2027",
       "slug": "del-pilar-vazquez-cabrera"
     },
@@ -47269,7 +47251,7 @@
   },
   {
     "_propio": {
-      "orden": 11,
+      "orden": 10,
       "periodoParlamentario": "2026-2027",
       "slug": "gloria-maria-johana-vega-insfran"
     },
@@ -47287,7 +47269,7 @@
   },
   {
     "_propio": {
-      "orden": 12,
+      "orden": 11,
       "periodoParlamentario": "2026-2027",
       "slug": "maria-cristina-villalba-de-abente"
     },
@@ -47305,7 +47287,7 @@
   },
   {
     "_propio": {
-      "orden": 13,
+      "orden": 12,
       "periodoParlamentario": "2026-2027",
       "slug": "virina-mauricia-villanueva-vda-de-pena"
     },
@@ -47323,7 +47305,7 @@
   },
   {
     "_propio": {
-      "orden": 14,
+      "orden": 13,
       "periodoParlamentario": "2026-2027",
       "slug": "patricia-alexandra-zena-oviedo"
     },
@@ -47336,6 +47318,24 @@
     "idPeriodoParlamentario": 100267,
     "nombreComision": "EQUIDAD SOCIAL E IGUALDAD DE DERECHOS DEL HOMBRE Y LA MUJER.",
     "nombres": "PATRICIA ALEXANDRA",
+    "numeroComision": "24",
+    "tipoComision": "PERMANENTE"
+  },
+  {
+    "_propio": {
+      "orden": 14,
+      "periodoParlamentario": "2026-2027",
+      "slug": "maria-rocio-abed-de-zacarias"
+    },
+    "apellidos": "ABED DE ZACARÍAS",
+    "appURL": "https://silpy.congreso.gov.py/comision/55",
+    "camaraComision": "CAMARA DE DIPUTADOS",
+    "esComisionActiva": "SI",
+    "idComision": 55,
+    "idLegislador": 101405,
+    "idPeriodoParlamentario": 100267,
+    "nombreComision": "EQUIDAD SOCIAL E IGUALDAD DE DERECHOS DEL HOMBRE Y LA MUJER.",
+    "nombres": "MARÍA ROCÍO",
     "numeroComision": "24",
     "tipoComision": "PERMANENTE"
   },
