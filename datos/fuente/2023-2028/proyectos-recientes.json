@@ -1,32 +1,6 @@
 [
   {
     "_propio": {
-      "autores": "WALTER HUGO GARCIA MENDEZ",
-      "fechaIngreso": "2026-08-31"
-    },
-    "acapite": "QUE DESAFECTA DEL DOMINIO PÚBLICO MUNICIPAL UN INMUEBLE IDENTIFICADO COMO FINCA Nº 23.043 (PARTE) DE LA MANZANA A Y B CON CUENTA CORRIENTE CATASTRAL Nº 26-4410-02/03 UBICADO EN EL BARRIO CIUDAD NUEVA, FRACCIÓN LOS ARROYOS DE CIUDAD DEL ESTE, presentado por el Diputado Nacional Walter Hugo Garcia",
-    "appURL": "https://silpy.congreso.gov.py/expediente/158356",
-    "autores": [
-      {
-        "apellidos": "GARCIA MENDEZ",
-        "idLegislador": 101404,
-        "nombres": "WALTER HUGO"
-      }
-    ],
-    "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
-    "descripcionSubEtapa": "DICTAMEN DE COMISIÓN",
-    "estadoProyecto": "EN TRAMITE",
-    "expedienteCamara": "D-2695125",
-    "fechaIngresoExpediente": "31/08/2026",
-    "idProyecto": 158356,
-    "iniciativa": "PARLAMENTARIA",
-    "ministerios": [],
-    "origenProyecto": "CAMARA DE DIPUTADOS",
-    "tipoProyecto": "PROYECTO DE LEY",
-    "urgencia": "ORDINARIO"
-  },
-  {
-    "_propio": {
       "autores": "CARLOS MARCIAL GODOY GARCIA, Saúl González Rojas",
       "fechaIngreso": "2026-09-01"
     },
@@ -100,32 +74,6 @@
     "ministerios": [
       "MINISTERIO DE RELACIONES EXTERIORES"
     ],
-    "origenProyecto": "CAMARA DE SENADORES",
-    "tipoProyecto": "PROYECTO DE LEY",
-    "urgencia": "ORDINARIO"
-  },
-  {
-    "_propio": {
-      "autores": "Hermelinda Alvarenga de Ortega",
-      "fechaIngreso": "2026-08-31"
-    },
-    "acapite": "Proyecto de Ley “QUE MODIFICA EL ARTÍCULO 13 DE LA LEY N° 7633 ‘QUE ESTABLECE MEDIDAS PARA LA REFORMA DEL SISTEMA DE JUBILACIONES Y PENSIONES DEL SECTOR PÚBLICO’ (DE LA REFORMA DE LA CAJA FISCAL)”, presentado por la senadora Hermelinda Alvarenga de Ortega, de fecha 31 de agosto de 2026.",
-    "appURL": "https://silpy.congreso.gov.py/expediente/158384",
-    "autores": [
-      {
-        "apellidos": "Alvarenga de Ortega",
-        "idLegislador": 101365,
-        "nombres": "Hermelinda"
-      }
-    ],
-    "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
-    "descripcionSubEtapa": "DICTAMEN DE COMISIÓN",
-    "estadoProyecto": "EN TRAMITE",
-    "expedienteCamara": "S-2603961",
-    "fechaIngresoExpediente": "31/08/2026",
-    "idProyecto": 158384,
-    "iniciativa": "PARLAMENTARIA",
-    "ministerios": [],
     "origenProyecto": "CAMARA DE SENADORES",
     "tipoProyecto": "PROYECTO DE LEY",
     "urgencia": "ORDINARIO"
