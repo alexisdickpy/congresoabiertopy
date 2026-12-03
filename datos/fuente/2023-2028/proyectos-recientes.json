@@ -101,32 +101,6 @@
   },
   {
     "_propio": {
-      "autores": "Ernesto Javier Zacarías Irún",
-      "fechaIngreso": "2026-09-03"
-    },
-    "acapite": "Proyecto de Ley “QUE MODIFICA LOS ARTÍCULOS 107, 113 Y 217 DE LA LEY N° 1.160 ‘CÓDIGO PENAL’, Y SUS MODIFICATORIAS”, presentado por el senador Javier Ernesto Zacarías Irún, de fecha 3 de setiembre de 2026.",
-    "appURL": "https://silpy.congreso.gov.py/expediente/158645",
-    "autores": [
-      {
-        "apellidos": "Zacarías Irún",
-        "idLegislador": 101376,
-        "nombres": "Ernesto Javier"
-      }
-    ],
-    "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
-    "descripcionSubEtapa": "DICTAMEN DE COMISIÓN",
-    "estadoProyecto": "EN TRAMITE",
-    "expedienteCamara": "S-2604000",
-    "fechaIngresoExpediente": "03/09/2026",
-    "idProyecto": 158645,
-    "iniciativa": "PARLAMENTARIA",
-    "ministerios": [],
-    "origenProyecto": "CAMARA DE SENADORES",
-    "tipoProyecto": "PROYECTO DE LEY",
-    "urgencia": "ORDINARIO"
-  },
-  {
-    "_propio": {
       "autores": "Walter Janusz Ricardo Kobylanski Brandhuber, José Daniel Oviedo Antúnez",
       "fechaIngreso": "2026-09-07"
     },
