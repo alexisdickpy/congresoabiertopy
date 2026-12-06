@@ -102,24 +102,9 @@
           "nombres": "MARÍA ROCÍO"
         },
         {
-          "apellidos": "AGUILERA ELIZAUR",
-          "idLegislador": 101453,
-          "nombres": "ALEJANDRO DARÍO"
-        },
-        {
           "apellidos": "CANTERO RAMÍREZ",
           "idLegislador": 101412,
           "nombres": "BENJAMÍN"
-        },
-        {
-          "apellidos": "CASTELLANO ESCOBAR",
-          "idLegislador": 101429,
-          "nombres": "NÉSTOR DAVID"
-        },
-        {
-          "apellidos": "DEL PUERTO SILVA",
-          "idLegislador": 101454,
-          "nombres": "MIGUEL ANGEL"
         },
         {
           "apellidos": "GAMARRA KRAYACICH",
@@ -127,19 +112,34 @@
           "nombres": "RODRIGO DANIEL"
         },
         {
-          "apellidos": "NARVAEZ OSORIO",
-          "idLegislador": 101437,
-          "nombres": "JAZMIN"
-        },
-        {
-          "apellidos": "REMESOWSKI SQUEF",
-          "idLegislador": 101504,
-          "nombres": "SEBASTIÁN EMILIO"
+          "apellidos": "CASTELLANO ESCOBAR",
+          "idLegislador": 101429,
+          "nombres": "NÉSTOR DAVID"
         },
         {
           "apellidos": "VEGA INSFRAN",
           "idLegislador": 101434,
           "nombres": "GLORIA MARÍA JOHANA"
+        },
+        {
+          "apellidos": "NARVAEZ OSORIO",
+          "idLegislador": 101437,
+          "nombres": "JAZMIN"
+        },
+        {
+          "apellidos": "AGUILERA ELIZAUR",
+          "idLegislador": 101453,
+          "nombres": "ALEJANDRO DARÍO"
+        },
+        {
+          "apellidos": "DEL PUERTO SILVA",
+          "idLegislador": 101454,
+          "nombres": "MIGUEL ANGEL"
+        },
+        {
+          "apellidos": "REMESOWSKI SQUEF",
+          "idLegislador": 101504,
+          "nombres": "SEBASTIÁN EMILIO"
         }
       ],
       "idProyecto": 139162,
@@ -191,24 +191,9 @@
           "nombres": "MARÍA ROCÍO"
         },
         {
-          "apellidos": "AGUILERA ELIZAUR",
-          "idLegislador": 101453,
-          "nombres": "ALEJANDRO DARÍO"
-        },
-        {
           "apellidos": "CANTERO RAMÍREZ",
           "idLegislador": 101412,
           "nombres": "BENJAMÍN"
-        },
-        {
-          "apellidos": "CASTELLANO ESCOBAR",
-          "idLegislador": 101429,
-          "nombres": "NÉSTOR DAVID"
-        },
-        {
-          "apellidos": "DEL PUERTO SILVA",
-          "idLegislador": 101454,
-          "nombres": "MIGUEL ANGEL"
         },
         {
           "apellidos": "GAMARRA KRAYACICH",
@@ -216,19 +201,34 @@
           "nombres": "RODRIGO DANIEL"
         },
         {
-          "apellidos": "NARVAEZ OSORIO",
-          "idLegislador": 101437,
-          "nombres": "JAZMIN"
-        },
-        {
-          "apellidos": "REMESOWSKI SQUEF",
-          "idLegislador": 101504,
-          "nombres": "SEBASTIÁN EMILIO"
+          "apellidos": "CASTELLANO ESCOBAR",
+          "idLegislador": 101429,
+          "nombres": "NÉSTOR DAVID"
         },
         {
           "apellidos": "VEGA INSFRAN",
           "idLegislador": 101434,
           "nombres": "GLORIA MARÍA JOHANA"
+        },
+        {
+          "apellidos": "NARVAEZ OSORIO",
+          "idLegislador": 101437,
+          "nombres": "JAZMIN"
+        },
+        {
+          "apellidos": "AGUILERA ELIZAUR",
+          "idLegislador": 101453,
+          "nombres": "ALEJANDRO DARÍO"
+        },
+        {
+          "apellidos": "DEL PUERTO SILVA",
+          "idLegislador": 101454,
+          "nombres": "MIGUEL ANGEL"
+        },
+        {
+          "apellidos": "REMESOWSKI SQUEF",
+          "idLegislador": 101504,
+          "nombres": "SEBASTIÁN EMILIO"
         }
       ],
       "idProyecto": 139162,
@@ -275,6 +275,11 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/138011",
       "autores": [
         {
+          "apellidos": "VILLALBA DE ABENTE",
+          "idLegislador": 101413,
+          "nombres": "MARÍA CRISTINA"
+        },
+        {
           "apellidos": "FRANCO ALFARO",
           "idLegislador": 101442,
           "nombres": "LUIS FEDERICO"
@@ -283,11 +288,6 @@
           "apellidos": "PEREIRA RIEVE",
           "idLegislador": 101463,
           "nombres": "CARLOS ALBERTO"
-        },
-        {
-          "apellidos": "VILLALBA DE ABENTE",
-          "idLegislador": 101413,
-          "nombres": "MARÍA CRISTINA"
         }
       ],
       "idProyecto": 138011,
@@ -334,6 +334,11 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/138011",
       "autores": [
         {
+          "apellidos": "VILLALBA DE ABENTE",
+          "idLegislador": 101413,
+          "nombres": "MARÍA CRISTINA"
+        },
+        {
           "apellidos": "FRANCO ALFARO",
           "idLegislador": 101442,
           "nombres": "LUIS FEDERICO"
@@ -342,11 +347,6 @@
           "apellidos": "PEREIRA RIEVE",
           "idLegislador": 101463,
           "nombres": "CARLOS ALBERTO"
-        },
-        {
-          "apellidos": "VILLALBA DE ABENTE",
-          "idLegislador": 101413,
-          "nombres": "MARÍA CRISTINA"
         }
       ],
       "idProyecto": 138011,
@@ -393,9 +393,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/132042",
       "autores": [
         {
-          "apellidos": "ABED DE ZACARÍAS",
-          "idLegislador": 101405,
-          "nombres": "MARÍA ROCÍO"
+          "apellidos": "LATORRE MARTÍNEZ",
+          "idLegislador": 101385,
+          "nombres": "RAÚL LUIS"
         },
         {
           "apellidos": "ACOSTA BRITEZ",
@@ -403,39 +403,9 @@
           "nombres": "LIZ CRISTINA"
         },
         {
-          "apellidos": "DEL PUERTO SILVA",
-          "idLegislador": 101454,
-          "nombres": "MIGUEL ANGEL"
-        },
-        {
-          "apellidos": "ESTIGARRIBIA",
-          "idLegislador": 101440,
-          "nombres": "DALIA MARLENE"
-        },
-        {
-          "apellidos": "LATORRE MARTÍNEZ",
-          "idLegislador": 101385,
-          "nombres": "RAÚL LUIS"
-        },
-        {
-          "apellidos": "NARVAEZ OSORIO",
-          "idLegislador": 101437,
-          "nombres": "JAZMIN"
-        },
-        {
-          "apellidos": "REMESOWSKI SQUEF",
-          "idLegislador": 101504,
-          "nombres": "SEBASTIÁN EMILIO"
-        },
-        {
-          "apellidos": "SOUTO DE ALLIANA",
-          "idLegislador": 101480,
-          "nombres": "MARÍA FABIANA"
-        },
-        {
-          "apellidos": "VEGA INSFRAN",
-          "idLegislador": 101434,
-          "nombres": "GLORIA MARÍA JOHANA"
+          "apellidos": "ABED DE ZACARÍAS",
+          "idLegislador": 101405,
+          "nombres": "MARÍA ROCÍO"
         },
         {
           "apellidos": "VILLALBA DE ABENTE",
@@ -443,9 +413,39 @@
           "nombres": "MARÍA CRISTINA"
         },
         {
+          "apellidos": "VEGA INSFRAN",
+          "idLegislador": 101434,
+          "nombres": "GLORIA MARÍA JOHANA"
+        },
+        {
+          "apellidos": "NARVAEZ OSORIO",
+          "idLegislador": 101437,
+          "nombres": "JAZMIN"
+        },
+        {
+          "apellidos": "ESTIGARRIBIA",
+          "idLegislador": 101440,
+          "nombres": "DALIA MARLENE"
+        },
+        {
+          "apellidos": "DEL PUERTO SILVA",
+          "idLegislador": 101454,
+          "nombres": "MIGUEL ANGEL"
+        },
+        {
           "apellidos": "VÁZQUEZ CABRERA",
           "idLegislador": 101466,
           "nombres": "DEL PILAR"
+        },
+        {
+          "apellidos": "SOUTO DE ALLIANA",
+          "idLegislador": 101480,
+          "nombres": "MARÍA FABIANA"
+        },
+        {
+          "apellidos": "REMESOWSKI SQUEF",
+          "idLegislador": 101504,
+          "nombres": "SEBASTIÁN EMILIO"
         }
       ],
       "idProyecto": 132042,
@@ -889,14 +889,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/141921",
       "autores": [
         {
-          "apellidos": "REMESOWSKI SQUEF",
-          "idLegislador": 101504,
-          "nombres": "SEBASTIÁN EMILIO"
-        },
-        {
           "apellidos": "VÁZQUEZ CABRERA",
           "idLegislador": 101466,
           "nombres": "DEL PILAR"
+        },
+        {
+          "apellidos": "REMESOWSKI SQUEF",
+          "idLegislador": 101504,
+          "nombres": "SEBASTIÁN EMILIO"
         }
       ],
       "idProyecto": 141921,
@@ -1084,6 +1084,11 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/149021",
       "autores": [
         {
+          "apellidos": "Paredes",
+          "idLegislador": 101344,
+          "nombres": "Ramona Yolanda"
+        },
+        {
           "apellidos": "Filizzola Serra",
           "idLegislador": 101362,
           "nombres": "Rafael Augusto"
@@ -1092,11 +1097,6 @@
           "apellidos": "Ledesma Narváez",
           "idLegislador": 101368,
           "nombres": "José Gregorio"
-        },
-        {
-          "apellidos": "Paredes",
-          "idLegislador": 101344,
-          "nombres": "Ramona Yolanda"
         }
       ],
       "idProyecto": 149021,
@@ -1143,6 +1143,11 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/138011",
       "autores": [
         {
+          "apellidos": "VILLALBA DE ABENTE",
+          "idLegislador": 101413,
+          "nombres": "MARÍA CRISTINA"
+        },
+        {
           "apellidos": "FRANCO ALFARO",
           "idLegislador": 101442,
           "nombres": "LUIS FEDERICO"
@@ -1151,11 +1156,6 @@
           "apellidos": "PEREIRA RIEVE",
           "idLegislador": 101463,
           "nombres": "CARLOS ALBERTO"
-        },
-        {
-          "apellidos": "VILLALBA DE ABENTE",
-          "idLegislador": 101413,
-          "nombres": "MARÍA CRISTINA"
         }
       ],
       "idProyecto": 138011,
@@ -1202,14 +1202,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/145348",
       "autores": [
         {
-          "apellidos": "TORRES BAÉZ",
-          "idLegislador": 101438,
-          "nombres": "ROYA NIGSA"
-        },
-        {
           "apellidos": "VALLEJO ÁVALOS",
           "idLegislador": 101389,
           "nombres": "HILDA MARÍA DEL ROCÍO"
+        },
+        {
+          "apellidos": "TORRES BAÉZ",
+          "idLegislador": 101438,
+          "nombres": "ROYA NIGSA"
         }
       ],
       "idProyecto": 145348,
@@ -1403,34 +1403,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/152822",
       "autores": [
         {
-          "apellidos": "Alvarenga de Ortega",
-          "idLegislador": 101365,
-          "nombres": "Hermelinda"
-        },
-        {
-          "apellidos": "Amarilla Guirland",
-          "idLegislador": 101373,
-          "nombres": "Dionisio Oswaldo"
-        },
-        {
-          "apellidos": "Amarilla Ríos",
-          "idLegislador": 101377,
-          "nombres": "Lider Santiago"
-        },
-        {
-          "apellidos": "Chase Acosta",
-          "idLegislador": 101363,
-          "nombres": "Natalicio Esteban"
-        },
-        {
-          "apellidos": "Galaverna Ortega",
-          "idLegislador": 101484,
-          "nombres": "Juan Carlos Luis"
-        },
-        {
-          "apellidos": "Kemper Thiede",
-          "idLegislador": 101370,
-          "nombres": "Patrick Paul"
+          "apellidos": "Valiente de Rodríguez",
+          "idLegislador": 101349,
+          "nombres": "Regina Lizarella"
         },
         {
           "apellidos": "Núñez Giménez",
@@ -1438,9 +1413,19 @@
           "nombres": "Basilio Gustavo"
         },
         {
-          "apellidos": "Ovelar de Duarte",
-          "idLegislador": 101380,
-          "nombres": "Blanca Margarita"
+          "apellidos": "Chase Acosta",
+          "idLegislador": 101363,
+          "nombres": "Natalicio Esteban"
+        },
+        {
+          "apellidos": "Alvarenga de Ortega",
+          "idLegislador": 101365,
+          "nombres": "Hermelinda"
+        },
+        {
+          "apellidos": "Kemper Thiede",
+          "idLegislador": 101370,
+          "nombres": "Patrick Paul"
         },
         {
           "apellidos": "Penner Dürksen",
@@ -1448,19 +1433,34 @@
           "nombres": "Orlando"
         },
         {
-          "apellidos": "Retamozo Delgado",
-          "idLegislador": 101477,
-          "nombres": "Ramón Catalino"
-        },
-        {
-          "apellidos": "Valiente de Rodríguez",
-          "idLegislador": 101349,
-          "nombres": "Regina Lizarella"
+          "apellidos": "Amarilla Guirland",
+          "idLegislador": 101373,
+          "nombres": "Dionisio Oswaldo"
         },
         {
           "apellidos": "Zacarías Irún",
           "idLegislador": 101376,
           "nombres": "Ernesto Javier"
+        },
+        {
+          "apellidos": "Amarilla Ríos",
+          "idLegislador": 101377,
+          "nombres": "Lider Santiago"
+        },
+        {
+          "apellidos": "Ovelar de Duarte",
+          "idLegislador": 101380,
+          "nombres": "Blanca Margarita"
+        },
+        {
+          "apellidos": "Retamozo Delgado",
+          "idLegislador": 101477,
+          "nombres": "Ramón Catalino"
+        },
+        {
+          "apellidos": "Galaverna Ortega",
+          "idLegislador": 101484,
+          "nombres": "Juan Carlos Luis"
         }
       ],
       "idProyecto": 152822,
@@ -1620,9 +1620,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/132042",
       "autores": [
         {
-          "apellidos": "ABED DE ZACARÍAS",
-          "idLegislador": 101405,
-          "nombres": "MARÍA ROCÍO"
+          "apellidos": "LATORRE MARTÍNEZ",
+          "idLegislador": 101385,
+          "nombres": "RAÚL LUIS"
         },
         {
           "apellidos": "ACOSTA BRITEZ",
@@ -1630,39 +1630,9 @@
           "nombres": "LIZ CRISTINA"
         },
         {
-          "apellidos": "DEL PUERTO SILVA",
-          "idLegislador": 101454,
-          "nombres": "MIGUEL ANGEL"
-        },
-        {
-          "apellidos": "ESTIGARRIBIA",
-          "idLegislador": 101440,
-          "nombres": "DALIA MARLENE"
-        },
-        {
-          "apellidos": "LATORRE MARTÍNEZ",
-          "idLegislador": 101385,
-          "nombres": "RAÚL LUIS"
-        },
-        {
-          "apellidos": "NARVAEZ OSORIO",
-          "idLegislador": 101437,
-          "nombres": "JAZMIN"
-        },
-        {
-          "apellidos": "REMESOWSKI SQUEF",
-          "idLegislador": 101504,
-          "nombres": "SEBASTIÁN EMILIO"
-        },
-        {
-          "apellidos": "SOUTO DE ALLIANA",
-          "idLegislador": 101480,
-          "nombres": "MARÍA FABIANA"
-        },
-        {
-          "apellidos": "VEGA INSFRAN",
-          "idLegislador": 101434,
-          "nombres": "GLORIA MARÍA JOHANA"
+          "apellidos": "ABED DE ZACARÍAS",
+          "idLegislador": 101405,
+          "nombres": "MARÍA ROCÍO"
         },
         {
           "apellidos": "VILLALBA DE ABENTE",
@@ -1670,9 +1640,39 @@
           "nombres": "MARÍA CRISTINA"
         },
         {
+          "apellidos": "VEGA INSFRAN",
+          "idLegislador": 101434,
+          "nombres": "GLORIA MARÍA JOHANA"
+        },
+        {
+          "apellidos": "NARVAEZ OSORIO",
+          "idLegislador": 101437,
+          "nombres": "JAZMIN"
+        },
+        {
+          "apellidos": "ESTIGARRIBIA",
+          "idLegislador": 101440,
+          "nombres": "DALIA MARLENE"
+        },
+        {
+          "apellidos": "DEL PUERTO SILVA",
+          "idLegislador": 101454,
+          "nombres": "MIGUEL ANGEL"
+        },
+        {
           "apellidos": "VÁZQUEZ CABRERA",
           "idLegislador": 101466,
           "nombres": "DEL PILAR"
+        },
+        {
+          "apellidos": "SOUTO DE ALLIANA",
+          "idLegislador": 101480,
+          "nombres": "MARÍA FABIANA"
+        },
+        {
+          "apellidos": "REMESOWSKI SQUEF",
+          "idLegislador": 101504,
+          "nombres": "SEBASTIÁN EMILIO"
         }
       ],
       "idProyecto": 132042,
@@ -1974,9 +1974,39 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/148083",
       "autores": [
         {
+          "apellidos": "RODRÍGUEZ MACIEL",
+          "idLegislador": 101390,
+          "nombres": "JOSÉ RAMÓN"
+        },
+        {
+          "apellidos": "ESGAIB MANSIA",
+          "idLegislador": 101391,
+          "nombres": "YAMIL"
+        },
+        {
           "apellidos": "ABED DE ZACARÍAS",
           "idLegislador": 101405,
           "nombres": "MARÍA ROCÍO"
+        },
+        {
+          "apellidos": "ORTÍZ TORRES",
+          "idLegislador": 101420,
+          "nombres": "PEDRO"
+        },
+        {
+          "apellidos": "MEZA",
+          "idLegislador": 101424,
+          "nombres": "HUGO JOEL"
+        },
+        {
+          "apellidos": "SALINAS GONZÁLEZ",
+          "idLegislador": 101439,
+          "nombres": "MARCELO RAFAEL"
+        },
+        {
+          "apellidos": "ESTIGARRIBIA",
+          "idLegislador": 101440,
+          "nombres": "DALIA MARLENE"
         },
         {
           "apellidos": "BLANCO AMARILLA",
@@ -1987,36 +2017,6 @@
           "apellidos": "DEL PUERTO SILVA",
           "idLegislador": 101454,
           "nombres": "MIGUEL ANGEL"
-        },
-        {
-          "apellidos": "ESGAIB MANSIA",
-          "idLegislador": 101391,
-          "nombres": "YAMIL"
-        },
-        {
-          "apellidos": "ESTIGARRIBIA",
-          "idLegislador": 101440,
-          "nombres": "DALIA MARLENE"
-        },
-        {
-          "apellidos": "MEZA",
-          "idLegislador": 101424,
-          "nombres": "HUGO JOEL"
-        },
-        {
-          "apellidos": "ORTÍZ TORRES",
-          "idLegislador": 101420,
-          "nombres": "PEDRO"
-        },
-        {
-          "apellidos": "RODRÍGUEZ MACIEL",
-          "idLegislador": 101390,
-          "nombres": "JOSÉ RAMÓN"
-        },
-        {
-          "apellidos": "SALINAS GONZÁLEZ",
-          "idLegislador": 101439,
-          "nombres": "MARCELO RAFAEL"
         },
         {
           "apellidos": "SAMANIEGO ÁLVAREZ",
@@ -2166,9 +2166,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/141065",
       "autores": [
         {
-          "apellidos": "DEL PUERTO SILVA",
-          "idLegislador": 101454,
-          "nombres": "MIGUEL ANGEL"
+          "apellidos": "ZENA OVIEDO",
+          "idLegislador": 101418,
+          "nombres": "PATRICIA ALEXANDRA"
         },
         {
           "apellidos": "ESTIGARRIBIA",
@@ -2181,9 +2181,9 @@
           "nombres": "CARLOS MARÍA"
         },
         {
-          "apellidos": "ZENA OVIEDO",
-          "idLegislador": 101418,
-          "nombres": "PATRICIA ALEXANDRA"
+          "apellidos": "DEL PUERTO SILVA",
+          "idLegislador": 101454,
+          "nombres": "MIGUEL ANGEL"
         }
       ],
       "idProyecto": 141065,
@@ -2230,6 +2230,26 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/153616",
       "autores": [
         {
+          "apellidos": "Rojas Sosa",
+          "idLegislador": 101343,
+          "nombres": "Sergio Roberto"
+        },
+        {
+          "apellidos": "López Ruíz",
+          "idLegislador": 101347,
+          "nombres": "Edgar Idalino"
+        },
+        {
+          "apellidos": "Valiente de Rodríguez",
+          "idLegislador": 101349,
+          "nombres": "Regina Lizarella"
+        },
+        {
+          "apellidos": "Chase Acosta",
+          "idLegislador": 101363,
+          "nombres": "Natalicio Esteban"
+        },
+        {
           "apellidos": "Alvarenga de Ortega",
           "idLegislador": 101365,
           "nombres": "Hermelinda"
@@ -2245,29 +2265,9 @@
           "nombres": "Lourdes Noelia"
         },
         {
-          "apellidos": "Chase Acosta",
-          "idLegislador": 101363,
-          "nombres": "Natalicio Esteban"
-        },
-        {
           "apellidos": "Galaverna Ortega",
           "idLegislador": 101484,
           "nombres": "Juan Carlos Luis"
-        },
-        {
-          "apellidos": "Rojas Sosa",
-          "idLegislador": 101343,
-          "nombres": "Sergio Roberto"
-        },
-        {
-          "apellidos": "Valiente de Rodríguez",
-          "idLegislador": 101349,
-          "nombres": "Regina Lizarella"
-        },
-        {
-          "apellidos": "López Ruíz",
-          "idLegislador": 101347,
-          "nombres": "Edgar Idalino"
         }
       ],
       "idProyecto": 153616,
@@ -2608,11 +2608,6 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/148081",
       "autores": [
         {
-          "apellidos": "Benítez Cáceres",
-          "idLegislador": 101554,
-          "nombres": "Santiago Alfredo"
-        },
-        {
           "apellidos": "CASTELLANO ESCOBAR",
           "idLegislador": 101429,
           "nombres": "NÉSTOR DAVID"
@@ -2623,24 +2618,29 @@
           "nombres": "JATAR EDUARDO"
         },
         {
-          "apellidos": "GODOY GARCIA",
-          "idLegislador": 101459,
-          "nombres": "CARLOS MARCIAL"
-        },
-        {
-          "apellidos": "González Rojas",
-          "idLegislador": 101564,
-          "nombres": "Saúl"
-        },
-        {
           "apellidos": "NARVAEZ OSORIO",
           "idLegislador": 101437,
           "nombres": "JAZMIN"
         },
         {
+          "apellidos": "GODOY GARCIA",
+          "idLegislador": 101459,
+          "nombres": "CARLOS MARCIAL"
+        },
+        {
           "apellidos": "SOUTO DE ALLIANA",
           "idLegislador": 101480,
           "nombres": "MARÍA FABIANA"
+        },
+        {
+          "apellidos": "Benítez Cáceres",
+          "idLegislador": 101554,
+          "nombres": "Santiago Alfredo"
+        },
+        {
+          "apellidos": "González Rojas",
+          "idLegislador": 101564,
+          "nombres": "Saúl"
         }
       ],
       "idProyecto": 148081,
@@ -2904,74 +2904,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/154762",
       "autores": [
         {
-          "apellidos": "ZENA OVIEDO",
-          "idLegislador": 101418,
-          "nombres": "PATRICIA ALEXANDRA"
-        },
-        {
-          "apellidos": "GAMARRA KRAYACICH",
-          "idLegislador": 101427,
-          "nombres": "RODRIGO DANIEL"
-        },
-        {
-          "apellidos": "DEL PUERTO SILVA",
-          "idLegislador": 101454,
-          "nombres": "MIGUEL ANGEL"
-        },
-        {
-          "apellidos": "BRUNAGA ROTELA",
-          "idLegislador": 101464,
-          "nombres": "CHRISTIAN GABRIEL"
-        },
-        {
-          "apellidos": "GIMENEZ DE OVANDO",
-          "idLegislador": 101407,
-          "nombres": "CARMEN DEJESÚS"
-        },
-        {
-          "apellidos": "CERINI BENÍTEZ",
-          "idLegislador": 101467,
-          "nombres": "CÉSAR LADISLAO"
-        },
-        {
-          "apellidos": "BARRESSI MANCIA",
-          "idLegislador": 101423,
-          "nombres": "JORGE SEBASTIAN"
-        },
-        {
-          "apellidos": "NARVAEZ OSORIO",
-          "idLegislador": 101437,
-          "nombres": "JAZMIN"
-        },
-        {
-          "apellidos": "SOUTO DE ALLIANA",
-          "idLegislador": 101480,
-          "nombres": "MARÍA FABIANA"
-        },
-        {
-          "apellidos": "ESGAIB MANSIA",
-          "idLegislador": 101391,
-          "nombres": "YAMIL"
-        },
-        {
-          "apellidos": "AGUILERA ELIZAUR",
-          "idLegislador": 101453,
-          "nombres": "ALEJANDRO DARÍO"
-        },
-        {
-          "apellidos": "VILLALBA DE ABENTE",
-          "idLegislador": 101413,
-          "nombres": "MARÍA CRISTINA"
-        },
-        {
-          "apellidos": "ORTÍZ TORRES",
-          "idLegislador": 101420,
-          "nombres": "PEDRO"
-        },
-        {
-          "apellidos": "AGUILERA PANIAGUA",
-          "idLegislador": 101394,
-          "nombres": "BETTINA ROSMARY"
+          "apellidos": "LATORRE MARTÍNEZ",
+          "idLegislador": 101385,
+          "nombres": "RAÚL LUIS"
         },
         {
           "apellidos": "CENTURIÓN GONZÁLEZ",
@@ -2979,14 +2914,39 @@
           "nombres": "DANIEL FERNANDO"
         },
         {
-          "apellidos": "CASTELLANO ESCOBAR",
-          "idLegislador": 101429,
-          "nombres": "NÉSTOR DAVID"
+          "apellidos": "ESGAIB MANSIA",
+          "idLegislador": 101391,
+          "nombres": "YAMIL"
         },
         {
-          "apellidos": "DÁVALOS ESTIGARRIBIA",
-          "idLegislador": 101460,
-          "nombres": "AVELINO"
+          "apellidos": "AGUILERA PANIAGUA",
+          "idLegislador": 101394,
+          "nombres": "BETTINA ROSMARY"
+        },
+        {
+          "apellidos": "GIMENEZ DE OVANDO",
+          "idLegislador": 101407,
+          "nombres": "CARMEN DEJESÚS"
+        },
+        {
+          "apellidos": "VILLALBA DE ABENTE",
+          "idLegislador": 101413,
+          "nombres": "MARÍA CRISTINA"
+        },
+        {
+          "apellidos": "ZENA OVIEDO",
+          "idLegislador": 101418,
+          "nombres": "PATRICIA ALEXANDRA"
+        },
+        {
+          "apellidos": "ORTÍZ TORRES",
+          "idLegislador": 101420,
+          "nombres": "PEDRO"
+        },
+        {
+          "apellidos": "BARRESSI MANCIA",
+          "idLegislador": 101423,
+          "nombres": "JORGE SEBASTIAN"
         },
         {
           "apellidos": "CHÁVEZ BRIZUELA",
@@ -2994,19 +2954,59 @@
           "nombres": "EDGAR MILCIADES"
         },
         {
-          "apellidos": "LATORRE MARTÍNEZ",
-          "idLegislador": 101385,
-          "nombres": "RAÚL LUIS"
+          "apellidos": "GAMARRA KRAYACICH",
+          "idLegislador": 101427,
+          "nombres": "RODRIGO DANIEL"
         },
         {
-          "apellidos": "González Rojas",
-          "idLegislador": 101564,
-          "nombres": "Saúl"
+          "apellidos": "CASTELLANO ESCOBAR",
+          "idLegislador": 101429,
+          "nombres": "NÉSTOR DAVID"
+        },
+        {
+          "apellidos": "NARVAEZ OSORIO",
+          "idLegislador": 101437,
+          "nombres": "JAZMIN"
+        },
+        {
+          "apellidos": "AGUILERA ELIZAUR",
+          "idLegislador": 101453,
+          "nombres": "ALEJANDRO DARÍO"
+        },
+        {
+          "apellidos": "DEL PUERTO SILVA",
+          "idLegislador": 101454,
+          "nombres": "MIGUEL ANGEL"
         },
         {
           "apellidos": "GODOY GARCIA",
           "idLegislador": 101459,
           "nombres": "CARLOS MARCIAL"
+        },
+        {
+          "apellidos": "DÁVALOS ESTIGARRIBIA",
+          "idLegislador": 101460,
+          "nombres": "AVELINO"
+        },
+        {
+          "apellidos": "BRUNAGA ROTELA",
+          "idLegislador": 101464,
+          "nombres": "CHRISTIAN GABRIEL"
+        },
+        {
+          "apellidos": "CERINI BENÍTEZ",
+          "idLegislador": 101467,
+          "nombres": "CÉSAR LADISLAO"
+        },
+        {
+          "apellidos": "SOUTO DE ALLIANA",
+          "idLegislador": 101480,
+          "nombres": "MARÍA FABIANA"
+        },
+        {
+          "apellidos": "González Rojas",
+          "idLegislador": 101564,
+          "nombres": "Saúl"
         }
       ],
       "idProyecto": 154762,
@@ -3151,14 +3151,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/150151",
       "autores": [
         {
-          "apellidos": "FRANCO ALFARO",
-          "idLegislador": 101442,
-          "nombres": "LUIS FEDERICO"
-        },
-        {
           "apellidos": "ZENA OVIEDO",
           "idLegislador": 101418,
           "nombres": "PATRICIA ALEXANDRA"
+        },
+        {
+          "apellidos": "FRANCO ALFARO",
+          "idLegislador": 101442,
+          "nombres": "LUIS FEDERICO"
         }
       ],
       "idProyecto": 150151,
@@ -3303,14 +3303,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/141921",
       "autores": [
         {
-          "apellidos": "REMESOWSKI SQUEF",
-          "idLegislador": 101504,
-          "nombres": "SEBASTIÁN EMILIO"
-        },
-        {
           "apellidos": "VÁZQUEZ CABRERA",
           "idLegislador": 101466,
           "nombres": "DEL PILAR"
+        },
+        {
+          "apellidos": "REMESOWSKI SQUEF",
+          "idLegislador": 101504,
+          "nombres": "SEBASTIÁN EMILIO"
         }
       ],
       "idProyecto": 141921,
@@ -3498,14 +3498,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/136464",
       "autores": [
         {
-          "apellidos": "Ledesma Narváez",
-          "idLegislador": 101368,
-          "nombres": "José Gregorio"
-        },
-        {
           "apellidos": "Paredes",
           "idLegislador": 101344,
           "nombres": "Ramona Yolanda"
+        },
+        {
+          "apellidos": "Ledesma Narváez",
+          "idLegislador": 101368,
+          "nombres": "José Gregorio"
         }
       ],
       "idProyecto": 136464,
@@ -3552,6 +3552,16 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/144679",
       "autores": [
         {
+          "apellidos": "Paredes",
+          "idLegislador": 101344,
+          "nombres": "Ramona Yolanda"
+        },
+        {
+          "apellidos": "Oviedo Antúnez",
+          "idLegislador": 101359,
+          "nombres": "José Daniel"
+        },
+        {
           "apellidos": "Ledesma Narváez",
           "idLegislador": 101368,
           "nombres": "José Gregorio"
@@ -3560,16 +3570,6 @@
           "apellidos": "Martínez de Portillo",
           "idLegislador": 101379,
           "nombres": "Esperanza"
-        },
-        {
-          "apellidos": "Oviedo Antúnez",
-          "idLegislador": 101359,
-          "nombres": "José Daniel"
-        },
-        {
-          "apellidos": "Paredes",
-          "idLegislador": 101344,
-          "nombres": "Ramona Yolanda"
         }
       ],
       "idProyecto": 144679,
@@ -3896,14 +3896,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/145348",
       "autores": [
         {
-          "apellidos": "TORRES BAÉZ",
-          "idLegislador": 101438,
-          "nombres": "ROYA NIGSA"
-        },
-        {
           "apellidos": "VALLEJO ÁVALOS",
           "idLegislador": 101389,
           "nombres": "HILDA MARÍA DEL ROCÍO"
+        },
+        {
+          "apellidos": "TORRES BAÉZ",
+          "idLegislador": 101438,
+          "nombres": "ROYA NIGSA"
         }
       ],
       "idProyecto": 145348,
@@ -4059,6 +4059,11 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/138011",
       "autores": [
         {
+          "apellidos": "VILLALBA DE ABENTE",
+          "idLegislador": 101413,
+          "nombres": "MARÍA CRISTINA"
+        },
+        {
           "apellidos": "FRANCO ALFARO",
           "idLegislador": 101442,
           "nombres": "LUIS FEDERICO"
@@ -4067,11 +4072,6 @@
           "apellidos": "PEREIRA RIEVE",
           "idLegislador": 101463,
           "nombres": "CARLOS ALBERTO"
-        },
-        {
-          "apellidos": "VILLALBA DE ABENTE",
-          "idLegislador": 101413,
-          "nombres": "MARÍA CRISTINA"
         }
       ],
       "idProyecto": 138011,
@@ -4216,14 +4216,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/155171",
       "autores": [
         {
+          "apellidos": "Nakayama Rojas",
+          "idLegislador": 101358,
+          "nombres": "Eduardo Hirohito"
+        },
+        {
           "apellidos": "Núñez Giménez",
           "idLegislador": 101361,
           "nombres": "Basilio Gustavo"
-        },
-        {
-          "apellidos": "Velázquez Chamorro",
-          "idLegislador": 101383,
-          "nombres": "Antonio Rubén"
         },
         {
           "apellidos": "Filizzola Serra",
@@ -4231,9 +4231,9 @@
           "nombres": "Rafael Augusto"
         },
         {
-          "apellidos": "Nakayama Rojas",
-          "idLegislador": 101358,
-          "nombres": "Eduardo Hirohito"
+          "apellidos": "Velázquez Chamorro",
+          "idLegislador": 101383,
+          "nombres": "Antonio Rubén"
         }
       ],
       "idProyecto": 155171,
@@ -4476,34 +4476,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/152822",
       "autores": [
         {
-          "apellidos": "Alvarenga de Ortega",
-          "idLegislador": 101365,
-          "nombres": "Hermelinda"
-        },
-        {
-          "apellidos": "Amarilla Guirland",
-          "idLegislador": 101373,
-          "nombres": "Dionisio Oswaldo"
-        },
-        {
-          "apellidos": "Amarilla Ríos",
-          "idLegislador": 101377,
-          "nombres": "Lider Santiago"
-        },
-        {
-          "apellidos": "Chase Acosta",
-          "idLegislador": 101363,
-          "nombres": "Natalicio Esteban"
-        },
-        {
-          "apellidos": "Galaverna Ortega",
-          "idLegislador": 101484,
-          "nombres": "Juan Carlos Luis"
-        },
-        {
-          "apellidos": "Kemper Thiede",
-          "idLegislador": 101370,
-          "nombres": "Patrick Paul"
+          "apellidos": "Valiente de Rodríguez",
+          "idLegislador": 101349,
+          "nombres": "Regina Lizarella"
         },
         {
           "apellidos": "Núñez Giménez",
@@ -4511,9 +4486,19 @@
           "nombres": "Basilio Gustavo"
         },
         {
-          "apellidos": "Ovelar de Duarte",
-          "idLegislador": 101380,
-          "nombres": "Blanca Margarita"
+          "apellidos": "Chase Acosta",
+          "idLegislador": 101363,
+          "nombres": "Natalicio Esteban"
+        },
+        {
+          "apellidos": "Alvarenga de Ortega",
+          "idLegislador": 101365,
+          "nombres": "Hermelinda"
+        },
+        {
+          "apellidos": "Kemper Thiede",
+          "idLegislador": 101370,
+          "nombres": "Patrick Paul"
         },
         {
           "apellidos": "Penner Dürksen",
@@ -4521,19 +4506,34 @@
           "nombres": "Orlando"
         },
         {
-          "apellidos": "Retamozo Delgado",
-          "idLegislador": 101477,
-          "nombres": "Ramón Catalino"
-        },
-        {
-          "apellidos": "Valiente de Rodríguez",
-          "idLegislador": 101349,
-          "nombres": "Regina Lizarella"
+          "apellidos": "Amarilla Guirland",
+          "idLegislador": 101373,
+          "nombres": "Dionisio Oswaldo"
         },
         {
           "apellidos": "Zacarías Irún",
           "idLegislador": 101376,
           "nombres": "Ernesto Javier"
+        },
+        {
+          "apellidos": "Amarilla Ríos",
+          "idLegislador": 101377,
+          "nombres": "Lider Santiago"
+        },
+        {
+          "apellidos": "Ovelar de Duarte",
+          "idLegislador": 101380,
+          "nombres": "Blanca Margarita"
+        },
+        {
+          "apellidos": "Retamozo Delgado",
+          "idLegislador": 101477,
+          "nombres": "Ramón Catalino"
+        },
+        {
+          "apellidos": "Galaverna Ortega",
+          "idLegislador": 101484,
+          "nombres": "Juan Carlos Luis"
         }
       ],
       "idProyecto": 152822,
@@ -4580,9 +4580,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/132042",
       "autores": [
         {
-          "apellidos": "ABED DE ZACARÍAS",
-          "idLegislador": 101405,
-          "nombres": "MARÍA ROCÍO"
+          "apellidos": "LATORRE MARTÍNEZ",
+          "idLegislador": 101385,
+          "nombres": "RAÚL LUIS"
         },
         {
           "apellidos": "ACOSTA BRITEZ",
@@ -4590,39 +4590,9 @@
           "nombres": "LIZ CRISTINA"
         },
         {
-          "apellidos": "DEL PUERTO SILVA",
-          "idLegislador": 101454,
-          "nombres": "MIGUEL ANGEL"
-        },
-        {
-          "apellidos": "ESTIGARRIBIA",
-          "idLegislador": 101440,
-          "nombres": "DALIA MARLENE"
-        },
-        {
-          "apellidos": "LATORRE MARTÍNEZ",
-          "idLegislador": 101385,
-          "nombres": "RAÚL LUIS"
-        },
-        {
-          "apellidos": "NARVAEZ OSORIO",
-          "idLegislador": 101437,
-          "nombres": "JAZMIN"
-        },
-        {
-          "apellidos": "REMESOWSKI SQUEF",
-          "idLegislador": 101504,
-          "nombres": "SEBASTIÁN EMILIO"
-        },
-        {
-          "apellidos": "SOUTO DE ALLIANA",
-          "idLegislador": 101480,
-          "nombres": "MARÍA FABIANA"
-        },
-        {
-          "apellidos": "VEGA INSFRAN",
-          "idLegislador": 101434,
-          "nombres": "GLORIA MARÍA JOHANA"
+          "apellidos": "ABED DE ZACARÍAS",
+          "idLegislador": 101405,
+          "nombres": "MARÍA ROCÍO"
         },
         {
           "apellidos": "VILLALBA DE ABENTE",
@@ -4630,9 +4600,39 @@
           "nombres": "MARÍA CRISTINA"
         },
         {
+          "apellidos": "VEGA INSFRAN",
+          "idLegislador": 101434,
+          "nombres": "GLORIA MARÍA JOHANA"
+        },
+        {
+          "apellidos": "NARVAEZ OSORIO",
+          "idLegislador": 101437,
+          "nombres": "JAZMIN"
+        },
+        {
+          "apellidos": "ESTIGARRIBIA",
+          "idLegislador": 101440,
+          "nombres": "DALIA MARLENE"
+        },
+        {
+          "apellidos": "DEL PUERTO SILVA",
+          "idLegislador": 101454,
+          "nombres": "MIGUEL ANGEL"
+        },
+        {
           "apellidos": "VÁZQUEZ CABRERA",
           "idLegislador": 101466,
           "nombres": "DEL PILAR"
+        },
+        {
+          "apellidos": "SOUTO DE ALLIANA",
+          "idLegislador": 101480,
+          "nombres": "MARÍA FABIANA"
+        },
+        {
+          "apellidos": "REMESOWSKI SQUEF",
+          "idLegislador": 101504,
+          "nombres": "SEBASTIÁN EMILIO"
         }
       ],
       "idProyecto": 132042,
@@ -4851,14 +4851,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/156224",
       "autores": [
         {
-          "apellidos": "Galaverna Ortega",
-          "idLegislador": 101484,
-          "nombres": "Juan Carlos Luis"
-        },
-        {
           "apellidos": "Valiente de Rodríguez",
           "idLegislador": 101349,
           "nombres": "Regina Lizarella"
+        },
+        {
+          "apellidos": "Galaverna Ortega",
+          "idLegislador": 101484,
+          "nombres": "Juan Carlos Luis"
         }
       ],
       "idProyecto": 156224,
@@ -5057,14 +5057,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/142483",
       "autores": [
         {
-          "apellidos": "GONZÁLEZ SEGOVIA",
-          "idLegislador": 101425,
-          "nombres": "ROBERTO EUDEZ"
-        },
-        {
           "apellidos": "VALLEJO ÁVALOS",
           "idLegislador": 101389,
           "nombres": "HILDA MARÍA DEL ROCÍO"
+        },
+        {
+          "apellidos": "GONZÁLEZ SEGOVIA",
+          "idLegislador": 101425,
+          "nombres": "ROBERTO EUDEZ"
         },
         {
           "apellidos": "ÁVALOS MARIÑO",
@@ -5962,9 +5962,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/145347",
       "autores": [
         {
-          "apellidos": "AGUILERA RUIZ DIAZ",
-          "idLegislador": 101450,
-          "nombres": "GRACIELA"
+          "apellidos": "VALLEJO ÁVALOS",
+          "idLegislador": 101389,
+          "nombres": "HILDA MARÍA DEL ROCÍO"
         },
         {
           "apellidos": "MEZA",
@@ -5972,9 +5972,9 @@
           "nombres": "HUGO JOEL"
         },
         {
-          "apellidos": "VALLEJO ÁVALOS",
-          "idLegislador": 101389,
-          "nombres": "HILDA MARÍA DEL ROCÍO"
+          "apellidos": "AGUILERA RUIZ DIAZ",
+          "idLegislador": 101450,
+          "nombres": "GRACIELA"
         }
       ],
       "idProyecto": 145347,
@@ -6021,14 +6021,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/155681",
       "autores": [
         {
-          "apellidos": "AGUILERA ELIZAUR",
-          "idLegislador": 101453,
-          "nombres": "ALEJANDRO DARÍO"
-        },
-        {
           "apellidos": "FRANCO ALFARO",
           "idLegislador": 101442,
           "nombres": "LUIS FEDERICO"
+        },
+        {
+          "apellidos": "AGUILERA ELIZAUR",
+          "idLegislador": 101453,
+          "nombres": "ALEJANDRO DARÍO"
         }
       ],
       "idProyecto": 155681,
@@ -6075,9 +6075,39 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/148083",
       "autores": [
         {
+          "apellidos": "RODRÍGUEZ MACIEL",
+          "idLegislador": 101390,
+          "nombres": "JOSÉ RAMÓN"
+        },
+        {
+          "apellidos": "ESGAIB MANSIA",
+          "idLegislador": 101391,
+          "nombres": "YAMIL"
+        },
+        {
           "apellidos": "ABED DE ZACARÍAS",
           "idLegislador": 101405,
           "nombres": "MARÍA ROCÍO"
+        },
+        {
+          "apellidos": "ORTÍZ TORRES",
+          "idLegislador": 101420,
+          "nombres": "PEDRO"
+        },
+        {
+          "apellidos": "MEZA",
+          "idLegislador": 101424,
+          "nombres": "HUGO JOEL"
+        },
+        {
+          "apellidos": "SALINAS GONZÁLEZ",
+          "idLegislador": 101439,
+          "nombres": "MARCELO RAFAEL"
+        },
+        {
+          "apellidos": "ESTIGARRIBIA",
+          "idLegislador": 101440,
+          "nombres": "DALIA MARLENE"
         },
         {
           "apellidos": "BLANCO AMARILLA",
@@ -6088,36 +6118,6 @@
           "apellidos": "DEL PUERTO SILVA",
           "idLegislador": 101454,
           "nombres": "MIGUEL ANGEL"
-        },
-        {
-          "apellidos": "ESGAIB MANSIA",
-          "idLegislador": 101391,
-          "nombres": "YAMIL"
-        },
-        {
-          "apellidos": "ESTIGARRIBIA",
-          "idLegislador": 101440,
-          "nombres": "DALIA MARLENE"
-        },
-        {
-          "apellidos": "MEZA",
-          "idLegislador": 101424,
-          "nombres": "HUGO JOEL"
-        },
-        {
-          "apellidos": "ORTÍZ TORRES",
-          "idLegislador": 101420,
-          "nombres": "PEDRO"
-        },
-        {
-          "apellidos": "RODRÍGUEZ MACIEL",
-          "idLegislador": 101390,
-          "nombres": "JOSÉ RAMÓN"
-        },
-        {
-          "apellidos": "SALINAS GONZÁLEZ",
-          "idLegislador": 101439,
-          "nombres": "MARCELO RAFAEL"
         },
         {
           "apellidos": "SAMANIEGO ÁLVAREZ",
@@ -6267,9 +6267,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/141065",
       "autores": [
         {
-          "apellidos": "DEL PUERTO SILVA",
-          "idLegislador": 101454,
-          "nombres": "MIGUEL ANGEL"
+          "apellidos": "ZENA OVIEDO",
+          "idLegislador": 101418,
+          "nombres": "PATRICIA ALEXANDRA"
         },
         {
           "apellidos": "ESTIGARRIBIA",
@@ -6282,9 +6282,9 @@
           "nombres": "CARLOS MARÍA"
         },
         {
-          "apellidos": "ZENA OVIEDO",
-          "idLegislador": 101418,
-          "nombres": "PATRICIA ALEXANDRA"
+          "apellidos": "DEL PUERTO SILVA",
+          "idLegislador": 101454,
+          "nombres": "MIGUEL ANGEL"
         }
       ],
       "idProyecto": 141065,
@@ -6527,6 +6527,26 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/153616",
       "autores": [
         {
+          "apellidos": "Rojas Sosa",
+          "idLegislador": 101343,
+          "nombres": "Sergio Roberto"
+        },
+        {
+          "apellidos": "López Ruíz",
+          "idLegislador": 101347,
+          "nombres": "Edgar Idalino"
+        },
+        {
+          "apellidos": "Valiente de Rodríguez",
+          "idLegislador": 101349,
+          "nombres": "Regina Lizarella"
+        },
+        {
+          "apellidos": "Chase Acosta",
+          "idLegislador": 101363,
+          "nombres": "Natalicio Esteban"
+        },
+        {
           "apellidos": "Alvarenga de Ortega",
           "idLegislador": 101365,
           "nombres": "Hermelinda"
@@ -6542,29 +6562,9 @@
           "nombres": "Lourdes Noelia"
         },
         {
-          "apellidos": "Chase Acosta",
-          "idLegislador": 101363,
-          "nombres": "Natalicio Esteban"
-        },
-        {
           "apellidos": "Galaverna Ortega",
           "idLegislador": 101484,
           "nombres": "Juan Carlos Luis"
-        },
-        {
-          "apellidos": "Rojas Sosa",
-          "idLegislador": 101343,
-          "nombres": "Sergio Roberto"
-        },
-        {
-          "apellidos": "Valiente de Rodríguez",
-          "idLegislador": 101349,
-          "nombres": "Regina Lizarella"
-        },
-        {
-          "apellidos": "López Ruíz",
-          "idLegislador": 101347,
-          "nombres": "Edgar Idalino"
         }
       ],
       "idProyecto": 153616,
@@ -6611,34 +6611,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/154832",
       "autores": [
         {
-          "apellidos": "ABED DE ZACARÍAS",
-          "idLegislador": 101405,
-          "nombres": "MARÍA ROCÍO"
-        },
-        {
-          "apellidos": "DEL PUERTO SILVA",
-          "idLegislador": 101454,
-          "nombres": "MIGUEL ANGEL"
-        },
-        {
-          "apellidos": "FRANCO ALFARO",
-          "idLegislador": 101442,
-          "nombres": "LUIS FEDERICO"
-        },
-        {
           "apellidos": "LATORRE MARTÍNEZ",
           "idLegislador": 101385,
           "nombres": "RAÚL LUIS"
-        },
-        {
-          "apellidos": "MEZA",
-          "idLegislador": 101424,
-          "nombres": "HUGO JOEL"
-        },
-        {
-          "apellidos": "PETERSEN VEILUVA",
-          "idLegislador": 101408,
-          "nombres": "FRANCISCO OSVALDO MANUEL"
         },
         {
           "apellidos": "VALLEJO ÁVALOS",
@@ -6646,24 +6621,49 @@
           "nombres": "HILDA MARÍA DEL ROCÍO"
         },
         {
-          "apellidos": "VILLAGRA SOSA",
-          "idLegislador": 101448,
-          "nombres": "ARIEL"
-        },
-        {
           "apellidos": "VILLANUEVA VDA DE PEÑA",
           "idLegislador": 101393,
           "nombres": "VIRINA MAURICIA"
         },
         {
-          "apellidos": "ÁVALOS MARIÑO",
-          "idLegislador": 101471,
-          "nombres": "JORGE RAMÓN"
+          "apellidos": "ABED DE ZACARÍAS",
+          "idLegislador": 101405,
+          "nombres": "MARÍA ROCÍO"
+        },
+        {
+          "apellidos": "PETERSEN VEILUVA",
+          "idLegislador": 101408,
+          "nombres": "FRANCISCO OSVALDO MANUEL"
+        },
+        {
+          "apellidos": "MEZA",
+          "idLegislador": 101424,
+          "nombres": "HUGO JOEL"
+        },
+        {
+          "apellidos": "FRANCO ALFARO",
+          "idLegislador": 101442,
+          "nombres": "LUIS FEDERICO"
+        },
+        {
+          "apellidos": "VILLAGRA SOSA",
+          "idLegislador": 101448,
+          "nombres": "ARIEL"
+        },
+        {
+          "apellidos": "DEL PUERTO SILVA",
+          "idLegislador": 101454,
+          "nombres": "MIGUEL ANGEL"
         },
         {
           "apellidos": "PEREIRA RIEVE",
           "idLegislador": 101463,
           "nombres": "CARLOS ALBERTO"
+        },
+        {
+          "apellidos": "ÁVALOS MARIÑO",
+          "idLegislador": 101471,
+          "nombres": "JORGE RAMÓN"
         }
       ],
       "idProyecto": 154832,
@@ -6921,74 +6921,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/154762",
       "autores": [
         {
-          "apellidos": "ZENA OVIEDO",
-          "idLegislador": 101418,
-          "nombres": "PATRICIA ALEXANDRA"
-        },
-        {
-          "apellidos": "GAMARRA KRAYACICH",
-          "idLegislador": 101427,
-          "nombres": "RODRIGO DANIEL"
-        },
-        {
-          "apellidos": "DEL PUERTO SILVA",
-          "idLegislador": 101454,
-          "nombres": "MIGUEL ANGEL"
-        },
-        {
-          "apellidos": "BRUNAGA ROTELA",
-          "idLegislador": 101464,
-          "nombres": "CHRISTIAN GABRIEL"
-        },
-        {
-          "apellidos": "GIMENEZ DE OVANDO",
-          "idLegislador": 101407,
-          "nombres": "CARMEN DEJESÚS"
-        },
-        {
-          "apellidos": "CERINI BENÍTEZ",
-          "idLegislador": 101467,
-          "nombres": "CÉSAR LADISLAO"
-        },
-        {
-          "apellidos": "BARRESSI MANCIA",
-          "idLegislador": 101423,
-          "nombres": "JORGE SEBASTIAN"
-        },
-        {
-          "apellidos": "NARVAEZ OSORIO",
-          "idLegislador": 101437,
-          "nombres": "JAZMIN"
-        },
-        {
-          "apellidos": "SOUTO DE ALLIANA",
-          "idLegislador": 101480,
-          "nombres": "MARÍA FABIANA"
-        },
-        {
-          "apellidos": "ESGAIB MANSIA",
-          "idLegislador": 101391,
-          "nombres": "YAMIL"
-        },
-        {
-          "apellidos": "AGUILERA ELIZAUR",
-          "idLegislador": 101453,
-          "nombres": "ALEJANDRO DARÍO"
-        },
-        {
-          "apellidos": "VILLALBA DE ABENTE",
-          "idLegislador": 101413,
-          "nombres": "MARÍA CRISTINA"
-        },
-        {
-          "apellidos": "ORTÍZ TORRES",
-          "idLegislador": 101420,
-          "nombres": "PEDRO"
-        },
-        {
-          "apellidos": "AGUILERA PANIAGUA",
-          "idLegislador": 101394,
-          "nombres": "BETTINA ROSMARY"
+          "apellidos": "LATORRE MARTÍNEZ",
+          "idLegislador": 101385,
+          "nombres": "RAÚL LUIS"
         },
         {
           "apellidos": "CENTURIÓN GONZÁLEZ",
@@ -6996,14 +6931,39 @@
           "nombres": "DANIEL FERNANDO"
         },
         {
-          "apellidos": "CASTELLANO ESCOBAR",
-          "idLegislador": 101429,
-          "nombres": "NÉSTOR DAVID"
+          "apellidos": "ESGAIB MANSIA",
+          "idLegislador": 101391,
+          "nombres": "YAMIL"
         },
         {
-          "apellidos": "DÁVALOS ESTIGARRIBIA",
-          "idLegislador": 101460,
-          "nombres": "AVELINO"
+          "apellidos": "AGUILERA PANIAGUA",
+          "idLegislador": 101394,
+          "nombres": "BETTINA ROSMARY"
+        },
+        {
+          "apellidos": "GIMENEZ DE OVANDO",
+          "idLegislador": 101407,
+          "nombres": "CARMEN DEJESÚS"
+        },
+        {
+          "apellidos": "VILLALBA DE ABENTE",
+          "idLegislador": 101413,
+          "nombres": "MARÍA CRISTINA"
+        },
+        {
+          "apellidos": "ZENA OVIEDO",
+          "idLegislador": 101418,
+          "nombres": "PATRICIA ALEXANDRA"
+        },
+        {
+          "apellidos": "ORTÍZ TORRES",
+          "idLegislador": 101420,
+          "nombres": "PEDRO"
+        },
+        {
+          "apellidos": "BARRESSI MANCIA",
+          "idLegislador": 101423,
+          "nombres": "JORGE SEBASTIAN"
         },
         {
           "apellidos": "CHÁVEZ BRIZUELA",
@@ -7011,19 +6971,59 @@
           "nombres": "EDGAR MILCIADES"
         },
         {
-          "apellidos": "LATORRE MARTÍNEZ",
-          "idLegislador": 101385,
-          "nombres": "RAÚL LUIS"
+          "apellidos": "GAMARRA KRAYACICH",
+          "idLegislador": 101427,
+          "nombres": "RODRIGO DANIEL"
         },
         {
-          "apellidos": "González Rojas",
-          "idLegislador": 101564,
-          "nombres": "Saúl"
+          "apellidos": "CASTELLANO ESCOBAR",
+          "idLegislador": 101429,
+          "nombres": "NÉSTOR DAVID"
+        },
+        {
+          "apellidos": "NARVAEZ OSORIO",
+          "idLegislador": 101437,
+          "nombres": "JAZMIN"
+        },
+        {
+          "apellidos": "AGUILERA ELIZAUR",
+          "idLegislador": 101453,
+          "nombres": "ALEJANDRO DARÍO"
+        },
+        {
+          "apellidos": "DEL PUERTO SILVA",
+          "idLegislador": 101454,
+          "nombres": "MIGUEL ANGEL"
         },
         {
           "apellidos": "GODOY GARCIA",
           "idLegislador": 101459,
           "nombres": "CARLOS MARCIAL"
+        },
+        {
+          "apellidos": "DÁVALOS ESTIGARRIBIA",
+          "idLegislador": 101460,
+          "nombres": "AVELINO"
+        },
+        {
+          "apellidos": "BRUNAGA ROTELA",
+          "idLegislador": 101464,
+          "nombres": "CHRISTIAN GABRIEL"
+        },
+        {
+          "apellidos": "CERINI BENÍTEZ",
+          "idLegislador": 101467,
+          "nombres": "CÉSAR LADISLAO"
+        },
+        {
+          "apellidos": "SOUTO DE ALLIANA",
+          "idLegislador": 101480,
+          "nombres": "MARÍA FABIANA"
+        },
+        {
+          "apellidos": "González Rojas",
+          "idLegislador": 101564,
+          "nombres": "Saúl"
         }
       ],
       "idProyecto": 154762,
@@ -7168,11 +7168,6 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/148081",
       "autores": [
         {
-          "apellidos": "Benítez Cáceres",
-          "idLegislador": 101554,
-          "nombres": "Santiago Alfredo"
-        },
-        {
           "apellidos": "CASTELLANO ESCOBAR",
           "idLegislador": 101429,
           "nombres": "NÉSTOR DAVID"
@@ -7183,24 +7178,29 @@
           "nombres": "JATAR EDUARDO"
         },
         {
-          "apellidos": "GODOY GARCIA",
-          "idLegislador": 101459,
-          "nombres": "CARLOS MARCIAL"
-        },
-        {
-          "apellidos": "González Rojas",
-          "idLegislador": 101564,
-          "nombres": "Saúl"
-        },
-        {
           "apellidos": "NARVAEZ OSORIO",
           "idLegislador": 101437,
           "nombres": "JAZMIN"
         },
         {
+          "apellidos": "GODOY GARCIA",
+          "idLegislador": 101459,
+          "nombres": "CARLOS MARCIAL"
+        },
+        {
           "apellidos": "SOUTO DE ALLIANA",
           "idLegislador": 101480,
           "nombres": "MARÍA FABIANA"
+        },
+        {
+          "apellidos": "Benítez Cáceres",
+          "idLegislador": 101554,
+          "nombres": "Santiago Alfredo"
+        },
+        {
+          "apellidos": "González Rojas",
+          "idLegislador": 101564,
+          "nombres": "Saúl"
         }
       ],
       "idProyecto": 148081,
@@ -7350,14 +7350,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/141921",
       "autores": [
         {
-          "apellidos": "REMESOWSKI SQUEF",
-          "idLegislador": 101504,
-          "nombres": "SEBASTIÁN EMILIO"
-        },
-        {
           "apellidos": "VÁZQUEZ CABRERA",
           "idLegislador": 101466,
           "nombres": "DEL PILAR"
+        },
+        {
+          "apellidos": "REMESOWSKI SQUEF",
+          "idLegislador": 101504,
+          "nombres": "SEBASTIÁN EMILIO"
         }
       ],
       "idProyecto": 141921,
@@ -7404,6 +7404,16 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/144679",
       "autores": [
         {
+          "apellidos": "Paredes",
+          "idLegislador": 101344,
+          "nombres": "Ramona Yolanda"
+        },
+        {
+          "apellidos": "Oviedo Antúnez",
+          "idLegislador": 101359,
+          "nombres": "José Daniel"
+        },
+        {
           "apellidos": "Ledesma Narváez",
           "idLegislador": 101368,
           "nombres": "José Gregorio"
@@ -7412,16 +7422,6 @@
           "apellidos": "Martínez de Portillo",
           "idLegislador": 101379,
           "nombres": "Esperanza"
-        },
-        {
-          "apellidos": "Oviedo Antúnez",
-          "idLegislador": 101359,
-          "nombres": "José Daniel"
-        },
-        {
-          "apellidos": "Paredes",
-          "idLegislador": 101344,
-          "nombres": "Ramona Yolanda"
         }
       ],
       "idProyecto": 144679,
@@ -7468,19 +7468,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/146545",
       "autores": [
         {
-          "apellidos": "Benítez Cáceres",
-          "idLegislador": 101554,
-          "nombres": "Santiago Alfredo"
+          "apellidos": "ABED DE ZACARÍAS",
+          "idLegislador": 101405,
+          "nombres": "MARÍA ROCÍO"
         },
         {
           "apellidos": "CASTELLANO ESCOBAR",
           "idLegislador": 101429,
           "nombres": "NÉSTOR DAVID"
-        },
-        {
-          "apellidos": "González Rojas",
-          "idLegislador": 101564,
-          "nombres": "Saúl"
         },
         {
           "apellidos": "NARVAEZ OSORIO",
@@ -7493,9 +7488,14 @@
           "nombres": "MARÍA FABIANA"
         },
         {
-          "apellidos": "ABED DE ZACARÍAS",
-          "idLegislador": 101405,
-          "nombres": "MARÍA ROCÍO"
+          "apellidos": "Benítez Cáceres",
+          "idLegislador": 101554,
+          "nombres": "Santiago Alfredo"
+        },
+        {
+          "apellidos": "González Rojas",
+          "idLegislador": 101564,
+          "nombres": "Saúl"
         }
       ],
       "idProyecto": 146545,
@@ -7542,14 +7542,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/136464",
       "autores": [
         {
-          "apellidos": "Ledesma Narváez",
-          "idLegislador": 101368,
-          "nombres": "José Gregorio"
-        },
-        {
           "apellidos": "Paredes",
           "idLegislador": 101344,
           "nombres": "Ramona Yolanda"
+        },
+        {
+          "apellidos": "Ledesma Narváez",
+          "idLegislador": 101368,
+          "nombres": "José Gregorio"
         }
       ],
       "idProyecto": 136464,
@@ -7743,14 +7743,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/150151",
       "autores": [
         {
-          "apellidos": "FRANCO ALFARO",
-          "idLegislador": 101442,
-          "nombres": "LUIS FEDERICO"
-        },
-        {
           "apellidos": "ZENA OVIEDO",
           "idLegislador": 101418,
           "nombres": "PATRICIA ALEXANDRA"
+        },
+        {
+          "apellidos": "FRANCO ALFARO",
+          "idLegislador": 101442,
+          "nombres": "LUIS FEDERICO"
         }
       ],
       "idProyecto": 150151,
@@ -7894,19 +7894,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/146532",
       "autores": [
         {
-          "apellidos": "Benítez Cáceres",
-          "idLegislador": 101554,
-          "nombres": "Santiago Alfredo"
-        },
-        {
           "apellidos": "CASTELLANO ESCOBAR",
           "idLegislador": 101429,
           "nombres": "NÉSTOR DAVID"
-        },
-        {
-          "apellidos": "González Rojas",
-          "idLegislador": 101564,
-          "nombres": "Saúl"
         },
         {
           "apellidos": "NARVAEZ OSORIO",
@@ -7917,6 +7907,16 @@
           "apellidos": "SOUTO DE ALLIANA",
           "idLegislador": 101480,
           "nombres": "MARÍA FABIANA"
+        },
+        {
+          "apellidos": "Benítez Cáceres",
+          "idLegislador": 101554,
+          "nombres": "Santiago Alfredo"
+        },
+        {
+          "apellidos": "González Rojas",
+          "idLegislador": 101564,
+          "nombres": "Saúl"
         }
       ],
       "idProyecto": 146532,
@@ -7963,6 +7963,26 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/137883",
       "autores": [
         {
+          "apellidos": "LATORRE MARTÍNEZ",
+          "idLegislador": 101385,
+          "nombres": "RAÚL LUIS"
+        },
+        {
+          "apellidos": "VALLEJO ÁVALOS",
+          "idLegislador": 101389,
+          "nombres": "HILDA MARÍA DEL ROCÍO"
+        },
+        {
+          "apellidos": "RODRÍGUEZ DÚRE",
+          "idLegislador": 101399,
+          "nombres": "GUILLERMO ARIEL"
+        },
+        {
+          "apellidos": "GARCIA MENDEZ",
+          "idLegislador": 101404,
+          "nombres": "WALTER HUGO"
+        },
+        {
           "apellidos": "ABED DE ZACARÍAS",
           "idLegislador": 101405,
           "nombres": "MARÍA ROCÍO"
@@ -7973,39 +7993,19 @@
           "nombres": "RAÚL ANTONIO"
         },
         {
-          "apellidos": "ESTIGARRIBIA",
-          "idLegislador": 101440,
-          "nombres": "DALIA MARLENE"
-        },
-        {
-          "apellidos": "GARCIA MENDEZ",
-          "idLegislador": 101404,
-          "nombres": "WALTER HUGO"
-        },
-        {
-          "apellidos": "LATORRE MARTÍNEZ",
-          "idLegislador": 101385,
-          "nombres": "RAÚL LUIS"
-        },
-        {
-          "apellidos": "ORTEGA GHIRINGHELLI",
-          "idLegislador": 101447,
-          "nombres": "JOHANNA PAOLA"
-        },
-        {
-          "apellidos": "RODRÍGUEZ DÚRE",
-          "idLegislador": 101399,
-          "nombres": "GUILLERMO ARIEL"
-        },
-        {
           "apellidos": "TORRES BAÉZ",
           "idLegislador": 101438,
           "nombres": "ROYA NIGSA"
         },
         {
-          "apellidos": "VALLEJO ÁVALOS",
-          "idLegislador": 101389,
-          "nombres": "HILDA MARÍA DEL ROCÍO"
+          "apellidos": "ESTIGARRIBIA",
+          "idLegislador": 101440,
+          "nombres": "DALIA MARLENE"
+        },
+        {
+          "apellidos": "ORTEGA GHIRINGHELLI",
+          "idLegislador": 101447,
+          "nombres": "JOHANNA PAOLA"
         }
       ],
       "idProyecto": 137883,
@@ -8150,34 +8150,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/155181",
       "autores": [
         {
-          "apellidos": "AGUILERA ELIZAUR",
-          "idLegislador": 101453,
-          "nombres": "ALEJANDRO DARÍO"
-        },
-        {
-          "apellidos": "AGUILERA PANIAGUA",
-          "idLegislador": 101394,
-          "nombres": "BETTINA ROSMARY"
-        },
-        {
-          "apellidos": "CASTELLANO ESCOBAR",
-          "idLegislador": 101429,
-          "nombres": "NÉSTOR DAVID"
-        },
-        {
-          "apellidos": "CERINI BENÍTEZ",
-          "idLegislador": 101467,
-          "nombres": "CÉSAR LADISLAO"
-        },
-        {
-          "apellidos": "CHÁVEZ BRIZUELA",
-          "idLegislador": 101426,
-          "nombres": "EDGAR MILCIADES"
-        },
-        {
-          "apellidos": "DEL PUERTO SILVA",
-          "idLegislador": 101454,
-          "nombres": "MIGUEL ANGEL"
+          "apellidos": "RODRÍGUEZ MACIEL",
+          "idLegislador": 101390,
+          "nombres": "JOSÉ RAMÓN"
         },
         {
           "apellidos": "ESGAIB MANSIA",
@@ -8185,9 +8160,34 @@
           "nombres": "YAMIL"
         },
         {
-          "apellidos": "RODRÍGUEZ MACIEL",
-          "idLegislador": 101390,
-          "nombres": "JOSÉ RAMÓN"
+          "apellidos": "AGUILERA PANIAGUA",
+          "idLegislador": 101394,
+          "nombres": "BETTINA ROSMARY"
+        },
+        {
+          "apellidos": "CHÁVEZ BRIZUELA",
+          "idLegislador": 101426,
+          "nombres": "EDGAR MILCIADES"
+        },
+        {
+          "apellidos": "CASTELLANO ESCOBAR",
+          "idLegislador": 101429,
+          "nombres": "NÉSTOR DAVID"
+        },
+        {
+          "apellidos": "AGUILERA ELIZAUR",
+          "idLegislador": 101453,
+          "nombres": "ALEJANDRO DARÍO"
+        },
+        {
+          "apellidos": "DEL PUERTO SILVA",
+          "idLegislador": 101454,
+          "nombres": "MIGUEL ANGEL"
+        },
+        {
+          "apellidos": "CERINI BENÍTEZ",
+          "idLegislador": 101467,
+          "nombres": "CÉSAR LADISLAO"
         },
         {
           "apellidos": "SOUTO DE ALLIANA",
@@ -8303,14 +8303,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/155171",
       "autores": [
         {
+          "apellidos": "Nakayama Rojas",
+          "idLegislador": 101358,
+          "nombres": "Eduardo Hirohito"
+        },
+        {
           "apellidos": "Núñez Giménez",
           "idLegislador": 101361,
           "nombres": "Basilio Gustavo"
-        },
-        {
-          "apellidos": "Velázquez Chamorro",
-          "idLegislador": 101383,
-          "nombres": "Antonio Rubén"
         },
         {
           "apellidos": "Filizzola Serra",
@@ -8318,9 +8318,9 @@
           "nombres": "Rafael Augusto"
         },
         {
-          "apellidos": "Nakayama Rojas",
-          "idLegislador": 101358,
-          "nombres": "Eduardo Hirohito"
+          "apellidos": "Velázquez Chamorro",
+          "idLegislador": 101383,
+          "nombres": "Antonio Rubén"
         }
       ],
       "idProyecto": 155171,
@@ -8416,9 +8416,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/158018",
       "autores": [
         {
-          "apellidos": "DEL PUERTO SILVA",
-          "idLegislador": 101454,
-          "nombres": "MIGUEL ANGEL"
+          "apellidos": "URBIETA CUEVAS",
+          "idLegislador": 101396,
+          "nombres": "ARTURO RENE"
         },
         {
           "apellidos": "LÓPEZ LÓPEZ",
@@ -8426,9 +8426,9 @@
           "nombres": "CARLOS MARÍA"
         },
         {
-          "apellidos": "URBIETA CUEVAS",
-          "idLegislador": 101396,
-          "nombres": "ARTURO RENE"
+          "apellidos": "DEL PUERTO SILVA",
+          "idLegislador": 101454,
+          "nombres": "MIGUEL ANGEL"
         }
       ],
       "idProyecto": 158018,
@@ -8682,6 +8682,11 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/149021",
       "autores": [
         {
+          "apellidos": "Paredes",
+          "idLegislador": 101344,
+          "nombres": "Ramona Yolanda"
+        },
+        {
           "apellidos": "Filizzola Serra",
           "idLegislador": 101362,
           "nombres": "Rafael Augusto"
@@ -8690,11 +8695,6 @@
           "apellidos": "Ledesma Narváez",
           "idLegislador": 101368,
           "nombres": "José Gregorio"
-        },
-        {
-          "apellidos": "Paredes",
-          "idLegislador": 101344,
-          "nombres": "Ramona Yolanda"
         }
       ],
       "idProyecto": 149021,
@@ -9919,34 +9919,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/152822",
       "autores": [
         {
-          "apellidos": "Alvarenga de Ortega",
-          "idLegislador": 101365,
-          "nombres": "Hermelinda"
-        },
-        {
-          "apellidos": "Amarilla Guirland",
-          "idLegislador": 101373,
-          "nombres": "Dionisio Oswaldo"
-        },
-        {
-          "apellidos": "Amarilla Ríos",
-          "idLegislador": 101377,
-          "nombres": "Lider Santiago"
-        },
-        {
-          "apellidos": "Chase Acosta",
-          "idLegislador": 101363,
-          "nombres": "Natalicio Esteban"
-        },
-        {
-          "apellidos": "Galaverna Ortega",
-          "idLegislador": 101484,
-          "nombres": "Juan Carlos Luis"
-        },
-        {
-          "apellidos": "Kemper Thiede",
-          "idLegislador": 101370,
-          "nombres": "Patrick Paul"
+          "apellidos": "Valiente de Rodríguez",
+          "idLegislador": 101349,
+          "nombres": "Regina Lizarella"
         },
         {
           "apellidos": "Núñez Giménez",
@@ -9954,9 +9929,19 @@
           "nombres": "Basilio Gustavo"
         },
         {
-          "apellidos": "Ovelar de Duarte",
-          "idLegislador": 101380,
-          "nombres": "Blanca Margarita"
+          "apellidos": "Chase Acosta",
+          "idLegislador": 101363,
+          "nombres": "Natalicio Esteban"
+        },
+        {
+          "apellidos": "Alvarenga de Ortega",
+          "idLegislador": 101365,
+          "nombres": "Hermelinda"
+        },
+        {
+          "apellidos": "Kemper Thiede",
+          "idLegislador": 101370,
+          "nombres": "Patrick Paul"
         },
         {
           "apellidos": "Penner Dürksen",
@@ -9964,19 +9949,34 @@
           "nombres": "Orlando"
         },
         {
-          "apellidos": "Retamozo Delgado",
-          "idLegislador": 101477,
-          "nombres": "Ramón Catalino"
-        },
-        {
-          "apellidos": "Valiente de Rodríguez",
-          "idLegislador": 101349,
-          "nombres": "Regina Lizarella"
+          "apellidos": "Amarilla Guirland",
+          "idLegislador": 101373,
+          "nombres": "Dionisio Oswaldo"
         },
         {
           "apellidos": "Zacarías Irún",
           "idLegislador": 101376,
           "nombres": "Ernesto Javier"
+        },
+        {
+          "apellidos": "Amarilla Ríos",
+          "idLegislador": 101377,
+          "nombres": "Lider Santiago"
+        },
+        {
+          "apellidos": "Ovelar de Duarte",
+          "idLegislador": 101380,
+          "nombres": "Blanca Margarita"
+        },
+        {
+          "apellidos": "Retamozo Delgado",
+          "idLegislador": 101477,
+          "nombres": "Ramón Catalino"
+        },
+        {
+          "apellidos": "Galaverna Ortega",
+          "idLegislador": 101484,
+          "nombres": "Juan Carlos Luis"
         }
       ],
       "idProyecto": 152822,
@@ -10023,14 +10023,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/156224",
       "autores": [
         {
-          "apellidos": "Galaverna Ortega",
-          "idLegislador": 101484,
-          "nombres": "Juan Carlos Luis"
-        },
-        {
           "apellidos": "Valiente de Rodríguez",
           "idLegislador": 101349,
           "nombres": "Regina Lizarella"
+        },
+        {
+          "apellidos": "Galaverna Ortega",
+          "idLegislador": 101484,
+          "nombres": "Juan Carlos Luis"
         }
       ],
       "idProyecto": 156224,
@@ -10126,9 +10126,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/139271",
       "autores": [
         {
-          "apellidos": "ESTIGARRIBIA",
-          "idLegislador": 101440,
-          "nombres": "DALIA MARLENE"
+          "apellidos": "RODRÍGUEZ DÚRE",
+          "idLegislador": 101399,
+          "nombres": "GUILLERMO ARIEL"
         },
         {
           "apellidos": "GARCIA MENDEZ",
@@ -10136,14 +10136,14 @@
           "nombres": "WALTER HUGO"
         },
         {
+          "apellidos": "ESTIGARRIBIA",
+          "idLegislador": 101440,
+          "nombres": "DALIA MARLENE"
+        },
+        {
           "apellidos": "ORTEGA GHIRINGHELLI",
           "idLegislador": 101447,
           "nombres": "JOHANNA PAOLA"
-        },
-        {
-          "apellidos": "RODRÍGUEZ DÚRE",
-          "idLegislador": 101399,
-          "nombres": "GUILLERMO ARIEL"
         }
       ],
       "idProyecto": 139271,
@@ -11538,9 +11538,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/132042",
       "autores": [
         {
-          "apellidos": "ABED DE ZACARÍAS",
-          "idLegislador": 101405,
-          "nombres": "MARÍA ROCÍO"
+          "apellidos": "LATORRE MARTÍNEZ",
+          "idLegislador": 101385,
+          "nombres": "RAÚL LUIS"
         },
         {
           "apellidos": "ACOSTA BRITEZ",
@@ -11548,39 +11548,9 @@
           "nombres": "LIZ CRISTINA"
         },
         {
-          "apellidos": "DEL PUERTO SILVA",
-          "idLegislador": 101454,
-          "nombres": "MIGUEL ANGEL"
-        },
-        {
-          "apellidos": "ESTIGARRIBIA",
-          "idLegislador": 101440,
-          "nombres": "DALIA MARLENE"
-        },
-        {
-          "apellidos": "LATORRE MARTÍNEZ",
-          "idLegislador": 101385,
-          "nombres": "RAÚL LUIS"
-        },
-        {
-          "apellidos": "NARVAEZ OSORIO",
-          "idLegislador": 101437,
-          "nombres": "JAZMIN"
-        },
-        {
-          "apellidos": "REMESOWSKI SQUEF",
-          "idLegislador": 101504,
-          "nombres": "SEBASTIÁN EMILIO"
-        },
-        {
-          "apellidos": "SOUTO DE ALLIANA",
-          "idLegislador": 101480,
-          "nombres": "MARÍA FABIANA"
-        },
-        {
-          "apellidos": "VEGA INSFRAN",
-          "idLegislador": 101434,
-          "nombres": "GLORIA MARÍA JOHANA"
+          "apellidos": "ABED DE ZACARÍAS",
+          "idLegislador": 101405,
+          "nombres": "MARÍA ROCÍO"
         },
         {
           "apellidos": "VILLALBA DE ABENTE",
@@ -11588,9 +11558,39 @@
           "nombres": "MARÍA CRISTINA"
         },
         {
+          "apellidos": "VEGA INSFRAN",
+          "idLegislador": 101434,
+          "nombres": "GLORIA MARÍA JOHANA"
+        },
+        {
+          "apellidos": "NARVAEZ OSORIO",
+          "idLegislador": 101437,
+          "nombres": "JAZMIN"
+        },
+        {
+          "apellidos": "ESTIGARRIBIA",
+          "idLegislador": 101440,
+          "nombres": "DALIA MARLENE"
+        },
+        {
+          "apellidos": "DEL PUERTO SILVA",
+          "idLegislador": 101454,
+          "nombres": "MIGUEL ANGEL"
+        },
+        {
           "apellidos": "VÁZQUEZ CABRERA",
           "idLegislador": 101466,
           "nombres": "DEL PILAR"
+        },
+        {
+          "apellidos": "SOUTO DE ALLIANA",
+          "idLegislador": 101480,
+          "nombres": "MARÍA FABIANA"
+        },
+        {
+          "apellidos": "REMESOWSKI SQUEF",
+          "idLegislador": 101504,
+          "nombres": "SEBASTIÁN EMILIO"
         }
       ],
       "idProyecto": 132042,
@@ -12172,14 +12172,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/142483",
       "autores": [
         {
-          "apellidos": "GONZÁLEZ SEGOVIA",
-          "idLegislador": 101425,
-          "nombres": "ROBERTO EUDEZ"
-        },
-        {
           "apellidos": "VALLEJO ÁVALOS",
           "idLegislador": 101389,
           "nombres": "HILDA MARÍA DEL ROCÍO"
+        },
+        {
+          "apellidos": "GONZÁLEZ SEGOVIA",
+          "idLegislador": 101425,
+          "nombres": "ROBERTO EUDEZ"
         },
         {
           "apellidos": "ÁVALOS MARIÑO",
@@ -12285,14 +12285,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/155681",
       "autores": [
         {
-          "apellidos": "AGUILERA ELIZAUR",
-          "idLegislador": 101453,
-          "nombres": "ALEJANDRO DARÍO"
-        },
-        {
           "apellidos": "FRANCO ALFARO",
           "idLegislador": 101442,
           "nombres": "LUIS FEDERICO"
+        },
+        {
+          "apellidos": "AGUILERA ELIZAUR",
+          "idLegislador": 101453,
+          "nombres": "ALEJANDRO DARÍO"
         }
       ],
       "idProyecto": 155681,
@@ -12388,9 +12388,9 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/145347",
       "autores": [
         {
-          "apellidos": "AGUILERA RUIZ DIAZ",
-          "idLegislador": 101450,
-          "nombres": "GRACIELA"
+          "apellidos": "VALLEJO ÁVALOS",
+          "idLegislador": 101389,
+          "nombres": "HILDA MARÍA DEL ROCÍO"
         },
         {
           "apellidos": "MEZA",
@@ -12398,9 +12398,9 @@
           "nombres": "HUGO JOEL"
         },
         {
-          "apellidos": "VALLEJO ÁVALOS",
-          "idLegislador": 101389,
-          "nombres": "HILDA MARÍA DEL ROCÍO"
+          "apellidos": "AGUILERA RUIZ DIAZ",
+          "idLegislador": 101450,
+          "nombres": "GRACIELA"
         }
       ],
       "idProyecto": 145347,
