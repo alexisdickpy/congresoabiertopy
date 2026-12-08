@@ -1,37 +1,6 @@
 [
   {
     "_propio": {
-      "autores": "Gladys Lucía Mendoza de Esparza, Ramona Yolanda Paredes",
-      "fechaIngreso": "2026-09-08"
-    },
-    "acapite": "Proyecto de Ley “QUE REGLAMENTA EL ARTÍCULO 259, NUMERAL 2, DE LA CONSTITUCIÓN NACIONAL, EN LO RELATIVO A LA PRESENTACIÓN ANUAL DE LA MEMORIA SOBRE LAS GESTIONES REALIZADAS, EL ESTADO Y LAS NECESIDADES DE LA JUSTICIA NACIONAL POR PARTE DE LA CORTE SUPREMA DE JUSTICIA”, presentado por los senadores Ramona Yolanda Paredes y  Gladys Lucía Mendoza de Esparza, de fecha 7 de setiembre de 2026.",
-    "appURL": "https://silpy.congreso.gov.py/expediente/158658",
-    "autores": [
-      {
-        "apellidos": "Mendoza de Esparza",
-        "idLegislador": 101595,
-        "nombres": "Gladys Lucía"
-      },
-      {
-        "apellidos": "Paredes",
-        "idLegislador": 101344,
-        "nombres": "Ramona Yolanda"
-      }
-    ],
-    "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
-    "descripcionSubEtapa": "DICTAMEN DE COMISIÓN",
-    "estadoProyecto": "EN TRAMITE",
-    "expedienteCamara": "S-2604005",
-    "fechaIngresoExpediente": "08/09/2026",
-    "idProyecto": 158658,
-    "iniciativa": "PARLAMENTARIA",
-    "ministerios": [],
-    "origenProyecto": "CAMARA DE SENADORES",
-    "tipoProyecto": "PROYECTO DE LEY",
-    "urgencia": "ORDINARIO"
-  },
-  {
-    "_propio": {
       "autores": "Guadalupe Aveiro Solis, Zenaida Concepción Delgado Benítez, Alfonso Noria Duarte, Carlos Núñez Agüero, Colym Gregorio Soroka Benítez",
       "fechaIngreso": "2026-09-09"
     },
@@ -96,32 +65,6 @@
     "expedienteCamara": "D-2695316",
     "fechaIngresoExpediente": "09/09/2026",
     "idProyecto": 158702,
-    "iniciativa": "PARLAMENTARIA",
-    "ministerios": [],
-    "origenProyecto": "CAMARA DE DIPUTADOS",
-    "tipoProyecto": "PROYECTO DE LEY",
-    "urgencia": "ORDINARIO"
-  },
-  {
-    "_propio": {
-      "autores": "ARTURO RENE URBIETA CUEVAS",
-      "fechaIngreso": "2026-09-08"
-    },
-    "acapite": "QUE ESTABLECE MEDIDAS PARA EL FORTALECIMIENTO, EXPANSION, IMPLEMENTACIÓN Y DESARROLLO PROGRESIVO DE LAS UNIDADES DE SALUD DE LA FAMILIA Y DE LA CAPACIDAD RESOLUTIVA DEL PRIMER NIVEL DE ATENCIÓN, PRESENTADO POR EL DIPUTADO ARTURO URBIETA.",
-    "appURL": "https://silpy.congreso.gov.py/expediente/158711",
-    "autores": [
-      {
-        "apellidos": "URBIETA CUEVAS",
-        "idLegislador": 101396,
-        "nombres": "ARTURO RENE"
-      }
-    ],
-    "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
-    "descripcionSubEtapa": "DICTAMEN DE COMISIÓN",
-    "estadoProyecto": "EN TRAMITE",
-    "expedienteCamara": "D-2695317",
-    "fechaIngresoExpediente": "08/09/2026",
-    "idProyecto": 158711,
     "iniciativa": "PARLAMENTARIA",
     "ministerios": [],
     "origenProyecto": "CAMARA DE DIPUTADOS",

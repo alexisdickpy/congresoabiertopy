@@ -26660,24 +26660,6 @@
       ]
     },
     {
-      "idProyecto": 160703,
-      "pendiente": false,
-      "periodoLegislativo": "2023-2028",
-      "revisado": false,
-      "temas": [
-        {
-          "origen": "regla",
-          "palabraClave": "trabajador",
-          "tema": "trabajo"
-        },
-        {
-          "origen": "regla",
-          "palabraClave": "bienes incautados",
-          "tema": "justicia"
-        }
-      ]
-    },
-    {
       "idProyecto": 160861,
       "pendiente": false,
       "periodoLegislativo": "2023-2028",

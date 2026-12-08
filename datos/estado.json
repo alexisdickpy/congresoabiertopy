@@ -10,7 +10,7 @@
       "cantidades": {
         "autores": 2215,
         "comisiones": 2854,
-        "expedientes": 18226,
+        "expedientes": 18477,
         "legisladores": 146,
         "legisladoresVigentes": 127,
         "leyes": 571,
@@ -19,10 +19,10 @@
         "votaciones": 1182,
         "votos": 83900
       },
-      "ultimaComprobacion": "2026-12-07T20:53:34Z",
-      "ultimaModificacion": "2026-12-07T20:53:34Z"
+      "ultimaComprobacion": "2026-12-08T19:38:14Z",
+      "ultimaModificacion": "2026-12-08T19:38:14Z"
     }
   },
-  "ultimaComprobacion": "2026-12-07T20:53:34Z",
-  "ultimaModificacion": "2026-12-07T20:53:34Z"
+  "ultimaComprobacion": "2026-12-08T19:38:14Z",
+  "ultimaModificacion": "2026-12-08T19:38:14Z"
 }
