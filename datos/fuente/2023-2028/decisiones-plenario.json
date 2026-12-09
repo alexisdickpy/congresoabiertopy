@@ -9311,9 +9311,14 @@
       "appURL": "https://silpy.congreso.gov.py/expediente/158664",
       "autores": [
         {
-          "apellidos": "Aveiro Solis",
-          "idLegislador": 101604,
-          "nombres": "Guadalupe"
+          "apellidos": "Núñez Agüero",
+          "idLegislador": 101354,
+          "nombres": "Carlos"
+        },
+        {
+          "apellidos": "Soroka Benítez",
+          "idLegislador": 101364,
+          "nombres": "Colym Gregorio"
         },
         {
           "apellidos": "Delgado Benítez",
@@ -9326,14 +9331,9 @@
           "nombres": "Alfonso"
         },
         {
-          "apellidos": "Núñez Agüero",
-          "idLegislador": 101354,
-          "nombres": "Carlos"
-        },
-        {
-          "apellidos": "Soroka Benítez",
-          "idLegislador": 101364,
-          "nombres": "Colym Gregorio"
+          "apellidos": "Aveiro Solis",
+          "idLegislador": 101604,
+          "nombres": "Guadalupe"
         }
       ],
       "idProyecto": 158664,
