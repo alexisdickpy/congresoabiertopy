@@ -1,6 +1,14 @@
 {
   "sincronizaciones": [
     {
+      "consultas": 1,
+      "error": "ErrorAPI: La API no devolvió períodos parlamentarios para 2023-2028",
+      "fecha": "2026-12-12T23:14:14Z",
+      "modo": "incremental",
+      "periodo": null,
+      "resultado": "error"
+    },
+    {
       "archivosModificados": [],
       "cambios": {
         "legisladores": {
