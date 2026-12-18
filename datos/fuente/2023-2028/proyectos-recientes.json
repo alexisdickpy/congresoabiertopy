@@ -1,62 +1,6 @@
 [
   {
     "_propio": {
-      "autores": "MARÍA ROCÍO ABED DE ZACARÍAS, DALIA MARLENE ESTIGARRIBIA, LUIS FEDERICO FRANCO ALFARO, JAZMIN NARVAEZ OSORIO, ROYA NIGSA TORRES BAÉZ, PASTOR ALBERTO VERA BEJARANO, PATRICIA ALEXANDRA ZENA OVIEDO",
-      "fechaIngreso": "2026-09-18"
-    },
-    "acapite": "QUE CREA EL REGISTRO DE NACIMIENTOS Y DEFUNCIONES EN HOSPITALES PÚBLICOS Y PRIVADOS, EN COORDINACIÓN CON LA DIRECCIÓN GENERAL DEL REGISTRO DEL ESTADO CIVIL, PRESENTADO POR LOS DIPUTADOS NACIONALES ALEXANDRA ZENA, DALIA ESTIGARRIBIA, ROCÍO ABED, FEDERICO FRANCO, ROYA TORRES, JAZMÍN NARVAEZ Y PASTOR VERA.",
-    "appURL": "https://silpy.congreso.gov.py/expediente/158874",
-    "autores": [
-      {
-        "apellidos": "ABED DE ZACARÍAS",
-        "idLegislador": 101405,
-        "nombres": "MARÍA ROCÍO"
-      },
-      {
-        "apellidos": "ESTIGARRIBIA",
-        "idLegislador": 101440,
-        "nombres": "DALIA MARLENE"
-      },
-      {
-        "apellidos": "FRANCO ALFARO",
-        "idLegislador": 101442,
-        "nombres": "LUIS FEDERICO"
-      },
-      {
-        "apellidos": "NARVAEZ OSORIO",
-        "idLegislador": 101437,
-        "nombres": "JAZMIN"
-      },
-      {
-        "apellidos": "TORRES BAÉZ",
-        "idLegislador": 101438,
-        "nombres": "ROYA NIGSA"
-      },
-      {
-        "apellidos": "VERA BEJARANO",
-        "idLegislador": 101449,
-        "nombres": "PASTOR ALBERTO"
-      },
-      {
-        "apellidos": "ZENA OVIEDO",
-        "idLegislador": 101418,
-        "nombres": "PATRICIA ALEXANDRA"
-      }
-    ],
-    "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
-    "descripcionSubEtapa": "DICTAMEN DE COMISIÓN",
-    "estadoProyecto": "EN TRAMITE",
-    "expedienteCamara": "D-2695484",
-    "fechaIngresoExpediente": "18/09/2026",
-    "idProyecto": 158874,
-    "iniciativa": "PARLAMENTARIA",
-    "ministerios": [],
-    "origenProyecto": "CAMARA DE DIPUTADOS",
-    "tipoProyecto": "PROYECTO DE LEY",
-    "urgencia": "ORDINARIO"
-  },
-  {
-    "_propio": {
       "autores": "LUIS FEDERICO FRANCO ALFARO",
       "fechaIngreso": "2026-09-22"
     },
@@ -78,28 +22,6 @@
     "iniciativa": "PARLAMENTARIA",
     "ministerios": [],
     "origenProyecto": "CAMARA DE DIPUTADOS",
-    "tipoProyecto": "PROYECTO DE LEY",
-    "urgencia": "ORDINARIO"
-  },
-  {
-    "_propio": {
-      "autores": "",
-      "fechaIngreso": "2026-09-18"
-    },
-    "acapite": "Mensaje del Poder Ejecutivo N.º 413.- Ministerio de Industria y Comercio, de fecha 16 de setiembre de 2026, por el cual remite el Proyecto de Ley “QUE CREA EL MINISTERIO DE INDUSTRIA, COMERCIO Y TURISMO (MIC)”.",
-    "appURL": "https://silpy.congreso.gov.py/expediente/159011",
-    "autores": [],
-    "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
-    "descripcionSubEtapa": "DICTAMEN DE COMISIÓN",
-    "estadoProyecto": "EN TRAMITE",
-    "expedienteCamara": "S-2604081",
-    "fechaIngresoExpediente": "18/09/2026",
-    "idProyecto": 159011,
-    "iniciativa": "PODER EJECUTIVO",
-    "ministerios": [
-      "MINISTERIO DE INDUSTRIA Y COMERCIO"
-    ],
-    "origenProyecto": "CAMARA DE SENADORES",
     "tipoProyecto": "PROYECTO DE LEY",
     "urgencia": "ORDINARIO"
   },
