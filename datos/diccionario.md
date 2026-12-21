@@ -152,6 +152,7 @@ Se publica en `fuente/{período}/votaciones.json` y `fuente/{período}/votacione
 | `tramitacion.idSesion.periodoParlamentarioDTO.idPeriodoParlamentario` | oficial | entero | Identificador oficial del período parlamentario anual. |
 | `tramitacion.idSesion.periodoParlamentarioDTO.periodoLegislativo` | oficial | texto | Período legislativo, por ejemplo 2023-2028. |
 | `tramitacion.idSesion.periodoParlamentarioDTO.periodoParlamentario` | oficial | texto | Período parlamentario anual, por ejemplo 2023-2024. |
+| `_propio.fuente` | propio | texto | «SILpy» si la votación se tomó de SILpy porque la API todavía no la publica (ver `votaciones-silpy`). No figura en las votaciones de la API. |
 | `_propio.cantidadVotos` | propio | entero | Cantidad de votos individuales de la votación en `votos.csv`. |
 | `_propio.enlaceLey` | propio | texto | Estado del enlace con una ley, que puede ser `resuelto`, `no_resuelto` o `sin_ley` (el proyecto no tiene ley sancionada en el período). |
 | `_propio.idLeyes` | propio | lista de enteros | Leyes (`idLey`) enlazadas con la votación. En el CSV, separadas por ` \| `. |
@@ -399,3 +400,14 @@ Se publica en `fuente/{período}/decisiones-plenario.json`.
 | `autores` | oficial | lista | Legisladores autores, con idLegislador, apellidos y nombres. Vacía si la API no publica autores. |
 | `tramitacion` | oficial | objeto | Trámite tal como lo publica la API, con su resultado oficial. |
 | `tramitacion._propio.fechaTramite` | propio | fecha | Fecha del trámite en formato ISO. |
+
+## votaciones-silpy
+
+Votaciones nominales del período parlamentario en curso que figuran en SILpy y que la API de datos abiertos todavía no publica, con el mismo formato que las de la API e incluidos sus votos individuales (`votaciones`). También están en `votaciones` y `votos`. Cuando la API publica una, se usa la de la API y sale de este archivo. Solo en JSON.
+
+Se publica en `fuente/{período}/votaciones-silpy.json`.
+
+| Campo | Origen | Tipo | Descripción |
+|---|---|---|---|
+| `*` | oficial | objeto | Los mismos campos que una votación de la API, armados con lo que muestra SILpy. `tramitacion.idTramitacion` y `idDetalleVotacion` quedan vacíos porque SILpy no los muestra, y `observacion` lleva el detalle del resultado del listado de SILpy. |
+| `_propio.fuente` | propio | texto | Siempre «SILpy». |

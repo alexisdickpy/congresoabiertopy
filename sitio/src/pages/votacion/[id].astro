@@ -34,6 +34,7 @@ const numeroDe = (categoria: string) => detalle.totales.find((t: any) => t.categ
   {v.anio && <p class="chico" set:html={md(tx.votacionesDe, { url1: crudo(rutas.votaciones(v.anio)), anio: v.anio })} />}
   <h1>{c.titulo}</h1>
   <p class="chico texto-suave">{v.camara ?? sinDato} · {v.etapa ?? sinDato}</p>
+  {v.fuente === "SILpy" && <p class="chico" set:html={md(tx.fuenteSilpy, { url1: crudo(rutas.votacionSilpy(v.id)) })} />}
   <div class="proyecto lectura">
     {
       v.leyes.length ? (

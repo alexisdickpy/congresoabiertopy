@@ -58,6 +58,17 @@ Partido y bancada siguen siendo un valor por período, sin fecha (ver las limita
 
 **Textos nuevos.** Si la API publica un texto de partido que no está en la tabla, el sitio lo trata como un partido aparte, con el slug de su texto, para que la compilación no falle. La prueba `sitio/pruebas/unidad/partidos.test.js` falla hasta que se agregue a la tabla con su identificador y su fundamento.
 
+## Votaciones tomadas de SILpy
+
+La API de datos abiertos es la fuente principal, pero a veces publica las votaciones nominales con mucha demora. En diciembre de 2026 no tenía ninguna votación posterior al 06/11/2026, mientras SILpy, el sistema de información legislativa del Congreso, ya mostraba 22 más. Para no quedar atrasado, en cada sincronización se lee en SILpy el listado de votaciones del período parlamentario en curso de cada cámara, y el detalle solo de las que la API no tiene (#145).
+
+- Cada una se arma con el mismo formato que las de la API, con su resultado, sus totales y el voto de cada legislador tal como los muestra SILpy, y se marca con `_propio.fuente` = `SILpy`. Su página en el sitio lo indica.
+- Si la suma de los votos individuales no coincide con los totales publicados, la votación no se usa.
+- Los datos del proyecto se toman de la API cuando el proyecto ya figura en ella. SILpy no muestra el identificador del trámite, así que estas votaciones no se enlazan con su trámite ni, hasta que la API las publique, con la ficha de la ley.
+- Cuando la API publica la votación, se usa la de la API y la copia de SILpy se descarta. El identificador es el mismo en las dos fuentes, así que no aparece dos veces ni se avisa dos veces en el bot.
+- SILpy pide en su archivo robots.txt que solo lo recorran buscadores. Por eso se consulta lo mínimo, dos listados y el detalle de lo que falta, con al menos dos segundos entre pedidos y un identificador del proyecto, y una votación ya guardada no se vuelve a pedir.
+- Solo se consulta el período parlamentario en curso. Una votación de un período ya cerrado que la API no publique no se toma de SILpy.
+
 ## Notas sobre la fuente
 
 El importador registra en `datos/propios/notas.json` los problemas que detecta. Cada nota indica su tipo, el registro afectado y, si corresponde, el valor original.

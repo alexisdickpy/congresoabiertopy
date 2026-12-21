@@ -9,6 +9,7 @@ from pathlib import Path
 from importador.api import ErrorAPI
 from importador.escribir import json_bytes
 from importador.importar import DatosIncompletos, importar
+from importador.pruebas.test_silpy import silpy_simulado
 from importador.pruebas.test_transformar import ejemplo
 
 PERIODOS = {"periodos": [{"id": "2023-2028", "fechaInicio": "2023-07-01", "fechaFin": "2028-06-30",
@@ -188,6 +189,23 @@ class Importar(unittest.TestCase):
         for p in proyectos:
             self.assertEqual(p["tipoProyecto"], "PROYECTO DE LEY")
             self.assertGreaterEqual(p["_propio"]["fechaIngreso"], "2023-07-01")
+
+    def test_votaciones_de_silpy_que_faltan_en_la_api(self):
+        pedir = silpy_simulado()
+        resultado = importar(ApiSimulada(), self.salida, ahora="2026-12-21T12:00:00Z", progreso=silencio, pedir_silpy=pedir)
+        votaciones = {v["idVotacion"]: v for v in self.leer("fuente/2023-2028/votaciones.json")}
+        self.assertEqual(votaciones[109595]["_propio"]["fuente"], "SILpy")
+        self.assertEqual(votaciones[109595]["tramitacion"]["_propio"]["fechaTramite"], "2026-12-16")
+        votos = (self.salida / "fuente/2023-2028/votos.csv").read_text(encoding="utf-8-sig")
+        self.assertEqual(votos.count("109595,"), 45)
+        self.assertEqual([v["idVotacion"] for v in self.leer("fuente/2023-2028/votaciones-silpy.json")], [109595])
+        self.assertTrue(any(a.startswith("SILpy") for a in resultado["avisos"]))
+        # La siguiente ejecución no vuelve a pedirla; sin SILpy, se conserva la guardada.
+        pedir = silpy_simulado()
+        importar(ApiSimulada(), self.salida, ahora="2026-12-22T12:00:00Z", progreso=silencio, pedir_silpy=pedir)
+        self.assertNotIn("votacion/109595", pedir.pedidos)
+        importar(ApiSimulada(), self.salida, ahora="2026-12-23T12:00:00Z", progreso=silencio)
+        self.assertIn(109595, {v["idVotacion"] for v in self.leer("fuente/2023-2028/votaciones.json")})
 
     def test_decisiones_del_plenario(self):
         self.correr()

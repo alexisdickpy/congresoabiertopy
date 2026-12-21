@@ -310,14 +310,25 @@ def bloque_decision(d, siglas, hoy=None):
 
 
 def decisiones_sin_nominal(salida):
-    """Decisiones del plenario sin votación nominal de ese trámite."""
-    nominales = {(v.get("tramitacion") or {}).get("idTramitacion") for v in tablas(salida, "votaciones")}
+    """Decisiones del plenario sin votación nominal de ese trámite.
+
+    Las votaciones tomadas de SILpy (#145) no traen el trámite, así que también cuenta como nominal una del
+    mismo proyecto, la misma cámara y la misma fecha.
+    """
+    nominales = set()
+    for v in tablas(salida, "votaciones"):
+        tramite = v.get("tramitacion") or {}
+        nominales.add(tramite.get("idTramitacion"))
+        nominales.add(((v.get("proyecto") or {}).get("idProyecto"), tramite.get("camaraTramite"),
+                       (tramite.get("_propio") or {}).get("fechaTramite")))
+    nominales.discard(None)
     pendientes = {}
     for periodo in (leer_json(salida / "periodos.json") or {"periodos": []})["periodos"]:
         documento = leer_json(salida / "fuente" / periodo["id"] / "decisiones-plenario.json") or {"decisiones": []}
         for d in documento["decisiones"]:
             tramite = d["tramitacion"]
-            if tramite["idTramitacion"] not in nominales:
+            clave = (d.get("idProyecto"), tramite.get("camaraTramite"), (tramite.get("_propio") or {}).get("fechaTramite"))
+            if tramite["idTramitacion"] not in nominales and clave not in nominales:
                 pendientes[tramite["idTramitacion"]] = d
     return pendientes
 

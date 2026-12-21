@@ -51,6 +51,7 @@
   "paginaPropia": {
     "votacionesDe": "[← Votaciones de {anio}]({url1})",
     "ley": "Ley {numero}",
+    "fuenteSilpy": "Tomada de [SILpy]({url1}), el sistema de información legislativa del Congreso, porque la API de datos abiertos todavía no la publica. Se reemplazará por la versión de la API cuando esté disponible.",
     "presentadoPor": "Presentado por",
     "iniciativaDel": "Iniciativa del {iniciativa}",
     "hemicicloConLegisladores": "Hemiciclo con {registrados} legisladores: {etiqueta}.",

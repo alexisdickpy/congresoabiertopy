@@ -1558,6 +1558,10 @@ content:
             label: "Ley {numero}"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {numero}."
+          - name: fuenteSilpy
+            label: "Aviso de votación tomada de SILpy"
+            type: text
+            description: "Solo aparece en las votaciones que la API todavía no publica. Partes automáticas, no las borres ni les cambies el nombre: {url1}. Los enlaces van como [texto](dirección)."
           - name: presentadoPor
             label: "Presentado por"
             type: string

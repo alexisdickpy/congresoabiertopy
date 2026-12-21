@@ -693,6 +693,13 @@
           "descripcion": "Período parlamentario anual, por ejemplo 2023-2024."
         },
         {
+          "campo": "_propio.fuente",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "«SILpy» si la votación se tomó de SILpy porque la API todavía no la publica (ver `votaciones-silpy`). No figura en las votaciones de la API.",
+          "opcional": true
+        },
+        {
           "campo": "_propio.cantidadVotos",
           "origen": "propio",
           "tipo": "entero",
@@ -1585,6 +1592,26 @@
           "origen": "propio",
           "tipo": "fecha",
           "descripcion": "Fecha del trámite en formato ISO."
+        }
+      ]
+    },
+    "votaciones-silpy": {
+      "descripcion": "Votaciones nominales del período parlamentario en curso que figuran en SILpy y que la API de datos abiertos todavía no publica, con el mismo formato que las de la API e incluidos sus votos individuales (`votaciones`). También están en `votaciones` y `votos`. Cuando la API publica una, se usa la de la API y sale de este archivo. Solo en JSON.",
+      "archivos": [
+        "fuente/{período}/votaciones-silpy.json"
+      ],
+      "campos": [
+        {
+          "campo": "*",
+          "origen": "oficial",
+          "tipo": "objeto",
+          "descripcion": "Los mismos campos que una votación de la API, armados con lo que muestra SILpy. `tramitacion.idTramitacion` y `idDetalleVotacion` quedan vacíos porque SILpy no los muestra, y `observacion` lleva el detalle del resultado del listado de SILpy."
+        },
+        {
+          "campo": "_propio.fuente",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Siempre «SILpy»."
         }
       ]
     }
