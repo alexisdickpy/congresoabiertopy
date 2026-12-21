@@ -237,7 +237,11 @@ def importar(cliente, salida, id_periodo=None, ahora=None, progreso=print, permi
                    {"idPeriodoParlamentario": en_curso["idPeriodoParlamentario"]})
 
         def pedir_proyecto(id_proyecto):
-            return next(iter(cliente.datos(f"proyecto/{id_proyecto}", reutilizable=True)), None)
+            # Un proyecto nuevo puede no estar todavía en la API: se usan los datos que muestra SILpy.
+            try:
+                return next(iter(cliente.datos(f"proyecto/{id_proyecto}", reutilizable=True)), None)
+            except ErrorAPI:
+                return None
 
         de_silpy, avisos_silpy = silpy.votaciones_faltantes(
             ids_api, guardadas, dto, {i: l for i, (l, _) in por_id.items()}, pedir_silpy, pedir_proyecto, progreso)
