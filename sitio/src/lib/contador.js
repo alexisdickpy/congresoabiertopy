@@ -11,3 +11,6 @@ export const contador = CODIGO_GOATCOUNTER ? `https://${CODIGO_GOATCOUNTER}.goat
 export const EVENTO_TEST_CLIC = "test-de-afinidad-clic";
 export const EVENTO_TEST_INICIADO = "test-de-afinidad-iniciado";
 export const EVENTO_TEST_TERMINADO = "test-de-afinidad-terminado";
+
+/** Evento de cada clic en un enlace al bot de Telegram. */
+export const EVENTO_BOT_CLIC = "bot-de-telegram-clic";

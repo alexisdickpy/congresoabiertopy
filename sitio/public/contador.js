@@ -1,6 +1,6 @@
 // Contador de visitas sin cookies (#148). Avisa a GoatCounter de cada página vista, de cada clic en un
-// enlace al test de afinidad (data-enlace-test) y, con window.contar("nombre"), de otros eventos, como un
-// test iniciado o terminado. No guarda nada en el
+// enlace al test de afinidad (data-enlace-test) o al bot de Telegram (data-enlace-bot) y, con
+// window.contar("nombre"), de otros eventos, como un test iniciado o terminado. No guarda nada en el
 // navegador ni envía datos personales: solo la dirección de la página, su título, el sitio desde el que se
 // llegó y el tamaño de la pantalla. La dirección del contador viene en data-contador (lib/contador.js).
 (function () {
@@ -30,12 +30,19 @@
 
   var enlaceTest = script.dataset.enlaceTest;
   var eventoTest = script.dataset.eventoTest;
-  if (enlaceTest && eventoTest && location.pathname !== enlaceTest) {
-    document.addEventListener("click", function (e) {
-      var enlace = e.target.closest && e.target.closest("a[href]");
-      if (enlace && enlace.pathname === enlaceTest && enlace.host === location.host) window.contar(eventoTest);
-    });
+  var enlaceBot = script.dataset.enlaceBot;
+  var eventoBot = script.dataset.eventoBot;
+  // Clic normal o con la rueda del ratón (abrir en otra pestaña).
+  function alHacerClic(e) {
+    if (e.type === "auxclick" && e.button !== 1) return;
+    var enlace = e.target.closest && e.target.closest("a[href]");
+    if (!enlace) return;
+    if (enlaceTest && eventoTest && location.pathname !== enlaceTest && enlace.host === location.host &&
+        enlace.pathname === enlaceTest) window.contar(eventoTest);
+    if (enlaceBot && eventoBot && enlace.href.indexOf(enlaceBot) === 0) window.contar(eventoBot);
   }
+  document.addEventListener("click", alHacerClic);
+  document.addEventListener("auxclick", alHacerClic);
 
   enviar({
     p: location.pathname,
