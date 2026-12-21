@@ -75,6 +75,7 @@ const json = JSON.stringify(datos).replace(/</g, "\\u003c");
   import { calcularAfinidad, POSICION, RESPUESTAS } from "../lib/afinidad.js";
   import interaccion from "../contenido/interaccion.json";
   import { fill } from "../lib/rellenar.js";
+  import { EVENTO_TEST_INICIADO, EVENTO_TEST_TERMINADO } from "../lib/contador.js";
   const ti = interaccion.test;
 
   const datos = JSON.parse(document.getElementById("datos-test-afinidad")!.textContent!);
@@ -115,6 +116,8 @@ const json = JSON.stringify(datos).replace(/</g, "\\u003c");
 
   function mostrarResultado() {
     const r = calcularAfinidad(datos, respuestas);
+    // Solo cuenta que se terminó un test (#148): las respuestas no se envían.
+    (window as any).contar?.(EVENTO_TEST_TERMINADO);
     test.hidden = true;
     resultado.hidden = false;
     resultado.querySelector("[data-resumen]")!.textContent =
@@ -164,6 +167,8 @@ const json = JSON.stringify(datos).replace(/</g, "\\u003c");
   }
 
   function responder(valor: string) {
+    // La primera respuesta de cada intento cuenta como test iniciado (#148), sin enviar la respuesta.
+    if (respuestas.every((r) => r === undefined)) (window as any).contar?.(EVENTO_TEST_INICIADO);
     respuestas[actual] = valor;
     if (actual + 1 < tarjetas.length) mostrar(actual + 1);
     else mostrarResultado();
