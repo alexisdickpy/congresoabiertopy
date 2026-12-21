@@ -210,6 +210,18 @@ class Avisos(unittest.TestCase):
         self.assertIn("Resultado oficial: APROBADO. Sí 30, No 5, Abstención 1", texto)
         self.assertIn(f"{BASE}/votacion/1/", texto)
 
+    def test_ley_de_silpy_no_se_repite_cuando_la_publica_la_api(self):
+        # Las leyes tomadas de SILpy (#152) tienen el mismo identificador que en la API.
+        self.correr()
+        de_silpy = ley(2, "DE SILPY.")
+        de_silpy["_propio"]["fuente"] = "SILpy"
+        self.poner(leyes=[ley(1), de_silpy])
+        self.correr()
+        self.assertEqual(len(self.textos("leyes")), 1)
+        self.poner(leyes=[ley(1), ley(2, "DE LA API.")])
+        self.correr()
+        self.assertEqual(len(self.textos("leyes")), 1)
+
     def test_ley_sin_votaciones_no_las_menciona(self):
         self.correr()
         self.poner(leyes=[ley(1), ley(2)])

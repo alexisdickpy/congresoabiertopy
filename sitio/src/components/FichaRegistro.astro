@@ -33,6 +33,7 @@ const datos = [
 <section class="registro">
   {encabezado && <h2>{encabezado}</h2>}
   <p class="titulo lectura">{r.titulo ?? sinDato}</p>
+  {r.fuente === "SILpy" && <p class="chico lectura" set:html={md(tx.fuenteSilpy, { url1: crudo(r.urlLey) })} />}
   <dl>
     {
       datos.map(([nombre, valor]) => (

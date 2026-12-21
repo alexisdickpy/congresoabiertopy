@@ -44,6 +44,14 @@ class Reglas(unittest.TestCase):
                      "EDUCATIVOS DEL TERRITORIO DE LA REPÚBLICA"),
             ["seguridad"])
 
+    def test_emergencia_por_los_temporales(self):
+        # Ley 7757, tomada de SILpy (#154): sin esta frase quedaba en Otros asuntos.
+        self.assertEqual(
+            temas_de("PROYECTO DE LEY “QUE DECLARA EN SITUACIÓN DE EMERGENCIA A TODO EL TERRITORIO NACIONAL COMO "
+                     "CONSECUENCIA DE LOS TEMPORALES Y ESTABLECE MEDIDAS EXTRAORDINARIAS DE ASISTENCIA Y RECUPERACIÓN”"),
+            ["derechos"])
+        self.assertNotIn("derechos", temas_de("Que establece medidas temporales para incentivar la reactivación turística"))
+
     def test_sin_presentado_por_ni_encabezado_de_mensaje(self):
         self.assertEqual(texto_de_reglas("Que crea la Universidad X, presentado por los Diputados Salud y Ruta"),
                          " que crea la universidad x ")

@@ -14,7 +14,6 @@ Los expedientes de cada legislador (una consulta por legislador) se descargan so
 """
 
 import argparse
-import functools
 import json
 import sys
 import time
@@ -143,7 +142,8 @@ def registrar(salida, entrada):
 
 def importar(cliente, salida, id_periodo=None, ahora=None, progreso=print, permitir_disminucion=False,
              actualizar_expedientes=False, pedir_silpy=None):
-    """Importa el período. `pedir_silpy(ruta)` devuelve una página de SILpy; sin él no se consulta SILpy (#145)."""
+    """Importa el período. `pedir_silpy(ruta, datos=None)` devuelve una página de SILpy (con `datos`, envía un
+    formulario); sin él no se consulta SILpy (#145, #152)."""
     salida = Path(salida)
     ahora = ahora or datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     avisos = []
@@ -176,6 +176,33 @@ def importar(cliente, salida, id_periodo=None, ahora=None, progreso=print, permi
     historico = list(cliente.paginar("ley", 500))
     progreso(f"Listado histórico de leyes: {len(historico)}")
     verificacion_numeros = verificar_numeros_ley([l for l, _ in leyes_api], historico, inicio, fin, notas)
+
+    def pedir_proyecto(id_proyecto):
+        # Un proyecto nuevo puede no estar todavía en la API: se usan los datos que muestra SILpy.
+        try:
+            return next(iter(cliente.datos(f"proyecto/{id_proyecto}", reutilizable=True)), None)
+        except ErrorAPI:
+            return None
+
+    # --- Leyes de SILpy que la API todavía no publica (#152) -----------------------------
+    # Las sancionadas dentro del período. Las que la API ya publica se descartan.
+    ruta_leyes_silpy = salida / "fuente" / nombre / "leyes-silpy.json"
+    leyes_guardadas = {l["idLey"]: l for l in leer_json(ruta_leyes_silpy) or []}
+    ids_leyes_api = {l["idLey"] for l, _ in leyes_api}
+    hoy_iso = ahora[:10]
+    if pedir_silpy:
+        leyes_silpy, avisos_silpy = silpy.leyes_faltantes(
+            ids_leyes_api, leyes_guardadas, date.fromisoformat(inicio), date.fromisoformat(fin),
+            date.fromisoformat(hoy_iso), pedir_silpy, pedir_proyecto, progreso)
+        avisos += avisos_silpy
+    else:
+        leyes_silpy = {i: l for i, l in leyes_guardadas.items() if i not in ids_leyes_api}
+    for ley in leyes_silpy.values():
+        sancion = a_iso(ley["fechaSancion"])[0] or ""
+        id_parl = next((p["idPeriodoParlamentario"] for p in periodo["periodosParlamentarios"]
+                        if p["fechaInicio"] <= sancion <= (p.get("fechaFin") or "9999")), None)
+        leyes_api.append((ley, id_parl))
+    progreso(f"Leyes de SILpy que la API todavía no publica: {len(leyes_silpy)}")
 
     # --- Detalle de cada proyecto con ley ------------------------------------
     proyectos = sorted({l["proyecto"]["idProyecto"] for l, _ in leyes_api})
@@ -229,19 +256,11 @@ def importar(cliente, salida, id_periodo=None, ahora=None, progreso=print, permi
     # se descartan.
     ruta_silpy = salida / "fuente" / nombre / "votaciones-silpy.json"
     guardadas = {v["idVotacion"]: v for v in leer_json(ruta_silpy) or []}
-    hoy_iso = ahora[:10]
     en_curso = next((p for p in periodo["periodosParlamentarios"]
                      if p["fechaInicio"] <= hoy_iso <= (p.get("fechaFin") or "9999")), None)
     if pedir_silpy and en_curso:
         dto = next((p for p in cliente.datos("periodo") if p["idPeriodoParlamentario"] == en_curso["idPeriodoParlamentario"]),
                    {"idPeriodoParlamentario": en_curso["idPeriodoParlamentario"]})
-
-        def pedir_proyecto(id_proyecto):
-            # Un proyecto nuevo puede no estar todavía en la API: se usan los datos que muestra SILpy.
-            try:
-                return next(iter(cliente.datos(f"proyecto/{id_proyecto}", reutilizable=True)), None)
-            except ErrorAPI:
-                return None
 
         de_silpy, avisos_silpy = silpy.votaciones_faltantes(
             ids_api, guardadas, dto, pedir_silpy, pedir_proyecto, progreso)
@@ -468,6 +487,7 @@ def importar(cliente, salida, id_periodo=None, ahora=None, progreso=print, permi
         carpeta / "tramitaciones.json": json_bytes(tramitaciones_salida),
         carpeta / "votaciones.json": json_bytes(votaciones),
         ruta_silpy: json_bytes(list(de_silpy.values())),
+        ruta_leyes_silpy: json_bytes(list(leyes_silpy.values())),
         carpeta / "votos.csv": csv_bytes(COLUMNAS_VOTOS, filas_votos),
         carpeta / "legisladores.json": json_bytes(legisladores),
         carpeta / "autores.json": json_bytes(autores),
@@ -606,7 +626,7 @@ def main(argv=None):
     inicio = time.monotonic()
     cliente = Cliente(args.crudo, sin_red=args.sin_red, incremental=args.modo == "incremental")
     # Cada página de SILpy se pide una sola vez por ejecución, aunque la importación se repita.
-    pedir_silpy = None if args.sin_red else functools.lru_cache(maxsize=None)(silpy.descargar)
+    pedir_silpy = None if args.sin_red else silpy.con_memoria()
     try:
         try:
             resultado = importar(cliente, args.salida, args.periodo, permitir_disminucion=args.permitir_disminucion,

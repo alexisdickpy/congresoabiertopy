@@ -38,6 +38,8 @@ function prepararRegistro({ periodo, registro: r }) {
     textosDeLey: (p.archivosAdjuntos ?? [])
       .filter((a) => a.tipoAdjunto === "LEY")
       .map((a) => ({ url: a.appURL, descripcion: a.infoAdjunto, formato: a.tipoArchivo })),
+    // "SILpy" si la ley se tomó de SILpy porque la API todavía no la publica (#152).
+    fuente: r._propio?.fuente ?? null,
     _fechaSancionIso: r._propio?.fechaSancion ?? null,
   };
 }
