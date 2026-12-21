@@ -69,6 +69,16 @@ La API de datos abiertos es la fuente principal, pero a veces publica las votaci
 - SILpy pide en su archivo robots.txt que solo lo recorran buscadores. Por eso se consulta lo mínimo, dos listados y el detalle de lo que falta, con al menos dos segundos entre pedidos y un identificador del proyecto, y una votación ya guardada no se vuelve a pedir.
 - Solo se consulta el período parlamentario en curso. Una votación de un período ya cerrado que la API no publique no se toma de SILpy.
 
+## Leyes tomadas de SILpy
+
+Con las leyes sancionadas pasa lo mismo que con las votaciones. En diciembre de 2026 la API no tenía ninguna ley posterior a la 7745, del 04/11/2026, mientras SILpy ya mostraba 12 leyes del período que la API no publica (14 registros, porque la 7751 reúne tres expedientes). Las 571 leyes que sí publica la API figuran todas en SILpy. Por eso en cada sincronización se buscan en SILpy las leyes cuya sanción, promulgación o publicación cae en los últimos 120 días, y se toman las que la API no tiene (#152).
+
+- Solo se toman las leyes sancionadas dentro del período. Una ley sancionada antes, aunque se promulgue después, no se toma.
+- Cada una se arma con el mismo formato que las de la API, con el número, las fechas, el expediente y el título que muestra SILpy, y se marca con `_propio.fuente` = `SILpy`. Su ficha en el sitio lo indica. SILpy no muestra el tipo de promulgación ni la observación del decreto, que quedan sin dato.
+- Los datos del proyecto, sus autores, sus tramitaciones y sus archivos se toman de la API cuando el proyecto ya figura en ella, como en las demás leyes. Si la API todavía no publica sus tramitaciones, sus votaciones no se enlazan con la ley.
+- Cuando la API publica la ley, se usa la de la API y la copia de SILpy se descarta. El identificador es el mismo en las dos fuentes, así que no aparece dos veces ni se avisa dos veces en el bot.
+- Se consulta lo mínimo, el formulario de búsqueda de leyes y su resultado, con las mismas pausas e identificación que las votaciones. Si el resultado tiene más leyes de las que SILpy muestra en una página, el rango de fechas se parte en dos. Una ley ya guardada que deja de aparecer en la búsqueda se conserva hasta que la API la publica.
+
 ## Notas sobre la fuente
 
 El importador registra en `datos/propios/notas.json` los problemas que detecta. Cada nota indica su tipo, el registro afectado y, si corresponde, el valor original.

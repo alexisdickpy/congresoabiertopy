@@ -27,6 +27,7 @@
     "camaraDeOrigen": "Cámara de origen"
   },
   "registro": {
+    "fuenteSilpy": "Tomada de [SILpy]({url1}), el sistema de información legislativa del Congreso, porque la API de datos abiertos todavía no la publica. Se reemplazará por la versión de la API cuando esté disponible.",
     "fechaDeSancion": "Fecha de sanción",
     "fechaDePromulgacion": "Fecha de promulgación",
     "fechaDePublicacion": "Fecha de publicación",

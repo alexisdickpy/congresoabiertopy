@@ -17,6 +17,7 @@ No editar estos archivos a mano, salvo las notas manuales de `propios/notas.json
 | `diccionario.json`, `diccionario.md` | Diccionario de datos, con cada campo de cada tabla, su tipo, su origen (oficial o propio) y su descripción. El `.json` se edita a mano; el `.md` lo genera el importador, con la cita, la licencia y la fecha de actualización. |
 | `sincronizaciones.json` | Registro de las últimas 90 sincronizaciones, de la más nueva a la más vieja, con fecha, modo (`incremental` o `completo`), si se volvieron a descargar los expedientes (`expedientesActualizados`), resultado (`correcta` o `error`), consultas, cantidades, leyes, votaciones y legisladores agregados, modificados y eliminados, leyes nuevas y archivos modificados. Las anteriores quedan en el historial de Git. |
 | `fuente/{período}/leyes.json` y `.csv` | Un registro por ley sancionada en el período, con su proyecto, ministerios y archivos adjuntos. |
+| `fuente/{período}/leyes-silpy.json` | Leyes sancionadas en el período que figuran en SILpy y que la API todavía no publica. También están en `leyes`, marcadas con `_propio.fuente`. |
 | `fuente/{período}/tramitaciones.json` y `.csv` | Las tramitaciones del proyecto de cada ley (`idProyecto` + `tramitacion`). |
 | `fuente/{período}/votaciones.json` y `.csv` | Votaciones nominales del período, sin los votos individuales. |
 | `fuente/{período}/votaciones-silpy.json` | Votaciones nominales que figuran en SILpy y que la API todavía no publica, con sus votos. También están en `votaciones` y `votos`, marcadas con `_propio.fuente`. |

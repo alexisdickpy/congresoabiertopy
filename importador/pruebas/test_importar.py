@@ -9,7 +9,7 @@ from pathlib import Path
 from importador.api import ErrorAPI
 from importador.escribir import json_bytes
 from importador.importar import DatosIncompletos, importar
-from importador.pruebas.test_silpy import silpy_simulado
+from importador.pruebas.test_silpy import BuscadorSimulado, silpy_simulado
 from importador.pruebas.test_transformar import ejemplo
 
 PERIODOS = {"periodos": [{"id": "2023-2028", "fechaInicio": "2023-07-01", "fechaFin": "2028-06-30",
@@ -206,6 +206,33 @@ class Importar(unittest.TestCase):
         self.assertNotIn("votacion/109595", pedir.pedidos)
         importar(ApiSimulada(), self.salida, ahora="2026-12-23T12:00:00Z", progreso=silencio)
         self.assertIn(109595, {v["idVotacion"] for v in self.leer("fuente/2023-2028/votaciones.json")})
+
+    def test_leyes_de_silpy_que_faltan_en_la_api(self):
+        resultado = importar(ApiSimulada(), self.salida, ahora="2026-12-21T12:00:00Z", progreso=silencio,
+                             pedir_silpy=BuscadorSimulado())
+        leyes = {l["idLey"]: l for l in self.leer("fuente/2023-2028/leyes.json")}
+        ley = leyes[146924]
+        self.assertEqual((ley["_propio"]["fuente"], ley["_propio"]["numeroLey"]), ("SILpy", "7751"))
+        self.assertEqual((ley["_propio"]["fechaSancion"], ley["_propio"]["idPeriodoParlamentario"]), ("2026-12-02", 100267))
+        self.assertNotIn("fuente", next(l for i, l in leyes.items() if i not in self.ids_silpy())["_propio"])
+        self.assertEqual(len(self.ids_silpy()), 7)
+        self.assertIn(146924, {l["idLey"] for l in resultado["leyesNuevas"]})
+        csv = (self.salida / "fuente/2023-2028/leyes.csv").read_text(encoding="utf-8-sig")
+        self.assertIn("_propio.fuente", csv.splitlines()[0])
+        # Sin SILpy se conservan; cuando la API la publica, se usa la de la API.
+        importar(ApiSimulada(), self.salida, ahora="2026-12-22T12:00:00Z", progreso=silencio)
+        self.assertEqual(len(self.ids_silpy()), 7)
+        api = ApiSimulada()
+        de_la_api = {**copy.deepcopy(ley), "_propio": {}}
+        api.rutas["ley/periodo/100267"].append(de_la_api)
+        importar(api, self.salida, ahora="2026-12-23T12:00:00Z", progreso=silencio)
+        self.assertNotIn(146924, self.ids_silpy())
+        leyes = {l["idLey"]: l for l in self.leer("fuente/2023-2028/leyes.json")}
+        self.assertNotIn("fuente", leyes[146924]["_propio"])
+        self.assertEqual(len(leyes), 1 + 7)
+
+    def ids_silpy(self):
+        return [l["idLey"] for l in self.leer("fuente/2023-2028/leyes-silpy.json")]
 
     def test_decisiones_del_plenario(self):
         self.correr()

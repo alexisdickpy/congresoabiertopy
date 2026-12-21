@@ -52,6 +52,7 @@ Se publica en `fuente/{período}/leyes.json` y `fuente/{período}/leyes.csv`, co
 | `proyecto.archivosAdjuntos[].infoAdjunto` | oficial | texto | Descripción del adjunto. *Solo en el JSON.* |
 | `proyecto.archivosAdjuntos[].tipoAdjunto` | oficial | texto | Tipo de documento, que puede ser LEY (texto de la ley), PROYECTO o ANTECEDENTE. *Solo en el JSON.* |
 | `proyecto.archivosAdjuntos[].tipoArchivo` | oficial | texto | Formato del archivo (por ejemplo, application/pdf). *Solo en el JSON.* |
+| `_propio.fuente` | propio | texto | «SILpy» si la ley se tomó de SILpy porque la API todavía no la publica (ver `leyes-silpy`). No figura en las leyes de la API. |
 | `_propio.fechaPromulgacion` | propio | fecha (aaaa-mm-dd) | Fecha anterior en formato ISO. Vacía si el texto oficial no es una fecha válida (el caso queda en `propios/notas.json`). |
 | `_propio.fechaPublicacion` | propio | fecha (aaaa-mm-dd) | Fecha anterior en formato ISO. Vacía si el texto oficial no es una fecha válida (el caso queda en `propios/notas.json`). |
 | `_propio.fechaSancion` | propio | fecha (aaaa-mm-dd) | Fecha anterior en formato ISO. Vacía si el texto oficial no es una fecha válida (el caso queda en `propios/notas.json`). |
@@ -410,4 +411,15 @@ Se publica en `fuente/{período}/votaciones-silpy.json`.
 | Campo | Origen | Tipo | Descripción |
 |---|---|---|---|
 | `*` | oficial | objeto | Los mismos campos que una votación de la API, armados con lo que muestra SILpy. `tramitacion.idTramitacion` y `idDetalleVotacion` quedan vacíos porque SILpy no los muestra, y `observacion` lleva el detalle del resultado del listado de SILpy. |
+| `_propio.fuente` | propio | texto | Siempre «SILpy». |
+
+## leyes-silpy
+
+Leyes sancionadas en el período que figuran en SILpy y que la API de datos abiertos todavía no publica, con el mismo formato que las de la API. También están en `leyes`. Cuando la API publica una, se usa la de la API y sale de este archivo. Solo en JSON.
+
+Se publica en `fuente/{período}/leyes-silpy.json`.
+
+| Campo | Origen | Tipo | Descripción |
+|---|---|---|---|
+| `*` | oficial | objeto | Los mismos campos que una ley de la API, armados con lo que muestra el buscador de leyes de SILpy. SILpy no muestra `tipoPromulgacion` ni `observacionDecreto`, que no figuran. El proyecto es el de la API (`proyecto/{id}`) si ya lo publica; si no, lleva el título, el expediente, el tipo y la cámara de origen que muestra SILpy. |
 | `_propio.fuente` | propio | texto | Siempre «SILpy». |
