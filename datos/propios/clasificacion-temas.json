@@ -27094,6 +27094,24 @@
           "tema": "inmuebles"
         }
       ]
+    },
+    {
+      "idProyecto": 162221,
+      "pendiente": false,
+      "periodoLegislativo": "2023-2028",
+      "revisado": false,
+      "temas": [
+        {
+          "origen": "regla",
+          "palabraClave": "royalties",
+          "tema": "presupuesto"
+        },
+        {
+          "origen": "regla",
+          "palabraClave": "jubilacion",
+          "tema": "trabajo"
+        }
+      ]
     }
   ]
 }

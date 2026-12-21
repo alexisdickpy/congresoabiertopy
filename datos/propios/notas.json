@@ -135,6 +135,14 @@
       "origen": "importador",
       "periodoLegislativo": "2023-2028",
       "tipo": "menos_votos_que_miembros"
+    },
+    {
+      "detalle": "Tiene 44 votos individuales y la cámara tiene 45 miembros con voto.",
+      "entidad": "votacion",
+      "id": 109568,
+      "origen": "importador",
+      "periodoLegislativo": "2023-2028",
+      "tipo": "menos_votos_que_miembros"
     }
   ]
 }

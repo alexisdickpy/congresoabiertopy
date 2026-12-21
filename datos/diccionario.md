@@ -6,7 +6,7 @@
 
 | Período | Datos actualizados por última vez |
 |---|---|
-| 2023-2028 | 2026-12-18T14:06:18Z |
+| 2023-2028 | 2026-12-21T10:18:47Z |
 
 La última comprobación de la fuente (aunque no haya cambios) figura en [`estado.json`](estado.json).
 
@@ -101,7 +101,7 @@ Se publica en `fuente/{período}/tramitaciones.json` y `fuente/{período}/tramit
 
 Un registro por votación nominal del período, sin los votos individuales (están en `votos`).
 
-Se publica en `fuente/{período}/votaciones.json` y `fuente/{período}/votaciones.csv`, con 1182 registros en total.
+Se publica en `fuente/{período}/votaciones.json` y `fuente/{período}/votaciones.csv`, con 1204 registros en total.
 
 | Campo | Origen | Tipo | Descripción |
 |---|---|---|---|
@@ -164,7 +164,7 @@ Se publica en `fuente/{período}/votaciones.json` y `fuente/{período}/votacione
 
 Un voto individual por fila.
 
-Se publica en `fuente/{período}/votos.csv`, con 83900 registros en total.
+Se publica en `fuente/{período}/votos.csv`, con 85099 registros en total.
 
 | Campo | Origen | Tipo | Descripción |
 |---|---|---|---|
@@ -206,7 +206,7 @@ Se publica en `fuente/{período}/legisladores.json` y `fuente/{período}/legisla
 
 Un registro por autor de cada proyecto con ley y de cada proyecto de ley con votaciones en el período, en el orden que publica la API. El autor puede ser legislador de otra legislatura.
 
-Se publica en `fuente/{período}/autores.json` y `fuente/{período}/autores.csv`, con 2215 registros en total.
+Se publica en `fuente/{período}/autores.json` y `fuente/{período}/autores.csv`, con 2297 registros en total.
 
 | Campo | Origen | Tipo | Descripción |
 |---|---|---|---|
