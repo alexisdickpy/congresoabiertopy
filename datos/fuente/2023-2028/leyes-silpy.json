@@ -357,5 +357,59 @@
       "origenProyecto": "CAMARA DE SENADORES",
       "tipoProyecto": "PROYECTO DE LEY"
     }
+  },
+  {
+    "_propio": {
+      "fuente": "SILpy"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146963",
+    "fechaPromulgacion": "03/12/2026",
+    "fechaPublicacion": null,
+    "fechaSancion": "02/12/2026",
+    "idLey": 146963,
+    "numeroLey": "7752",
+    "proyecto": {
+      "acapite": "MENSAJE DEL PODER EJECUTIVO Nº 444/2026 QUE MODIFICA EL PRESUPUESTO GENERAL DE LA NACIÓN PARA EL EJERCICIO FISCAL 2026, APROBADO POR LEY N° 7609 DEL 31 DE DICIEMBRE DE 2025, “QUE APRUEBA EL PRESUPUESTO GENERAL DE LA NACIÓN PARA EL EJERCICIO FISCAL 2026”, MINISTERIO DE SALUD PÚBLICA Y BIENESTAR SOCIAL.\n\n",
+      "appURL": "https://silpy.congreso.gov.py/expediente/161388",
+      "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
+      "descripcionSubEtapa": "DICTAMEN DE COMISIÓN",
+      "estadoProyecto": "EN TRAMITE",
+      "expedienteCamara": "D-2696727",
+      "fechaIngresoExpediente": "26/11/2026",
+      "idProyecto": 161388,
+      "iniciativa": "PODER EJECUTIVO",
+      "ministerios": [
+        "MINISTERIO DE ECONOMÍA Y FINANZAS"
+      ],
+      "origenProyecto": "CAMARA DE DIPUTADOS",
+      "tipoProyecto": "PROYECTO DE LEY",
+      "urgencia": "ORDINARIO"
+    }
+  },
+  {
+    "_propio": {
+      "fuente": "SILpy"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146964",
+    "fechaPromulgacion": "14/12/2026",
+    "fechaPublicacion": null,
+    "fechaSancion": "04/11/2026",
+    "idLey": 146964,
+    "numeroLey": "7746",
+    "proyecto": {
+      "acapite": "QUE IMPLEMENTA Y DESARROLLA LA RED NACIONAL DE BANCO DE LECHE HUMANA EN EL PARAGUAY - presentado por las Diputadas Rocío Abed, Del Pilar Vázquez, y los Diputados Raúl Latorre, Miguel Del Puerto, Sebastián Remesowski, Jazmín Narvaez, Liz Acosta, Johana Vega, Fabiana Souto, Cristina Villalba y Dalia Estigarribia.",
+      "appURL": "https://silpy.congreso.gov.py/expediente/132042",
+      "descripcionEtapa": "CUARTO TRÁMITE CONSTITUCIONAL",
+      "descripcionSubEtapa": "RESOLUCIÓN SANCION COMPLETA",
+      "estadoProyecto": "EN TRAMITE",
+      "expedienteCamara": "D-2477347",
+      "fechaIngresoExpediente": "21/05/2024",
+      "idProyecto": 132042,
+      "iniciativa": "PARLAMENTARIA",
+      "ministerios": [],
+      "origenProyecto": "CAMARA DE DIPUTADOS",
+      "tipoProyecto": "PROYECTO DE LEY",
+      "urgencia": "ORDINARIO"
+    }
   }
 ]

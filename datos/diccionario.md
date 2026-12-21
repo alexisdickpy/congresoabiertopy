@@ -6,7 +6,7 @@
 
 | Período | Datos actualizados por última vez |
 |---|---|
-| 2023-2028 | 2026-12-21T12:35:48Z |
+| 2023-2028 | 2026-12-21T16:58:44Z |
 
 La última comprobación de la fuente (aunque no haya cambios) figura en [`estado.json`](estado.json).
 
@@ -20,7 +20,7 @@ Describe cada campo de los archivos de `datos/`. El mismo nombre sirve para el J
 
 Un registro por ley sancionada en el período, con su proyecto, ministerios y archivos adjuntos.
 
-Se publica en `fuente/{período}/leyes.json` y `fuente/{período}/leyes.csv`, con 585 registros en total.
+Se publica en `fuente/{período}/leyes.json` y `fuente/{período}/leyes.csv`, con 587 registros en total.
 
 | Campo | Origen | Tipo | Descripción |
 |---|---|---|---|
@@ -67,7 +67,7 @@ Se publica en `fuente/{período}/leyes.json` y `fuente/{período}/leyes.csv`, co
 
 Un registro por trámite del proyecto de cada ley.
 
-Se publica en `fuente/{período}/tramitaciones.json` y `fuente/{período}/tramitaciones.csv`, con 14036 registros en total.
+Se publica en `fuente/{período}/tramitaciones.json` y `fuente/{período}/tramitaciones.csv`, con 14106 registros en total.
 
 | Campo | Origen | Tipo | Descripción |
 |---|---|---|---|
@@ -102,7 +102,7 @@ Se publica en `fuente/{período}/tramitaciones.json` y `fuente/{período}/tramit
 
 Un registro por votación nominal del período, sin los votos individuales (están en `votos`).
 
-Se publica en `fuente/{período}/votaciones.json` y `fuente/{período}/votaciones.csv`, con 1204 registros en total.
+Se publica en `fuente/{período}/votaciones.json` y `fuente/{período}/votaciones.csv`, con 1206 registros en total.
 
 | Campo | Origen | Tipo | Descripción |
 |---|---|---|---|
@@ -165,7 +165,7 @@ Se publica en `fuente/{período}/votaciones.json` y `fuente/{período}/votacione
 
 Un voto individual por fila.
 
-Se publica en `fuente/{período}/votos.csv`, con 85099 registros en total.
+Se publica en `fuente/{período}/votos.csv`, con 85189 registros en total.
 
 | Campo | Origen | Tipo | Descripción |
 |---|---|---|---|

@@ -46892,5 +46892,138 @@
       "origenProyecto": "CAMARA DE SENADORES",
       "tipoProyecto": "PROYECTO DE LEY"
     }
+  },
+  {
+    "_propio": {
+      "fechaPromulgacion": "2026-12-03",
+      "fechaPublicacion": null,
+      "fechaSancion": "2026-12-02",
+      "fuente": "SILpy",
+      "idPeriodoParlamentario": 100267,
+      "idVotaciones": [],
+      "idVotacionesNoResueltas": [],
+      "idVotacionesOtrosPeriodos": [],
+      "numeroLey": "7752",
+      "periodoLegislativo": "2023-2028"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146963",
+    "fechaPromulgacion": "03/12/2026",
+    "fechaPublicacion": null,
+    "fechaSancion": "02/12/2026",
+    "idLey": 146963,
+    "numeroLey": "7752",
+    "proyecto": {
+      "_propio": {
+        "fechaIngresoExpediente": "2026-11-26"
+      },
+      "acapite": "MENSAJE DEL PODER EJECUTIVO Nº 444/2026 QUE MODIFICA EL PRESUPUESTO GENERAL DE LA NACIÓN PARA EL EJERCICIO FISCAL 2026, APROBADO POR LEY N° 7609 DEL 31 DE DICIEMBRE DE 2025, “QUE APRUEBA EL PRESUPUESTO GENERAL DE LA NACIÓN PARA EL EJERCICIO FISCAL 2026”, MINISTERIO DE SALUD PÚBLICA Y BIENESTAR SOCIAL.\n\n",
+      "appURL": "https://silpy.congreso.gov.py/expediente/161388",
+      "archivosAdjuntos": [
+        {
+          "appURL": "https://datosv2.congreso.gov.py/opendata/descarga?id=iniciativa-205104",
+          "idAdjunto": 205104,
+          "idProyecto": 161388,
+          "infoAdjunto": "INICIATIVA",
+          "tipoAdjunto": "PROYECTO",
+          "tipoArchivo": "application/pdf"
+        },
+        {
+          "appURL": "https://datosv2.congreso.gov.py/opendata/descarga?id=iniciativa-205105",
+          "idAdjunto": 205105,
+          "idProyecto": 161388,
+          "infoAdjunto": "INICIATIVA",
+          "tipoAdjunto": "PROYECTO",
+          "tipoArchivo": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        },
+        {
+          "appURL": "https://datosv2.congreso.gov.py/opendata/descarga?id=iniciativa-205106",
+          "idAdjunto": 205106,
+          "idProyecto": 161388,
+          "infoAdjunto": "INICIATIVA",
+          "tipoAdjunto": "PROYECTO",
+          "tipoArchivo": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        },
+        {
+          "appURL": "https://datosv2.congreso.gov.py/opendata/descarga?id=iniciativa-205107",
+          "idAdjunto": 205107,
+          "idProyecto": 161388,
+          "infoAdjunto": "INICIATIVA",
+          "tipoAdjunto": "PROYECTO",
+          "tipoArchivo": "application/pdf"
+        }
+      ],
+      "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
+      "descripcionSubEtapa": "DICTAMEN DE COMISIÓN",
+      "estadoProyecto": "EN TRAMITE",
+      "expedienteCamara": "D-2696727",
+      "fechaIngresoExpediente": "26/11/2026",
+      "idProyecto": 161388,
+      "iniciativa": "PODER EJECUTIVO",
+      "ministerios": [
+        "MINISTERIO DE ECONOMÍA Y FINANZAS"
+      ],
+      "origenProyecto": "CAMARA DE DIPUTADOS",
+      "tipoProyecto": "PROYECTO DE LEY",
+      "urgencia": "ORDINARIO"
+    }
+  },
+  {
+    "_propio": {
+      "fechaPromulgacion": "2026-12-14",
+      "fechaPublicacion": null,
+      "fechaSancion": "2026-11-04",
+      "fuente": "SILpy",
+      "idPeriodoParlamentario": 100267,
+      "idVotaciones": [
+        107985,
+        108965
+      ],
+      "idVotacionesNoResueltas": [],
+      "idVotacionesOtrosPeriodos": [],
+      "numeroLey": "7746",
+      "periodoLegislativo": "2023-2028"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146964",
+    "fechaPromulgacion": "14/12/2026",
+    "fechaPublicacion": null,
+    "fechaSancion": "04/11/2026",
+    "idLey": 146964,
+    "numeroLey": "7746",
+    "proyecto": {
+      "_propio": {
+        "fechaIngresoExpediente": "2024-05-21"
+      },
+      "acapite": "QUE IMPLEMENTA Y DESARROLLA LA RED NACIONAL DE BANCO DE LECHE HUMANA EN EL PARAGUAY - presentado por las Diputadas Rocío Abed, Del Pilar Vázquez, y los Diputados Raúl Latorre, Miguel Del Puerto, Sebastián Remesowski, Jazmín Narvaez, Liz Acosta, Johana Vega, Fabiana Souto, Cristina Villalba y Dalia Estigarribia.",
+      "appURL": "https://silpy.congreso.gov.py/expediente/132042",
+      "archivosAdjuntos": [
+        {
+          "appURL": "https://datosv2.congreso.gov.py/opendata/descarga?id=iniciativa-157938",
+          "idAdjunto": 157938,
+          "idProyecto": 132042,
+          "infoAdjunto": "INICIATIVA",
+          "tipoAdjunto": "PROYECTO",
+          "tipoArchivo": "application/msword"
+        },
+        {
+          "appURL": "https://datosv2.congreso.gov.py/opendata/descarga?id=iniciativa-163500",
+          "idAdjunto": 163500,
+          "idProyecto": 132042,
+          "infoAdjunto": "INICIATIVA",
+          "tipoAdjunto": "PROYECTO",
+          "tipoArchivo": "application/pdf"
+        }
+      ],
+      "descripcionEtapa": "CUARTO TRÁMITE CONSTITUCIONAL",
+      "descripcionSubEtapa": "RESOLUCIÓN SANCION COMPLETA",
+      "estadoProyecto": "EN TRAMITE",
+      "expedienteCamara": "D-2477347",
+      "fechaIngresoExpediente": "21/05/2024",
+      "idProyecto": 132042,
+      "iniciativa": "PARLAMENTARIA",
+      "ministerios": [],
+      "origenProyecto": "CAMARA DE DIPUTADOS",
+      "tipoProyecto": "PROYECTO DE LEY",
+      "urgencia": "ORDINARIO"
+    }
   }
 ]

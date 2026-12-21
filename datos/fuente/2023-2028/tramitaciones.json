@@ -192570,6 +192570,1851 @@
     }
   },
   {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-05-21"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Ingreso de Expediente",
+      "fechaTramite": "21/05/2024",
+      "idTramitacion": 314159,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-05-21"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "21/05/2024",
+      "idTramitacion": 314160,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Salud Pública - Defensa Nacional, Seguridad, Inteligencia y Orden Interno - Prensa, Comunicación Social, Artes y Espectáculos - Familia  y Personas Adultas Mayores. - Equidad Social e Igualdad de Derechos del Hombre y la Mujer. - Industria, Comercio, Turismo y Cooperativismo - Legislación y Codificación - Ciencia y Tecnología - Asuntos Económicos y Financieros - Presupuesto"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-06-18"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "18/06/2024",
+      "idTramitacion": 318794,
+      "numeroSesion": "",
+      "resultadoTramite": "Salud Pública"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-06-26"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "26/06/2024",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2024-06-26"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/109453",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "26/06/2024",
+        "horaFin": "15:06",
+        "horaInicio": "09:38",
+        "idSesion": 109453,
+        "numeroSesion": "39",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2023-07-01",
+            "fechaTermino": "2024-06-30"
+          },
+          "fechaInicio": "01/07/2023",
+          "fechaTermino": "30/06/2024",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100217,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2023-2024"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 318923,
+      "numeroSesion": "39",
+      "resultadoTramite": "Salud Pública"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-06-26"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "26/06/2024",
+      "idTramitacion": 319870,
+      "numeroSesion": "",
+      "resultadoTramite": "Defensa Nacional, Seguridad, Inteligencia y Orden Interno"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-07-03"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "03/07/2024",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2024-07-03"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/109472",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "03/07/2024",
+        "horaFin": "14:08",
+        "horaInicio": "09:00",
+        "idSesion": 109472,
+        "numeroSesion": "40",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2024-07-01",
+            "fechaTermino": "2025-06-30"
+          },
+          "fechaInicio": "01/07/2024",
+          "fechaTermino": "30/06/2025",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100237,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2024-2025"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 319921,
+      "numeroSesion": "40",
+      "resultadoTramite": "Defensa Nacional, Seguridad, Inteligencia y Orden Interno"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-08-06"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "06/08/2024",
+      "idTramitacion": 326324,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Niñez y Adolescencia"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-08-12"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "12/08/2024",
+      "idTramitacion": 327939,
+      "numeroSesion": "",
+      "resultadoTramite": "Niñez y Adolescencia"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-08-14"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "14/08/2024",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2024-08-14"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/109672",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "14/08/2024",
+        "horaFin": "13:58",
+        "horaInicio": "09:00",
+        "idSesion": 109672,
+        "numeroSesion": "46",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2024-07-01",
+            "fechaTermino": "2025-06-30"
+          },
+          "fechaInicio": "01/07/2024",
+          "fechaTermino": "30/06/2025",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100237,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2024-2025"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 327980,
+      "numeroSesion": "46",
+      "resultadoTramite": "Niñez y Adolescencia"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-11-25"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "25/11/2024",
+      "idTramitacion": 346626,
+      "numeroSesion": "",
+      "resultadoTramite": "Prensa, Comunicación Social, Artes y Espectáculos"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-11-26"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "26/11/2024",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2024-11-26"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/110152",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "26/11/2024",
+        "horaFin": "15:38",
+        "horaInicio": "09:00",
+        "idSesion": 110152,
+        "numeroSesion": "61",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2024-07-01",
+            "fechaTermino": "2025-06-30"
+          },
+          "fechaInicio": "01/07/2024",
+          "fechaTermino": "30/06/2025",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100237,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2024-2025"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 346663,
+      "numeroSesion": "61",
+      "resultadoTramite": "Prensa, Comunicación Social, Artes y Espectáculos"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-09-02"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "02/09/2025",
+      "idTramitacion": 383753,
+      "numeroSesion": "",
+      "resultadoTramite": "Familia  y Personas Adultas Mayores."
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-09-09"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "09/09/2025",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2025-09-09"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111163",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "09/09/2025",
+        "horaFin": "14:09",
+        "horaInicio": "09:00",
+        "idSesion": 111163,
+        "numeroSesion": "92",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 383764,
+      "numeroSesion": "92",
+      "resultadoTramite": "Familia  y Personas Adultas Mayores."
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-09-30"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "30/09/2025",
+      "idTramitacion": 388303,
+      "numeroSesion": "",
+      "resultadoTramite": "Equidad Social e Igualdad de Derechos del Hombre y la Mujer."
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-10-14"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "14/10/2025",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2025-10-14"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111322",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "14/10/2025",
+        "horaFin": "10:02",
+        "horaInicio": "09:00",
+        "idSesion": 111322,
+        "numeroSesion": "97",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 388313,
+      "numeroSesion": "97",
+      "resultadoTramite": "Equidad Social e Igualdad de Derechos del Hombre y la Mujer."
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-10-27"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "27/10/2025",
+      "idTramitacion": 392824,
+      "numeroSesion": "",
+      "resultadoTramite": "Industria, Comercio, Turismo y Cooperativismo"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-10-28"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "28/10/2025",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2025-10-28"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111362",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "28/10/2025",
+        "horaFin": "15:00",
+        "horaInicio": "09:00",
+        "idSesion": 111362,
+        "numeroSesion": "99",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 392897,
+      "numeroSesion": "99",
+      "resultadoTramite": "Industria, Comercio, Turismo y Cooperativismo"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-10-27"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "27/10/2025",
+      "idTramitacion": 393073,
+      "numeroSesion": "",
+      "resultadoTramite": "Legislación y Codificación"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-10-28"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "28/10/2025",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2025-10-28"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111362",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "28/10/2025",
+        "horaFin": "15:00",
+        "horaInicio": "09:00",
+        "idSesion": 111362,
+        "numeroSesion": "99",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 393083,
+      "numeroSesion": "99",
+      "resultadoTramite": "Legislación y Codificación"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-10-28"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "28/10/2025",
+      "idTramitacion": 393215,
+      "numeroSesion": "",
+      "resultadoTramite": "Ciencia y Tecnología"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-10-28"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "28/10/2025",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2025-10-28"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111362",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "28/10/2025",
+        "horaFin": "15:00",
+        "horaInicio": "09:00",
+        "idSesion": 111362,
+        "numeroSesion": "99",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 393236,
+      "numeroSesion": "99",
+      "resultadoTramite": "Ciencia y Tecnología"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-10-28"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "28/10/2025",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2025-10-28"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111362",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "28/10/2025",
+        "horaFin": "15:00",
+        "horaInicio": "09:00",
+        "idSesion": 111362,
+        "numeroSesion": "99",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 393286,
+      "numeroSesion": "99",
+      "resultadoTramite": "APROBADO"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-11-11"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Texto aprobado",
+      "fechaTramite": "11/11/2025",
+      "idTramitacion": 396361,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-11-12"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "12/11/2025",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2025-11-12"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111432",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "12/11/2025",
+        "horaFin": "15:11",
+        "horaInicio": "09:31",
+        "idSesion": 111432,
+        "numeroSesion": "142",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 396777,
+      "numeroSesion": "142",
+      "resultadoTramite": "PASA A COMISIÓN: Educación y Cultura - Hacienda y Presupuesto - Cuentas y Control de la Administración Financiera del Estado - Derechos Humanos - Salud Pública y Seguridad Social - Legislación, Codificación, Justicia y Trabajo - Desarrollo Social - Familia, Niñez, Adolescencia y Juventud"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-06"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "06/04/2026",
+      "idTramitacion": 413521,
+      "numeroSesion": "",
+      "resultadoTramite": "Educación y Cultura"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-08"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "08/04/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-04-08"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111842",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "08/04/2026",
+        "horaFin": "18:15",
+        "horaInicio": "09:29",
+        "idSesion": 111842,
+        "numeroSesion": "157",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 413774,
+      "numeroSesion": "157",
+      "resultadoTramite": "Educación y Cultura"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-14"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "14/04/2026",
+      "idTramitacion": 414713,
+      "numeroSesion": "",
+      "resultadoTramite": "Hacienda y Presupuesto"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-14"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "14/04/2026",
+      "idTramitacion": 414833,
+      "numeroSesion": "",
+      "resultadoTramite": "Cuentas y Control de la Administración Financiera del Estado"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-14"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "14/04/2026",
+      "idTramitacion": 414837,
+      "numeroSesion": "",
+      "resultadoTramite": "Derechos Humanos"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-14"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "14/04/2026",
+      "idTramitacion": 414843,
+      "numeroSesion": "",
+      "resultadoTramite": "Salud Pública y Seguridad Social"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-15"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "15/04/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-04-15"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111892",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "15/04/2026",
+        "horaFin": "15:20",
+        "horaInicio": "10:17",
+        "idSesion": 111892,
+        "numeroSesion": "158",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 414882,
+      "numeroSesion": "158",
+      "resultadoTramite": "Hacienda y Presupuesto"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-15"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "15/04/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-04-15"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111892",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "15/04/2026",
+        "horaFin": "15:20",
+        "horaInicio": "10:17",
+        "idSesion": 111892,
+        "numeroSesion": "158",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 414894,
+      "numeroSesion": "158",
+      "resultadoTramite": "Salud Pública y Seguridad Social"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-15"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "15/04/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-04-15"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111892",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "15/04/2026",
+        "horaFin": "15:20",
+        "horaInicio": "10:17",
+        "idSesion": 111892,
+        "numeroSesion": "158",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 414904,
+      "numeroSesion": "158",
+      "resultadoTramite": "Derechos Humanos"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-15"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "15/04/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-04-15"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111892",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "15/04/2026",
+        "horaFin": "15:20",
+        "horaInicio": "10:17",
+        "idSesion": 111892,
+        "numeroSesion": "158",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 414906,
+      "numeroSesion": "158",
+      "resultadoTramite": "Cuentas y Control de la Administración Financiera del Estado"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-15"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "15/04/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-04-15"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111892",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "15/04/2026",
+        "horaFin": "15:20",
+        "horaInicio": "10:17",
+        "idSesion": 111892,
+        "numeroSesion": "158",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 415031,
+      "numeroSesion": "158",
+      "resultadoTramite": "RECHAZADO"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-20"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Resolución de Rechazo a Cámara de Origen",
+      "fechaTramite": "20/04/2026",
+      "idTramitacion": 415767,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-20"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Mensaje de Rechazo de Cámara Revisora",
+      "fechaTramite": "20/04/2026",
+      "idTramitacion": 415864,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Industria, Comercio, Turismo y Cooperativismo - Equidad Social e Igualdad de Derechos del Hombre y la Mujer. - Ciencia y Tecnología - Defensa Nacional, Seguridad, Inteligencia y Orden Interno - Legislación y Codificación - Salud Pública - Asuntos Económicos y Financieros - Prensa, Comunicación Social, Artes y Espectáculos - Familia  y Personas Adultas Mayores. - Presupuesto - Niñez y Adolescencia"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-27"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión - (3T) - Rechazo",
+      "fechaTramite": "27/04/2026",
+      "idTramitacion": 417724,
+      "numeroSesion": "",
+      "resultadoTramite": "Industria, Comercio, Turismo y Cooperativismo"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-05"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Rechazo",
+      "fechaTramite": "05/05/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-05-05"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111942",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "05/05/2026",
+        "horaFin": "16:00",
+        "horaInicio": "09:00",
+        "idSesion": 111942,
+        "numeroSesion": "116",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 417745,
+      "numeroSesion": "116",
+      "resultadoTramite": "Industria, Comercio, Turismo y Cooperativismo"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-04"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión - (3T) - Rechazo",
+      "fechaTramite": "04/05/2026",
+      "idTramitacion": 418113,
+      "numeroSesion": "",
+      "resultadoTramite": "Equidad Social e Igualdad de Derechos del Hombre y la Mujer."
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-12"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Rechazo",
+      "fechaTramite": "12/05/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-05-12"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111972",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "12/05/2026",
+        "horaFin": "10:02",
+        "horaInicio": "09:00",
+        "idSesion": 111972,
+        "numeroSesion": "117",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 418139,
+      "numeroSesion": "117",
+      "resultadoTramite": "Equidad Social e Igualdad de Derechos del Hombre y la Mujer."
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-05"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión - (3T) - Rechazo",
+      "fechaTramite": "05/05/2026",
+      "idTramitacion": 418253,
+      "numeroSesion": "",
+      "resultadoTramite": "Ciencia y Tecnología"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-12"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Rechazo",
+      "fechaTramite": "12/05/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-05-12"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111972",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "12/05/2026",
+        "horaFin": "10:02",
+        "horaInicio": "09:00",
+        "idSesion": 111972,
+        "numeroSesion": "117",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 419174,
+      "numeroSesion": "117",
+      "resultadoTramite": "Ciencia y Tecnología"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-12"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión - (3T) - Rechazo",
+      "fechaTramite": "12/05/2026",
+      "idTramitacion": 419389,
+      "numeroSesion": "",
+      "resultadoTramite": "Defensa Nacional, Seguridad, Inteligencia y Orden Interno"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-12"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Rechazo",
+      "fechaTramite": "12/05/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-05-12"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111992",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "12/05/2026",
+        "horaFin": "14:23",
+        "horaInicio": "13:45",
+        "idSesion": 111992,
+        "numeroSesion": "73",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 419493,
+      "numeroSesion": "73",
+      "resultadoTramite": "Defensa Nacional, Seguridad, Inteligencia y Orden Interno"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-18"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión - (3T) - Rechazo",
+      "fechaTramite": "18/05/2026",
+      "idTramitacion": 420183,
+      "numeroSesion": "",
+      "resultadoTramite": "Salud Pública"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-18"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión - (3T) - Rechazo",
+      "fechaTramite": "18/05/2026",
+      "idTramitacion": 420184,
+      "numeroSesion": "",
+      "resultadoTramite": "Asuntos Económicos y Financieros"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-18"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión - (3T) - Rechazo",
+      "fechaTramite": "18/05/2026",
+      "idTramitacion": 420185,
+      "numeroSesion": "",
+      "resultadoTramite": "Asuntos Económicos y Financieros"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-26"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Rechazo",
+      "fechaTramite": "26/05/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-05-26"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112062",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "26/05/2026",
+        "horaFin": "10:13",
+        "horaInicio": "09:55",
+        "idSesion": 112062,
+        "numeroSesion": "74",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 420199,
+      "numeroSesion": "74",
+      "resultadoTramite": "Asuntos Económicos y Financieros"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-26"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Rechazo",
+      "fechaTramite": "26/05/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-05-26"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112062",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "26/05/2026",
+        "horaFin": "10:13",
+        "horaInicio": "09:55",
+        "idSesion": 112062,
+        "numeroSesion": "74",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 420200,
+      "numeroSesion": "74",
+      "resultadoTramite": "Asuntos Económicos y Financieros"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-26"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Rechazo",
+      "fechaTramite": "26/05/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-05-26"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112062",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "26/05/2026",
+        "horaFin": "10:13",
+        "horaInicio": "09:55",
+        "idSesion": 112062,
+        "numeroSesion": "74",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 420201,
+      "numeroSesion": "74",
+      "resultadoTramite": "Salud Pública"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-26"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión - (3T) - Rechazo",
+      "fechaTramite": "26/05/2026",
+      "idTramitacion": 421825,
+      "numeroSesion": "",
+      "resultadoTramite": "Familia  y Personas Adultas Mayores."
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-26"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Rechazo",
+      "fechaTramite": "26/05/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-05-26"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112032",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "26/05/2026",
+        "horaFin": "11:36",
+        "horaInicio": "09:00",
+        "idSesion": 112032,
+        "numeroSesion": "119",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 421827,
+      "numeroSesion": "119",
+      "resultadoTramite": "Familia  y Personas Adultas Mayores."
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-07-14"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario (3T) - Rechazo",
+      "fechaTramite": "14/07/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-07-14"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112252",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "14/07/2026",
+        "horaFin": "10:13",
+        "horaInicio": "10:10",
+        "idSesion": 112252,
+        "numeroSesion": "79",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 428683,
+      "numeroSesion": "79",
+      "resultadoTramite": "SE RATIFICA"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-07-14"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Mensaje de Ratificacion Proyecto a Cámara Revisora",
+      "fechaTramite": "14/07/2026",
+      "idTramitacion": 433243,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-08-12"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Cuarto trámite constitucional",
+      "descripcionSubEtapa": "Entrada Mensaje Ratificación de Cámara de Origen",
+      "fechaTramite": "12/08/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-08-12"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112352",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "12/08/2026",
+        "horaFin": "15:34",
+        "horaInicio": "09:39",
+        "idSesion": 112352,
+        "numeroSesion": "177",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 433323,
+      "numeroSesion": "177",
+      "resultadoTramite": "PASA A COMISIÓN: Educación y Cultura - Salud Pública y Seguridad Social - Derechos Humanos - Legislación, Codificación, Justicia y Trabajo - Hacienda y Presupuesto - Cuentas y Control de la Administración Financiera del Estado - Desarrollo Social - Familia, Niñez, Adolescencia y Juventud"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-08-13"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Cuarto trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión - (4T)- Ratifica",
+      "fechaTramite": "13/08/2026",
+      "idTramitacion": 433353,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Equidad y Género"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-08-31"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Cuarto trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión - (4T)- Ratifica",
+      "fechaTramite": "31/08/2026",
+      "idTramitacion": 435515,
+      "numeroSesion": "",
+      "resultadoTramite": "Educación y Cultura"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-01"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Cuarto trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión - (4T)- Ratifica",
+      "fechaTramite": "01/09/2026",
+      "idTramitacion": 435876,
+      "numeroSesion": "",
+      "resultadoTramite": "Salud Pública y Seguridad Social"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-02"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Cuarto trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (4T) - Ratifica",
+      "fechaTramite": "02/09/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-09-02"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112462",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "02/09/2026",
+        "horaFin": "11:27",
+        "horaInicio": "10:11",
+        "idSesion": 112462,
+        "numeroSesion": "181",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 435878,
+      "numeroSesion": "181",
+      "resultadoTramite": "Educación y Cultura"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-02"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Cuarto trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (4T) - Ratifica",
+      "fechaTramite": "02/09/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-09-02"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112462",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "02/09/2026",
+        "horaFin": "11:27",
+        "horaInicio": "10:11",
+        "idSesion": 112462,
+        "numeroSesion": "181",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 435905,
+      "numeroSesion": "181",
+      "resultadoTramite": "Salud Pública y Seguridad Social"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-27"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Cuarto trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión - (4T)- Ratifica",
+      "fechaTramite": "27/10/2026",
+      "idTramitacion": 443254,
+      "numeroSesion": "",
+      "resultadoTramite": "Derechos Humanos"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-27"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Cuarto trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión - (4T)- Ratifica",
+      "fechaTramite": "27/10/2026",
+      "idTramitacion": 443344,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Asuntos Constitucionales, Defensa Nacional y Fuerza Pública"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-28"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Cuarto trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (4T) - Ratifica",
+      "fechaTramite": "28/10/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-10-28"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112682",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "28/10/2026",
+        "horaFin": "12:32",
+        "horaInicio": "10:00",
+        "idSesion": 112682,
+        "numeroSesion": "189",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 443345,
+      "numeroSesion": "189",
+      "resultadoTramite": "Derechos Humanos"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-27"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Cuarto trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión - (4T)- Ratifica",
+      "fechaTramite": "27/10/2026",
+      "idTramitacion": 443348,
+      "numeroSesion": "",
+      "resultadoTramite": "Asuntos Constitucionales, Defensa Nacional y Fuerza Pública"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-28"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Cuarto trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (4T) - Ratifica",
+      "fechaTramite": "28/10/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-10-28"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112682",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "28/10/2026",
+        "horaFin": "12:32",
+        "horaInicio": "10:00",
+        "idSesion": 112682,
+        "numeroSesion": "189",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 443355,
+      "numeroSesion": "189",
+      "resultadoTramite": "Asuntos Constitucionales, Defensa Nacional y Fuerza Pública"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-28"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Cuarto trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario (4T) - Ratifica",
+      "fechaTramite": "28/10/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-10-28"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112682",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "28/10/2026",
+        "horaFin": "12:32",
+        "horaInicio": "10:00",
+        "idSesion": 112682,
+        "numeroSesion": "189",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 443575,
+      "numeroSesion": "189",
+      "resultadoTramite": "POSTERGADO"
+    }
+  },
+  {
+    "idProyecto": 132042,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-04"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Cuarto trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario (4T) - Ratifica",
+      "fechaTramite": "04/11/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-11-04"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112722",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "04/11/2026",
+        "horaFin": "17:42",
+        "horaInicio": "09:41",
+        "idSesion": 112722,
+        "numeroSesion": "192",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 444465,
+      "numeroSesion": "192",
+      "resultadoTramite": "NO SE RATIFICA"
+    }
+  },
+  {
     "idProyecto": 132051,
     "tramitacion": {
       "_propio": {
@@ -368722,6 +370567,36 @@
       "idTramitacion": 446777,
       "numeroSesion": "202",
       "resultadoTramite": "PASA A COMISIÓN: Asuntos Constitucionales, Defensa Nacional y Fuerza Pública - Legislación, Codificación, Justicia y Trabajo - Hacienda y Presupuesto - Cuentas y Control de la Administración Financiera del Estado"
+    }
+  },
+  {
+    "idProyecto": 161388,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-26"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Ingreso de Expediente",
+      "fechaTramite": "26/11/2026",
+      "idTramitacion": 448150,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 161388,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-26"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "26/11/2026",
+      "idTramitacion": 448152,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Presupuesto - Cuentas y Control de Ejecución Presupuestaria - Reestructuración y Modernización del Estado"
     }
   },
   {
