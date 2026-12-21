@@ -100,7 +100,7 @@ class CopiaPublicada(unittest.TestCase):
                     self.assertEqual([f[0] for f in filas], [str(r[identificador]) for r in registros])
                     self.assertEqual(sin_documentar(self.diccionario, tabla, columnas), [])
                     documentados = {c["campo"] for c in self.diccionario["tablas"][tabla]["campos"]
-                                    if not c.get("soloJSON") and "*" not in c["campo"]}
+                                    if not c.get("soloJSON") and not c.get("opcional") and "*" not in c["campo"]}
                     self.assertEqual(documentados - set(columnas), set(), "campos del diccionario que no están en el CSV")
             columnas, filas = leer_csv(carpeta / "votos.csv")
             self.assertEqual(columnas, COLUMNAS_VOTOS)

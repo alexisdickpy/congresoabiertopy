@@ -14,6 +14,7 @@ Los expedientes de cada legislador (una consulta por legislador) se descargan so
 """
 
 import argparse
+import functools
 import json
 import sys
 import time
@@ -22,7 +23,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import abiertos, fotos, temas
+from . import abiertos, fotos, silpy, temas
 from .api import BASE, Cliente, ErrorAPI, ListadoCambiado
 from .escribir import csv_bytes, escribir_si_cambia, json_bytes, leer_json
 from .fechas import a_iso
@@ -141,7 +142,8 @@ def registrar(salida, entrada):
 
 
 def importar(cliente, salida, id_periodo=None, ahora=None, progreso=print, permitir_disminucion=False,
-             actualizar_expedientes=False):
+             actualizar_expedientes=False, pedir_silpy=None):
+    """Importa el período. `pedir_silpy(ruta)` devuelve una página de SILpy; sin él no se consulta SILpy (#145)."""
     salida = Path(salida)
     ahora = ahora or datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     avisos = []
@@ -206,8 +208,10 @@ def importar(cliente, salida, id_periodo=None, ahora=None, progreso=print, permi
     votaciones, filas_votos, embebidos = [], [], {}
     fuera_del_periodo = defaultdict(list)
     total_votaciones_api = 0
+    ids_api = set()
     for votacion in cliente.paginar("votacion", 100, reutilizable=True, clave="idVotacion"):
         total_votaciones_api += 1
+        ids_api.add(votacion["idVotacion"])
         if periodo_parlamentario_de_votacion(votacion) in ids_parlamentarios_set:
             registro, filas, legisladores = transformar_votacion(votacion, nombre, notas)
             votaciones.append(registro)
@@ -219,6 +223,37 @@ def importar(cliente, salida, id_periodo=None, ahora=None, progreso=print, permi
             if id_proyecto in proyectos_con_ley:
                 fuera_del_periodo[id_proyecto].append(votacion["idVotacion"])
     progreso(f"Votaciones: {len(votaciones)} del período, de {total_votaciones_api} en la API")
+
+    # --- Votaciones de SILpy que la API todavía no publica (#145) ------------------
+    # Solo del período parlamentario en curso. Las guardadas no se vuelven a pedir; las que la API ya publica
+    # se descartan.
+    ruta_silpy = salida / "fuente" / nombre / "votaciones-silpy.json"
+    guardadas = {v["idVotacion"]: v for v in leer_json(ruta_silpy) or []}
+    hoy_iso = ahora[:10]
+    en_curso = next((p for p in periodo["periodosParlamentarios"]
+                     if p["fechaInicio"] <= hoy_iso <= (p.get("fechaFin") or "9999")), None)
+    if pedir_silpy and en_curso:
+        dto = next((p for p in cliente.datos("periodo") if p["idPeriodoParlamentario"] == en_curso["idPeriodoParlamentario"]),
+                   {"idPeriodoParlamentario": en_curso["idPeriodoParlamentario"]})
+
+        def pedir_proyecto(id_proyecto):
+            # Un proyecto nuevo puede no estar todavía en la API: se usan los datos que muestra SILpy.
+            try:
+                return next(iter(cliente.datos(f"proyecto/{id_proyecto}", reutilizable=True)), None)
+            except ErrorAPI:
+                return None
+
+        de_silpy, avisos_silpy = silpy.votaciones_faltantes(
+            ids_api, guardadas, dto, pedir_silpy, pedir_proyecto, progreso)
+        avisos += avisos_silpy
+    else:
+        de_silpy = {i: v for i, v in guardadas.items() if i not in ids_api}
+    # SILpy no publica los datos de cada legislador: los votos se enlazan con los legisladores de la API.
+    for votacion in de_silpy.values():
+        registro, filas, _ = transformar_votacion(votacion, nombre, notas)
+        votaciones.append(registro)
+        filas_votos.extend(filas)
+    progreso(f"Votaciones de SILpy que la API todavía no publica: {len(de_silpy)}")
     if not votaciones:
         raise ErrorAPI("La API no devolvió ninguna votación del período")
 
@@ -432,6 +467,7 @@ def importar(cliente, salida, id_periodo=None, ahora=None, progreso=print, permi
         carpeta / "leyes.json": json_bytes(leyes),
         carpeta / "tramitaciones.json": json_bytes(tramitaciones_salida),
         carpeta / "votaciones.json": json_bytes(votaciones),
+        ruta_silpy: json_bytes(list(de_silpy.values())),
         carpeta / "votos.csv": csv_bytes(COLUMNAS_VOTOS, filas_votos),
         carpeta / "legisladores.json": json_bytes(legisladores),
         carpeta / "autores.json": json_bytes(autores),
@@ -569,15 +605,17 @@ def main(argv=None):
 
     inicio = time.monotonic()
     cliente = Cliente(args.crudo, sin_red=args.sin_red, incremental=args.modo == "incremental")
+    # Cada página de SILpy se pide una sola vez por ejecución, aunque la importación se repita.
+    pedir_silpy = None if args.sin_red else functools.lru_cache(maxsize=None)(silpy.descargar)
     try:
         try:
             resultado = importar(cliente, args.salida, args.periodo, permitir_disminucion=args.permitir_disminucion,
-                                 actualizar_expedientes=args.actualizar_expedientes)
+                                 actualizar_expedientes=args.actualizar_expedientes, pedir_silpy=pedir_silpy)
         except ListadoCambiado as e:
             print(f"AVISO: {e}. Se repite la importación en modo completo.", file=sys.stderr)
             cliente.pasar_a_completo()
             resultado = importar(cliente, args.salida, args.periodo, permitir_disminucion=args.permitir_disminucion,
-                                 actualizar_expedientes=args.actualizar_expedientes)
+                                 actualizar_expedientes=args.actualizar_expedientes, pedir_silpy=pedir_silpy)
     except Exception as e:  # cualquier falla queda anotada en el registro de sincronizaciones
         if not isinstance(e, (ErrorAPI, ValueError)):
             traceback.print_exc()

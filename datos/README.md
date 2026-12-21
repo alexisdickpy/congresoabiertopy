@@ -19,6 +19,7 @@ No editar estos archivos a mano, salvo las notas manuales de `propios/notas.json
 | `fuente/{período}/leyes.json` y `.csv` | Un registro por ley sancionada en el período, con su proyecto, ministerios y archivos adjuntos. |
 | `fuente/{período}/tramitaciones.json` y `.csv` | Las tramitaciones del proyecto de cada ley (`idProyecto` + `tramitacion`). |
 | `fuente/{período}/votaciones.json` y `.csv` | Votaciones nominales del período, sin los votos individuales. |
+| `fuente/{período}/votaciones-silpy.json` | Votaciones nominales que figuran en SILpy y que la API todavía no publica, con sus votos. También están en `votaciones` y `votos`, marcadas con `_propio.fuente`. |
 | `fuente/{período}/votos.csv` | Un voto individual por fila, con las columnas `idVotacion`, `idDetalleVotacion`, `idLegislador`, `idSentidoVotacion`, `sentidoVotacion`, `observacion`. |
 | `fuente/{período}/legisladores.json` y `.csv` | Legisladores del período, vigentes o no. |
 | `fuente/{período}/autores.json` y `.csv` | Autores de cada proyecto con ley y de cada proyecto de ley con votaciones en el período (`idProyecto` + `legislador`), en el orden que publica la API. |

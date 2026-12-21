@@ -101,6 +101,8 @@ function prepararVotacion(v, i, valores) {
     // Iniciativa oficial, solo si no es parlamentaria (Poder Ejecutivo, Corte Suprema de Justicia…).
     iniciativa: valor(v.proyecto?.iniciativa) && v.proyecto.iniciativa !== PARLAMENTARIA ? v.proyecto.iniciativa : null,
     leyes,
+    // "SILpy" si la votación se tomó de SILpy porque la API todavía no la publica (#145).
+    fuente: v._propio?.fuente ?? null,
     // Página propia de la votación (#45).
     pagina: rutas.votacion(v.idVotacion),
     // Con ley, la votación dentro de su ficha; sin ley, la votación oficial en SILpy.

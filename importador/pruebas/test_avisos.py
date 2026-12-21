@@ -321,6 +321,21 @@ class Avisos(unittest.TestCase):
         self.assertIn("Votaciones nominales de proyectos de ley nuevas en los datos", self.enviados[0][1])
         self.assertNotIn("sin votación nominal publicada", self.enviados[0][1])
 
+    def test_decision_con_votacion_de_silpy_no_se_repite(self):
+        # Las votaciones tomadas de SILpy (#145) no traen el trámite: cuenta el proyecto, la cámara y la fecha.
+        self.correr()
+        self.poner_decisiones(decision(1))
+        self.correr()
+        nominal = votacion(9)
+        nominal["proyecto"]["idProyecto"] = 502
+        nominal["tramitacion"].update({"idTramitacion": None, "_propio": {"fechaTramite": "2026-10-20"}})
+        nominal["_propio"] = {"fuente": "SILpy"}
+        self.poner(votaciones=[votacion(1), nominal])
+        self.poner_decisiones(decision(1), decision(2))
+        self.correr()
+        self.assertEqual(len(self.enviados), 1)
+        self.assertNotIn("sin votación nominal publicada", self.enviados[0][1])
+
     def test_votacion_del_dia_muestra_su_fecha_sin_demora(self):
         # Aviso del 17/10 en Paraguay (02:00 UTC del 18) de una votación del 14: 3 días, sin demora.
         self.correr()

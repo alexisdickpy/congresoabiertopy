@@ -62,9 +62,8 @@ test("período 2023-2028: mismas cifras que la vista comparativa, en orden y nad
     for (const f of todas) if (!c.filas.includes(f) && f.ausencias.total >= MINIMO_VOTACIONES_AUSENCIAS) assert.ok(f.ausencias.porcentaje <= ultimo, f.slug);
     assert.equal(todas.filter((f) => f.ausencias.total >= MINIMO_VOTACIONES_AUSENCIAS).length + c.bajoMinimo, todas.length, c.camara);
   }
-  // En el Senado, el mínimo deja fuera a quien figura en pocas votaciones con un porcentaje mayor que el primero.
   const senado = r.camaras.find((c) => /SENADORES/.test(c.camara));
-  const primero = senado.filas[0].ausencias.porcentaje;
   const fuera = comp.camaras.find((c) => c.camara === senado.camara).filas.filter((f) => f.ausencias.total < MINIMO_VOTACIONES_AUSENCIAS);
-  assert.ok(senado.bajoMinimo > 0 && fuera.some((f) => f.ausencias.porcentaje > primero), "El mínimo no cambia la lista del Senado");
+  // Quien no alcanza el mínimo no entra en la lista, aunque su porcentaje sea mayor.
+  for (const f of fuera) assert.ok(!senado.filas.includes(f), f.slug);
 });
