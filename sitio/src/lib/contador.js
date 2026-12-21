@@ -2,7 +2,7 @@
 // el sitio solo carga public/contador.js si CODIGO_GOATCOUNTER tiene valor.
 
 /** Nombre de la cuenta de GoatCounter, la parte inicial de su dirección (https://{código}.goatcounter.com). */
-export const CODIGO_GOATCOUNTER = "";
+export const CODIGO_GOATCOUNTER = "congresoabiertopy";
 
 /** Dirección a la que se envía cada visita, o null si no hay cuenta configurada. */
 export const contador = CODIGO_GOATCOUNTER ? `https://${CODIGO_GOATCOUNTER}.goatcounter.com/count` : null;
