@@ -122,11 +122,12 @@ def leer_detalle(pagina):
     return {"totales": totales, "votos": votos}
 
 
-def armar_votacion(fila, detalle, periodo_parlamentario, legisladores, proyecto_api=None):
+def armar_votacion(fila, detalle, periodo_parlamentario, proyecto_api=None):
     """Votación con el formato de la API, o None si sus votos no suman los totales publicados.
 
-    `periodo_parlamentario` es el registro de la API (`periodo`); `legisladores`, {idLegislador: registro de la
-    API}; `proyecto_api`, el registro de `proyecto/{id}`, que tiene prioridad sobre lo que muestra SILpy.
+    `periodo_parlamentario` es el registro de la API (`periodo`); `proyecto_api`, el registro de `proyecto/{id}`,
+    que tiene prioridad sobre lo que muestra SILpy. De cada legislador solo se guarda su identificador, que es el
+    mismo de la API: sus datos están en legisladores.json.
     """
     votos = detalle["votos"]
     contados = {}
@@ -159,7 +160,7 @@ def armar_votacion(fila, detalle, periodo_parlamentario, legisladores, proyecto_
             "resultadoTramite": fila["resultado"], "idSesion": sesion,
         },
         "votaciones": [
-            {"idDetalleVotacion": None, "legislador": legisladores.get(id_legislador) or {"idLegislador": id_legislador},
+            {"idDetalleVotacion": None, "legislador": {"idLegislador": id_legislador},
              "idSentidoVotacion": _codigo(sentido), "sentidoVotacion": sentido, "observacion": None}
             for id_legislador, sentido in votos
         ],
@@ -167,7 +168,7 @@ def armar_votacion(fila, detalle, periodo_parlamentario, legisladores, proyecto_
     }
 
 
-def votaciones_faltantes(en_api, guardadas, periodo_parlamentario, legisladores, pedir=descargar,
+def votaciones_faltantes(en_api, guardadas, periodo_parlamentario, pedir=descargar,
                          pedir_proyecto=None, salida_texto=print):
     """Votaciones del período parlamentario en curso que están en SILpy y no en la API.
 
@@ -195,7 +196,7 @@ def votaciones_faltantes(en_api, guardadas, periodo_parlamentario, legisladores,
                 avisos.append(f"SILpy: {e}. Se reintenta en la próxima ejecución.")
                 continue
             proyecto = pedir_proyecto(fila["idProyecto"]) if pedir_proyecto and fila["idProyecto"] else None
-            votacion = armar_votacion(fila, detalle, periodo_parlamentario, legisladores, proyecto)
+            votacion = armar_votacion(fila, detalle, periodo_parlamentario, proyecto)
             if votacion is None:
                 avisos.append(f"SILpy: la votación {fila['idVotacion']} no se usa porque sus votos no suman los totales publicados.")
                 continue

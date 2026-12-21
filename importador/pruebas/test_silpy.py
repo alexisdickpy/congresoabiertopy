@@ -59,48 +59,48 @@ class Armado(unittest.TestCase):
         self.detalle = leer_detalle(pagina("votacion-109595.html"))
 
     def test_formato_de_la_api(self):
-        v = armar_votacion(self.fila, self.detalle, PERIODO, {101378: {"idLegislador": 101378, "nombres": "Juan"}})
+        v = armar_votacion(self.fila, self.detalle, PERIODO)
         self.assertEqual((v["totalSI"], v["totalAusente"], v["_propio"]["fuente"]), (35, 10, "SILpy"))
         self.assertEqual(v["tramitacion"]["idSesion"]["periodoParlamentarioDTO"]["idPeriodoParlamentario"], 100267)
         self.assertIsNone(v["tramitacion"]["idTramitacion"])
-        self.assertEqual(v["votaciones"][0]["legislador"]["nombres"], "Juan")
+        self.assertEqual(v["votaciones"][0]["legislador"], {"idLegislador": 101378})
         self.assertEqual(v["votaciones"][0]["idSentidoVotacion"], 272)
         self.assertEqual(v["proyecto"]["appURL"], "https://silpy.congreso.gov.py/expediente/162221")
 
     def test_proyecto_de_la_api_tiene_prioridad(self):
-        v = armar_votacion(self.fila, self.detalle, PERIODO, {}, {"idProyecto": 162221, "iniciativa": "PARLAMENTARIA"})
+        v = armar_votacion(self.fila, self.detalle, PERIODO, {"idProyecto": 162221, "iniciativa": "PARLAMENTARIA"})
         self.assertEqual(v["proyecto"], {"idProyecto": 162221, "iniciativa": "PARLAMENTARIA"})
 
     def test_votos_que_no_suman_los_totales_no_se_usan(self):
         detalle = copy.deepcopy(self.detalle)
         detalle["votos"].pop()
-        self.assertIsNone(armar_votacion(self.fila, detalle, PERIODO, {}))
+        self.assertIsNone(armar_votacion(self.fila, detalle, PERIODO))
         detalle = copy.deepcopy(self.detalle)
         detalle["votos"][0] = (101378, None)
-        self.assertIsNone(armar_votacion(self.fila, detalle, PERIODO, {}))
+        self.assertIsNone(armar_votacion(self.fila, detalle, PERIODO))
 
 
 class Faltantes(unittest.TestCase):
     def test_solo_pide_lo_que_falta(self):
         pedir = silpy_simulado()
-        votaciones, avisos = votaciones_faltantes({109588}, {}, PERIODO, {}, pedir, salida_texto=lambda *_: None)
+        votaciones, avisos = votaciones_faltantes({109588}, {}, PERIODO, pedir, salida_texto=lambda *_: None)
         self.assertEqual(list(votaciones), [109595])
         self.assertEqual(pedir.pedidos, ["votaciones/S/100267", "votacion/109595", "votaciones/D/100267"])
         self.assertTrue(any("vino vacío" in a for a in avisos))
 
     def test_no_vuelve_a_pedir_las_guardadas_y_descarta_las_de_la_api(self):
         pedir = silpy_simulado()
-        guardada, _ = votaciones_faltantes({109588}, {}, PERIODO, {}, pedir, salida_texto=lambda *_: None)
+        guardada, _ = votaciones_faltantes({109588}, {}, PERIODO, pedir, salida_texto=lambda *_: None)
         pedir = silpy_simulado()
-        votaciones, _ = votaciones_faltantes({109588}, guardada, PERIODO, {}, pedir, salida_texto=lambda *_: None)
+        votaciones, _ = votaciones_faltantes({109588}, guardada, PERIODO, pedir, salida_texto=lambda *_: None)
         self.assertEqual(list(votaciones), [109595])
         self.assertNotIn("votacion/109595", pedir.pedidos)
-        votaciones, _ = votaciones_faltantes({109588, 109595}, guardada, PERIODO, {}, pedir, salida_texto=lambda *_: None)
+        votaciones, _ = votaciones_faltantes({109588, 109595}, guardada, PERIODO, pedir, salida_texto=lambda *_: None)
         self.assertEqual(votaciones, {})
 
     def test_si_silpy_falla_se_conservan_las_guardadas(self):
-        guardada, _ = votaciones_faltantes({109588}, {}, PERIODO, {}, silpy_simulado(), salida_texto=lambda *_: None)
-        votaciones, avisos = votaciones_faltantes({109588}, guardada, PERIODO, {}, SILpySimulado({}),
+        guardada, _ = votaciones_faltantes({109588}, {}, PERIODO, silpy_simulado(), salida_texto=lambda *_: None)
+        votaciones, avisos = votaciones_faltantes({109588}, guardada, PERIODO, SILpySimulado({}),
                                                   salida_texto=lambda *_: None)
         self.assertEqual(list(votaciones), [109595])
         self.assertEqual(len(avisos), 2)

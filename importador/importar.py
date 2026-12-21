@@ -244,7 +244,7 @@ def importar(cliente, salida, id_periodo=None, ahora=None, progreso=print, permi
                 return None
 
         de_silpy, avisos_silpy = silpy.votaciones_faltantes(
-            ids_api, guardadas, dto, {i: l for i, (l, _) in por_id.items()}, pedir_silpy, pedir_proyecto, progreso)
+            ids_api, guardadas, dto, pedir_silpy, pedir_proyecto, progreso)
         avisos += avisos_silpy
     else:
         de_silpy = {i: v for i, v in guardadas.items() if i not in ids_api}
