@@ -1,10 +1,12 @@
 ---
-// Cuadro de leyes por tema (lib/resumenTemas.js, #36): un cuadro por tema con el fondo y el borde del
-// color del tema (#92), la cantidad de leyes y la de proyectos votados sin ley. Cada cuadro lleva al
-// catálogo filtrado por ese tema. Se usa en el catálogo de leyes, con los proyectos por estado oficial,
-// y en la portada (`portada`), con solo el total de proyectos votados sin ley y sin "Pendiente de
-// clasificación".
+// Cuadro de leyes por tema (lib/resumenTemas.js, #36) como mosaico proporcional (#147): un rectángulo
+// por tema, de área proporcional a su cantidad de leyes (lib/mosaico.js, calculado al compilar), con el
+// color del tema (#92) y enlace al catálogo filtrado por ese tema. En pantallas angostas pasa a filas
+// apiladas con una barra proporcional. Debajo, una lista con todas las cifras, incluidos los proyectos
+// votados sin ley. Se usa en el catálogo de leyes, con los proyectos por estado oficial, y en la portada
+// (`portada`), con solo el total de proyectos votados sin ley y sin "Pendiente de clasificación".
 import * as rutas from "../lib/rutas.js";
+import { mosaico } from "../lib/mosaico.js";
 import { resumenPorTema } from "../lib/resumenTemas.js";
 import { textos, fill, md, crudo } from "../lib/contenido.js";
 const tx = textos.portada.cuadroTemas;
@@ -16,68 +18,207 @@ interface Props {
 }
 const { periodo, nivel = 2, portada = false } = Astro.props;
 const Titulo = `h${nivel}`;
-const Tema = `h${nivel + 1}`;
 const cuadros = resumenPorTema(periodo, { conPendiente: !portada });
 const numero = (n: number) => n.toLocaleString("es-PY");
 const plural = (n: number, singular: string, varios: string) => `${numero(n)} ${n === 1 ? singular : varios}`;
-const sinLey = (c: any) =>
+const sinLey = (c: any) => c.archivados + c.enTramite + c.otros;
+const detalleSinLey = (c: any) =>
   [
     c.archivados && plural(c.archivados, "archivado", "archivados"),
     c.enTramite && fill(tx.enTramite, { enTramite: numero(c.enTramite) }),
     c.otros && plural(c.otros, tx.enOtroEstado, tx.enOtroEstado),
   ].filter(Boolean);
+
+// Proporción del mosaico (ancho:alto); el contenedor usa la misma en CSS para que las áreas se respeten.
+const ANCHO = 5;
+const ALTO = 3;
+const conLeyes = cuadros.filter((c) => c.leyes > 0);
+const mayor = Math.max(...conLeyes.map((c) => c.leyes));
+const rects = mosaico(
+  conLeyes.map((c) => c.leyes),
+  ANCHO,
+  ALTO,
+);
+// Desde este ancho del cuadro (en rem; el mismo de la regla @container) se dibuja el mosaico. Los
+// rectángulos con un lado menor a LADO_CHICO rem a ese ancho llevan la cifra más chica.
+const DESDE = 60;
+const LADO_CHICO = 5;
+const chico = (r: any) => Math.min(r.ancho, r.alto) * (DESDE / ANCHO) < LADO_CHICO;
+const pct = (n: number) => `${+(n * 100).toFixed(4)}%`;
+const estilo = (r: any, c: any) =>
+  `--x: ${pct(r.x / ANCHO)}; --y: ${pct(r.y / ALTO)}; --ancho: ${pct(r.ancho / ANCHO)}; --alto: ${pct(r.alto / ALTO)}; --proporcion: ${pct(c.leyes / mayor)}`;
 ---
 
 <section class="cuadro-temas" aria-labelledby="titulo-cuadro-temas">
   <Titulo id="titulo-cuadro-temas">{tx.leyesPorTema}</Titulo>
   <p class="chico texto-suave" set:html={md(tx.clasificacionDelObservatorioNoDel, { url1: crudo(rutas.metodologia(rutas.anclasMetodologia.temas)) })} />
-  <ul class="tarjetas-tema">
-    {
-      cuadros.map((c) => (
-        <li class="tarjeta-tema" data-tema={c.id}>
-          <Tema class="nombre"><a href={c.url}>{c.nombre}</a></Tema>
-          <p class="cifra"><strong>{plural(c.leyes, tx.leySancionada, tx.leyesSancionadas)}</strong></p>
-          {sinLey(c).length > 0 &&
-            (portada ? (
-              <p class="chico texto-suave">{fill(tx.masProyectosVotadosSinLey, { proyectos: plural(c.archivados + c.enTramite + c.otros, tx.proyectoVotado, tx.proyectosVotados) })}</p>
-            ) : (
-              <p class="chico texto-suave">{plural(c.archivados + c.enTramite + c.otros, tx.proyectoVotado, tx.proyectosVotados)} {tx.sinLey}{sinLey(c).join(" · ")})</p>
-            ))}
-        </li>
-      ))
-    }
-  </ul>
+  <div class="marco">
+    <ul class="mosaico" style={`--proporcion-mosaico: ${ANCHO} / ${ALTO}`}>
+      {
+        conLeyes.map((c, i) => (
+          <li class:list={["bloque", { chico: chico(rects[i]) }]} data-tema={c.id} style={estilo(rects[i], c)}>
+            <a href={c.url}>
+              <span class="nombre">{c.nombre}</span>
+              <span class="cifra">
+                {numero(c.leyes)}
+                <span class="solo-lectores"> {c.leyes === 1 ? tx.leySancionada : tx.leyesSancionadas}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <p class="chico texto-suave">{tx.areaProporcional}</p>
+  <details class="lista-cifras">
+    <summary>{tx.verCifras}</summary>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{tx.columnaTema}</th>
+          <th scope="col" class="numero">{tx.columnaLeyes}</th>
+          <th scope="col" class="numero">{tx.columnaSinLey}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          cuadros.map((c) => (
+            <tr>
+              <th scope="row">
+                <a class="tema" data-tema={c.id} href={c.url}>
+                  {c.nombre}
+                </a>
+              </th>
+              <td class="numero">{numero(c.leyes)}</td>
+              <td class="numero">
+                {numero(sinLey(c))}
+                {!portada && detalleSinLey(c).length > 0 && <span class="chico texto-suave"> ({detalleSinLey(c).join(" · ")})</span>}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </details>
 </section>
 
 <style>
   .cuadro-temas {
     margin: var(--espacio-5) 0;
+    container-type: inline-size;
   }
-  .tarjetas-tema {
+  p {
+    margin: 0 0 var(--espacio-2);
+  }
+  .marco {
+    margin: var(--espacio-3) 0 var(--espacio-2);
+  }
+  .mosaico {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: var(--espacio-1);
+  }
+  /* Angosto: una fila por tema, con una barra del color del tema proporcional a sus leyes. */
+  .bloque a {
+    display: flex;
+    align-items: baseline;
     gap: var(--espacio-3);
-  }
-  /* Cuadro con el color de su tema, como los de /votos-por-tema/: fondo suave y borde superior (#92). */
-  .tarjeta-tema {
-    padding: var(--espacio-3);
-    border: var(--borde-ancho) solid var(--color-borde);
-    border-top: var(--foco-ancho) solid var(--color-tema, var(--color-borde));
+    height: 100%;
+    box-sizing: border-box;
+    padding: var(--espacio-2) var(--espacio-3);
+    border-left: var(--foco-ancho) solid var(--color-tema, var(--color-borde));
     border-radius: var(--radio);
-    background: color-mix(in srgb, var(--color-tema, var(--color-borde)) var(--mezcla-fondo-tema), var(--color-fondo));
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-tema, var(--color-borde)) var(--mezcla-mosaico-tema), var(--color-fondo)) var(--proporcion),
+      var(--color-superficie) var(--proporcion)
+    );
+    color: var(--color-texto);
+    text-decoration: none;
+    overflow: hidden;
   }
-  .nombre {
-    margin: 0 0 var(--espacio-1);
-    font-size: var(--tamano-base);
-  }
-  .nombre a,
-  .nombre a:visited {
+  .bloque a:visited {
     color: var(--color-texto);
   }
-  p {
-    margin: 0;
+  .bloque a:hover .nombre {
+    text-decoration: underline;
+  }
+  .bloque a:focus-visible {
+    outline-offset: calc(-1 * var(--foco-ancho));
+  }
+  .cifra {
+    order: -1;
+    min-width: var(--ancho-cifra-mosaico);
+    font-size: var(--tamano-cifra-lista);
+    font-weight: var(--peso-fuerte);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .nombre {
+    font-size: var(--tamano-chico);
+    line-height: 1.2;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  /* Ancho: el mosaico, cada rectángulo en su lugar calculado (lib/mosaico.js). */
+  @container (min-width: 60rem) {
+    .mosaico {
+      display: block;
+      position: relative;
+      aspect-ratio: var(--proporcion-mosaico);
+    }
+    .bloque {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--ancho);
+      height: var(--alto);
+      box-sizing: border-box;
+      padding: calc(var(--espacio-1) / 2);
+    }
+    .bloque a {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--espacio-1);
+      border-left: 0;
+      border-top: var(--foco-ancho) solid var(--color-tema, var(--color-borde));
+      background: color-mix(in srgb, var(--color-tema, var(--color-borde)) var(--mezcla-mosaico-tema), var(--color-fondo));
+    }
+    .cifra {
+      min-width: 0;
+      font-size: var(--tamano-cifra-mosaico);
+    }
+    .chico a {
+      padding: var(--espacio-2);
+    }
+    .chico .cifra {
+      font-size: var(--tamano-cifra-lista);
+    }
+  }
+  .lista-cifras summary {
+    cursor: pointer;
+    color: var(--color-enlace);
+  }
+  table {
+    margin-top: var(--espacio-2);
+    border-collapse: collapse;
+    width: 100%;
+  }
+  th,
+  td {
+    padding: var(--espacio-1) var(--espacio-2);
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
+    text-align: left;
+    font-weight: normal;
+    vertical-align: top;
+  }
+  thead th {
+    font-weight: var(--peso-fuerte);
+  }
+  .numero {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
   }
 </style>

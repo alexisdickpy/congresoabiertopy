@@ -467,19 +467,21 @@ content:
           - name: leyesSancionadas
             label: "leyes sancionadas"
             type: string
-          - name: proyectoVotado
-            label: "proyecto votado"
+          - name: areaProporcional
+            label: "El tamaño de cada rectángulo es proporcional…"
+            type: text
+          - name: verCifras
+            label: "Ver las cifras en una lista"
             type: string
-          - name: proyectosVotados
-            label: "proyectos votados"
+          - name: columnaTema
+            label: "Columna: Tema"
             type: string
-          - name: sinLey
-            label: "sin ley ("
+          - name: columnaLeyes
+            label: "Columna: Leyes sancionadas"
             type: string
-          - name: masProyectosVotadosSinLey
-            label: "Portada: Además, {proyectos} sin ley."
+          - name: columnaSinLey
+            label: "Columna: Proyectos votados sin ley"
             type: string
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {proyectos}."
       - name: barrasCoincidencia
         label: "Gráfico de coincidencia"
         type: object
