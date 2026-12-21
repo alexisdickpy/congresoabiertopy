@@ -53,10 +53,11 @@
     "clasificacionDelObservatorioNoDel": "Clasificación de Congreso Abierto, no del Congreso. Una ley puede tener más de un tema. [Ver cómo se clasifica]({url1})",
     "leySancionada": "ley sancionada",
     "leyesSancionadas": "leyes sancionadas",
-    "proyectoVotado": "proyecto votado",
-    "proyectosVotados": "proyectos votados",
-    "sinLey": "sin ley (",
-    "masProyectosVotadosSinLey": "Además, {proyectos} sin ley."
+    "areaProporcional": "El tamaño de cada rectángulo es proporcional a la cantidad de leyes del tema.",
+    "verCifras": "Ver las cifras en una lista",
+    "columnaTema": "Tema",
+    "columnaLeyes": "Leyes sancionadas",
+    "columnaSinLey": "Proyectos votados sin ley"
   },
   "barrasCoincidencia": {
     "votacionesEnQueCadaPartido": "Votaciones en que cada partido tuvo la misma posición que {referencia}",

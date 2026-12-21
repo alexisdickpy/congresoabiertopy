@@ -70,6 +70,7 @@
   --color-tema-otros-asuntos: #9e9d24;
   --color-tema-pendiente: var(--color-borde);
   --mezcla-fondo-tema: 14%; /* cuánto color del tema lleva el fondo de su etiqueta */
+  --mezcla-mosaico-tema: 30%; /* cuánto color del tema lleva cada rectángulo del mosaico de temas (#147) */
 
   /* Mapa de diputados (#65): escala por cantidad de diputados, sin relación con los partidos */
   --color-mapa-0: #eef0f2;
@@ -136,6 +137,8 @@
   --tamano-foto-lista: 3rem;
   --ancho-numero-lista: 1.5rem;
   --tamano-cifra-lista: 1.25rem;
+  --tamano-cifra-mosaico: 1.75rem; /* cifra de cada rectángulo del mosaico de temas (#147) */
+  --ancho-cifra-mosaico: 2.5rem; /* alinea las cifras del mosaico cuando pasa a filas */
   --ancho-nombre-barra: 16rem;
   --ancho-celda-cuadro: 4.75rem;
   --tamano-punto: 0.625rem;
