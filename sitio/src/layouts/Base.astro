@@ -11,7 +11,7 @@ import PiePagina from "../components/PiePagina.astro";
 import { imagenDe, nombreSitio, versionar } from "../lib/seo.js";
 import * as rutas from "../lib/rutas.js";
 import { textos } from "../lib/contenido.js";
-import { contador, EVENTO_TEST_CLIC } from "../lib/contador.js";
+import { contador, EVENTO_BOT_CLIC, EVENTO_TEST_CLIC } from "../lib/contador.js";
 const tx = textos.general.estructura;
 
 interface Props {
@@ -41,7 +41,7 @@ const json = datos && JSON.stringify(datos).replace(/</g, "\\u003c");
     <meta name="description" content={descripcion} />
     {indexar ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
     <script is:inline src="/modo.js"></script>
-    {contador && <script is:inline defer src="/contador.js" data-contador={contador} data-enlace-test={rutas.testAfinidad()} data-evento-test={EVENTO_TEST_CLIC}></script>}
+    {contador && <script is:inline defer src="/contador.js" data-contador={contador} data-enlace-test={rutas.testAfinidad()} data-evento-test={EVENTO_TEST_CLIC} data-enlace-bot={rutas.botTelegram()} data-evento-bot={EVENTO_BOT_CLIC}></script>}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
