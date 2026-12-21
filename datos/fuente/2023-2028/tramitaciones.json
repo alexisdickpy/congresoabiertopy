@@ -247205,6 +247205,671 @@
     }
   },
   {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-10-08"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Ingreso de Expediente",
+      "fechaTramite": "08/10/2024",
+      "idTramitacion": 338319,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-10-08"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "08/10/2024",
+      "idTramitacion": 338611,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Asuntos Migratorios y Desarrollo - Relaciones Exteriores - Legislación y Codificación"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-10-14"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "14/10/2024",
+      "idTramitacion": 339081,
+      "numeroSesion": "",
+      "resultadoTramite": "Asuntos Migratorios y Desarrollo"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-10-15"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "15/10/2024",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2024-10-15"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/109962",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "15/10/2024",
+        "horaFin": "16:46",
+        "horaInicio": "09:40",
+        "idSesion": 109962,
+        "numeroSesion": "30",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2024-07-01",
+            "fechaTermino": "2025-06-30"
+          },
+          "fechaInicio": "01/07/2024",
+          "fechaTermino": "30/06/2025",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100237,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2024-2025"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 339090,
+      "numeroSesion": "30",
+      "resultadoTramite": "Asuntos Migratorios y Desarrollo"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-10-23"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "23/10/2024",
+      "idTramitacion": 341413,
+      "numeroSesion": "",
+      "resultadoTramite": "Relaciones Exteriores"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-10-29"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "29/10/2024",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2024-10-29"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/109992",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "29/10/2024",
+        "horaFin": "16:32",
+        "horaInicio": "09:00",
+        "idSesion": 109992,
+        "numeroSesion": "57",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2024-07-01",
+            "fechaTermino": "2025-06-30"
+          },
+          "fechaInicio": "01/07/2024",
+          "fechaTermino": "30/06/2025",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100237,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2024-2025"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 341414,
+      "numeroSesion": "57",
+      "resultadoTramite": "Relaciones Exteriores"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-03-11"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "11/03/2025",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2025-03-11"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/110432",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "11/03/2025",
+        "horaFin": "17:03",
+        "horaInicio": "09:34",
+        "idSesion": 110432,
+        "numeroSesion": "66",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2024-07-01",
+            "fechaTermino": "2025-06-30"
+          },
+          "fechaInicio": "01/07/2024",
+          "fechaTermino": "30/06/2025",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100237,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2024-2025"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 354932,
+      "numeroSesion": "66",
+      "resultadoTramite": "Legislación y Codificación"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-03-10"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "10/03/2025",
+      "idTramitacion": 354945,
+      "numeroSesion": "",
+      "resultadoTramite": "Legislación y Codificación"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-26"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "26/05/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-05-26"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112062",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "26/05/2026",
+        "horaFin": "10:13",
+        "horaInicio": "09:55",
+        "idSesion": 112062,
+        "numeroSesion": "74",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 421815,
+      "numeroSesion": "74",
+      "resultadoTramite": "APROBADO"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-05"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Texto aprobado",
+      "fechaTramite": "05/06/2026",
+      "idTramitacion": 423336,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-10"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "10/06/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-06-10"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112112",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "10/06/2026",
+        "horaFin": "14:46",
+        "horaInicio": "09:37",
+        "idSesion": 112112,
+        "numeroSesion": "168",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 424067,
+      "numeroSesion": "168",
+      "resultadoTramite": "PASA A COMISIÓN: Relaciones Exteriores y Asuntos Internacionales"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-17"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "17/06/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-06-17"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112142",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "17/06/2026",
+        "horaFin": "16:08",
+        "horaInicio": "09:33",
+        "idSesion": 112142,
+        "numeroSesion": "169",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 424878,
+      "numeroSesion": "169",
+      "resultadoTramite": "Relaciones Exteriores y Asuntos Internacionales"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-17"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "17/06/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-06-17"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112142",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "17/06/2026",
+        "horaFin": "16:08",
+        "horaInicio": "09:33",
+        "idSesion": 112142,
+        "numeroSesion": "169",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 424879,
+      "numeroSesion": "169",
+      "resultadoTramite": "Relaciones Exteriores y Asuntos Internacionales"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-17"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "17/06/2026",
+      "idTramitacion": 424883,
+      "numeroSesion": "",
+      "resultadoTramite": "Relaciones Exteriores y Asuntos Internacionales"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-17"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "17/06/2026",
+      "idTramitacion": 424884,
+      "numeroSesion": "",
+      "resultadoTramite": "Relaciones Exteriores y Asuntos Internacionales"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-24"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "24/06/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-06-24"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112162",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "24/06/2026",
+        "horaFin": "14:36",
+        "horaInicio": "09:38",
+        "idSesion": 112162,
+        "numeroSesion": "170",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 425854,
+      "numeroSesion": "170",
+      "resultadoTramite": "APROBADO CON MODIFICACIONES"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-29"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Mensaje de Modificaciones a Cámara de Origen",
+      "fechaTramite": "29/06/2026",
+      "idTramitacion": 426833,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-29"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada Sanción con Modificaciones de Cámara Revisora",
+      "fechaTramite": "29/06/2026",
+      "idTramitacion": 427263,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Asuntos Migratorios y Desarrollo - Relaciones Exteriores - Legislación y Codificación"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-07-20"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "20/07/2026",
+      "idTramitacion": 429388,
+      "numeroSesion": "",
+      "resultadoTramite": "Asuntos Migratorios y Desarrollo"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-07-21"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "21/07/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-07-21"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112262",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "21/07/2026",
+        "horaFin": "12:30",
+        "horaInicio": "09:00",
+        "idSesion": 112262,
+        "numeroSesion": "127",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 429417,
+      "numeroSesion": "127",
+      "resultadoTramite": "Asuntos Migratorios y Desarrollo"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-29"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "29/09/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-09-29"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112582",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "29/09/2026",
+        "horaFin": "09:42",
+        "horaInicio": "09:35",
+        "idSesion": 112582,
+        "numeroSesion": "88",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 438507,
+      "numeroSesion": "88",
+      "resultadoTramite": "Relaciones Exteriores"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-21"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "21/09/2026",
+      "idTramitacion": 438513,
+      "numeroSesion": "",
+      "resultadoTramite": "Relaciones Exteriores"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-21"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "21/09/2026",
+      "idTramitacion": 438533,
+      "numeroSesion": "",
+      "resultadoTramite": "Legislación y Codificación"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-29"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "29/09/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-09-29"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112582",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "29/09/2026",
+        "horaFin": "09:42",
+        "horaInicio": "09:35",
+        "idSesion": 112582,
+        "numeroSesion": "88",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 438708,
+      "numeroSesion": "88",
+      "resultadoTramite": "Legislación y Codificación"
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-14"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Notificación de Sanción Automática (3T Modifica)",
+      "fechaTramite": "14/10/2026",
+      "idTramitacion": 442553,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 137334,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-02"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Resolución de Sanción Automática en 3T (Modifica)",
+      "fechaTramite": "02/11/2026",
+      "idTramitacion": 446236,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
     "idProyecto": 137607,
     "tramitacion": {
       "_propio": {
@@ -268130,6 +268795,351 @@
     }
   },
   {
+    "idProyecto": 139162,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-12-09"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Ingreso de Expediente",
+      "fechaTramite": "09/12/2024",
+      "idTramitacion": 348317,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 139162,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-12-09"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "09/12/2024",
+      "idTramitacion": 348319,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Educación, Cultura y Culto - Equidad Social e Igualdad de Derechos del Hombre y la Mujer. - Asuntos Constitucionales - Legislación y Codificación - Defensa Nacional, Seguridad, Inteligencia y Orden Interno"
+    }
+  },
+  {
+    "idProyecto": 139162,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-12-16"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "16/12/2024",
+      "idTramitacion": 349356,
+      "numeroSesion": "",
+      "resultadoTramite": "Educación, Cultura y Culto"
+    }
+  },
+  {
+    "idProyecto": 139162,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-12-17"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "17/12/2024",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2024-12-17"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/110282",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "17/12/2024",
+        "horaFin": "14:18",
+        "horaInicio": "09:00",
+        "idSesion": 110282,
+        "numeroSesion": "64",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2024-07-01",
+            "fechaTermino": "2025-06-30"
+          },
+          "fechaInicio": "01/07/2024",
+          "fechaTermino": "30/06/2025",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100237,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2024-2025"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 349366,
+      "numeroSesion": "64",
+      "resultadoTramite": "Educación, Cultura y Culto"
+    }
+  },
+  {
+    "idProyecto": 139162,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-12-16"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "16/12/2024",
+      "idTramitacion": 349373,
+      "numeroSesion": "",
+      "resultadoTramite": "Equidad Social e Igualdad de Derechos del Hombre y la Mujer."
+    }
+  },
+  {
+    "idProyecto": 139162,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-12-17"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "17/12/2024",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2024-12-17"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/110282",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "17/12/2024",
+        "horaFin": "14:18",
+        "horaInicio": "09:00",
+        "idSesion": 110282,
+        "numeroSesion": "64",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2024-07-01",
+            "fechaTermino": "2025-06-30"
+          },
+          "fechaInicio": "01/07/2024",
+          "fechaTermino": "30/06/2025",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100237,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2024-2025"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 349378,
+      "numeroSesion": "64",
+      "resultadoTramite": "Equidad Social e Igualdad de Derechos del Hombre y la Mujer."
+    }
+  },
+  {
+    "idProyecto": 139162,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2024-12-17"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "17/12/2024",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2024-12-17"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/110282",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "17/12/2024",
+        "horaFin": "14:18",
+        "horaInicio": "09:00",
+        "idSesion": 110282,
+        "numeroSesion": "64",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2024-07-01",
+            "fechaTermino": "2025-06-30"
+          },
+          "fechaInicio": "01/07/2024",
+          "fechaTermino": "30/06/2025",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100237,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2024-2025"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 349604,
+      "numeroSesion": "64",
+      "resultadoTramite": "APROBADO"
+    }
+  },
+  {
+    "idProyecto": 139162,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-01-02"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Texto aprobado",
+      "fechaTramite": "02/01/2025",
+      "idTramitacion": 353054,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 139162,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-03-05"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "05/03/2025",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2025-03-05"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/110412",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "05/03/2025",
+        "horaFin": "14:38",
+        "horaInicio": "09:27",
+        "idSesion": 110412,
+        "numeroSesion": "97",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2024-07-01",
+            "fechaTermino": "2025-06-30"
+          },
+          "fechaInicio": "01/07/2024",
+          "fechaTermino": "30/06/2025",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100237,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2024-2025"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 354244,
+      "numeroSesion": "97",
+      "resultadoTramite": "PASA A COMISIÓN: Educación y Cultura - Asuntos Constitucionales, Defensa Nacional y Fuerza Pública"
+    }
+  },
+  {
+    "idProyecto": 139162,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-05-12"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "12/05/2025",
+      "idTramitacion": 364902,
+      "numeroSesion": "",
+      "resultadoTramite": "Educación y Cultura"
+    }
+  },
+  {
+    "idProyecto": 139162,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-05-12"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "12/05/2025",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2025-05-12"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/110672",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "12/05/2025",
+        "horaFin": "18:05",
+        "horaInicio": "14:04",
+        "idSesion": 110672,
+        "numeroSesion": "108",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2024-07-01",
+            "fechaTermino": "2025-06-30"
+          },
+          "fechaInicio": "01/07/2024",
+          "fechaTermino": "30/06/2025",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100237,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2024-2025"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 364913,
+      "numeroSesion": "108",
+      "resultadoTramite": "Educación y Cultura"
+    }
+  },
+  {
+    "idProyecto": 139162,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-05-21"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "21/05/2025",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2025-05-21"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/110702",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "21/05/2025",
+        "horaFin": "13:49",
+        "horaInicio": "09:31",
+        "idSesion": 110702,
+        "numeroSesion": "110",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2024-07-01",
+            "fechaTermino": "2025-06-30"
+          },
+          "fechaInicio": "01/07/2024",
+          "fechaTermino": "30/06/2025",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100237,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2024-2025"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 366403,
+      "numeroSesion": "110",
+      "resultadoTramite": "APROBADO"
+    }
+  },
+  {
+    "idProyecto": 139162,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-06-04"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Resolución Sancion Completa",
+      "fechaTramite": "04/06/2025",
+      "idTramitacion": 369366,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
     "idProyecto": 139286,
     "tramitacion": {
       "_propio": {
@@ -271637,6 +272647,1056 @@
       "idTramitacion": 385294,
       "numeroSesion": "",
       "resultadoTramite": "PUBLICADO"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-01-17"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Ingreso de Expediente",
+      "fechaTramite": "17/01/2025",
+      "idTramitacion": 351845,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-01-17"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "17/01/2025",
+      "idTramitacion": 351846,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Ciencia y Tecnología - Educación, Cultura y Culto - Legislación y Codificación"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-05-28"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "28/05/2025",
+      "idTramitacion": 367617,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Equidad Social e Igualdad de Derechos del Hombre y la Mujer."
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-12-09"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "09/12/2025",
+      "idTramitacion": 401463,
+      "numeroSesion": "",
+      "resultadoTramite": "Ciencia y Tecnología"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-12-09"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "09/12/2025",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2025-12-09"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111522",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "09/12/2025",
+        "horaFin": "15:00",
+        "horaInicio": "09:00",
+        "idSesion": 111522,
+        "numeroSesion": "105",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 401465,
+      "numeroSesion": "105",
+      "resultadoTramite": "Ciencia y Tecnología"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-12-11"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "11/12/2025",
+      "idTramitacion": 402585,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Asuntos Constitucionales"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2025-12-16"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "16/12/2025",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2025-12-16"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111542",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "16/12/2025",
+        "horaFin": "15:00",
+        "horaInicio": "09:00",
+        "idSesion": 111542,
+        "numeroSesion": "106",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 405023,
+      "numeroSesion": "106",
+      "resultadoTramite": "POSTERGADO"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-03-03"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "03/03/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-03-03"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111652",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "03/03/2026",
+        "horaFin": "12:45",
+        "horaInicio": "09:00",
+        "idSesion": 111652,
+        "numeroSesion": "107",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 409325,
+      "numeroSesion": "107",
+      "resultadoTramite": "POSTERGADO"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-03-16"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "16/03/2026",
+      "idTramitacion": 411246,
+      "numeroSesion": "",
+      "resultadoTramite": "Asuntos Constitucionales"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-03-17"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "17/03/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-03-17"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111722",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "17/03/2026",
+        "horaFin": "13:55",
+        "horaInicio": "09:00",
+        "idSesion": 111722,
+        "numeroSesion": "109",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 411285,
+      "numeroSesion": "109",
+      "resultadoTramite": "Asuntos Constitucionales"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-03-16"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "16/03/2026",
+      "idTramitacion": 411303,
+      "numeroSesion": "",
+      "resultadoTramite": "Educación, Cultura y Culto"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-03-24"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "24/03/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-03-24"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111762",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "24/03/2026",
+        "horaFin": "10:57",
+        "horaInicio": "09:00",
+        "idSesion": 111762,
+        "numeroSesion": "110",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 411323,
+      "numeroSesion": "110",
+      "resultadoTramite": "Educación, Cultura y Culto"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-03-16"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "16/03/2026",
+      "idTramitacion": 411383,
+      "numeroSesion": "",
+      "resultadoTramite": "Equidad Social e Igualdad de Derechos del Hombre y la Mujer."
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-03-17"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "17/03/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-03-17"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111722",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "17/03/2026",
+        "horaFin": "13:55",
+        "horaInicio": "09:00",
+        "idSesion": 111722,
+        "numeroSesion": "109",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 411394,
+      "numeroSesion": "109",
+      "resultadoTramite": "Equidad Social e Igualdad de Derechos del Hombre y la Mujer."
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-03-17"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "17/03/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-03-17"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111722",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "17/03/2026",
+        "horaFin": "13:55",
+        "horaInicio": "09:00",
+        "idSesion": 111722,
+        "numeroSesion": "109",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 411409,
+      "numeroSesion": "109",
+      "resultadoTramite": "APROBADO"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-06"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Texto aprobado",
+      "fechaTramite": "06/04/2026",
+      "idTramitacion": 414038,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-08"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "08/04/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-04-08"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111842",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "08/04/2026",
+        "horaFin": "18:15",
+        "horaInicio": "09:29",
+        "idSesion": 111842,
+        "numeroSesion": "157",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 414073,
+      "numeroSesion": "157",
+      "resultadoTramite": "PASA A COMISIÓN: Familia, Niñez, Adolescencia y Juventud - Ciencias, Tecnología, Innovación y Futuro - Educación y Cultura - Salud Pública y Seguridad Social - Legislación, Codificación, Justicia y Trabajo"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-13"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "13/04/2026",
+      "idTramitacion": 414515,
+      "numeroSesion": "",
+      "resultadoTramite": "Legislación, Codificación, Justicia y Trabajo"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-13"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "13/04/2026",
+      "idTramitacion": 414523,
+      "numeroSesion": "",
+      "resultadoTramite": "Legislación, Codificación, Justicia y Trabajo"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-15"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "15/04/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-04-15"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111892",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "15/04/2026",
+        "horaFin": "15:20",
+        "horaInicio": "10:17",
+        "idSesion": 111892,
+        "numeroSesion": "158",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 414877,
+      "numeroSesion": "158",
+      "resultadoTramite": "Legislación, Codificación, Justicia y Trabajo"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-15"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "15/04/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-04-15"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111892",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "15/04/2026",
+        "horaFin": "15:20",
+        "horaInicio": "10:17",
+        "idSesion": 111892,
+        "numeroSesion": "158",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 414878,
+      "numeroSesion": "158",
+      "resultadoTramite": "Legislación, Codificación, Justicia y Trabajo"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-20"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "20/04/2026",
+      "idTramitacion": 417357,
+      "numeroSesion": "",
+      "resultadoTramite": "Familia, Niñez, Adolescencia y Juventud"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-04-29"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "29/04/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-04-29"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111932",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "29/04/2026",
+        "horaFin": "15:25",
+        "horaInicio": "10:10",
+        "idSesion": 111932,
+        "numeroSesion": "160",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 417432,
+      "numeroSesion": "160",
+      "resultadoTramite": "Familia, Niñez, Adolescencia y Juventud"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-11"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "11/05/2026",
+      "idTramitacion": 419070,
+      "numeroSesion": "",
+      "resultadoTramite": "Ciencias, Tecnología, Innovación y Futuro"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-12"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "12/05/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-05-12"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111982",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "12/05/2026",
+        "horaFin": "13:37",
+        "horaInicio": "10:09",
+        "idSesion": 111982,
+        "numeroSesion": "162",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 419395,
+      "numeroSesion": "162",
+      "resultadoTramite": "Ciencias, Tecnología, Innovación y Futuro"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-15"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "15/06/2026",
+      "idTramitacion": 424316,
+      "numeroSesion": "",
+      "resultadoTramite": "Educación y Cultura"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-16"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "16/06/2026",
+      "idTramitacion": 424758,
+      "numeroSesion": "",
+      "resultadoTramite": "Salud Pública y Seguridad Social"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-17"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "17/06/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-06-17"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112142",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "17/06/2026",
+        "horaFin": "16:08",
+        "horaInicio": "09:33",
+        "idSesion": 112142,
+        "numeroSesion": "169",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 424797,
+      "numeroSesion": "169",
+      "resultadoTramite": "Educación y Cultura"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-17"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "17/06/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-06-17"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112142",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "17/06/2026",
+        "horaFin": "16:08",
+        "horaInicio": "09:33",
+        "idSesion": 112142,
+        "numeroSesion": "169",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 424798,
+      "numeroSesion": "169",
+      "resultadoTramite": "Salud Pública y Seguridad Social"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-17"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "17/06/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-06-17"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112142",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "17/06/2026",
+        "horaFin": "16:08",
+        "horaInicio": "09:33",
+        "idSesion": 112142,
+        "numeroSesion": "169",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 425023,
+      "numeroSesion": "169",
+      "resultadoTramite": "APROBADO CON MODIFICACIONES"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-25"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Mensaje de Modificaciones a Cámara de Origen",
+      "fechaTramite": "25/06/2026",
+      "idTramitacion": 426196,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-25"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada Sanción con Modificaciones de Cámara Revisora",
+      "fechaTramite": "25/06/2026",
+      "idTramitacion": 426213,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Legislación y Codificación - Educación, Cultura y Culto - Ciencia y Tecnología"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-07-20"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "20/07/2026",
+      "idTramitacion": 430535,
+      "numeroSesion": "",
+      "resultadoTramite": "Educación, Cultura y Culto"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-08-04"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "04/08/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-08-04"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112322",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "04/08/2026",
+        "horaFin": "09:54",
+        "horaInicio": "10:00",
+        "idSesion": 112322,
+        "numeroSesion": "80",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 430566,
+      "numeroSesion": "80",
+      "resultadoTramite": "Educación, Cultura y Culto"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-21"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "21/09/2026",
+      "idTramitacion": 438583,
+      "numeroSesion": "",
+      "resultadoTramite": "Legislación y Codificación"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-29"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "29/09/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-09-29"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112582",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "29/09/2026",
+        "horaFin": "09:42",
+        "horaInicio": "09:35",
+        "idSesion": 112582,
+        "numeroSesion": "88",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 438703,
+      "numeroSesion": "88",
+      "resultadoTramite": "Legislación y Codificación"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-23"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "23/09/2026",
+      "idTramitacion": 439323,
+      "numeroSesion": "",
+      "resultadoTramite": "Ciencia y Tecnología"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-29"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "29/09/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-09-29"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112582",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "29/09/2026",
+        "horaFin": "09:42",
+        "horaInicio": "09:35",
+        "idSesion": 112582,
+        "numeroSesion": "88",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 439493,
+      "numeroSesion": "88",
+      "resultadoTramite": "Ciencia y Tecnología"
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-14"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Notificación de Sanción Automática (3T Modifica)",
+      "fechaTramite": "14/10/2026",
+      "idTramitacion": 442536,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 139611,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-19"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Resolución de Sanción Automática en 3T (Modifica)",
+      "fechaTramite": "19/11/2026",
+      "idTramitacion": 448053,
+      "numeroSesion": "",
+      "resultadoTramite": ""
     }
   },
   {
@@ -360375,6 +362435,806 @@
     }
   },
   {
+    "idProyecto": 154471,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-12"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Ingreso de Expediente",
+      "fechaTramite": "12/05/2026",
+      "idTramitacion": 419554,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 154471,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-12"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "12/05/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-05-12"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/111982",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "12/05/2026",
+        "horaFin": "13:37",
+        "horaInicio": "10:09",
+        "idSesion": 111982,
+        "numeroSesion": "162",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 419555,
+      "numeroSesion": "162",
+      "resultadoTramite": "PASA A COMISIÓN: Hacienda y Presupuesto"
+    }
+  },
+  {
+    "idProyecto": 154471,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-23"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "23/06/2026",
+      "idTramitacion": 425725,
+      "numeroSesion": "",
+      "resultadoTramite": "Hacienda y Presupuesto"
+    }
+  },
+  {
+    "idProyecto": 154471,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-24"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "24/06/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-06-24"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112162",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "24/06/2026",
+        "horaFin": "14:36",
+        "horaInicio": "09:38",
+        "idSesion": 112162,
+        "numeroSesion": "170",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 425765,
+      "numeroSesion": "170",
+      "resultadoTramite": "Hacienda y Presupuesto"
+    }
+  },
+  {
+    "idProyecto": 154471,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-07-01"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "01/07/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-07-01"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112182",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "01/07/2026",
+        "horaFin": "15:49",
+        "horaInicio": "09:32",
+        "idSesion": 112182,
+        "numeroSesion": "171",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 426918,
+      "numeroSesion": "171",
+      "resultadoTramite": "POSTERGADO"
+    }
+  },
+  {
+    "idProyecto": 154471,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-07-08"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "08/07/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-07-08"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112202",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "08/07/2026",
+        "horaFin": "15:37",
+        "horaInicio": "09:40",
+        "idSesion": 112202,
+        "numeroSesion": "172",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 427847,
+      "numeroSesion": "172",
+      "resultadoTramite": "POSTERGADO"
+    }
+  },
+  {
+    "idProyecto": 154471,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-07-15"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "15/07/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-07-15"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112242",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "15/07/2026",
+        "horaFin": "11:55",
+        "horaInicio": "09:33",
+        "idSesion": 112242,
+        "numeroSesion": "173",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 428775,
+      "numeroSesion": "173",
+      "resultadoTramite": "APROBADO"
+    }
+  },
+  {
+    "idProyecto": 154471,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-07-15"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Texto aprobado",
+      "fechaTramite": "15/07/2026",
+      "idTramitacion": 428864,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 154471,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-07-15"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "15/07/2026",
+      "idTramitacion": 429013,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Presupuesto"
+    }
+  },
+  {
+    "idProyecto": 154471,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-15"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "15/09/2026",
+      "idTramitacion": 437809,
+      "numeroSesion": "",
+      "resultadoTramite": "Presupuesto"
+    }
+  },
+  {
+    "idProyecto": 154471,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-22"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "22/09/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-09-22"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112542",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "22/09/2026",
+        "horaFin": "09:00",
+        "horaInicio": "09:00",
+        "idSesion": 112542,
+        "numeroSesion": "136",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 437822,
+      "numeroSesion": "136",
+      "resultadoTramite": "Presupuesto"
+    }
+  },
+  {
+    "idProyecto": 154471,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-16"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Notificación de Sanción Automática (2T)",
+      "fechaTramite": "16/10/2026",
+      "idTramitacion": 442863,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-19"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Ingreso de Expediente",
+      "fechaTramite": "19/05/2026",
+      "idTramitacion": 420426,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-19"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "19/05/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-05-19"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112012",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "19/05/2026",
+        "horaFin": "14:18",
+        "horaInicio": "09:00",
+        "idSesion": 112012,
+        "numeroSesion": "118",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 420448,
+      "numeroSesion": "118",
+      "resultadoTramite": "APROBADO"
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-19"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "19/05/2026",
+      "idTramitacion": 420453,
+      "numeroSesion": "",
+      "resultadoTramite": "TRATAMIENTO SOBRE TABLAS"
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-28"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Texto aprobado",
+      "fechaTramite": "28/05/2026",
+      "idTramitacion": 422162,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-02"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "02/06/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-06-02"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112082",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "02/06/2026",
+        "horaFin": "14:46",
+        "horaInicio": "09:33",
+        "idSesion": 112082,
+        "numeroSesion": "167",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 422993,
+      "numeroSesion": "167",
+      "resultadoTramite": "PASA A COMISIÓN: Educación y Cultura"
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-07-06"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "06/07/2026",
+      "idTramitacion": 429263,
+      "numeroSesion": "",
+      "resultadoTramite": "Educación y Cultura"
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-07-22"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "22/07/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-07-22"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112272",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "22/07/2026",
+        "horaFin": "12:27",
+        "horaInicio": "09:30",
+        "idSesion": 112272,
+        "numeroSesion": "174",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 429638,
+      "numeroSesion": "174",
+      "resultadoTramite": "Educación y Cultura"
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-07-29"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "29/07/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-07-29"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112292",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "29/07/2026",
+        "horaFin": "14:40",
+        "horaInicio": "09:37",
+        "idSesion": 112292,
+        "numeroSesion": "175",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 430796,
+      "numeroSesion": "175",
+      "resultadoTramite": "APROBADO CON MODIFICACIONES"
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-08-05"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Mensaje de Modificaciones a Cámara de Origen",
+      "fechaTramite": "05/08/2026",
+      "idTramitacion": 432324,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-08-06"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada Sanción con Modificaciones de Cámara Revisora",
+      "fechaTramite": "06/08/2026",
+      "idTramitacion": 432395,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Educación, Cultura y Culto - Legislación y Codificación - Relaciones Exteriores"
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-12"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "12/10/2026",
+      "idTramitacion": 441506,
+      "numeroSesion": "",
+      "resultadoTramite": "Educación, Cultura y Culto"
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-20"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "20/10/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-10-20"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112642",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "20/10/2026",
+        "horaFin": "13:16",
+        "horaInicio": "09:00",
+        "idSesion": 112642,
+        "numeroSesion": "140",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 441507,
+      "numeroSesion": "140",
+      "resultadoTramite": "Educación, Cultura y Culto"
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-19"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "19/10/2026",
+      "idTramitacion": 441893,
+      "numeroSesion": "",
+      "resultadoTramite": "Legislación y Codificación"
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-27"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "27/10/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-10-27"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112672",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "27/10/2026",
+        "horaFin": "17:00",
+        "horaInicio": "09:10",
+        "idSesion": 112672,
+        "numeroSesion": "141",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 441903,
+      "numeroSesion": "141",
+      "resultadoTramite": "Legislación y Codificación"
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-04"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "04/11/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-11-04"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112742",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "04/11/2026",
+        "horaFin": "19:00",
+        "horaInicio": "10:00",
+        "idSesion": 112742,
+        "numeroSesion": "92",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 443124,
+      "numeroSesion": "92",
+      "resultadoTramite": "Relaciones Exteriores"
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-26"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión (3T) - Modificaciones",
+      "fechaTramite": "26/10/2026",
+      "idTramitacion": 443134,
+      "numeroSesion": "",
+      "resultadoTramite": "Relaciones Exteriores"
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-27"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario (3T) - Modificaciones",
+      "fechaTramite": "27/10/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-10-27"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112672",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "27/10/2026",
+        "horaFin": "17:00",
+        "horaInicio": "09:10",
+        "idSesion": 112672,
+        "numeroSesion": "141",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 443264,
+      "numeroSesion": "141",
+      "resultadoTramite": "APROBADAS LAS MODIFICACIONES"
+    }
+  },
+  {
+    "idProyecto": 154671,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-19"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Tercer trámite constitucional",
+      "descripcionSubEtapa": "Resolución de Sanción segun Cámara Revisora",
+      "fechaTramite": "19/11/2026",
+      "idTramitacion": 448204,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
     "idProyecto": 154691,
     "tramitacion": {
       "_propio": {
@@ -361412,6 +364272,421 @@
       "idTramitacion": 427314,
       "numeroSesion": "",
       "resultadoTramite": "PUBLICADO"
+    }
+  },
+  {
+    "idProyecto": 155157,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-26"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Ingreso de Expediente",
+      "fechaTramite": "26/05/2026",
+      "idTramitacion": 422216,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 155157,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-05-27"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "27/05/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-05-27"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112052",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "27/05/2026",
+        "horaFin": "14:28",
+        "horaInicio": "09:32",
+        "idSesion": 112052,
+        "numeroSesion": "165",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 422217,
+      "numeroSesion": "165",
+      "resultadoTramite": "PASA A COMISIÓN: Energía, Recursos Naturales, Población, Ambiente, Producción y Desarrollo Sostenible - Desarrollo Social - Asuntos Departamentales, Municipales, Distritales y Regionales"
+    }
+  },
+  {
+    "idProyecto": 155157,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-09"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "09/06/2026",
+      "idTramitacion": 423769,
+      "numeroSesion": "",
+      "resultadoTramite": "Energía, Recursos Naturales, Población, Ambiente, Producción y Desarrollo Sostenible"
+    }
+  },
+  {
+    "idProyecto": 155157,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-10"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "10/06/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-06-10"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112112",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "10/06/2026",
+        "horaFin": "14:46",
+        "horaInicio": "09:37",
+        "idSesion": 112112,
+        "numeroSesion": "168",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 423782,
+      "numeroSesion": "168",
+      "resultadoTramite": "Energía, Recursos Naturales, Población, Ambiente, Producción y Desarrollo Sostenible"
+    }
+  },
+  {
+    "idProyecto": 155157,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-09"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "09/06/2026",
+      "idTramitacion": 423855,
+      "numeroSesion": "",
+      "resultadoTramite": "Asuntos Departamentales, Municipales, Distritales y Regionales"
+    }
+  },
+  {
+    "idProyecto": 155157,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-10"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "10/06/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-06-10"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112112",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "10/06/2026",
+        "horaFin": "14:46",
+        "horaInicio": "09:37",
+        "idSesion": 112112,
+        "numeroSesion": "168",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 423864,
+      "numeroSesion": "168",
+      "resultadoTramite": "Asuntos Departamentales, Municipales, Distritales y Regionales"
+    }
+  },
+  {
+    "idProyecto": 155157,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-16"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "16/06/2026",
+      "idTramitacion": 424828,
+      "numeroSesion": "",
+      "resultadoTramite": "Desarrollo Social"
+    }
+  },
+  {
+    "idProyecto": 155157,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-17"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "17/06/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-06-17"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112142",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "17/06/2026",
+        "horaFin": "16:08",
+        "horaInicio": "09:33",
+        "idSesion": 112142,
+        "numeroSesion": "169",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 424840,
+      "numeroSesion": "169",
+      "resultadoTramite": "Desarrollo Social"
+    }
+  },
+  {
+    "idProyecto": 155157,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-17"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "17/06/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-06-17"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112142",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "17/06/2026",
+        "horaFin": "16:08",
+        "horaInicio": "09:33",
+        "idSesion": 112142,
+        "numeroSesion": "169",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 425028,
+      "numeroSesion": "169",
+      "resultadoTramite": "POSTERGADO"
+    }
+  },
+  {
+    "idProyecto": 155157,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-06-24"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "24/06/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-06-24"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112162",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "24/06/2026",
+        "horaFin": "14:36",
+        "horaInicio": "09:38",
+        "idSesion": 112162,
+        "numeroSesion": "170",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2025-07-01",
+            "fechaTermino": "2026-06-30"
+          },
+          "fechaInicio": "01/07/2025",
+          "fechaTermino": "30/06/2026",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100257,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2025-2026"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 425855,
+      "numeroSesion": "170",
+      "resultadoTramite": "APROBADO CON MODIFICACIONES"
+    }
+  },
+  {
+    "idProyecto": 155157,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-07-01"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Texto aprobado",
+      "fechaTramite": "01/07/2026",
+      "idTramitacion": 426804,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 155157,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-07-01"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "01/07/2026",
+      "idTramitacion": 426984,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Asuntos Municipales y Departamentales - Desarrollo Social, Población y Vivienda"
+    }
+  },
+  {
+    "idProyecto": 155157,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-21"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "21/09/2026",
+      "idTramitacion": 438438,
+      "numeroSesion": "",
+      "resultadoTramite": "Desarrollo Social, Población y Vivienda"
+    }
+  },
+  {
+    "idProyecto": 155157,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-22"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "22/09/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-09-22"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112542",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "22/09/2026",
+        "horaFin": "09:00",
+        "horaInicio": "09:00",
+        "idSesion": 112542,
+        "numeroSesion": "136",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 438454,
+      "numeroSesion": "136",
+      "resultadoTramite": "Desarrollo Social, Población y Vivienda"
+    }
+  },
+  {
+    "idProyecto": 155157,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-14"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Notificación de Sanción Automática (2T)",
+      "fechaTramite": "14/10/2026",
+      "idTramitacion": 442554,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 155157,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-19"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Resolución de Sanción Automática en 2T",
+      "fechaTramite": "19/11/2026",
+      "idTramitacion": 447823,
+      "numeroSesion": "",
+      "resultadoTramite": ""
     }
   },
   {
@@ -364635,6 +367910,406 @@
     }
   },
   {
+    "idProyecto": 158197,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-08-21"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Ingreso de Expediente",
+      "fechaTramite": "21/08/2026",
+      "idTramitacion": 435148,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 158197,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-08-26"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "26/08/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-08-26"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112412",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "26/08/2026",
+        "horaFin": "19:00",
+        "horaInicio": "09:41",
+        "idSesion": 112412,
+        "numeroSesion": "179",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 435150,
+      "numeroSesion": "179",
+      "resultadoTramite": "PASA A COMISIÓN: Asuntos Constitucionales, Defensa Nacional y Fuerza Pública - Relaciones Exteriores y Asuntos Internacionales"
+    }
+  },
+  {
+    "idProyecto": 158197,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-09"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "09/09/2026",
+      "idTramitacion": 436805,
+      "numeroSesion": "",
+      "resultadoTramite": "Relaciones Exteriores y Asuntos Internacionales"
+    }
+  },
+  {
+    "idProyecto": 158197,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-16"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "16/09/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-09-16"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112532",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "16/09/2026",
+        "horaFin": "14:37",
+        "horaInicio": "09:40",
+        "idSesion": 112532,
+        "numeroSesion": "183",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 437862,
+      "numeroSesion": "183",
+      "resultadoTramite": "Relaciones Exteriores y Asuntos Internacionales"
+    }
+  },
+  {
+    "idProyecto": 158197,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-09-29"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "29/09/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-09-29"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112572",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "29/09/2026",
+        "horaFin": "13:05",
+        "horaInicio": "09:36",
+        "idSesion": 112572,
+        "numeroSesion": "185",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 439587,
+      "numeroSesion": "185",
+      "resultadoTramite": "APROBADO"
+    }
+  },
+  {
+    "idProyecto": 158197,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-06"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Texto aprobado",
+      "fechaTramite": "06/10/2026",
+      "idTramitacion": 440133,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 158197,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-06"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "06/10/2026",
+      "idTramitacion": 440413,
+      "numeroSesion": "",
+      "resultadoTramite": "PASA A COMISIÓN: Defensa Nacional, Seguridad, Inteligencia y Orden Interno - Legislación y Codificación - Relaciones Exteriores - Asuntos Migratorios y Desarrollo"
+    }
+  },
+  {
+    "idProyecto": 158197,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-20"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "20/10/2026",
+      "idTramitacion": 442083,
+      "numeroSesion": "",
+      "resultadoTramite": "Defensa Nacional, Seguridad, Inteligencia y Orden Interno"
+    }
+  },
+  {
+    "idProyecto": 158197,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-27"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "27/10/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-10-27"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112672",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "27/10/2026",
+        "horaFin": "17:00",
+        "horaInicio": "09:10",
+        "idSesion": 112672,
+        "numeroSesion": "141",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 442094,
+      "numeroSesion": "141",
+      "resultadoTramite": "Defensa Nacional, Seguridad, Inteligencia y Orden Interno"
+    }
+  },
+  {
+    "idProyecto": 158197,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-26"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "26/10/2026",
+      "idTramitacion": 443092,
+      "numeroSesion": "",
+      "resultadoTramite": "Legislación y Codificación"
+    }
+  },
+  {
+    "idProyecto": 158197,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-27"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "27/10/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-10-27"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112672",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "27/10/2026",
+        "horaFin": "17:00",
+        "horaInicio": "09:10",
+        "idSesion": 112672,
+        "numeroSesion": "141",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 443123,
+      "numeroSesion": "141",
+      "resultadoTramite": "Legislación y Codificación"
+    }
+  },
+  {
+    "idProyecto": 158197,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-04"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Dictamen de Comisión",
+      "fechaTramite": "04/11/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-11-04"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112742",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "04/11/2026",
+        "horaFin": "19:00",
+        "horaInicio": "10:00",
+        "idSesion": 112742,
+        "numeroSesion": "92",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 443125,
+      "numeroSesion": "92",
+      "resultadoTramite": "Relaciones Exteriores"
+    }
+  },
+  {
+    "idProyecto": 158197,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-26"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Dictamen de Comisión",
+      "fechaTramite": "26/10/2026",
+      "idTramitacion": 443133,
+      "numeroSesion": "",
+      "resultadoTramite": "Relaciones Exteriores"
+    }
+  },
+  {
+    "idProyecto": 158197,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-10-27"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "27/10/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-10-27"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112672",
+        "camaraSesion": "CAMARA DE DIPUTADOS",
+        "fechaSesion": "27/10/2026",
+        "horaFin": "17:00",
+        "horaInicio": "09:10",
+        "idSesion": 112672,
+        "numeroSesion": "141",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 443276,
+      "numeroSesion": "141",
+      "resultadoTramite": "APROBADO"
+    }
+  },
+  {
+    "idProyecto": 158197,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-19"
+      },
+      "camaraTramite": "CAMARA DE DIPUTADOS",
+      "descripcionEtapa": "Segundo trámite constitucional",
+      "descripcionSubEtapa": "Resolución Sancion Completa",
+      "fechaTramite": "19/11/2026",
+      "idTramitacion": 447865,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
     "idProyecto": 160291,
     "tramitacion": {
       "_propio": {
@@ -364937,6 +368612,281 @@
       "idTramitacion": 446213,
       "numeroSesion": "",
       "resultadoTramite": "PUBLICADO"
+    }
+  },
+  {
+    "idProyecto": 160934,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-17"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Ingreso de Expediente",
+      "fechaTramite": "17/11/2026",
+      "idTramitacion": 446747,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 160934,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-18"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "18/11/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-11-18"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112882",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "18/11/2026",
+        "horaFin": "00:00",
+        "horaInicio": "09:00",
+        "idSesion": 112882,
+        "numeroSesion": "202",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 446748,
+      "numeroSesion": "202",
+      "resultadoTramite": "PASA A COMISIÓN: Asuntos Constitucionales, Defensa Nacional y Fuerza Pública - Legislación, Codificación, Justicia y Trabajo - Hacienda y Presupuesto - Salud Pública y Seguridad Social - Cuentas y Control de la Administración Financiera del Estado"
+    }
+  },
+  {
+    "idProyecto": 160957,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-18"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Ingreso de Expediente",
+      "fechaTramite": "18/11/2026",
+      "idTramitacion": 446775,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 160957,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-18"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "18/11/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-11-18"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112882",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "18/11/2026",
+        "horaFin": "00:00",
+        "horaInicio": "09:00",
+        "idSesion": 112882,
+        "numeroSesion": "202",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": 446777,
+      "numeroSesion": "202",
+      "resultadoTramite": "PASA A COMISIÓN: Asuntos Constitucionales, Defensa Nacional y Fuerza Pública - Legislación, Codificación, Justicia y Trabajo - Hacienda y Presupuesto - Cuentas y Control de la Administración Financiera del Estado"
+    }
+  },
+  {
+    "idProyecto": 161389,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-25"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Ingreso de Expediente",
+      "fechaTramite": "25/11/2026",
+      "idTramitacion": 448166,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 161389,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-26"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "26/11/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-11-26"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112932",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "26/11/2026",
+        "horaFin": "00:00",
+        "horaInicio": "09:00",
+        "idSesion": 112932,
+        "numeroSesion": "205",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 448168,
+      "numeroSesion": "205",
+      "resultadoTramite": "PASA A COMISIÓN: Hacienda y Presupuesto - Cuentas y Control de la Administración Financiera del Estado"
+    }
+  },
+  {
+    "idProyecto": 161391,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-25"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Ingreso de Expediente",
+      "fechaTramite": "25/11/2026",
+      "idTramitacion": 448158,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 161391,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-26"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "26/11/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-11-26"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112932",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "26/11/2026",
+        "horaFin": "00:00",
+        "horaInicio": "09:00",
+        "idSesion": 112932,
+        "numeroSesion": "205",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 448167,
+      "numeroSesion": "205",
+      "resultadoTramite": "PASA A COMISIÓN: Asuntos Constitucionales, Defensa Nacional y Fuerza Pública - Legislación, Codificación, Justicia y Trabajo - Hacienda y Presupuesto - Cuentas y Control de la Administración Financiera del Estado"
+    }
+  },
+  {
+    "idProyecto": 161471,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-27"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Ingreso de Expediente",
+      "fechaTramite": "27/11/2026",
+      "idTramitacion": 448273,
+      "numeroSesion": "",
+      "resultadoTramite": ""
+    }
+  },
+  {
+    "idProyecto": 161471,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-11-26"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Entrada de Expediente",
+      "fechaTramite": "26/11/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-11-26"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/112932",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "26/11/2026",
+        "horaFin": "00:00",
+        "horaInicio": "09:00",
+        "idSesion": 112932,
+        "numeroSesion": "205",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "EXTRAORDINARIA"
+      },
+      "idTramitacion": 448274,
+      "numeroSesion": "205",
+      "resultadoTramite": "PASA A COMISIÓN: Hacienda y Presupuesto - Obras Públicas, Comunicaciones y Servicios Públicos - Cuentas y Control de la Administración Financiera del Estado - Industria y Comercio"
     }
   }
 ]

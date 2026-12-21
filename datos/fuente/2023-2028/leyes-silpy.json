@@ -1,0 +1,361 @@
+[
+  {
+    "_propio": {
+      "fuente": "SILpy"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146883",
+    "fechaPromulgacion": "09/11/2026",
+    "fechaPublicacion": "16/11/2026",
+    "fechaSancion": "20/10/2026",
+    "idLey": 146883,
+    "numeroLey": "7739",
+    "proyecto": {
+      "acapite": "QUE ESTABLECE CADA 9 DE OCTUBRE, COMO DÍA DEL MIGRANTE PARAGUAYO, presentado por el Diputado Cleto Marcelino Giménez.",
+      "appURL": "https://silpy.congreso.gov.py/expediente/137334",
+      "descripcionEtapa": "TRÁMITE DE ESPERA OBJECIÓN/PROMULGACIÓN",
+      "descripcionSubEtapa": "INGRESO DE OBJECIÓN/PROMULGACIÓN DEL EJECUTIVO",
+      "estadoProyecto": "EN TRAMITE",
+      "expedienteCamara": "D-2480978",
+      "fechaIngresoExpediente": "08/10/2024",
+      "idProyecto": 137334,
+      "iniciativa": "PARLAMENTARIA",
+      "ministerios": [],
+      "origenProyecto": "CAMARA DE DIPUTADOS",
+      "tipoProyecto": "PROYECTO DE LEY",
+      "urgencia": "ORDINARIO"
+    }
+  },
+  {
+    "_propio": {
+      "fuente": "SILpy"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146893",
+    "fechaPromulgacion": "25/12/2026",
+    "fechaPublicacion": "26/11/2026",
+    "fechaSancion": "27/10/2026",
+    "idLey": 146893,
+    "numeroLey": "7744",
+    "proyecto": {
+      "acapite": "Mensaje N.º 408 del Ministerio de Relaciones Exteriores, de fecha 21 de agosto de 2026, por el cual remite el Proyecto de Ley “ACUERDO ENTRE EL GOBIERNO DE LA REPÚBLICA DEL PARAGUAY Y EL GOBIERNO DEL ESTADO DE CATAR SOBRE LA EXENCIÓN MUTUA DEL REQUISITO DE VISAS PARA TITULARES DE PASAPORTES ORDINARIOS”, suscrito en Doha, Estado de Catar, el 9 de octubre de 2025. ",
+      "appURL": "https://silpy.congreso.gov.py/expediente/158197",
+      "descripcionEtapa": "TRÁMITE DE ESPERA OBJECIÓN/PROMULGACIÓN",
+      "descripcionSubEtapa": "INGRESO DE OBJECIÓN/PROMULGACIÓN DEL EJECUTIVO",
+      "estadoProyecto": "EN TRAMITE",
+      "expedienteCamara": "S-2603953",
+      "fechaIngresoExpediente": "21/08/2026",
+      "idProyecto": 158197,
+      "iniciativa": "PODER EJECUTIVO",
+      "ministerios": [
+        "MINISTERIO DE RELACIONES EXTERIORES"
+      ],
+      "origenProyecto": "CAMARA DE SENADORES",
+      "tipoProyecto": "PROYECTO DE LEY",
+      "urgencia": "ORDINARIO"
+    }
+  },
+  {
+    "_propio": {
+      "fuente": "SILpy"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146894",
+    "fechaPromulgacion": "25/12/2026",
+    "fechaPublicacion": "26/11/2026",
+    "fechaSancion": "20/10/2026",
+    "idLey": 146894,
+    "numeroLey": "7740",
+    "proyecto": {
+      "acapite": "Proyecto de Ley “QUE DESAFECTA DEL DOMINIO PÚBLICO MUNICIPAL Y AUTORIZA A LA MUNICIPALIDAD DE CAMBYRETÁ A TRANSFERIR A TÍTULO GRATUITO A FAVOR DEL PODER   EJECUTIVO, MINISTERIO DE EDUCACIÓN Y CIENCIAS, UN INMUEBLE INDIVIDUALIZADO COMO FINCA N° 7.641 CON CUENTA CORRIENTE CATASTRAL N° 23 – 1117 – 01, UBICADO EN EL BARRIO SAN ANTONIO NORTE DE DICHO DISTRITO, PARA LA CONSTRUCCIÓN DE UNA INSTITUCIÓN EDUCATIVA”, presentado por el senador Juan Eudes Afara Maciel, de fecha 26 de mayo de 2026.",
+      "appURL": "https://silpy.congreso.gov.py/expediente/155157",
+      "descripcionEtapa": "TRÁMITE DE ESPERA OBJECIÓN/PROMULGACIÓN",
+      "descripcionSubEtapa": "INGRESO DE OBJECIÓN/PROMULGACIÓN DEL EJECUTIVO",
+      "estadoProyecto": "EN TRAMITE",
+      "expedienteCamara": "S-2603544",
+      "fechaIngresoExpediente": "26/05/2026",
+      "idProyecto": 155157,
+      "iniciativa": "PARLAMENTARIA",
+      "ministerios": [],
+      "origenProyecto": "CAMARA DE SENADORES",
+      "tipoProyecto": "PROYECTO DE LEY",
+      "urgencia": "ORDINARIO"
+    }
+  },
+  {
+    "_propio": {
+      "fuente": "SILpy"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146903",
+    "fechaPromulgacion": "30/11/2026",
+    "fechaPublicacion": "30/11/2026",
+    "fechaSancion": "20/10/2026",
+    "idLey": 146903,
+    "numeroLey": "7742",
+    "proyecto": {
+      "acapite": "Proyecto de Ley “QUE CONCEDE PENSIÓN GRACIABLE AL SEÑOR VICTORIANO AGUSTÍN BALMORI GIMÉNEZ”, presentado por los senadores Colym Gregorio Soroka Benítez, Ramón Catalino Retamozo Delgado, Carlos Núñez Agüero y Lider Santiago Amarilla Ríos, de fecha 12 de mayo de 2026.",
+      "appURL": "https://silpy.congreso.gov.py/expediente/154471",
+      "descripcionEtapa": "SEGUNDO TRÁMITE CONSTITUCIONAL",
+      "descripcionSubEtapa": "RESOLUCIÓN DE SANCIÓN AUTOMÁTICA EN 2T",
+      "estadoProyecto": "EN TRAMITE",
+      "expedienteCamara": "S-2603491",
+      "fechaIngresoExpediente": "12/05/2026",
+      "idProyecto": 154471,
+      "iniciativa": "PARLAMENTARIA",
+      "ministerios": [],
+      "origenProyecto": "CAMARA DE SENADORES",
+      "tipoProyecto": "PROYECTO DE LEY",
+      "urgencia": "ORDINARIO"
+    }
+  },
+  {
+    "_propio": {
+      "fuente": "SILpy"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146904",
+    "fechaPromulgacion": "25/11/2026",
+    "fechaPublicacion": "26/11/2026",
+    "fechaSancion": "20/10/2026",
+    "idLey": 146904,
+    "numeroLey": "7737",
+    "proyecto": {
+      "acapite": "QUE PROHÍBE TOTALMENTE EL USO DE TELÉFONOS CELULARES Y DISPOSITIVOS ELECTRÓNICOS  PERSONALES EN INSTITUCIONES EDUCATIVAS PÚBLICAS, PRIVADAS Y SUBVENCIONADAS DEL PARAGUAY, PRESENTADO POR EL DIPUTADO NACIONAL JOSÉ RODRÍGUEZ",
+      "appURL": "https://silpy.congreso.gov.py/expediente/139611",
+      "descripcionEtapa": "TRÁMITE DE ESPERA OBJECIÓN/PROMULGACIÓN",
+      "descripcionSubEtapa": "INGRESO DE OBJECIÓN/PROMULGACIÓN DEL EJECUTIVO",
+      "estadoProyecto": "EN TRAMITE",
+      "expedienteCamara": "D-2582825",
+      "fechaIngresoExpediente": "17/01/2025",
+      "idProyecto": 139611,
+      "iniciativa": "PARLAMENTARIA",
+      "ministerios": [],
+      "origenProyecto": "CAMARA DE DIPUTADOS",
+      "tipoProyecto": "PROYECTO DE LEY",
+      "urgencia": "ORDINARIO"
+    }
+  },
+  {
+    "_propio": {
+      "fuente": "SILpy"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146913",
+    "fechaPromulgacion": "27/11/2026",
+    "fechaPublicacion": "30/11/2026",
+    "fechaSancion": "27/10/2026",
+    "idLey": 146913,
+    "numeroLey": "7743",
+    "proyecto": {
+      "acapite": "QUE DECLARA EL AÑO 2026 COMO \"AÑO DEL CENTENARIO DEL NACIMIENTO DEL POETA ELVIO ROMERO\", presentado por varios Diputados Nacionales.",
+      "appURL": "https://silpy.congreso.gov.py/expediente/154671",
+      "descripcionEtapa": "TRÁMITE DE ESPERA OBJECIÓN/PROMULGACIÓN",
+      "descripcionSubEtapa": "INGRESO DE OBJECIÓN/PROMULGACIÓN DEL EJECUTIVO",
+      "estadoProyecto": "EN TRAMITE",
+      "expedienteCamara": "D-2693310",
+      "fechaIngresoExpediente": "19/05/2026",
+      "idProyecto": 154671,
+      "iniciativa": "PARLAMENTARIA",
+      "ministerios": [],
+      "origenProyecto": "CAMARA DE DIPUTADOS",
+      "tipoProyecto": "PROYECTO DE LEY",
+      "urgencia": "ORDINARIO"
+    }
+  },
+  {
+    "_propio": {
+      "fuente": "SILpy"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146923",
+    "fechaPromulgacion": "03/12/2026",
+    "fechaPublicacion": "04/12/2026",
+    "fechaSancion": "02/12/2026",
+    "idLey": 146923,
+    "numeroLey": "7751",
+    "proyecto": {
+      "acapite": "Proyecto de Ley “DE PROTECCIÓN DE LOS TRABAJADORES DE EMPRESAS AFECTADAS POR PROCEDIMIENTOS DE RESOLUCIÓN O LIQUIDACIÓN DE ENTIDADES FINANCIERAS”, presentado por el senador Derlis Hernán Maidana Zarza, de fecha 16 de noviembre de 2026.",
+      "appURL": "https://silpy.congreso.gov.py/expediente/160934",
+      "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
+      "descripcionSubEtapa": "DICTAMEN DE COMISIÓN",
+      "estadoProyecto": "EN TRAMITE",
+      "expedienteCamara": "S-2604301",
+      "fechaIngresoExpediente": "17/11/2026",
+      "idProyecto": 160934,
+      "iniciativa": "PARLAMENTARIA",
+      "ministerios": [],
+      "origenProyecto": "CAMARA DE SENADORES",
+      "tipoProyecto": "PROYECTO DE LEY",
+      "urgencia": "ORDINARIO"
+    }
+  },
+  {
+    "_propio": {
+      "fuente": "SILpy"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146924",
+    "fechaPromulgacion": "03/12/2026",
+    "fechaPublicacion": "04/12/2026",
+    "fechaSancion": "02/12/2026",
+    "idLey": 146924,
+    "numeroLey": "7751",
+    "proyecto": {
+      "acapite": "MENSAJE DEL PODER EJECUTIVO N.° 441.- Ministerio de Economía y Finanzas, y Ministerio de Trabajo, Empleo y Seguridad Social, de fecha 25 de noviembre de 2026, por el cual remite el Proyecto de Ley “QUE ESTABLECE UN RÉGIMEN EXCEPCIONAL DE ANTICIPO DE CRÉDITOS LABORALES A LOS TRABAJADORES DE LAS EMPRESAS VINCULADAS O RELACIONADAS QUE HAYAN CESADO POR COMPLETO SUS ACTIVIDADES TRAS EL INICIO DEL PROCEDIMIENTO DE RESOLUCIÓN DE UENO BANK S.A. DISPUESTO POR EL BANCO CENTRAL DEL PARAGUAY”.",
+      "appURL": "https://silpy.congreso.gov.py/expediente/161391",
+      "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
+      "descripcionSubEtapa": "DICTAMEN DE COMISIÓN",
+      "estadoProyecto": "EN TRAMITE",
+      "expedienteCamara": "S-2604361",
+      "fechaIngresoExpediente": "25/11/2026",
+      "idProyecto": 161391,
+      "iniciativa": "PODER EJECUTIVO",
+      "ministerios": [
+        "MINISTERIO DE TRABAJO, EMPLEO Y SEGURIDAD SOCIAL",
+        "MINISTERIO DE ECONOMÍA Y FINANZAS"
+      ],
+      "origenProyecto": "CAMARA DE SENADORES",
+      "tipoProyecto": "PROYECTO DE LEY",
+      "urgencia": "ORDINARIO"
+    }
+  },
+  {
+    "_propio": {
+      "fuente": "SILpy"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146925",
+    "fechaPromulgacion": "03/12/2026",
+    "fechaPublicacion": "04/12/2026",
+    "fechaSancion": "02/12/2026",
+    "idLey": 146925,
+    "numeroLey": "7751",
+    "proyecto": {
+      "acapite": "Proyecto de Ley “QUE ESTABLECE UN RÉGIMEN EXTRAORDINARIO DE ANTICIPO DE CRÉDITOS LABORALES A FAVOR DE LOS TRABAJADORES AFECTADOS POR LA RESOLUCIÓN DE UENO BANK S.A. Y LA CRISIS DEL GRUPO VÁZQUEZ, CON UTILIZACIÓN EXCEPCIONAL DE RECURSOS DEL FONDO DE GARANTÍAS DE DEPÓSITOS Y GARANTÍA DE RESTITUCIÓN DEL ESTADO”, presentado por el senador José Daniel Oviedo Antúnez, de fecha 18 de noviembre de 2026.",
+      "appURL": "https://silpy.congreso.gov.py/expediente/160957",
+      "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
+      "descripcionSubEtapa": "DICTAMEN DE COMISIÓN",
+      "estadoProyecto": "EN TRAMITE",
+      "expedienteCamara": "S-2604317",
+      "fechaIngresoExpediente": "18/11/2026",
+      "idProyecto": 160957,
+      "iniciativa": "PARLAMENTARIA",
+      "ministerios": [],
+      "origenProyecto": "CAMARA DE SENADORES",
+      "tipoProyecto": "PROYECTO DE LEY",
+      "urgencia": "ORDINARIO"
+    }
+  },
+  {
+    "_propio": {
+      "fuente": "SILpy"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146933",
+    "fechaPromulgacion": "29/10/2026",
+    "fechaPublicacion": "30/10/2026",
+    "fechaSancion": "21/05/2025",
+    "idLey": 146933,
+    "numeroLey": "7486",
+    "proyecto": {
+      "acapite": "QUE OTORGA LA NACIONALIDAD PARAGUAYA HONORARIA EN CARÁCTER PÓSTUMO A ELISA ALICIA LYNCH Y DISPONE EL TRASLADO DE LA URNA AL PANTEON DE LOS HEROES, presentado por los Diputados Nacionales Rodrigo Gamarra, Rocío Abed, Jazmín Narváez, Alejandro Aguilera, Johanna Vega, Miguel del Puerto, Néstor Castellano, Benjamín Cantero y Sebastián Remesowsi.",
+      "appURL": "https://silpy.congreso.gov.py/expediente/139162",
+      "descripcionEtapa": "TRÁMITE DE ESPERA OBJECIÓN/PROMULGACIÓN",
+      "descripcionSubEtapa": "INGRESO DE OBJECIÓN/PROMULGACIÓN DEL EJECUTIVO",
+      "estadoProyecto": "EN TRAMITE",
+      "expedienteCamara": "D-2482409",
+      "fechaIngresoExpediente": "09/12/2024",
+      "idProyecto": 139162,
+      "iniciativa": "PARLAMENTARIA",
+      "ministerios": [],
+      "origenProyecto": "CAMARA DE DIPUTADOS",
+      "tipoProyecto": "PROYECTO DE LEY",
+      "urgencia": "ORDINARIO"
+    }
+  },
+  {
+    "_propio": {
+      "fuente": "SILpy"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146943",
+    "fechaPromulgacion": "15/12/2026",
+    "fechaPublicacion": "15/12/2026",
+    "fechaSancion": "14/12/2026",
+    "idLey": 146943,
+    "numeroLey": "7754",
+    "proyecto": {
+      "acapite": "MENSAJE DEL PODER EJECUTIVO N.° 442.- Ministerio de Economía y Finanzas, de fecha 25 de noviembre de 2026, por el cual remite el Proyecto de Ley “QUE AUTORIZA LA EMISIÓN DE LETRAS DEL TESORO PÚBLICO Y SE ESTABLECEN MEDIDAS EXCEPCIONALES PARA EL FINANCIAMIENTO DEL CIERRE DEL EJERCICIO FISCAL 2026”. ",
+      "appURL": "https://silpy.congreso.gov.py/expediente/161389",
+      "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
+      "descripcionSubEtapa": "DICTAMEN DE COMISIÓN",
+      "estadoProyecto": "EN TRAMITE",
+      "expedienteCamara": "S-2604362",
+      "fechaIngresoExpediente": "25/11/2026",
+      "idProyecto": 161389,
+      "iniciativa": "PODER EJECUTIVO",
+      "ministerios": [
+        "MINISTERIO DE ECONOMÍA Y FINANZAS"
+      ],
+      "origenProyecto": "CAMARA DE SENADORES",
+      "tipoProyecto": "PROYECTO DE LEY",
+      "urgencia": "ORDINARIO"
+    }
+  },
+  {
+    "_propio": {
+      "fuente": "SILpy"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146944",
+    "fechaPromulgacion": "15/12/2026",
+    "fechaPublicacion": "15/12/2026",
+    "fechaSancion": "14/12/2026",
+    "idLey": 146944,
+    "numeroLey": "7756",
+    "proyecto": {
+      "acapite": "MENSAJE DEL PODER EJECUTIVO N.º 453 DE FECHA 2 DE DICIEMBRE DE 2026, POR EL CUAL REMITE EL PROYECTO DE LEY “QUE MODIFICA Y AMPLIA LEY N° 2334/03 ‘DE GARANTÍA DE DEPÓSITOS Y RESOLUCIÓN DE ENTIDADES DE INTERMEDIACIÓN FINANCIERA SUJETOS DE LA LEY GENERAL DE BANCOS, FINANCIERAS Y OTRAS ENTIDADES DE CRÉDITOS’, Y DE ADOPCIÓN DE MEDIDAS EXTRAORDINARIAS EN LA RESOLUCIÓN BANCARIA DE UENO BANK S.A”.",
+      "appURL": "https://silpy.congreso.gov.py/expediente/162041",
+      "expedienteCamara": "S-2604403",
+      "idProyecto": 162041,
+      "origenProyecto": "CAMARA DE SENADORES",
+      "tipoProyecto": "PROYECTO DE LEY"
+    }
+  },
+  {
+    "_propio": {
+      "fuente": "SILpy"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146945",
+    "fechaPromulgacion": "15/12/2026",
+    "fechaPublicacion": "15/12/2026",
+    "fechaSancion": "14/12/2026",
+    "idLey": 146945,
+    "numeroLey": "7755",
+    "proyecto": {
+      "acapite": "Mensaje del Poder Ejecutivo N.º 445.- Ministerio de Economía y Finanzas, de fecha 26 de noviembre de 2026, por el cual remite el Proyecto de Ley “QUE APRUEBA EL CONTRATO DE PRÉSTAMO N° 9862-PY ‘PRÉSTAMO DE POLÍTICAS DE DESARROLLO DE CRECIMIENTO Y EMPLEO IMPULSADOS POR EL SECTOR PRIVADO EN PARAGUAY’, POR UN MONTO DE HASTA CIENTO CINCUENTA MILLONES DE DÓLARES DE LOS ESTADOS UNIDOS DE AMÉRICA (US$ 150.000.000.), SUSCRITO POR EL BANCO INTERNACIONAL DE RECONSTRUCCIÓN Y FOMENTO (BIRF) EL 4 DE AGOSTO DE 2026, A CARGO DEL MINISTERIO DE ECONOMÍA Y FINANZAS (MEF), Y AMPLÍA EL PRESUPUESTO GENERAL DE LA NACIÓN PARA EL EJERCICIO FISCAL 2026, APROBADO POR LEY N° 7609 DEL 31 DE DICIEMBRE DE 2025”. ",
+      "appURL": "https://silpy.congreso.gov.py/expediente/161471",
+      "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
+      "descripcionSubEtapa": "DICTAMEN DE COMISIÓN",
+      "estadoProyecto": "EN TRAMITE",
+      "expedienteCamara": "S-2604363",
+      "fechaIngresoExpediente": "27/11/2026",
+      "idProyecto": 161471,
+      "iniciativa": "PODER EJECUTIVO",
+      "ministerios": [
+        "MINISTERIO DE ECONOMÍA Y FINANZAS"
+      ],
+      "origenProyecto": "CAMARA DE SENADORES",
+      "tipoProyecto": "PROYECTO DE LEY",
+      "urgencia": "ORDINARIO"
+    }
+  },
+  {
+    "_propio": {
+      "fuente": "SILpy"
+    },
+    "appURL": "https://silpy.congreso.gov.py/ley/146953",
+    "fechaPromulgacion": "15/12/2026",
+    "fechaPublicacion": "15/12/2026",
+    "fechaSancion": "14/12/2026",
+    "idLey": 146953,
+    "numeroLey": "7757",
+    "proyecto": {
+      "acapite": "PROYECTO DE LEY “QUE DECLARA EN SITUACIÓN DE EMERGENCIA A TODO EL TERRITORIO NACIONAL COMO CONSECUENCIA DE LOS TEMPORALES Y ESTABLECE MEDIDAS EXTRAORDINARIAS DE ASISTENCIA Y RECUPERACIÓN”, PRESENTADO POR LOS SENADORES EVER FEDERICO VILLALBA BENÍTEZ, REGINA LIZARELLA VALIENTE DE RODRÍGUEZ, RAFAEL AUGUSTO FILIZZOLA SERRA, DIONISIO OSWALDO AMARILLA GUIRLAND, CELESTE JOSEFINA AMARILLA VDA. DE BOCCIA, CARLOS NÚÑEZ AGÜERO, JOSÉ DANIEL OVIEDO ANTÚNEZ, JUAN CARLOS LUIS GLAVAERNA ORTEGA, ORLANDO PENNER DÜRKSEN, HERMELINDA ALVARENGA DE ORTEGA DE ORTEGA, WALTER JANUSZ RICARDO KOBYLANSKI BRANDHUBER, JOSÉ GREGORIO LEDESMA NARVÁEZ, LUIS ALBERTO PETTENGILL VACCA, ALFONSO NORIA DUARTE, MARIO ALBERTO VARELA CARDOZO, PEDRO ALEJANDRO DÍAZ VERÓN, ANTONIO RUBÉN VELÁZQUEZ CHAMORRO Y EDGAR IDALINO LÓPEZ RUÍZ.",
+      "appURL": "https://silpy.congreso.gov.py/expediente/162151",
+      "expedienteCamara": "S-2604412",
+      "idProyecto": 162151,
+      "origenProyecto": "CAMARA DE SENADORES",
+      "tipoProyecto": "PROYECTO DE LEY"
+    }
+  }
+]

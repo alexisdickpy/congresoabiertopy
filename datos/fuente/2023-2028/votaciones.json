@@ -53126,8 +53126,10 @@
   {
     "_propio": {
       "cantidadVotos": 80,
-      "enlaceLey": "sin_ley",
-      "idLeyes": [],
+      "enlaceLey": "resuelto",
+      "idLeyes": [
+        146933
+      ],
       "periodoLegislativo": "2023-2028",
       "totalesCoinciden": true,
       "totalesRecalculados": {
@@ -53749,8 +53751,10 @@
   {
     "_propio": {
       "cantidadVotos": 80,
-      "enlaceLey": "sin_ley",
-      "idLeyes": [],
+      "enlaceLey": "resuelto",
+      "idLeyes": [
+        146933
+      ],
       "periodoLegislativo": "2023-2028",
       "totalesCoinciden": true,
       "totalesRecalculados": {
@@ -80940,8 +80944,10 @@
   {
     "_propio": {
       "cantidadVotos": 80,
-      "enlaceLey": "sin_ley",
-      "idLeyes": [],
+      "enlaceLey": "resuelto",
+      "idLeyes": [
+        146883
+      ],
       "periodoLegislativo": "2023-2028",
       "totalesCoinciden": true,
       "totalesRecalculados": {
@@ -85135,8 +85141,10 @@
   {
     "_propio": {
       "cantidadVotos": 80,
-      "enlaceLey": "sin_ley",
-      "idLeyes": [],
+      "enlaceLey": "resuelto",
+      "idLeyes": [
+        146904
+      ],
       "periodoLegislativo": "2023-2028",
       "totalesCoinciden": true,
       "totalesRecalculados": {
@@ -92331,7 +92339,7 @@
   {
     "_propio": {
       "cantidadVotos": 80,
-      "enlaceLey": "sin_ley",
+      "enlaceLey": "no_resuelto",
       "fuente": "SILpy",
       "idLeyes": [],
       "periodoLegislativo": "2023-2028",
@@ -92862,7 +92870,7 @@
   {
     "_propio": {
       "cantidadVotos": 45,
-      "enlaceLey": "sin_ley",
+      "enlaceLey": "no_resuelto",
       "fuente": "SILpy",
       "idLeyes": [],
       "periodoLegislativo": "2023-2028",
@@ -93482,7 +93490,7 @@
   {
     "_propio": {
       "cantidadVotos": 45,
-      "enlaceLey": "sin_ley",
+      "enlaceLey": "no_resuelto",
       "fuente": "SILpy",
       "idLeyes": [],
       "periodoLegislativo": "2023-2028",

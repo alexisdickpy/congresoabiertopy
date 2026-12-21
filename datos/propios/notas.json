@@ -9,6 +9,62 @@
       "tipo": "proyecto_sin_adjuntos"
     },
     {
+      "detalle": "La API no devolvió adjuntos para el proyecto 162041.",
+      "entidad": "ley",
+      "id": 146944,
+      "origen": "importador",
+      "periodoLegislativo": "2023-2028",
+      "tipo": "proyecto_sin_adjuntos"
+    },
+    {
+      "detalle": "La API no devolvió adjuntos para el proyecto 162151.",
+      "entidad": "ley",
+      "id": 146953,
+      "origen": "importador",
+      "periodoLegislativo": "2023-2028",
+      "tipo": "proyecto_sin_adjuntos"
+    },
+    {
+      "detalle": "La API no devolvió tramitaciones para el proyecto 162041.",
+      "entidad": "ley",
+      "id": 146944,
+      "origen": "importador",
+      "periodoLegislativo": "2023-2028",
+      "tipo": "proyecto_sin_tramitaciones"
+    },
+    {
+      "detalle": "La API no devolvió tramitaciones para el proyecto 162151.",
+      "entidad": "ley",
+      "id": 146953,
+      "origen": "importador",
+      "periodoLegislativo": "2023-2028",
+      "tipo": "proyecto_sin_tramitaciones"
+    },
+    {
+      "detalle": "Es del proyecto 154671 (ley 7743), pero su trámite None no figura entre las tramitaciones publicadas del proyecto.",
+      "entidad": "votacion",
+      "id": 109535,
+      "origen": "importador",
+      "periodoLegislativo": "2023-2028",
+      "tipo": "enlace_no_resuelto"
+    },
+    {
+      "detalle": "Es del proyecto 161389 (ley 7754), pero su trámite None no figura entre las tramitaciones publicadas del proyecto.",
+      "entidad": "votacion",
+      "id": 109567,
+      "origen": "importador",
+      "periodoLegislativo": "2023-2028",
+      "tipo": "enlace_no_resuelto"
+    },
+    {
+      "detalle": "Es del proyecto 161391 (ley 7751), pero su trámite None no figura entre las tramitaciones publicadas del proyecto.",
+      "entidad": "votacion",
+      "id": 109575,
+      "origen": "importador",
+      "periodoLegislativo": "2023-2028",
+      "tipo": "enlace_no_resuelto"
+    },
+    {
       "detalle": "Tiene 43 votos individuales y la cámara tiene 45 miembros con voto.",
       "entidad": "votacion",
       "id": 104206,

@@ -2,6 +2,130 @@
   "sincronizaciones": [
     {
       "archivosModificados": [
+        "fuente/2023-2028/leyes.json",
+        "fuente/2023-2028/tramitaciones.json",
+        "fuente/2023-2028/votaciones.json",
+        "fuente/2023-2028/leyes-silpy.json",
+        "fuente/2023-2028/autores.json",
+        "propios/notas.json",
+        "fuente/2023-2028/leyes.csv",
+        "fuente/2023-2028/tramitaciones.csv",
+        "fuente/2023-2028/votaciones.csv",
+        "fuente/2023-2028/autores.csv",
+        "diccionario.md",
+        "propios/clasificacion-temas.json",
+        "propios/clasificacion-temas.csv"
+      ],
+      "cambios": {
+        "legisladores": {
+          "agregados": 0,
+          "eliminados": 0,
+          "modificados": 0
+        },
+        "leyes": {
+          "agregados": 14,
+          "eliminados": 0,
+          "modificados": 0
+        },
+        "votaciones": {
+          "agregados": 0,
+          "eliminados": 0,
+          "modificados": 7
+        }
+      },
+      "cantidades": {
+        "autores": 2304,
+        "comisiones": 2854,
+        "expedientes": 18477,
+        "legisladores": 146,
+        "legisladoresVigentes": 127,
+        "leyes": 585,
+        "numerosDeLey": 568,
+        "tramitaciones": 14036,
+        "votaciones": 1204,
+        "votos": 85099
+      },
+      "consultas": 1017,
+      "expedientesActualizados": false,
+      "fecha": "2026-12-21T12:35:48Z",
+      "leyesNuevas": [
+        {
+          "fechaSancion": "2026-10-20",
+          "idLey": 146883,
+          "numeroLey": "7739"
+        },
+        {
+          "fechaSancion": "2026-10-27",
+          "idLey": 146893,
+          "numeroLey": "7744"
+        },
+        {
+          "fechaSancion": "2026-10-20",
+          "idLey": 146894,
+          "numeroLey": "7740"
+        },
+        {
+          "fechaSancion": "2026-10-20",
+          "idLey": 146903,
+          "numeroLey": "7742"
+        },
+        {
+          "fechaSancion": "2026-10-20",
+          "idLey": 146904,
+          "numeroLey": "7737"
+        },
+        {
+          "fechaSancion": "2026-10-27",
+          "idLey": 146913,
+          "numeroLey": "7743"
+        },
+        {
+          "fechaSancion": "2026-12-02",
+          "idLey": 146923,
+          "numeroLey": "7751"
+        },
+        {
+          "fechaSancion": "2026-12-02",
+          "idLey": 146924,
+          "numeroLey": "7751"
+        },
+        {
+          "fechaSancion": "2026-12-02",
+          "idLey": 146925,
+          "numeroLey": "7751"
+        },
+        {
+          "fechaSancion": "2025-05-21",
+          "idLey": 146933,
+          "numeroLey": "7486"
+        },
+        {
+          "fechaSancion": "2026-12-14",
+          "idLey": 146943,
+          "numeroLey": "7754"
+        },
+        {
+          "fechaSancion": "2026-12-14",
+          "idLey": 146944,
+          "numeroLey": "7756"
+        },
+        {
+          "fechaSancion": "2026-12-14",
+          "idLey": 146945,
+          "numeroLey": "7755"
+        },
+        {
+          "fechaSancion": "2026-12-14",
+          "idLey": 146953,
+          "numeroLey": "7757"
+        }
+      ],
+      "modo": "incremental",
+      "periodo": "2023-2028",
+      "resultado": "correcta"
+    },
+    {
+      "archivosModificados": [
         "fuente/2023-2028/votaciones.json",
         "fuente/2023-2028/votaciones-silpy.json",
         "fuente/2023-2028/votos.csv",

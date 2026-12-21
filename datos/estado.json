@@ -8,21 +8,21 @@
   "periodos": {
     "2023-2028": {
       "cantidades": {
-        "autores": 2297,
+        "autores": 2304,
         "comisiones": 2854,
         "expedientes": 18477,
         "legisladores": 146,
         "legisladoresVigentes": 127,
-        "leyes": 571,
-        "numerosDeLey": 556,
-        "tramitaciones": 13886,
+        "leyes": 585,
+        "numerosDeLey": 568,
+        "tramitaciones": 14036,
         "votaciones": 1204,
         "votos": 85099
       },
-      "ultimaComprobacion": "2026-12-21T10:18:47Z",
-      "ultimaModificacion": "2026-12-21T10:18:47Z"
+      "ultimaComprobacion": "2026-12-21T12:35:48Z",
+      "ultimaModificacion": "2026-12-21T12:35:48Z"
     }
   },
-  "ultimaComprobacion": "2026-12-21T10:18:47Z",
-  "ultimaModificacion": "2026-12-21T10:18:47Z"
+  "ultimaComprobacion": "2026-12-21T12:35:48Z",
+  "ultimaModificacion": "2026-12-21T12:35:48Z"
 }

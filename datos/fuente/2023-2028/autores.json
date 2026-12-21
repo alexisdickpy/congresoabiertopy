@@ -49108,6 +49108,98 @@
     "_propio": {
       "delPeriodo": true,
       "orden": 1,
+      "slug": "carlos-nunez-aguero"
+    },
+    "idProyecto": 154471,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Núñez Agüero",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101354",
+      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA - \"11 DE SETIEMBRE\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "VICELIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101354.jpg",
+      "idLegislador": 101354,
+      "nombres": "Carlos",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 2,
+      "slug": "colym-gregorio-soroka-benitez"
+    },
+    "idProyecto": 154471,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Soroka Benítez",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101364",
+      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - BERNARDINO CABALLERO",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "LIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101364.jpg",
+      "idLegislador": 101364,
+      "nombres": "Colym Gregorio",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 3,
+      "slug": "lider-santiago-amarilla-rios"
+    },
+    "idProyecto": 154471,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Amarilla Ríos",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101377",
+      "bancada": "PARTIDO LIBERAL RADICAL AUTÉNTICO (PLRA) - 18 DE OCTUBRE",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "LIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101377.jpg",
+      "idLegislador": 101377,
+      "nombres": "Lider Santiago",
+      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 4,
+      "slug": "ramon-catalino-retamozo-delgado"
+    },
+    "idProyecto": 154471,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Retamozo Delgado",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101477",
+      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA - INDEPENDIENTE \"RR\" (RENOVACIÓN REPUBLICANA)",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "MIEMBRO",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101477.jpg",
+      "idLegislador": 101477,
+      "nombres": "Ramón Catalino",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "SUPLENTE"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 1,
       "slug": "jose-domingo-adorno-mazacotte"
     },
     "idProyecto": 154491,
@@ -50641,6 +50733,29 @@
       "idLegislador": 101443,
       "nombres": "PEDRO JOSÉ",
       "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 1,
+      "slug": "juan-eudes-afara-maciel"
+    },
+    "idProyecto": 155157,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Afara Maciel",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101378",
+      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - INDEPENDIENTE \"A\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "LIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101378.jpg",
+      "idLegislador": 101378,
+      "nombres": "Juan Eudes",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
       "periodoLegislativo": "2023-2028",
       "tipoParlamentario": "TITULAR"
     }
@@ -52826,6 +52941,52 @@
       "idLegislador": 101381,
       "nombres": "Lourdes Noelia",
       "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 1,
+      "slug": "derlis-hernan-maidana-zarza"
+    },
+    "idProyecto": 160934,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Maidana Zarza",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101341",
+      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - \"A\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "MIEMBRO",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101341.jpg",
+      "idLegislador": 101341,
+      "nombres": "Derlis Hernán",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 1,
+      "slug": "jose-daniel-oviedo-antunez"
+    },
+    "idProyecto": 160957,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Oviedo Antúnez",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101359",
+      "bancada": "CONCIENCIA DEMOCRÁTICA NACIONAL - \"YO CREO\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "VICELIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101359.jpg",
+      "idLegislador": 101359,
+      "nombres": "José Daniel",
+      "partidoPolitico": "Movimiento Conciencia Democrática Nacional",
       "periodoLegislativo": "2023-2028",
       "tipoParlamentario": "TITULAR"
     }

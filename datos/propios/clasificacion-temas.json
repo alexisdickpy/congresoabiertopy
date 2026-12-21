@@ -27096,6 +27096,32 @@
       ]
     },
     {
+      "idProyecto": 162041,
+      "pendiente": false,
+      "periodoLegislativo": "2023-2028",
+      "revisado": false,
+      "temas": [
+        {
+          "origen": "regla",
+          "palabraClave": "intermediacion financiera",
+          "tema": "economia"
+        }
+      ]
+    },
+    {
+      "idProyecto": 162151,
+      "pendiente": false,
+      "periodoLegislativo": "2023-2028",
+      "revisado": false,
+      "temas": [
+        {
+          "origen": "regla",
+          "palabraClave": "consecuencia de los temporales",
+          "tema": "derechos"
+        }
+      ]
+    },
+    {
       "idProyecto": 162221,
       "pendiente": false,
       "periodoLegislativo": "2023-2028",
