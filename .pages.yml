@@ -595,6 +595,10 @@ content:
         label: "Datos de la ley"
         type: object
         fields:
+          - name: fuenteSilpy
+            label: "Aviso de ley tomada de SILpy"
+            type: text
+            description: "Solo aparece en las leyes que la API todavía no publica. Partes automáticas, no las borres ni les cambies el nombre: {url1}. Los enlaces van como [texto](dirección)."
           - name: fechaDeSancion
             label: "Fecha de sanción"
             type: string
