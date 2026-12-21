@@ -26,6 +26,11 @@ CAMARAS = {"S": "CAMARA DE SENADORES", "D": "CAMARA DE DIPUTADOS"}
 CODIGO_SENTIDO = {"SI": 272, "NO": 273, "ABSTENCIÓN/BLANCO": 274, "AUSENTE": 275, "NO VOTA": 276}
 TOTALES = {"SI": "totalSI", "NO": "totalNO", "ABSTENCIÓN/BLANCO": "totalAbstencion", "AUSENTE": "totalAusente",
            "NO VOTA": "totalNoVota"}
+# Campos del proyecto que trae cada votación de la API. `proyecto/{id}` trae además autores, ministerios y
+# adjuntos, que en las votaciones no van.
+CAMPOS_PROYECTO = ("_propio", "acapite", "appURL", "descripcionEtapa", "descripcionSubEtapa", "estadoProyecto",
+                   "expedienteCamara", "fechaIngresoExpediente", "idProyecto", "iniciativa", "origenProyecto",
+                   "tipoProyecto", "urgencia")
 RE_MOCION = re.compile(r"^MOCIÓN (\d+)$")
 RE_FECHA = re.compile(r"^\d{2}/\d{2}/\d{4}$")
 
@@ -122,6 +127,11 @@ def leer_detalle(pagina):
     return {"totales": totales, "votos": votos}
 
 
+def proyecto_de_votacion(proyecto):
+    """El proyecto con solo los campos que lleva una votación de la API."""
+    return {k: v for k, v in proyecto.items() if k in CAMPOS_PROYECTO}
+
+
 def armar_votacion(fila, detalle, periodo_parlamentario, proyecto_api=None):
     """Votación con el formato de la API, o None si sus votos no suman los totales publicados.
 
@@ -136,7 +146,7 @@ def armar_votacion(fila, detalle, periodo_parlamentario, proyecto_api=None):
     publicados = detalle["totales"]
     if not votos or None in contados or any(contados.get(s, 0) != publicados.get(s, 0) for s in set(contados) | set(publicados)):
         return None
-    proyecto = proyecto_api or {
+    proyecto = proyecto_de_votacion(proyecto_api) if proyecto_api else {
         "idProyecto": fila["idProyecto"], "acapite": fila["acapite"], "expedienteCamara": fila["expedienteCamara"],
         "tipoProyecto": fila["tipoProyecto"], "estadoProyecto": fila["estadoProyecto"],
         "appURL": f"https://silpy.congreso.gov.py/expediente/{fila['idProyecto']}" if fila["idProyecto"] else None,
@@ -176,7 +186,8 @@ def votaciones_faltantes(en_api, guardadas, periodo_parlamentario, pedir=descarg
     anterior, que no se vuelven a pedir. Devuelve (votaciones vigentes, avisos). Si SILpy falla, se conservan las
     guardadas que la API todavía no publica.
     """
-    vigentes = {i: v for i, v in guardadas.items() if i not in en_api}
+    vigentes = {i: {**v, "proyecto": proyecto_de_votacion(v.get("proyecto") or {})}
+                for i, v in guardadas.items() if i not in en_api}
     avisos = []
     id_parl = periodo_parlamentario["idPeriodoParlamentario"]
     for camara in CAMARAS:

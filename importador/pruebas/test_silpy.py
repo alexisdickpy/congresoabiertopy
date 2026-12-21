@@ -68,7 +68,9 @@ class Armado(unittest.TestCase):
         self.assertEqual(v["proyecto"]["appURL"], "https://silpy.congreso.gov.py/expediente/162221")
 
     def test_proyecto_de_la_api_tiene_prioridad(self):
-        v = armar_votacion(self.fila, self.detalle, PERIODO, {"idProyecto": 162221, "iniciativa": "PARLAMENTARIA"})
+        proyecto = {"idProyecto": 162221, "iniciativa": "PARLAMENTARIA", "autores": [{"idLegislador": 1}], "ministerios": []}
+        v = armar_votacion(self.fila, self.detalle, PERIODO, proyecto)
+        # Solo los campos que lleva una votación de la API, sin autores ni ministerios.
         self.assertEqual(v["proyecto"], {"idProyecto": 162221, "iniciativa": "PARLAMENTARIA"})
 
     def test_votos_que_no_suman_los_totales_no_se_usan(self):
