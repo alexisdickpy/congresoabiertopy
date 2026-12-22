@@ -30,16 +30,18 @@ const conNombreConocido = todos.some((l) => l.partidoConocido);
       {conNombreConocido && tx.elNombreEntreParentesisEs}
     </p>
   </div>
+  <div class="cinco-tarjetas">
   <TarjetasEnlace
     etiqueta={tx.otrasVistas}
     tarjetas={[
-      { url: rutas.votacionesNominales(), titulo: tx.vistaVotacionesTitulo, descripcion: tx.vistaVotacionesDescripcion },
-      { url: rutas.mapaDiputados(), titulo: tx.vistaMapaTitulo, descripcion: tx.vistaMapaDescripcion },
       { url: rutas.parecidos(), titulo: tx.vistaParecidosTitulo, descripcion: tx.vistaParecidosDescripcion },
       { url: rutas.apoyo(), titulo: tx.vistaApoyoTitulo, descripcion: tx.vistaApoyoDescripcion },
       { url: rutas.coincidencia(), titulo: tx.vistaCoincidenciaTitulo, descripcion: tx.vistaCoincidenciaDescripcion },
+      { url: rutas.votacionesNominales(), titulo: tx.vistaVotacionesTitulo, descripcion: tx.vistaVotacionesDescripcion },
+      { url: rutas.mapaDiputados(), titulo: tx.vistaMapaTitulo, descripcion: tx.vistaMapaDescripcion },
     ]}
   />
+  </div>
   <FiltroLegisladores entradas={todos.map((l) => l.filtro)} opciones={opcionesDelListado(periodo)} />
   <section data-filtro-legisladores>
     <h2 class="solo-lectores">{tx.enEjercicio}</h2>
@@ -57,3 +59,27 @@ const conNombreConocido = todos.some((l) => l.partidoConocido);
     )
   }
 </Base>
+
+<style>
+  /* Cinco tarjetas sin huecos: tres y dos en pantallas anchas; de a dos, con la última a lo ancho, en
+     las medianas; una debajo de la otra en el celular. */
+  @media (min-width: 40rem) {
+    .cinco-tarjetas :global(.tarjetas-enlace) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .cinco-tarjetas :global(li) {
+      grid-column: span 3;
+    }
+    .cinco-tarjetas :global(li:last-child) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 60rem) {
+    .cinco-tarjetas :global(li:nth-child(-n + 3)) {
+      grid-column: span 2;
+    }
+    .cinco-tarjetas :global(li:last-child) {
+      grid-column: span 3;
+    }
+  }
+</style>

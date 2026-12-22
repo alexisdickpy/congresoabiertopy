@@ -1171,7 +1171,7 @@ test("ajustes de páginas (#98): tarjetas de enlace, 5 votaciones ajustadas por 
   const periodo = periodos().find((p) => p.vigente).id;
   const tarjetas = (html) => [...html.matchAll(/<a class="tarjeta-enlace" href="([^"]+)"/g)].map((m) => m[1]);
   const legis = texto(rutas.legisladores());
-  assert.deepEqual(tarjetas(legis), [rutas.votacionesNominales(), rutas.mapaDiputados(), rutas.parecidos(), rutas.apoyo(), rutas.coincidencia()]);
+  assert.deepEqual(tarjetas(legis), [rutas.parecidos(), rutas.apoyo(), rutas.coincidencia(), rutas.votacionesNominales(), rutas.mapaDiputados()]);
   assert.ok(legis.includes(fijo(textos.legisladores.listado.vistaCoincidenciaDescripcion)));
 
   const vot = texto(rutas.votaciones());
