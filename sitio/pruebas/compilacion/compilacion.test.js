@@ -9,11 +9,13 @@ import { leyes } from "../../src/lib/catalogo.js";
 import { archivosDeDatos, estado, periodos } from "../../src/lib/datos.js";
 import { detalleDeRegistro } from "../../src/lib/ficha.js";
 import { archivosCalculados } from "../../src/lib/calculados.js";
+import { MINIMO_EN_COMUN, porcentajeDe, TRAMOS } from "../../src/lib/comparador.js";
 import { coincidencia, textoDeCoincidencia } from "../../src/lib/coincidencia.js";
 import { comparativa, conProyectosDeLey, ficha, legisladores, listado } from "../../src/lib/legisladores.js";
 import { mapaDeDiputados } from "../../src/lib/mapa.js";
 import { observacionesDeLosDatos } from "../../src/lib/metodologia.js";
 import { menuPrincipal, vistasDeAnalisis } from "../../src/lib/navegacion.js";
+import { parecidos } from "../../src/lib/parecidos.js";
 import { composicion, vistaPrevia } from "../../src/lib/portada.js";
 import { siglasDePartidos } from "../../src/lib/partidos.js";
 import { legible } from "../../src/lib/texto.js";
@@ -279,6 +281,62 @@ test("coincidencia de votos: un bloque por grupo, cifras con su denominador, fó
   assert.ok(!calificativo, `"${calificativo?.[0]}"`);
   assert.ok(texto(rutas.legisladores()).includes(`href="${rutas.coincidencia()}"`));
   assert.ok(texto(rutas.votacionesNominales()).includes(`href="${rutas.coincidencia()}"`));
+});
+
+test("quiénes votan parecido (#159): mapa, listas y comparador con las cifras del cálculo, sin fotos incrustadas ni calificativos", () => {
+  const periodo = periodos().find((p) => p.vigente).id;
+  const url = rutas.parecidos();
+  const html = texto(url);
+  const { camaras } = parecidos(periodo);
+  const datos = JSON.parse(leer(url).match(/id="datos-parecidos">([^]*?)<\/script>/)[1]);
+  for (const [k, clave] of ["senado", "diputados"].entries()) {
+    const c = camaras[k];
+    const mapa = html.split(`data-mapa="${clave}"`)[1].split("</details>")[0];
+    assert.equal(mapa.match(/class="persona"/g).length, c.personas.length, clave);
+    assert.equal(mapa.match(/<section data-grupo-parecidos=/g).length, c.grupos.length, clave);
+    // Cada grupo dice con palabras cuántas personas tiene: en los dos dibujos y en la lista.
+    for (const g of c.grupos) assert.ok(mapa.split(`${g.length} ${clave === "senado" ? "senadores" : "diputados"}<`).length > 3, `${clave}: ${g.length}`);
+    assert.equal(mapa.match(/class="foto-legislador[^"]*entre-dos/g)?.length ?? 0, c.personas.filter((p) => p.entreDos).length);
+    for (const p of c.personas) {
+      assert.ok(mapa.includes(`href="${p.url}"`), p.nombre);
+      if (!p.foto) continue;
+      assert.ok(mapa.includes(`src="${p.fotoChica}"`), p.nombre);
+      const bytes = statSync(join(dist, p.fotoChica)).size;
+      assert.ok(bytes < 8_000, `${p.fotoChica} pesa ${bytes} bytes`);
+    }
+    // El comparador sale armado para la primera persona: cada una de las demás, en su fila con su cifra.
+    const comparador = html.split(`data-comparador="${clave}"`)[1].split('class="reserva"')[0];
+    for (const [n, comun] of c.comun[0].entries()) {
+      if (n === 0) continue;
+      const ficha = comparador.match(new RegExp(`<li data-n="${n}"[^]*?</li>`))?.[0];
+      assert.equal(Boolean(ficha), comun >= MINIMO_EN_COMUN, c.personas[n].nombre);
+      if (ficha) assert.ok(ficha.includes(`${c.iguales[0][n]} de ${comun}`), c.personas[n].nombre);
+    }
+    assert.equal(comparador.match(/data-tramo="/g).length, TRAMOS.length);
+    assert.equal(datos[clave].comun.length, (c.personas.length * (c.personas.length - 1)) / 2);
+  }
+  assert.ok(!html.includes("data:image"), "Las fotos no van incrustadas");
+  assert.ok(statSync(pagina(url)).size < 300_000, "La página pesa demasiado");
+  assert.ok(html.includes(fijo(textos.parecidos.pagina.votarIgual)));
+  assert.ok(html.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.parecidos)}"`));
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.parecidos}"`));
+  for (const otra of [rutas.partidos(), rutas.coincidencia(), rutas.legisladores()]) assert.ok(leer(otra).includes(`href="${url}"`), `${otra} no enlaza ${url}`);
+  // En la portada, debajo de la coincidencia entre partidos: una cámara por vez, con todas las fotos y las mismas coincidencias.
+  const portada = leer(rutas.inicio());
+  const bloque = portada.split('data-analisis="parecidos"')[1].split("</section>")[0];
+  assert.ok(portada.indexOf('data-analisis="coincidencia"') < portada.indexOf('data-analisis="parecidos"'));
+  assert.deepEqual([...bloque.matchAll(/data-ver-mapa="([^"]+)"/g)].map((m) => m[1]), ["senado", "diputados"]);
+  const resumen = JSON.parse(portada.match(/id="datos-parecidos">([^]*?)<\/script>/)[1]);
+  for (const [k, clave] of ["senado", "diputados"].entries()) {
+    const c = camaras[k];
+    assert.equal(resumen[clave].cercanos.length, c.personas.length);
+    for (const [a, cercanos] of resumen[clave].cercanos.entries()) for (const x of cercanos) assert.equal(x.porcentaje, porcentajeDe(c.iguales[a][x.n], c.comun[a][x.n]));
+  }
+  assert.equal(bloque.match(/class="foto-legislador/g).length, camaras.reduce((s, c) => s + c.personas.length, 0));
+  for (const [k, c] of camaras.entries()) for (const g of c.grupos) assert.ok(bloque.includes(`${g.length} ${k === 0 ? "senadores" : "diputados"}<`), `Portada: ${g.length}`);
+  const visible = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ");
+  const calificativo = visible.match(/.{0,30}\b(mejor|peor|ranking|aliad[oa]s?|alianza|pacto|enemig[oa]s?|traici[oó]n|leal(es)?|bloque|oficialista|opositor)\b.{0,20}/i);
+  assert.ok(!calificativo, `"${calificativo?.[0]}"`);
 });
 
 /** Si una lista de un ranking tiene al legislador con su enlace, su foto (si la tiene), su partido y su cifra. */
@@ -560,7 +618,7 @@ test("ningún texto propio presenta AUSENTE como asistencia, faltas o inasistenc
   // sesiones)". Se toman de los textos editables, no se copian acá.
   const unEspacio = (t) => t.replace(/\s+/g, " ");
   const aclaraciones = [...new Set(todosLosTextos(textos.rankings).flatMap((t) => unEspacio(t).match(/\([^()]*\bno\b[^()]*\)/gi) ?? []))];
-  const urls = [rutas.inicio(), rutas.metodologia(), rutas.legisladores(), rutas.votacionesNominales(), rutas.coincidencia(), rutas.partidos(), rutas.rankings(), ...paginasDeVotaciones(), ...algunasVotaciones(), ...legisladores().map((p) => p.url)];
+  const urls = [rutas.inicio(), rutas.metodologia(), rutas.legisladores(), rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.partidos(), rutas.rankings(), ...paginasDeVotaciones(), ...algunasVotaciones(), ...legisladores().map((p) => p.url)];
   for (const url of urls) {
     let visible = unEspacio(
       decodificar(
@@ -825,7 +883,7 @@ test("el menú y la portada enlazan a cada vista de análisis", () => {
   const menu = (url) => leer(url).match(/<nav aria-label="Principal"[\s\S]*?<\/nav>/)?.[0] ?? "";
   const unaLey = rutas.ley(leyes()[0].numero);
   const unLegislador = rutas.legislador(legisladores()[0].slug);
-  for (const url of [rutas.inicio(), rutas.leyes(), unaLey, rutas.legisladores(), unLegislador, rutas.votacionesNominales(), rutas.coincidencia(), rutas.rankings(), ...paginasDeVotaciones(), ...paginasDeTemas(), rutas.buscar(), rutas.datosAbiertos(), rutas.metodologia()]) {
+  for (const url of [rutas.inicio(), rutas.leyes(), unaLey, rutas.legisladores(), unLegislador, rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.rankings(), ...paginasDeVotaciones(), ...paginasDeTemas(), rutas.buscar(), rutas.datosAbiertos(), rutas.metodologia()]) {
     const nav = menu(url);
     for (const e of menuPrincipal()) assert.ok(nav.includes(`href="${e.url}"`), `El menú de ${url} no enlaza ${e.url}`);
     assert.ok((nav.match(/aria-current="page"/g) ?? []).length <= 1, `Más de una entrada actual en ${url}`);
@@ -1072,7 +1130,7 @@ test("ajustes de páginas (#98): tarjetas de enlace, 5 votaciones ajustadas por 
   const periodo = periodos().find((p) => p.vigente).id;
   const tarjetas = (html) => [...html.matchAll(/<a class="tarjeta-enlace" href="([^"]+)"/g)].map((m) => m[1]);
   const legis = texto(rutas.legisladores());
-  assert.deepEqual(tarjetas(legis), [rutas.votacionesNominales(), rutas.mapaDiputados(), rutas.coincidencia()]);
+  assert.deepEqual(tarjetas(legis), [rutas.votacionesNominales(), rutas.mapaDiputados(), rutas.parecidos(), rutas.coincidencia()]);
   assert.ok(legis.includes(fijo(textos.legisladores.listado.vistaCoincidenciaDescripcion)));
 
   const vot = texto(rutas.votaciones());

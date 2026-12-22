@@ -230,6 +230,29 @@ Decisión de alcance (#43). La página `/coincidencia-de-votos/` muestra qué ta
 
 Comprobación. Las pruebas recalculan a mano 3 pares en 12 votaciones cada uno a partir de `votos.csv` y `legisladores.json` (dos bancadas de Diputados, ANR y PLRA en el Senado, y dos partidos de un solo senador), además de casos sintéticos de posición, empate y grupos sin votos emitidos.
 
+## Quiénes votan parecido
+
+Decisión de alcance (#159). La página `/quienes-votan-parecido/` muestra, por cámara, un mapa con una foto por legislador (cerca = votan parecido, borde = color del partido) y el comparador "¿Quién vota como quién?". El cálculo está en `sitio/src/lib/parecidos.js` y `sitio/src/lib/comparador.js` y se rehace entero en cada compilación.
+
+- **Votaciones.** Las nominales del período de cualquier tipo de expediente (proyectos de ley, resoluciones, declaraciones, acuerdos, designaciones), a diferencia de la coincidencia entre partidos (#43), que usa solo proyectos de ley. De ellas, solo las que tuvieron desacuerdo: la opción menos votada entre `SI` y `NO` reunió al menos el 10 % de los votos emitidos. En las casi unánimes todos votan igual y no distinguen a nadie. Las cámaras se calculan por separado.
+- **Votos emitidos.** Todas las categorías salvo `AUSENTE` y `NO VOTA`. Dos personas votaron igual si su categoría es la misma.
+- **Personas.** Quienes emitieron voto en al menos 40 de esas votaciones, aunque ya no ejerzan. La página dice cuántas quedan fuera.
+
+> porcentaje de un par = votaciones en que los dos votaron igual ÷ votaciones en que los dos emitieron voto × 100
+
+- **Mínimo del par.** 20 votaciones en común. Con menos no hay porcentaje: el comparador nombra a esas personas aparte y, al agrupar, ese par no se cuenta.
+- **Redondeo.** Entero. Solo se escribe 100 % si votaron igual en todas; 99,6 % se muestra como 99 %.
+- **Grupos.** Se agrupa por enlace promedio sobre la distancia (1 − proporción de votos iguales). El partido no interviene. Como hay distancias empatadas, el resultado de una sola pasada dependía del orden de los datos; por eso se hace por consenso. El cálculo se repite 500 veces, cada vez sin un 20 % de los días de votación y con los empates resueltos al azar, y se agrupa según cuántas veces quedó junto cada par. Al final, cada persona queda en el grupo con cuyos miembros coincidió en más repeticiones. Se quitan días y no votaciones sueltas porque las de un mismo día se parecen. El azar tiene semilla fija: con los mismos datos, el resultado es siempre el mismo.
+- **Cantidad de grupos.** La mayor, hasta 6, en la que todos los grupos tienen al menos 3 personas y se mantienen en las repeticiones (parecido de Jaccard promedio de al menos 0,85, el valor que suele tomarse como grupo muy estable). Si ninguna cumple, la cámara se muestra sin grupos y la página lo dice. No hay que fijar nada a mano: al cambiar los datos, la cantidad puede cambiar.
+- **Entre dos grupos.** Borde punteado para quien quedó con su grupo en menos del 90 % de las repeticiones, o cuya silueta (cuánto más cerca está de su grupo que del otro más próximo, de −1 a 1) es menor que 0,15.
+- **Nombres neutrales.** Grupo 1, 2, 3…, de mayor a menor. No son bancadas ni alianzas. Votar igual no implica un acuerdo.
+- **Mapa.** Escalamiento multidimensional de las distancias, con las fotos separadas para que no se tapen. Hay un dibujo para computadora y otro para celular. Es una aproximación: la cifra exacta de cada par está en el comparador.
+- **Fotos.** Una versión de 128 píxeles generada en la compilación, que se carga solo al llegar a ella.
+
+Valores de referencia al 21/12/2026: 155 votaciones con desacuerdo en la Cámara de Senadores y 94 en la de Diputados; 46 y 73 personas; grupos de 34 y 12, y de 42, 27 y 4.
+
+Comprobación. Las pruebas verifican que el resultado no cambia con el orden de las personas ni con otras semillas, y recalculan a mano pares a partir de `votos.csv`. Las cifras se comprobaron además con un segundo cálculo independiente, en otro lenguaje.
+
 ## Votaciones y posición de cada partido
 
 Decisión de alcance (#44). La página `/votaciones/` reúne las votaciones nominales del período con su resultado oficial y lo que votó la mayoría de cada partido. Hay una página por año (`/votaciones/{año}/`) para que ninguna pese demasiado.

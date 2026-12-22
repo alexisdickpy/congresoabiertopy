@@ -1,0 +1,45 @@
+---
+// Foto redonda de un legislador con el borde del color de su partido (#159). Sin foto, sus iniciales. Con
+// `entreDos`, el borde va punteado. El tamaño lo pone quien la usa, con --lado. Los estilos son globales
+// porque el mapa y el comparador cambian las fotos desde el navegador.
+interface Props {
+  persona: { corto: string; clase: string; foto: string | null; fotoChica: string | null };
+  grande?: boolean;
+  entreDos?: boolean;
+}
+const { persona: p, grande = false, entreDos = false } = Astro.props;
+const iniciales = p.corto.split(" ").filter((x) => /^\p{Lu}/u.test(x)).map((x) => x[0]).join("").slice(0, 2);
+const lado = grande ? 320 : 128;
+---
+
+<span class:list={["foto-legislador", p.clase, { "entre-dos": entreDos }]}>{p.foto ? <img src={grande ? p.foto : p.fotoChica} alt="" width={lado} height={lado} loading="lazy" decoding="async" /> : <span class="iniciales" aria-hidden="true">{iniciales}</span>}</span>
+
+<style is:global>
+  .foto-legislador {
+    display: block;
+    flex: none;
+    width: var(--lado, var(--tamano-foto-lista));
+    aspect-ratio: 1;
+    padding: var(--borde-grueso);
+    border: var(--borde-foto) solid var(--color-partido, var(--color-partido-otro));
+    border-radius: 50%;
+    background: var(--color-fondo);
+    box-shadow: 0 0 0 var(--borde-ancho) var(--borde-partido, transparent);
+  }
+  .foto-legislador.entre-dos {
+    border-style: dashed;
+    border-color: var(--borde-partido, var(--color-partido, var(--color-partido-otro)));
+    box-shadow: none;
+  }
+  .foto-legislador img,
+  .foto-legislador .iniciales {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--color-superficie);
+    font-weight: var(--peso-fuerte);
+  }
+</style>

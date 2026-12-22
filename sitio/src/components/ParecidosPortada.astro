@@ -1,0 +1,103 @@
+---
+// "Quiénes votan parecido" en la portada (#159): el mismo mapa de la página, una cámara por vez, con un
+// botón para pasar de una a la otra. Al tocar una foto se ven las personas con las que más coincide; el
+// enlace lleva al comparador de la página con esa persona elegida. Para no cargar la portada van solo esas
+// coincidencias ya calculadas y no las de todos los pares. Sin JavaScript se ven las dos cámaras.
+import MapaParecidos from "./MapaParecidos.astro";
+import { CANTIDAD_CERCANOS, comprimir, ordenados } from "../lib/comparador.js";
+import { parecidos } from "../lib/parecidos.js";
+import { textos } from "../lib/contenido.js";
+const tx = textos.parecidos.pagina;
+const txc = textos.general.comunes;
+
+interface Props {
+  periodo: string;
+}
+const camaras = parecidos(Astro.props.periodo).camaras.map((c: any) => {
+  const senado = /SENADORES/i.test(c.camara);
+  return { ...c, clave: senado ? "senado" : "diputados", nombre: senado ? tx.senado : tx.diputados };
+});
+const paraElNavegador = Object.fromEntries(
+  camaras.map((c: any) => {
+    const datos = { personas: c.personas.length, iguales: comprimir(c.iguales), comun: comprimir(c.comun) };
+    const lista = (f: (p: any, n: number) => unknown) => c.personas.map(f);
+    return [
+      c.clave,
+      {
+        slugs: lista((p) => p.slug),
+        nombres: lista((p) => p.nombre),
+        cortos: lista((p) => p.corto),
+        partidos: lista((p) => p.sigla ?? txc.sinPartidoRegistrado),
+        fichas: lista((p) => p.url),
+        cercanos: lista((_, n) => ordenados(datos, n).filas.slice(0, CANTIDAD_CERCANOS).map((x: any) => ({ n: x.n, porcentaje: x.porcentaje }))),
+      },
+    ];
+  }),
+);
+// "<" escapado para que ningún nombre pueda cerrar la etiqueta <script>.
+const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
+---
+
+<div class="parecidos-portada" id="parecidos-portada">
+  <script is:inline type="application/json" id="datos-parecidos" set:html={json} />
+  <div class="selector" role="group" aria-label={textos.portada.composicion.elegirCamara} hidden>
+    {camaras.map((c: any, i: number) => <button type="button" data-ver-mapa={c.clave} aria-pressed={i === 0 ? "true" : "false"}>{c.nombre}</button>)}
+  </div>
+  {
+    camaras.map((c: any) => (
+      <div data-panel-mapa={c.clave}>
+        <h3>{c.nombre}</h3>
+        <MapaParecidos camara={c} nombre={c.nombre} clave={c.clave} resumido />
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  // Con JavaScript se ve una cámara por vez; al abrir, la primera.
+  const raiz = document.getElementById("parecidos-portada")!;
+  const botones = [...raiz.querySelectorAll<HTMLButtonElement>("[data-ver-mapa]")];
+  const paneles = [...raiz.querySelectorAll<HTMLElement>("[data-panel-mapa]")];
+  const elegir = (clave: string) => {
+    for (const b of botones) b.setAttribute("aria-pressed", String(b.dataset.verMapa === clave));
+    for (const p of paneles) p.hidden = p.dataset.panelMapa !== clave;
+  };
+  raiz.classList.add("con-selector");
+  raiz.querySelector<HTMLElement>(".selector")!.hidden = false;
+  elegir(botones[0].dataset.verMapa!);
+  for (const b of botones) b.addEventListener("click", () => elegir(b.dataset.verMapa!));
+</script>
+
+<style>
+  .parecidos-portada {
+    margin-top: var(--espacio-4);
+  }
+  .selector {
+    display: flex;
+    margin-bottom: var(--espacio-4);
+  }
+  .selector[hidden] {
+    display: none;
+  }
+  .selector button {
+    border-color: var(--color-borde-fuerte);
+    color: var(--color-texto);
+    border-radius: 0;
+  }
+  .selector button + button {
+    border-left: 0;
+  }
+  .selector button[aria-pressed="true"] {
+    background: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  .con-selector h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+</style>

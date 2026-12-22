@@ -72,6 +72,7 @@ export const anclasMetodologia = {
   afiliacion: "partido-y-bancada",
   partidoUnificado: "partido-unificado",
   coincidencia: "coincidencia-de-votos",
+  parecidos: "quienes-votan-parecido",
   posicionPartidos: "posicion-de-cada-partido",
   masAjustadas: "votaciones-mas-ajustadas",
   observaciones: "observaciones-sobre-los-datos",
@@ -147,6 +148,11 @@ export const coincidencia = (grupo) => (grupo ? `/coincidencia-de-votos/?grupo=$
 /** Parámetro de la dirección de la coincidencia de votos (?grupo=…). */
 export const parametroGrupoCoincidencia = "grupo";
 
+/** Quiénes votan parecido (#159): mapa de coincidencias entre legisladores y comparador; con slug, el comparador en esa persona. */
+export const parecidos = (slug) => (slug ? `/quienes-votan-parecido/?${parametroParecidos}=${encodeURIComponent(slug)}` : "/quienes-votan-parecido/");
+/** Parámetro de la dirección del comparador (?legislador=…). */
+export const parametroParecidos = "legislador";
+
 /**
  * Votos de partidos y bancadas por tema (#37); con tema (identificador de temas.json), la página de ese tema.
  * Sin tema, la sección de la página de partidos que reemplazó al índice /votos-por-tema/ (#124).
@@ -170,6 +176,9 @@ export const parametrosCatalogo = { texto: "q", anio: "anio", camara: "camara", 
 
 /** Foto de un legislador reducida para su ficha (scripts/reducir-fotos.js). La original está en archivoDatos. */
 export const fotoLegislador = (periodo, idLegislador) => `/fotos/${periodo}/${idLegislador}.jpg`;
+
+/** La misma foto en tamaño chico, para las páginas con muchas fotos (quiénes votan parecido, #159). */
+export const fotoChica = (periodo, idLegislador) => `/fotos/${periodo}/chicas/${idLegislador}.jpg`;
 
 /** Parámetros de la dirección del listado de legisladores (?q=…&camara=…&partido=……). */
 export const parametrosLegisladores = {

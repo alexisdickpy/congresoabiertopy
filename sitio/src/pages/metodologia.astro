@@ -7,6 +7,8 @@ import { actualizacion, cita } from "../lib/catalogo.js";
 import { crudo, fill, md, textos } from "../lib/contenido.js";
 import { periodos } from "../lib/datos.js";
 import { observacionesDeLosDatos } from "../lib/metodologia.js";
+import { MINIMO_EN_COMUN } from "../lib/comparador.js";
+import { DESACUERDO, MINIMO_EMITIDOS, PARTE_QUITADA, REPETICIONES } from "../lib/parecidos.js";
 import { siglasDePartidos, tablaDePartidos } from "../lib/partidos.js";
 import { temas, TEXTO_PENDIENTE } from "../lib/temas.js";
 import * as rutas from "../lib/rutas.js";
@@ -39,6 +41,11 @@ const valores = {
   textoPendiente: TEXTO_PENDIENTE,
   totalPreguntas: datosDelTest(vigente.id).preguntas.length,
   minimoComparadas: MINIMO_COMPARADAS,
+  desacuerdoParecidos: DESACUERDO * 100,
+  minimoEmitidos: MINIMO_EMITIDOS,
+  minimoEnComun: MINIMO_EN_COMUN,
+  repeticiones: REPETICIONES,
+  parteQuitada: PARTE_QUITADA * 100,
   partidosReunidos: agrupados.length > 0 ? fill(tx.hoySeReunen, { lista: reunidos }) : "",
   cuantasObservaciones: observaciones.total === 0 ? tx.hoyNoHayObservaciones : fill(tx.hoyHayObservaciones, { total: observaciones.total }),
 };
