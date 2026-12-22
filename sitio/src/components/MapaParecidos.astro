@@ -1,0 +1,454 @@
+---
+// Mapa de una cámara de la página "Quiénes votan parecido" (lib/parecidos.js, #159): una foto por
+// legislador, más cerca cuanto más veces votaron igual, sobre la mancha de su grupo. Hay dos dibujos con
+// las mismas fotos, uno para computadora y otro para celular; el CSS elige las posiciones. Al tocar una
+// foto se marcan las que más coinciden y abajo se leen sus porcentajes. Debajo, la lista de cada grupo.
+import FotoLegislador from "./FotoLegislador.astro";
+import { CANTIDAD_CERCANOS } from "../lib/comparador.js";
+import { textos, fill } from "../lib/contenido.js";
+const tx = textos.parecidos.mapa;
+const txc = textos.general.comunes;
+
+interface Props {
+  camara: any;
+  nombre: string;
+  clave: string;
+  /** En la portada: sin la lista de cada grupo, que está en la página. */
+  resumido?: boolean;
+}
+const { camara: c, nombre, clave, resumido = false } = Astro.props;
+const { ancho, angosto } = c.mapas;
+const parte = (x: number, total: number) => `${Math.round((x / total) * 10000) / 100}%`;
+/** Lugar y tamaño de la foto n en los dos dibujos, como partes del lienzo. */
+const lugar = (n: number) =>
+  [
+    ["x", ancho.puntos[n][0], ancho.ancho],
+    ["y", ancho.puntos[n][1], ancho.alto],
+    ["mx", angosto.puntos[n][0], angosto.ancho],
+    ["my", angosto.puntos[n][1], angosto.alto],
+  ]
+    .map(([k, v, total]: any) => `--${k}:${parte(v, total)}`)
+    .join(";");
+const siglas = [...c.personas.reduce((m: any, p: any) => m.set(p.sigla, { clase: p.clase, sigla: p.sigla, n: (m.get(p.sigla)?.n ?? 0) + 1 }), new Map()).values()].sort(
+  (a: any, b: any) => b.n - a.n || String(a.sigla).localeCompare(String(b.sigla), "es"),
+);
+const partido = (p: any) => p.sigla ?? txc.sinPartidoRegistrado;
+/** Hacia qué lado se abre la etiqueta con el nombre, para que no se salga del dibujo. */
+const lado = (n: number) => (ancho.puntos[n][0] < ancho.ancho * 0.12 ? "izquierda" : ancho.puntos[n][0] > ancho.ancho * 0.88 ? "derecha" : undefined);
+/** "34 senadores": cuántas personas tiene un grupo, dicho con palabras. */
+const cuantos = (g: number[]) => fill(clave === "senado" ? tx.senadores : tx.diputados, { n: g.length });
+const variosGrupos = c.grupos.length > 1;
+---
+
+<div class="mapa-parecidos" data-mapa={clave}>
+  <ul class="leyenda chico texto-suave">
+    {siglas.map((s: any) => <li><span class={`pip ${s.clase}`}></span> {partido(s)} {s.n}</li>)}
+    {c.personas.some((p: any) => p.entreDos) && <li><span class="pip punteado"></span> {tx.entreDosGrupos}</li>}
+  </ul>
+  {!variosGrupos && <p class="chico texto-suave">{tx.unSoloGrupo}</p>}
+  <div
+    class="lienzo"
+    role="group"
+    aria-label={`${fill(tx.etiqueta, { camara: nombre })}. ${tx.ayudaTeclado}`}
+    style={`--proporcion:${ancho.ancho}/${ancho.alto};--lado:${parte(2 * ancho.r, ancho.ancho)};--proporcion-celular:${angosto.ancho}/${angosto.alto};--lado-celular:${parte(2 * angosto.r, angosto.ancho)}`}
+  >
+    {
+      [["ancho", ancho], ["angosto", angosto]].map(([k, m]: any) => (
+        <svg class={`fondo ${k}`} viewBox={`0 0 ${m.ancho} ${m.alto}`} aria-hidden="true">
+          {variosGrupos && m.contornos.map((d: string) => <path class="mancha" d={d} />)}
+          <g class="lineas" />
+          {variosGrupos && m.nombres.map((t: any, i: number) => <text class="nombre-grupo" x={t.x} y={t.y - t.letra * 0.15} font-size={t.letra} text-anchor="middle">{fill(tx.grupo, { n: i + 1 })}<tspan class="cuantos" x={t.x} dy={t.letra * 1.1} font-size={t.letra * 0.75}>{cuantos(c.grupos[i])}</tspan></text>)}
+        </svg>
+      ))
+    }
+    {
+      c.personas.map((p: any, n: number) => (
+        <button type="button" class="persona" data-n={n} data-nombre={`${p.corto} · ${partido(p)}`} data-lado={lado(n)} aria-pressed="false" aria-label={`${p.nombre}, ${partido(p)}`} style={lugar(n)}><FotoLegislador persona={p} entreDos={p.entreDos} /><span class="porcentaje" hidden></span></button>
+      ))
+    }
+  </div>
+  <div class="detalle" aria-live="polite">
+    <p class="vacio texto-suave">{tx.tocaUnaFoto}</p>
+    <div class="lleno" hidden>
+      <div class="quien">
+        <a class="nombre" href={c.personas[0].url}>{c.personas[0].nombre}</a> <span class="chico texto-suave partido"></span>
+        <p class="chico texto-suave">{tx.coincideMasCon}</p>
+      </div>
+      <ol class="cercanos">
+        {Array.from({ length: CANTIDAD_CERCANOS }, () => <li><img alt="" width="128" height="128" /><span class="dato"><strong></strong><span class="chico"></span></span></li>)}
+      </ol>
+      <button type="button" class="ver-todos">{tx.verConTodos} ↓</button>
+    </div>
+  </div>
+  {!resumido && <details class="grupos">
+    <summary>{tx.verLosGrupos}</summary>
+    <div class="listas">
+      {
+        c.grupos.map((g: number[], i: number) => (
+          <section data-grupo-parecidos={i + 1}>
+            <h3>{fill(tx.grupo, { n: i + 1 })} <span class="texto-suave">· {cuantos(g)}</span></h3>
+            <ul class="chico">
+              {g.map((n) => c.personas[n]).map((p: any) => (
+                <li data-parecido={p.slug}><span class={`pip ${p.clase}`}></span> <a href={p.url}>{p.nombre}</a> <span class="texto-suave">{partido(p)}{!p.vigente && `, ${tx.yaNoEjerce}`}{p.entreDos && `, ${tx.entreDosGrupos}`}</span></li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </details>}
+</div>
+
+<script>
+  import { CANTIDAD_CERCANOS, ordenados } from "../lib/comparador.js";
+  import { parecidos } from "../lib/rutas.js";
+
+  const datos = JSON.parse(document.getElementById("datos-parecidos")!.textContent!);
+
+  for (const mapa of document.querySelectorAll<HTMLElement>("[data-mapa]")) {
+    const d = datos[mapa.dataset.mapa!];
+    const lienzo = mapa.querySelector<HTMLElement>(".lienzo")!;
+    const fotos = [...lienzo.querySelectorAll<HTMLButtonElement>(".persona")];
+    const vacio = mapa.querySelector<HTMLElement>(".vacio")!;
+    const lleno = mapa.querySelector<HTMLElement>(".lleno")!;
+    const nombre = lleno.querySelector<HTMLAnchorElement>(".nombre")!;
+    let elegida = -1;
+
+    /** Una línea de la foto elegida a cada una de las más cercanas, en los dos dibujos. */
+    function lineas(cercanos: { n: number }[]) {
+      for (const svg of lienzo.querySelectorAll<SVGSVGElement>(".fondo")) {
+        const { width, height } = svg.viewBox.baseVal;
+        const [x, y] = svg.classList.contains("ancho") ? ["--x", "--y"] : ["--mx", "--my"];
+        const punto = (n: number) => [(parseFloat(fotos[n].style.getPropertyValue(x)) * width) / 100, (parseFloat(fotos[n].style.getPropertyValue(y)) * height) / 100];
+        svg.querySelector(".lineas")!.replaceChildren(
+          ...cercanos.map(({ n }) => {
+            const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            const [a, b] = [punto(elegida), punto(n)];
+            for (const [k, v] of Object.entries({ x1: a[0], y1: a[1], x2: b[0], y2: b[1] })) l.setAttribute(k, String(v));
+            return l;
+          }),
+        );
+      }
+    }
+
+    function elegir(n: number) {
+      elegida = n;
+      const cercanos = n < 0 ? [] : (d.cercanos?.[n] ?? ordenados(d, n).filas.slice(0, CANTIDAD_CERCANOS));
+      lienzo.classList.toggle("con-eleccion", n >= 0);
+      fotos.forEach((f, i) => {
+        const c = cercanos.find((x) => x.n === i);
+        f.setAttribute("aria-pressed", String(i === n));
+        f.classList.toggle("cercana", Boolean(c));
+        const p = f.querySelector<HTMLElement>(".porcentaje")!;
+        p.hidden = !c;
+        p.textContent = c ? `${c.porcentaje}%` : "";
+      });
+      lineas(cercanos);
+      vacio.hidden = n >= 0;
+      lleno.hidden = n < 0;
+      if (n < 0) return;
+      nombre.textContent = d.nombres[n];
+      nombre.href = d.fichas[n];
+      lleno.querySelector(".partido")!.textContent = d.partidos[n];
+      lleno.querySelectorAll<HTMLElement>(".cercanos li").forEach((li, i) => {
+        const c = cercanos[i];
+        li.hidden = !c;
+        if (!c) return;
+        const foto = fotos[c.n].querySelector("img");
+        const img = li.querySelector("img")!;
+        img.hidden = !foto;
+        if (foto) img.src = foto.src;
+        li.querySelector("strong")!.textContent = `${c.porcentaje}%`;
+        li.querySelector(".dato span")!.textContent = d.cortos[c.n];
+      });
+    }
+
+    lienzo.addEventListener("click", (e) => {
+      const f = (e.target as HTMLElement).closest<HTMLButtonElement>(".persona");
+      const n = f ? Number(f.dataset.n) : -1;
+      elegir(n === elegida ? -1 : n);
+      if (f) enfocable(f);
+    });
+    lleno.querySelector(".ver-todos")!.addEventListener("click", () => {
+      // En la portada no está el comparador: se abre la página con esa persona elegida.
+      if (!document.getElementById("comparador")) return location.assign(parecidos(d.slugs[elegida]));
+      document.dispatchEvent(new CustomEvent("comparar", { detail: { camara: mapa.dataset.mapa, persona: elegida } }));
+    });
+
+    // Teclado: con Tab se llega al mapa una sola vez y con las flechas se pasa a la foto más próxima en esa
+    // dirección; Enter o espacio la elige (es un botón) y Escape la suelta.
+    function enfocable(f: HTMLButtonElement) {
+      for (const x of fotos) x.tabIndex = x === f ? 0 : -1;
+    }
+    enfocable(fotos[0]);
+    lienzo.addEventListener("focusin", (e) => enfocable((e.target as HTMLElement).closest<HTMLButtonElement>(".persona")!));
+    const FLECHAS: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    lienzo.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") return elegir(-1);
+      const flecha = FLECHAS[e.key];
+      const actual = (e.target as HTMLElement).closest<HTMLButtonElement>(".persona");
+      if (!flecha || !actual) return;
+      e.preventDefault();
+      const centro = (f: HTMLElement) => [f.offsetLeft, f.offsetTop];
+      const [x, y] = centro(actual);
+      let mejor: { f: HTMLButtonElement; costo: number } | undefined;
+      for (const f of fotos) {
+        const [dx, dy] = [centro(f)[0] - x, centro(f)[1] - y];
+        const avance = dx * flecha[0] + dy * flecha[1];
+        if (f === actual || avance <= 1) continue;
+        const costo = avance + 2 * Math.abs(dx * flecha[1] + dy * flecha[0]);
+        if (!mejor || costo < mejor.costo) mejor = { f, costo };
+      }
+      mejor?.f.focus();
+    });
+  }
+</script>
+
+<style is:global>
+  .mapa-parecidos .leyenda {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-1) var(--espacio-4);
+    margin: 0 0 var(--espacio-4);
+    padding: 0;
+  }
+  .mapa-parecidos .punteado {
+    background: none;
+    border: var(--borde-grueso) dashed var(--color-borde-fuerte);
+  }
+  .mapa-parecidos .lienzo {
+    position: relative;
+    aspect-ratio: var(--proporcion);
+  }
+  .mapa-parecidos .fondo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .mapa-parecidos .fondo.angosto {
+    display: none;
+  }
+  .mapa-parecidos .mancha {
+    fill: var(--color-superficie);
+    stroke: var(--color-borde);
+    stroke-width: 1px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .mapa-parecidos .nombre-grupo {
+    font-family: var(--fuente-titulo);
+    font-weight: var(--peso-titulo);
+    fill: var(--color-texto);
+  }
+  .mapa-parecidos .cuantos {
+    font-family: var(--fuente-texto);
+    font-weight: normal;
+    fill: var(--color-texto-suave);
+  }
+  .mapa-parecidos .lineas line {
+    stroke: var(--color-acento);
+    stroke-width: 2px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .mapa-parecidos .persona {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--lado);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--color-texto);
+    transform: translate(-50%, -50%);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .mapa-parecidos .persona .foto-legislador {
+    --lado: 100%;
+  }
+  .mapa-parecidos .persona:hover,
+  .mapa-parecidos .persona:focus-visible,
+  .mapa-parecidos .persona[aria-pressed="true"] {
+    z-index: 3;
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+  .mapa-parecidos .cercana {
+    z-index: 2;
+  }
+  .mapa-parecidos .con-eleccion .persona:not(.cercana, [aria-pressed="true"], :hover, :focus-visible) {
+    opacity: 0.3;
+  }
+  .mapa-parecidos .persona[aria-pressed="true"] {
+    outline: var(--foco-ancho) solid var(--color-acento);
+    outline-offset: var(--borde-grueso);
+  }
+  .mapa-parecidos .porcentaje {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 55%);
+    padding: 0 0.4em;
+    border-radius: 1em;
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-size: var(--tamano-minimo);
+    font-weight: var(--peso-fuerte);
+    line-height: 1.5;
+  }
+  /* Etiqueta con el nombre al pasar el cursor o enfocar. */
+  .mapa-parecidos .persona::after {
+    content: attr(data-nombre);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + var(--espacio-2));
+    transform: translateX(-50%);
+    padding: var(--espacio-1) var(--espacio-2);
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-radius: var(--radio);
+    background: var(--color-fondo);
+    font-size: var(--tamano-chico);
+    line-height: 1.3;
+    white-space: nowrap;
+    pointer-events: none;
+    display: none;
+  }
+  .mapa-parecidos .persona[data-lado="izquierda"]::after {
+    left: 0;
+    transform: none;
+  }
+  .mapa-parecidos .persona[data-lado="derecha"]::after {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+  .mapa-parecidos .persona:focus-visible::after {
+    display: block;
+  }
+  @media (hover: hover) {
+    .mapa-parecidos .persona:hover::after {
+      display: block;
+    }
+  }
+  .mapa-parecidos .detalle {
+    display: grid;
+    align-items: center;
+    min-height: var(--alto-detalle-mapa);
+    margin-top: var(--espacio-4);
+    padding: var(--espacio-3) 0;
+    border-top: var(--borde-ancho) solid var(--color-borde);
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
+  }
+  .mapa-parecidos .detalle p {
+    margin: 0;
+  }
+  .mapa-parecidos .vacio {
+    text-align: center;
+  }
+  .mapa-parecidos .lleno {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-3) var(--espacio-5);
+  }
+  .mapa-parecidos .quien .nombre {
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-3);
+    color: var(--color-texto);
+  }
+  .mapa-parecidos .cercanos {
+    flex: 1 1 30rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--espacio-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mapa-parecidos .cercanos li {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    min-width: 0;
+  }
+  .mapa-parecidos .cercanos img {
+    flex: none;
+    width: var(--tamano-foto-lista);
+    height: var(--tamano-foto-lista);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .mapa-parecidos .cercanos .dato {
+    min-width: 0;
+    line-height: 1.25;
+  }
+  .mapa-parecidos .cercanos strong {
+    display: block;
+    font-size: var(--tamano-cifra-lista);
+  }
+  .mapa-parecidos .cercanos .chico {
+    display: block;
+  }
+  .mapa-parecidos .grupos {
+    margin-top: var(--espacio-3);
+  }
+  .mapa-parecidos summary {
+    cursor: pointer;
+    padding: var(--espacio-2) 0;
+  }
+  .mapa-parecidos .listas section + section {
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  .mapa-parecidos .listas ul {
+    list-style: none;
+    margin: 0 0 var(--espacio-4);
+    padding: 0;
+    columns: 18rem;
+    column-gap: var(--espacio-5);
+  }
+  .mapa-parecidos .listas li {
+    padding: var(--espacio-1) 0;
+    break-inside: avoid;
+  }
+
+  /* Celular: el otro dibujo, más alto que ancho. 48rem = --punto-quiebre-movil. */
+  @media (max-width: 48rem) {
+    .mapa-parecidos .lienzo {
+      aspect-ratio: var(--proporcion-celular);
+      --borde-foto: var(--borde-grueso);
+    }
+    .mapa-parecidos .persona {
+      left: var(--mx);
+      top: var(--my);
+      width: var(--lado-celular);
+    }
+    .mapa-parecidos .persona .foto-legislador {
+      padding: var(--borde-ancho);
+    }
+    .mapa-parecidos .fondo.ancho {
+      display: none;
+    }
+    .mapa-parecidos .fondo.angosto {
+      display: block;
+    }
+    /* Sin lugar para la etiqueta y los porcentajes sobre las fotos: se leen en el detalle de abajo. */
+    .mapa-parecidos .persona::after,
+    .mapa-parecidos .porcentaje {
+      content: none;
+      display: none;
+    }
+    .mapa-parecidos .cercanos {
+      flex-basis: 100%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mapa-parecidos .persona {
+      transition: none;
+    }
+  }
+</style>

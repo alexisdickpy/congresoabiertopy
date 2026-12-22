@@ -855,6 +855,12 @@ content:
           - name: vistaMapaDescripcion
             label: "Tarjeta del mapa de diputados: descripción"
             type: text
+          - name: vistaParecidosTitulo
+            label: "Tarjeta de quiénes votan parecido: título"
+            type: string
+          - name: vistaParecidosDescripcion
+            label: "Tarjeta de quiénes votan parecido: descripción"
+            type: text
           - name: vistaCoincidenciaTitulo
             label: "Tarjeta de coincidencia de votos: título"
             type: string
@@ -1838,6 +1844,9 @@ content:
           - name: comoSeCalculaLaCoincidencia
             label: "Cómo se calcula la coincidencia"
             type: string
+          - name: quienesVotanParecido
+            label: "Quiénes votan parecido, legislador por legislador"
+            type: string
           - name: todosLosParesDePartidos
             label: "Todos los pares de partidos"
             type: string
@@ -2030,6 +2039,143 @@ content:
           - name: pendienteDeClasificacion
             label: "Pendiente de clasificación"
             type: string
+  - name: paginaParecidos
+    label: "Quiénes votan parecido"
+    type: file
+    path: sitio/src/contenido/parecidos.json
+    format: json
+    operations: { create: false, delete: false }
+    fields:
+      - name: pagina
+        label: "Página"
+        type: object
+        fields:
+          - name: titulo
+            label: "Quiénes votan parecido"
+            type: string
+          - name: descripcion
+            label: "Mapa con los senadores y los diputados del período {periodo} segú…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {periodo}."
+          - name: bajada
+            label: "Cuanto más cerca están dos fotos, más veces votaron igual. El bor…"
+            type: text
+          - name: senado
+            label: "Senado"
+            type: string
+          - name: diputados
+            label: "Diputados"
+            type: string
+          - name: votarIgual
+            label: "Votar igual no implica un acuerdo."
+            type: string
+          - name: votaciones
+            label: "Se usan solo las votaciones nominales con desacuerdo, {senado} en…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {senado}, {diputados}, {desacuerdo}."
+          - name: personas
+            label: "Están quienes emitieron voto en al menos {minimo} de ellas. Queda…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}, {senado}, {diputados}."
+          - name: aproximacion
+            label: "El mapa es una aproximación. La cifra exacta de cada par está en …"
+            type: text
+          - name: comoSeCalcula
+            label: "Cómo se calcula"
+            type: string
+      - name: mapa
+        label: "Mapa"
+        type: object
+        fields:
+          - name: etiqueta
+            label: "Mapa de coincidencia de votos, {camara}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {camara}."
+          - name: ayudaTeclado
+            label: "Con las flechas se pasa de una foto a otra."
+            type: string
+          - name: grupo
+            label: "Grupo {n}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: senadores
+            label: "{n} senadores"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: diputados
+            label: "{n} diputados"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: entreDosGrupos
+            label: "queda entre dos grupos"
+            type: string
+          - name: tocaUnaFoto
+            label: "Tocá una foto para ver con quiénes coincide más."
+            type: string
+          - name: coincideMasCon
+            label: "Coincide más con"
+            type: string
+          - name: verConTodos
+            label: "Comparar con todos"
+            type: string
+          - name: verLosGrupos
+            label: "Ver la lista de cada grupo"
+            type: string
+          - name: yaNoEjerce
+            label: "ya no ejerce"
+            type: string
+          - name: unSoloGrupo
+            label: "En esta cámara no se distinguen grupos firmes."
+            type: string
+      - name: comparador
+        label: "Comparador"
+        type: object
+        fields:
+          - name: titulo
+            label: "¿Quién vota como quién?"
+            type: string
+          - name: bajada
+            label: "Elegí a alguien y mirá con quiénes votó igual más veces."
+            type: string
+          - name: camara
+            label: "Cámara"
+            type: string
+          - name: legislador
+            label: "Legislador"
+            type: string
+          - name: tramo90
+            label: "90% o más"
+            type: string
+          - name: tramo75
+            label: "75 a 89%"
+            type: string
+          - name: tramo50
+            label: "50 a 74%"
+            type: string
+          - name: tramo25
+            label: "25 a 49%"
+            type: string
+          - name: tramo0
+            label: "Menos de 25%"
+            type: string
+          - name: unaPersona
+            label: "1 persona"
+            type: string
+          - name: personas
+            label: "{n} personas"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: fraccion
+            label: "{iguales} de {comun}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {iguales}, {comun}."
+          - name: queEsLaFraccion
+            label: "Debajo de cada porcentaje, los votos iguales y las votaciones en …"
+            type: text
+          - name: sinCifra
+            label: "Sin porcentaje por tener menos de {minimo} votaciones en común: {…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}, {nombres}."
   - name: paginasPartidos
     label: "Partidos (índice y perfiles)"
     type: file
@@ -2068,6 +2214,10 @@ content:
           - name: verLaCoincidencia
             label: "[Coincidencia de cada partido y de cada bancada…]({url1})"
             type: text
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+          - name: verQuienesVotanParecido
+            label: "[Quiénes votan parecido, legislador por legislador]({url1})"
+            type: string
             description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
           - name: sinLegisladoresEnEjercicio
             label: "Sin legisladores en ejercicio"
@@ -2774,8 +2924,8 @@ content:
         label: Secciones
         type: object
         list:
-          min: 31
-          max: 31
+          min: 32
+          max: 32
           collapsible:
             collapsed: true
             summary: "{titulo}"

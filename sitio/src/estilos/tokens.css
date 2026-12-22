@@ -91,6 +91,12 @@
   --color-cuadro-5: var(--color-mapa-5);
   --color-cifra-cuadro-fuerte: #ffffff;
   --tamano-foto-mapa: 2.5rem;
+  /* Quiénes votan parecido (#159) */
+  --borde-foto: 3px; /* borde de las fotos redondas, con el color del partido */
+  --tamano-retrato: clamp(6rem, 4rem + 8vw, 9rem);
+  --tamano-foto-comparador: 4rem;
+  --ancho-ficha-comparador: 6rem;
+  --alto-detalle-mapa: 6.5rem; /* reserva lugar para que la página no salte al tocar una foto */
   --ancho-mapa: 36rem;
 
   /* Tipografía */
@@ -99,6 +105,7 @@
   --fuente-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
   --tamano-base: 1rem;
   --tamano-chico: 0.875rem;
+  --tamano-minimo: 0.8125rem;
   --tamano-veredicto: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
   --tamano-titulo-1: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
   --tamano-titulo-2: clamp(1.4rem, 1.25rem + 0.7vw, 1.75rem);

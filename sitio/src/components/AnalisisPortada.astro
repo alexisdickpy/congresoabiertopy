@@ -1,18 +1,19 @@
 ---
 // Apartado de la portada con cada vista de análisis (lib/navegacion.js) que no lleva `portada: false`.
-// Con parte="tarjetas", un bloque a lo ancho por vista, primero los más "rebeldes" y después la
-// coincidencia de votos entre partidos (#92), cada uno con las dos cámaras lado a lado (senadores a la
-// izquierda, diputados a la derecha) y alineadas por fila. La portada muestra solo partidos; las
+// Con parte="tarjetas", un bloque a lo ancho por vista, primero los más "rebeldes", después la
+// coincidencia de votos entre partidos (#92) y el mapa de quiénes votan parecido (#159), cada uno con las dos cámaras lado a lado (senadores a la
+// izquierda, diputados a la derecha) y alineadas por fila; el mapa muestra una por vez, con un botón. La portada muestra solo partidos; las
 // bancadas están en la página de coincidencia. Con la clave de una vista de
 // `portadaAlFinal` (hoy, "temas" y "votaciones"), solo esa vista a lo ancho, donde la ponga la portada:
 // su enlace, una línea sobre qué muestra y una vista previa con datos por cámara (lib/portada.js,
-// alcance acordado en #51). Solo la de rankings lleva nombres de personas, los primeros de más
+// alcance acordado en #51). Solo la de rankings lleva nombres de personas (el mapa, solo fotos), los primeros de más
 // "rebeldes" (#54, #57). Una vista sin vista previa propia muestra solo el enlace y la línea. En
 // la coincidencia se elige el partido del gráfico; al abrir, el de más legisladores en ejercicio.
 import BarrasCoincidencia from "./BarrasCoincidencia.astro";
 import ListaVotaciones from "./ListaVotaciones.astro";
 import ListaRanking from "./ListaRanking.astro";
 import EtiquetasTema from "./EtiquetasTema.astro";
+import ParecidosPortada from "./ParecidosPortada.astro";
 import { vistasDeAnalisis } from "../lib/navegacion.js";
 import { vistaPrevia } from "../lib/portada.js";
 import { textos, fill, md, crudo } from "../lib/contenido.js";
@@ -27,8 +28,8 @@ const { periodo, parte } = Astro.props;
 const previa = vistaPrevia(periodo);
 const numero = (n: number) => n.toLocaleString("es-PY");
 const plural = (n: number, singular: string, varios: string) => `${numero(n)} ${n === 1 ? singular : varios}`;
-/** Orden de los bloques de arriba: primero los más "rebeldes", después la coincidencia (#92). */
-const ORDEN = ["rankings", "coincidencia"];
+/** Orden de los bloques de arriba: los más "rebeldes", la coincidencia (#92) y el mapa de quiénes votan parecido (#159). */
+const ORDEN = ["rankings", "coincidencia", "parecidos"];
 /** Filas de la lista de rebeldes, para alinear los puestos de las dos cámaras. */
 const filasRanking = Math.max(0, ...previa.votosDistintos.map((c) => c.filas.length));
 ---
@@ -83,6 +84,7 @@ const filasRanking = Math.max(0, ...previa.votosDistintos.map((c) => c.filas.len
             ))}
           </div>
         )}
+        {v.clave === "parecidos" && <ParecidosPortada periodo={periodo} />}
         {v.clave === "rankings" && (
           <div class="dos-camaras" style={`--filas: ${filasRanking}; --filas-camara: ${filasRanking + 1}`}>
             {previa.votosDistintos.map((c) => (

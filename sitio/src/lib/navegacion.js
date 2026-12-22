@@ -30,10 +30,18 @@ export const vistasDeAnalisis = () => [
     clave: "coincidencia",
     url: rutas.coincidencia(),
     urlMenu: rutas.partidos(),
-    incluye: [rutas.carpetaVotosPorTema()],
+    incluye: [rutas.carpetaVotosPorTema(), rutas.parecidos()],
     menu: tx.partidos,
     titulo: txc.coincidenciaDeVotosEntrePartidos,
     descripcion: tx.queTanSeguidoVotaronIgual,
+  },
+  {
+    // Va en la portada debajo de la coincidencia entre partidos (#159); en el menú la marca "Partidos".
+    clave: "parecidos",
+    url: rutas.parecidos(),
+    enMenu: false,
+    titulo: textos.parecidos.pagina.titulo,
+    descripcion: textos.parecidos.pagina.bajada,
   },
   {
     // Desde #124 es una sección de la página de partidos: sin entrada propia en el menú.

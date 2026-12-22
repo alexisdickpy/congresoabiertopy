@@ -19,6 +19,8 @@
     "vistaVotacionesDescripcion": "Una tabla con las ausencias, NO VOTA, abstenciones y votos distintos a la mayoría de su bancada y de su partido de todos los legisladores, cada cifra con su denominador.",
     "vistaMapaTitulo": "Mapa de diputados por departamento",
     "vistaMapaDescripcion": "Cuántos diputados tiene cada departamento y quiénes son.",
+    "vistaParecidosTitulo": "Quiénes votan parecido",
+    "vistaParecidosDescripcion": "Un mapa con las fotos de los legisladores, más cerca cuanto más veces votaron igual, y un comparador.",
     "vistaCoincidenciaTitulo": "Coincidencia de votos entre partidos y bancadas",
     "vistaCoincidenciaDescripcion": "Qué tan seguido dos partidos o dos bancadas votaron lo mismo.",
     "enEjercicio": "En ejercicio",
