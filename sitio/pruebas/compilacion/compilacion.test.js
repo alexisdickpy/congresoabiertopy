@@ -302,7 +302,7 @@ test('rankings, más "rebeldes": cifras con su denominador, enlaces, fotos, mín
   assert.ok(completa.includes(fijo(textos.general.menu.rankings)));
   assert.ok(completa.includes(`href="#${rutas.anclasRankings.rebeldes}"`) && completa.includes(`href="#${rutas.anclasRankings.ausentes}"`));
   // Solo la parte de más "rebeldes".
-  const html = completa.match(new RegExp(`<section id="${rutas.anclasRankings.rebeldes}"[^]*?(?=<div class="grupo")`))?.[0] ?? "";
+  const html = completa.match(new RegExp(`<section id="${rutas.anclasRankings.rebeldes}"[^]*?(?=<section id="${rutas.anclasRankings.ausentes}")`))?.[0] ?? "";
   assert.ok(html.includes(fijo(textos.general.menu.masRebeldes)));
   assert.ok(html.includes(fijo(textos.rankings.pagina.legisladoresQueMasVecesVotaron)));
   assert.ok(html.includes(fijo(textos.rankings.pagina.votosDistintosVotacionesEnQue)));
@@ -341,11 +341,9 @@ test('rankings, más "ausentes": cifras con su denominador, enlaces, fotos, mín
   assert.ok(html.includes(fijo(textos.rankings.pagina.masAusentes)));
   assert.ok(html.includes(fijo(textos.rankings.pagina.legisladoresConMasAusenciasEn)));
   assert.ok(html.includes(fijo(textos.rankings.pagina.ausenciasVotacionesNominalesEnQue)));
-  // Las notas de más "ausentes" y más "presentes" van una sola vez, antes de las dos listas.
-  const notas = texto(rutas.rankings()).match(new RegExp(`<div class="grupo"[^]*?(?=<section id="${rutas.anclasRankings.ausentes}")`))?.[0] ?? "";
-  for (const k of ["minimoEntranALaLista2", "noVotaCuentaComo", "sinMotivoLaFuenteNo", "votacionYSesionFigurarComo"]) assert.ok(notas.includes(fijo(textos.rankings.pagina[k])), k);
-  assert.ok(notas.includes(`al menos ${minimo} votaciones`));
-  assert.ok(notas.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.cuadroAusencias)}"`));
+  for (const k of ["votacionesNominalesTodasLasDel", "minimoEntranALaLista2", "sinMotivoLaFuenteNo", "votacionYSesionFigurarComo"]) assert.ok(html.includes(fijo(textos.rankings.pagina[k])), k);
+  assert.ok(html.includes(`al menos ${minimo} votaciones`));
+  assert.ok(html.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.cuadroAusencias)}"`));
   assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.cuadroAusencias}"`));
   assert.ok(html.includes(`href="${rutas.votacionesNominalesOrdenadas("ausencias")}"`));
   assert.equal(html.match(/<section data-camara-ausencias/g)?.length ?? 0, camaras.length);
@@ -368,7 +366,7 @@ test('rankings, más "presentes" (#160): junto a más "ausentes", con anillo, ci
   assert.ok(completa.includes(`href="#${rutas.anclasRankings.presentes}"`));
   const html = completa.match(new RegExp(`<section id="${rutas.anclasRankings.presentes}"[^]*$`))?.[0] ?? "";
   const tx = textos.rankings.pagina;
-  for (const t of [tx.masPresentes, tx.legisladoresConMenosAusencias, tx.presentesVotacionesNominalesEnQue]) assert.ok(html.includes(fijo(t)), t);
+  for (const t of [tx.masPresentes, tx.legisladoresConMenosAusencias, tx.presentesVotacionesNominalesEnQue, tx.mismaBase, tx.noVotaCuentaComo]) assert.ok(html.includes(fijo(t)), t);
   assert.ok(completa.indexOf(`<section id="${rutas.anclasRankings.ausentes}"`) < completa.indexOf(html), 'Más "ausentes" va primero');
   for (const c of camaras) for (const f of c.filas) assert.ok(itemRanking(html, f, "presencias"), f.slug);
   assert.deepEqual([...html.matchAll(/<li data-presencias="([^"]+)"/g)].map((m) => m[1]), camaras.flatMap((c) => c.filas.map((f) => f.slug)));

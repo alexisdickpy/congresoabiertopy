@@ -2254,9 +2254,6 @@ content:
           - name: partidoRegistradoEnLaApi
             label: "partido registrado en la API."
             type: string
-          - name: ausenciasEnVotacionesNominales
-            label: "Ausencias en votaciones nominales (título de las dos listas)"
-            type: string
           - name: masPresentes
             label: "Más \"presentes\""
             type: string
@@ -2266,6 +2263,10 @@ content:
           - name: presentesVotacionesNominalesEnQue
             label: "Porcentaje = votaciones nominales en que no figura como AUSENTE ÷…"
             type: text
+          - name: mismaBase
+            label: "Misma base. Se usan las mismas votaciones y el mismo mínimo…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}."
           - name: noVotaCuentaComo
             label: "NO VOTA. Estaba en la lista de la votación y no emitió voto…"
             type: text
