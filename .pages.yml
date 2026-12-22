@@ -2254,29 +2254,21 @@ content:
           - name: partidoRegistradoEnLaApi
             label: "partido registrado en la API."
             type: string
+          - name: ausenciasEnVotacionesNominales
+            label: "Ausencias en votaciones nominales (título de las dos listas)"
+            type: string
           - name: masPresentes
             label: "Más \"presentes\""
             type: string
           - name: legisladoresConMenosAusencias
-            label: "Legisladores que menos figuran como AUSENTE en votaciones nominales."
+            label: "Legisladores con menos ausencias en votaciones nominales…"
             type: string
           - name: presentesVotacionesNominalesEnQue
             label: "Porcentaje = votaciones nominales en que no figura como AUSENTE ÷…"
             type: text
-          - name: minimoEntranALaLista3
-            label: "Mínimo (más presentes). Entran a la lista quienes figuran en…"
-            type: text
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}."
           - name: noVotaCuentaComo
             label: "NO VOTA. Estaba en la lista de la votación y no emitió voto…"
             type: text
-          - name: figurarEnUnaVotacion
-            label: "Votación y sesión. Esta cifra cuenta votaciones nominales…"
-            type: text
-          - name: verComoSeArmaLaLista
-            label: "Ver cómo se arma esta lista"
-            type: string
-            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
           - name: masAusentes
             label: "Más \"ausentes\""
             type: string
