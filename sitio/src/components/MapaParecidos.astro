@@ -13,8 +13,10 @@ interface Props {
   camara: any;
   nombre: string;
   clave: string;
+  /** En la portada: sin la lista de cada grupo, que está en la página. */
+  resumido?: boolean;
 }
-const { camara: c, nombre, clave } = Astro.props;
+const { camara: c, nombre, clave, resumido = false } = Astro.props;
 const { ancho, angosto } = c.mapas;
 const parte = (x: number, total: number) => `${Math.round((x / total) * 10000) / 100}%`;
 /** Lugar y tamaño de la foto n en los dos dibujos, como partes del lienzo. */
@@ -78,7 +80,7 @@ const variosGrupos = c.grupos.length > 1;
       <button type="button" class="ver-todos">{tx.verConTodos} ↓</button>
     </div>
   </div>
-  <details class="grupos">
+  {!resumido && <details class="grupos">
     <summary>{tx.verLosGrupos}</summary>
     <div class="listas">
       {
@@ -94,11 +96,12 @@ const variosGrupos = c.grupos.length > 1;
         ))
       }
     </div>
-  </details>
+  </details>}
 </div>
 
 <script>
   import { CANTIDAD_CERCANOS, ordenados } from "../lib/comparador.js";
+  import { parecidos } from "../lib/rutas.js";
 
   const datos = JSON.parse(document.getElementById("datos-parecidos")!.textContent!);
 
@@ -130,7 +133,7 @@ const variosGrupos = c.grupos.length > 1;
 
     function elegir(n: number) {
       elegida = n;
-      const cercanos = n < 0 ? [] : ordenados(d, n).filas.slice(0, CANTIDAD_CERCANOS);
+      const cercanos = n < 0 ? [] : (d.cercanos?.[n] ?? ordenados(d, n).filas.slice(0, CANTIDAD_CERCANOS));
       lienzo.classList.toggle("con-eleccion", n >= 0);
       fotos.forEach((f, i) => {
         const c = cercanos.find((x) => x.n === i);
@@ -167,6 +170,8 @@ const variosGrupos = c.grupos.length > 1;
       if (f) enfocable(f);
     });
     lleno.querySelector(".ver-todos")!.addEventListener("click", () => {
+      // En la portada no está el comparador: se abre la página con esa persona elegida.
+      if (!document.getElementById("comparador")) return location.assign(parecidos(d.slugs[elegida]));
       document.dispatchEvent(new CustomEvent("comparar", { detail: { camara: mapa.dataset.mapa, persona: elegida } }));
     });
 

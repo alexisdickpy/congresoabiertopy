@@ -22,7 +22,7 @@ test("el menú tiene una entrada por cada vista de análisis, con direcciones de
   const urls = menuPrincipal().map((e) => e.url);
   for (const v of vistasDeAnalisis().filter((v) => v.enMenu !== false)) assert.ok(urls.includes(v.urlMenu ?? v.url), `Falta ${v.urlMenu ?? v.url} en el menú`);
   // Desde #124 los votos por tema son una sección de Partidos y "Datos abiertos" está solo en el pie.
-  assert.deepEqual(vistasDeAnalisis().filter((v) => v.enMenu === false).map((v) => v.clave), ["temas"]);
+  assert.deepEqual(vistasDeAnalisis().filter((v) => v.enMenu === false).map((v) => v.clave), ["parecidos", "temas"]);
   assert.ok(!urls.includes(rutas.votosPorTema()) && !urls.includes(rutas.datosAbiertos()));
   assert.deepEqual(
     menuPrincipal().map((e) => e.texto),

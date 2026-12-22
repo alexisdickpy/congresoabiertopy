@@ -9,7 +9,7 @@ import { leyes } from "../../src/lib/catalogo.js";
 import { archivosDeDatos, estado, periodos } from "../../src/lib/datos.js";
 import { detalleDeRegistro } from "../../src/lib/ficha.js";
 import { archivosCalculados } from "../../src/lib/calculados.js";
-import { MINIMO_EN_COMUN, TRAMOS } from "../../src/lib/comparador.js";
+import { MINIMO_EN_COMUN, porcentajeDe, TRAMOS } from "../../src/lib/comparador.js";
 import { coincidencia, textoDeCoincidencia } from "../../src/lib/coincidencia.js";
 import { comparativa, conProyectosDeLey, ficha, legisladores, listado } from "../../src/lib/legisladores.js";
 import { mapaDeDiputados } from "../../src/lib/mapa.js";
@@ -321,7 +321,19 @@ test("quiénes votan parecido (#159): mapa, listas y comparador con las cifras d
   assert.ok(html.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.parecidos)}"`));
   assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.parecidos}"`));
   for (const otra of [rutas.partidos(), rutas.coincidencia(), rutas.legisladores()]) assert.ok(leer(otra).includes(`href="${url}"`), `${otra} no enlaza ${url}`);
-  assert.ok(!leer(rutas.inicio()).includes(`href="${url}"`), "No va en la portada");
+  // En la portada, debajo de la coincidencia entre partidos: una cámara por vez, con todas las fotos y las mismas coincidencias.
+  const portada = leer(rutas.inicio());
+  const bloque = portada.split('data-analisis="parecidos"')[1].split("</section>")[0];
+  assert.ok(portada.indexOf('data-analisis="coincidencia"') < portada.indexOf('data-analisis="parecidos"'));
+  assert.deepEqual([...bloque.matchAll(/data-ver-mapa="([^"]+)"/g)].map((m) => m[1]), ["senado", "diputados"]);
+  const resumen = JSON.parse(portada.match(/id="datos-parecidos">([^]*?)<\/script>/)[1]);
+  for (const [k, clave] of ["senado", "diputados"].entries()) {
+    const c = camaras[k];
+    assert.equal(resumen[clave].cercanos.length, c.personas.length);
+    for (const [a, cercanos] of resumen[clave].cercanos.entries()) for (const x of cercanos) assert.equal(x.porcentaje, porcentajeDe(c.iguales[a][x.n], c.comun[a][x.n]));
+  }
+  assert.equal(bloque.match(/class="foto-legislador/g).length, camaras.reduce((s, c) => s + c.personas.length, 0));
+  for (const [k, c] of camaras.entries()) for (const g of c.grupos) assert.ok(bloque.includes(`${g.length} ${k === 0 ? "senadores" : "diputados"}<`), `Portada: ${g.length}`);
   const visible = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ");
   const calificativo = visible.match(/.{0,30}\b(mejor|peor|ranking|aliad[oa]s?|alianza|pacto|enemig[oa]s?|traici[oó]n|leal(es)?|bloque|oficialista|opositor)\b.{0,20}/i);
   assert.ok(!calificativo, `"${calificativo?.[0]}"`);
