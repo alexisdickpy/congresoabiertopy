@@ -14,11 +14,14 @@ import ListaVotaciones from "./ListaVotaciones.astro";
 import ListaRanking from "./ListaRanking.astro";
 import EtiquetasTema from "./EtiquetasTema.astro";
 import ParecidosPortada from "./ParecidosPortada.astro";
+import TarjetasEnlace from "./TarjetasEnlace.astro";
+import * as rutas from "../lib/rutas.js";
 import { vistasDeAnalisis } from "../lib/navegacion.js";
 import { vistaPrevia } from "../lib/portada.js";
 import { textos, fill, md, crudo } from "../lib/contenido.js";
 const tx = textos.portada.analisis;
 const txc = textos.general.comunes;
+const txl = textos.legisladores.listado;
 
 interface Props {
   periodo: string;
@@ -95,7 +98,18 @@ const filasRanking = Math.max(0, ...previa.votosDistintos.map((c) => c.filas.len
             ))}
           </div>
         )}
-        <p class="chico ver-mas" set:html={md(tx.ver, { url1: crudo(v.url), titulo: v.clave === "coincidencia" ? tx.laCoincidenciaCompleta : v.titulo.toLowerCase() })} />
+        {v.clave === "parecidos" ? (
+          <div class="par-de-tarjetas">
+            <TarjetasEnlace
+              tarjetas={[
+                { url: v.url, titulo: v.titulo, descripcion: txl.vistaParecidosDescripcion },
+                { url: rutas.apoyo(), titulo: textos.apoyo.pagina.titulo, descripcion: txl.vistaApoyoDescripcion },
+              ]}
+            />
+          </div>
+        ) : (
+          <p class="chico ver-mas" set:html={md(tx.ver, { url1: crudo(v.url), titulo: v.clave === "coincidencia" ? tx.laCoincidenciaCompleta : v.titulo.toLowerCase() })} />
+        )}
       </section>
     ))
   }
@@ -190,6 +204,10 @@ const filasRanking = Math.max(0, ...previa.votosDistintos.map((c) => c.filas.len
   }
   .al-final {
     margin-top: var(--espacio-6);
+  }
+  /* Quiénes votan parecido y quiénes apoyaron al Ejecutivo (#163): dos tarjetas que ocupan todo el ancho. */
+  .par-de-tarjetas :global(.tarjetas-enlace) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   }
   .tarjeta h2 {
     margin-top: 0;

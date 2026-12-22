@@ -45,7 +45,7 @@ export const vistasDeAnalisis = () => [
   },
   {
     // Sección de la página de quiénes votan parecido (#163): sin entrada en el menú y, en la portada, solo
-    // una tarjeta de enlace, sin vista previa (pages/index.astro).
+    // una tarjeta de enlace, sin vista previa (components/AnalisisPortada.astro).
     clave: "apoyo",
     url: rutas.apoyo(),
     enMenu: false,
