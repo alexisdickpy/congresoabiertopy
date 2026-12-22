@@ -1,0 +1,42 @@
+{
+  "pagina": {
+    "titulo": "Quiénes votan parecido",
+    "descripcion": "Mapa con los senadores y los diputados del período {periodo} según cuántas veces votaron igual, y un comparador para ver quién vota como quién.",
+    "bajada": "Cuanto más cerca están dos fotos, más veces votaron igual. El borde es el color del partido, que no se usó para agrupar.",
+    "senado": "Senado",
+    "diputados": "Diputados",
+    "votarIgual": "Votar igual no implica un acuerdo.",
+    "votaciones": "Se usan solo las votaciones nominales con desacuerdo, {senado} en el Senado y {diputados} en Diputados. Son aquellas en que la opción menos votada entre SI y NO tuvo al menos {desacuerdo}% de los votos.",
+    "personas": "Están quienes emitieron voto en al menos {minimo} de ellas. Quedan fuera {senado} senadores y {diputados} diputados.",
+    "aproximacion": "El mapa es una aproximación. La cifra exacta de cada par está en el comparador.",
+    "comoSeCalcula": "Cómo se calcula"
+  },
+  "mapa": {
+    "etiqueta": "Mapa de coincidencia de votos, {camara}",
+    "ayudaTeclado": "Con las flechas se pasa de una foto a otra.",
+    "grupo": "Grupo {n}",
+    "entreDosGrupos": "queda entre dos grupos",
+    "tocaUnaFoto": "Tocá una foto para ver con quiénes coincide más.",
+    "coincideMasCon": "Coincide más con",
+    "verConTodos": "Comparar con todos",
+    "verLosGrupos": "Ver la lista de cada grupo",
+    "yaNoEjerce": "ya no ejerce",
+    "unSoloGrupo": "En esta cámara no se distinguen grupos firmes."
+  },
+  "comparador": {
+    "titulo": "¿Quién vota como quién?",
+    "bajada": "Elegí a alguien y mirá con quiénes votó igual más veces.",
+    "camara": "Cámara",
+    "legislador": "Legislador",
+    "tramo90": "90% o más",
+    "tramo75": "75 a 89%",
+    "tramo50": "50 a 74%",
+    "tramo25": "25 a 49%",
+    "tramo0": "Menos de 25%",
+    "unaPersona": "1 persona",
+    "personas": "{n} personas",
+    "fraccion": "{iguales} de {comun}",
+    "queEsLaFraccion": "Debajo de cada porcentaje, los votos iguales y las votaciones en que los dos votaron.",
+    "sinCifra": "Sin porcentaje por tener menos de {minimo} votaciones en común: {nombres}."
+  }
+}

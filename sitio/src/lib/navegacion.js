@@ -30,7 +30,7 @@ export const vistasDeAnalisis = () => [
     clave: "coincidencia",
     url: rutas.coincidencia(),
     urlMenu: rutas.partidos(),
-    incluye: [rutas.carpetaVotosPorTema()],
+    incluye: [rutas.carpetaVotosPorTema(), rutas.parecidos()],
     menu: tx.partidos,
     titulo: txc.coincidenciaDeVotosEntrePartidos,
     descripcion: tx.queTanSeguidoVotaronIgual,

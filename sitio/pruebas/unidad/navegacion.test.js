@@ -49,6 +49,7 @@ test("la entrada actual es la de ruta más larga que contiene la dirección", ()
   assert.equal(entradaActual(menu, rutas.legislador("alguien")).texto, "Legisladores");
   assert.equal(entradaActual(menu, rutas.coincidencia()).texto, "Partidos");
   assert.equal(entradaActual(menu, rutas.partidos()).texto, "Partidos");
+  assert.equal(entradaActual(menu, rutas.parecidos()).texto, "Partidos");
   assert.equal(entradaActual(menu, rutas.votosPorTema("salud")).texto, "Partidos");
   assert.equal(entradaActual(menu, rutas.partidos("asociacion-nacional-republicana-anr")).texto, "Partidos");
   assert.equal(entradaActual(menu, rutas.rankings()).texto, "Rankings");

@@ -1,0 +1,313 @@
+---
+// Comparador "¿Quién vota como quién?" de la página "Quiénes votan parecido" (#159). Se elige a una persona
+// y las demás de su cámara se reparten en filas según el porcentaje de votos iguales. La compilación deja
+// armada a la primera persona de cada cámara (por apellido); en el navegador, al elegir otra, las mismas
+// fotos se mueven a su fila. La elección queda en la dirección (?legislador=…). El cálculo está en
+// lib/comparador.js, el mismo para la compilación y el navegador.
+import FotoLegislador from "./FotoLegislador.astro";
+import { MINIMO_EN_COMUN, ordenados, TRAMOS, tramoDe } from "../lib/comparador.js";
+import { textos, fill } from "../lib/contenido.js";
+const tx: any = textos.parecidos.comparador;
+const txc = textos.general.comunes;
+
+interface Props {
+  camaras: { clave: string; nombre: string; personas: any[]; datos: any }[];
+}
+const { camaras } = Astro.props;
+const partido = (p: any) => p.sigla ?? txc.sinPartidoRegistrado;
+const vistas = camaras.map((c) => {
+  const { filas, sinCifra } = ordenados(c.datos, 0);
+  return { ...c, sinCifra, tramos: TRAMOS.map((minimo, t) => ({ minimo, filas: filas.filter((f) => tramoDe(f.porcentaje) === t) })) };
+});
+const cuantas = (n: number) => (n === 1 ? tx.unaPersona : fill(tx.personas, { n }));
+---
+
+<div class="comparador" id="comparador">
+  <form class="controles" hidden>
+    <div class="conmutador" role="group" aria-label={tx.camara}>
+      {vistas.map((c, i) => <button type="button" data-camara={c.clave} aria-pressed={i === 0 ? "true" : "false"}>{c.nombre}</button>)}
+    </div>
+    {
+      vistas.map((c, i) => (
+        <select aria-label={`${tx.legislador}, ${c.nombre}`} data-lista={c.clave} hidden={i > 0} autocomplete="off">
+          {c.personas.map((p, n) => <option value={n}>{p.porApellido} ({partido(p)})</option>)}
+        </select>
+      ))
+    }
+  </form>
+  {
+    vistas.map((c, i) => (
+      <div data-comparador={c.clave} hidden={i > 0}>
+        <div class="elegida">
+          <div class="retrato"><FotoLegislador persona={c.personas[0]} grande /></div>
+          <p><a class="nombre" href={c.personas[0].url}>{c.personas[0].nombre}</a><span class="partido texto-suave">{partido(c.personas[0])}</span></p>
+        </div>
+        <ol class="tramos">
+          {c.tramos.map((t) => (
+            <li data-tramo={t.minimo} hidden={!t.filas.length}>
+              <h3>{tx[`tramo${t.minimo}`]}<span class="chico texto-suave cuantas">{cuantas(t.filas.length)}</span></h3>
+              <ul>
+                {t.filas.map((f) => (
+                  <li data-n={f.n}><button type="button" title={c.personas[f.n].nombre}><FotoLegislador persona={c.personas[f.n]} /><strong>{f.porcentaje}%</strong><span class="corto">{c.personas[f.n].corto}</span><span class="fraccion texto-suave">{fill(tx.fraccion, f)}</span></button></li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+        <p class="chico texto-suave sin-cifra" hidden={!c.sinCifra.length}>{fill(tx.sinCifra, { minimo: MINIMO_EN_COMUN, nombres: c.sinCifra.map((f) => c.personas[f.n].corto).join(", ") })}</p>
+        <ul class="reserva" hidden>
+          {[{ n: 0 }, ...c.sinCifra].map((f) => <li data-n={f.n}><button type="button" title={c.personas[f.n].nombre}><FotoLegislador persona={c.personas[f.n]} /><strong></strong><span class="corto">{c.personas[f.n].corto}</span><span class="fraccion texto-suave"></span></button></li>)}
+        </ul>
+      </div>
+    ))
+  }
+  <p class="chico texto-suave">{tx.queEsLaFraccion}</p>
+</div>
+
+<script>
+  import { MINIMO_EN_COMUN, ordenados, TRAMOS, tramoDe } from "../lib/comparador.js";
+  import { fill } from "../lib/rellenar.js";
+  import { parametroParecidos } from "../lib/rutas.js";
+
+  const datos = JSON.parse(document.getElementById("datos-parecidos")!.textContent!);
+  const { textos: tx } = datos;
+  const raiz = document.getElementById("comparador")!;
+  const form = raiz.querySelector<HTMLFormElement>(".controles")!;
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /** Reparte las fotos de una cámara en sus filas para la persona elegida. */
+  function repartir(clave: string, persona: number, animar: boolean) {
+    const d = datos[clave];
+    const vista = raiz.querySelector<HTMLElement>(`[data-comparador="${clave}"]`)!;
+    const fichas = new Map([...vista.querySelectorAll<HTMLElement>("li[data-n]")].map((li) => [Number(li.dataset.n), li]));
+    const antes = new Map([...fichas].map(([n, li]) => [n, li.getBoundingClientRect()]));
+    const { filas, sinCifra } = ordenados(d, persona);
+
+    const reserva = vista.querySelector(".reserva")!;
+    reserva.replaceChildren(...[persona, ...sinCifra.map((f) => f.n)].map((n) => fichas.get(n)!));
+    TRAMOS.forEach((minimo, t) => {
+      const suyas = filas.filter((f) => tramoDe(f.porcentaje!) === t);
+      const tramo = vista.querySelector<HTMLElement>(`[data-tramo="${minimo}"]`)!;
+      tramo.hidden = !suyas.length;
+      tramo.querySelector(".cuantas")!.textContent = suyas.length === 1 ? tx.unaPersona : fill(tx.personas, { n: suyas.length });
+      tramo.querySelector("ul")!.replaceChildren(
+        ...suyas.map((f) => {
+          const li = fichas.get(f.n)!;
+          li.querySelector("strong")!.textContent = `${f.porcentaje}%`;
+          li.querySelector(".fraccion")!.textContent = fill(tx.fraccion, f);
+          return li;
+        }),
+      );
+    });
+
+    const retrato = vista.querySelector(".retrato")!;
+    const foto = fichas.get(persona)!.querySelector(".foto-legislador")!.cloneNode(true) as HTMLElement;
+    const img = foto.querySelector("img");
+    if (img) img.src = d.fotos[persona];
+    retrato.replaceChildren(foto);
+    const nombre = vista.querySelector<HTMLAnchorElement>(".elegida .nombre")!;
+    nombre.textContent = d.nombres[persona];
+    nombre.href = d.fichas[persona];
+    vista.querySelector(".elegida .partido")!.textContent = d.partidos[persona];
+    const nota = vista.querySelector<HTMLElement>(".sin-cifra")!;
+    nota.hidden = !sinCifra.length;
+    nota.textContent = fill(tx.sinCifra, { minimo: MINIMO_EN_COMUN, nombres: sinCifra.map((f) => d.cortos[f.n]).join(", ") });
+
+    // Cada foto viaja desde donde estaba hasta su fila nueva.
+    if (!animar || quieto.matches) return;
+    for (const f of filas) {
+      const li = fichas.get(f.n)!;
+      const [a, b] = [antes.get(f.n)!, li.getBoundingClientRect()];
+      if (!a.width || !b.width) li.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+      else if (a.x !== b.x || a.y !== b.y) li.animate([{ transform: `translate(${a.x - b.x}px, ${a.y - b.y}px)` }, { transform: "none" }], { duration: 500, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" });
+    }
+  }
+
+  function mostrarCamara(clave: string) {
+    for (const b of form.querySelectorAll<HTMLElement>("[data-camara]")) b.setAttribute("aria-pressed", String(b.dataset.camara === clave));
+    for (const s of form.querySelectorAll<HTMLElement>("[data-lista]")) s.hidden = s.dataset.lista !== clave;
+    for (const v of raiz.querySelectorAll<HTMLElement>("[data-comparador]")) v.hidden = v.dataset.comparador !== clave;
+  }
+
+  const lista = (clave: string) => form.querySelector<HTMLSelectElement>(`[data-lista="${clave}"]`)!;
+
+  function elegir(clave: string, persona: number, animar = true) {
+    mostrarCamara(clave);
+    lista(clave).value = String(persona);
+    repartir(clave, persona, animar);
+    const p = new URLSearchParams(location.search);
+    p.set(parametroParecidos, datos[clave].slugs[persona]);
+    history.replaceState(null, "", `?${p}${location.hash}`);
+  }
+
+  form.addEventListener("submit", (e) => e.preventDefault());
+  form.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>("[data-camara]");
+    if (b) elegir(b.dataset.camara!, Number(lista(b.dataset.camara!).value));
+  });
+  form.addEventListener("change", (e) => {
+    const s = (e.target as HTMLElement).closest<HTMLSelectElement>("[data-lista]");
+    if (s) elegir(s.dataset.lista!, Number(s.value));
+  });
+  const irArriba = () => raiz.scrollIntoView({ behavior: quieto.matches ? "auto" : "smooth", block: "start" });
+  raiz.addEventListener("click", (e) => {
+    const li = (e.target as HTMLElement).closest<HTMLElement>("li[data-n]");
+    if (!li) return;
+    const clave = li.closest<HTMLElement>("[data-comparador]")!.dataset.comparador!;
+    elegir(clave, Number(li.dataset.n));
+    lista(clave).focus({ preventScroll: true });
+    irArriba();
+  });
+  document.addEventListener("comparar", (e) => {
+    const { camara, persona } = (e as CustomEvent).detail;
+    elegir(camara, persona);
+    lista(camara).focus({ preventScroll: true });
+    irArriba();
+  });
+
+  form.hidden = false;
+  const pedido = new URLSearchParams(location.search).get(parametroParecidos);
+  const clavePedida = Object.keys(datos).find((k) => datos[k].slugs?.includes(pedido));
+  if (clavePedida) {
+    elegir(clavePedida, datos[clavePedida].slugs.indexOf(pedido), false);
+    raiz.scrollIntoView({ block: "start" });
+  }
+</script>
+
+<style is:global>
+  .comparador {
+    scroll-margin-top: var(--espacio-4);
+  }
+  .comparador .controles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-3);
+    margin-bottom: var(--espacio-5);
+  }
+  .comparador .conmutador {
+    display: flex;
+  }
+  .comparador .conmutador button {
+    border-color: var(--color-borde-fuerte);
+    color: var(--color-texto);
+    border-radius: 0;
+  }
+  .comparador .conmutador button + button {
+    border-left: 0;
+  }
+  .comparador .conmutador button[aria-pressed="true"] {
+    background: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  .comparador select {
+    flex: 1 1 14rem;
+    max-width: 26rem;
+    border-color: var(--color-borde-fuerte);
+  }
+  .comparador .elegida {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-4);
+    margin-bottom: var(--espacio-5);
+  }
+  .comparador .retrato {
+    --lado: var(--tamano-retrato);
+    --borde-foto: var(--espacio-1);
+  }
+  .comparador .elegida p {
+    margin: 0;
+  }
+  .comparador .elegida .nombre {
+    display: block;
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-1);
+    line-height: var(--interlineado-titulo);
+    color: var(--color-texto);
+    text-decoration: none;
+  }
+  .comparador .elegida .nombre:hover {
+    text-decoration: underline;
+  }
+  .comparador .tramos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .comparador .tramos > li {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: var(--espacio-3) var(--espacio-5);
+    padding: var(--espacio-4) 0;
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  .comparador .tramos h3 {
+    margin: 0;
+    font-size: var(--tamano-titulo-2);
+  }
+  .comparador .cuantas {
+    display: block;
+    margin-top: var(--espacio-1);
+    font-family: var(--fuente-texto);
+    letter-spacing: 0;
+  }
+  .comparador .tramos ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--ancho-ficha-comparador), 1fr));
+    gap: var(--espacio-4) var(--espacio-2);
+    margin: 0;
+    padding: 0;
+  }
+  .comparador li button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-texto);
+    text-align: center;
+    line-height: 1.25;
+    --lado: var(--tamano-foto-comparador);
+  }
+  .comparador li button .foto-legislador {
+    transition: transform 0.2s;
+  }
+  .comparador li button:hover .foto-legislador {
+    transform: scale(1.08);
+  }
+  .comparador .corto {
+    font-size: var(--tamano-minimo);
+    overflow-wrap: anywhere;
+  }
+  .comparador li strong {
+    margin-top: var(--espacio-1);
+    font-size: var(--tamano-cifra-lista);
+  }
+  .comparador .fraccion {
+    font-size: var(--tamano-minimo);
+  }
+  .comparador .sin-cifra {
+    padding-top: var(--espacio-3);
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  @media (max-width: 48rem) {
+    .comparador .tramos > li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .comparador .tramos h3 {
+      display: flex;
+      align-items: baseline;
+      gap: var(--espacio-3);
+      font-size: var(--tamano-titulo-3);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .comparador li button .foto-legislador {
+      transition: none;
+    }
+  }
+</style>

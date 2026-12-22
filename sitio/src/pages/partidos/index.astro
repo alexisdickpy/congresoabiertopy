@@ -44,6 +44,7 @@ const plural = (n: number, singular: string, varios: string) => `${numero(n)} ${
       ))
     }
     <p class="chico" set:html={md(tx.verLaCoincidencia, { url1: crudo(rutas.coincidencia()) })} />
+    <p class="chico" set:html={md(tx.verQuienesVotanParecido, { url1: crudo(rutas.parecidos()) })} />
   </section>
 
   <h2>{tx.perfilDeCadaPartido}</h2>

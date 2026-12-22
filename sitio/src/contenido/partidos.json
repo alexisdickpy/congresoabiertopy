@@ -8,6 +8,7 @@
     "coincidenciaTitulo": "Coincidencia de votos entre partidos",
     "coincidenciaIntro": "Qué tan seguido votaron igual dos partidos en las votaciones nominales del período. Cada celda es la coincidencia entre el partido de la fila y el de la columna, en esa cámara. El tono más intenso indica más coincidencia y no califica. Con menos de {umbral} votaciones en común, la celda muestra solo las cantidades. Ninguna cifra suma las dos cámaras.",
     "verLaCoincidencia": "[Coincidencia de cada partido y de cada bancada, y cómo se calcula]({url1})",
+    "verQuienesVotanParecido": "[Quiénes votan parecido, legislador por legislador]({url1})",
     "sinLegisladoresEnEjercicio": "Sin legisladores en ejercicio",
     "ordenDeLasTarjetas": "Los partidos van de más a menos legisladores en ejercicio."
   },

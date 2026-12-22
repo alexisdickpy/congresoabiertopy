@@ -1,0 +1,95 @@
+---
+// Quiénes votan parecido (#159): por cámara, el mapa de coincidencias entre legisladores y, debajo, el
+// comparador "¿Quién vota como quién?". Todo sale de lib/parecidos.js en cada compilación; las cámaras
+// nunca se suman y el partido no se usa para agrupar.
+import Base from "../layouts/Base.astro";
+import ComparadorVotos from "../components/ComparadorVotos.astro";
+import MapaParecidos from "../components/MapaParecidos.astro";
+import { comprimir } from "../lib/comparador.js";
+import { periodos } from "../lib/datos.js";
+import { DESACUERDO, MINIMO_EMITIDOS, parecidos } from "../lib/parecidos.js";
+import * as rutas from "../lib/rutas.js";
+import { textos, fill } from "../lib/contenido.js";
+const tx = textos.parecidos.pagina;
+const txc = textos.general.comunes;
+
+const periodo = periodos().find((p) => p.vigente).id;
+const camaras = parecidos(periodo).camaras.map((c: any) => {
+  const senado = /SENADORES/i.test(c.camara);
+  return {
+    ...c,
+    clave: senado ? "senado" : "diputados",
+    nombre: senado ? tx.senado : tx.diputados,
+    datos: { personas: c.personas.length, iguales: comprimir(c.iguales), comun: comprimir(c.comun) },
+  };
+});
+const porClave = (campo: string) => Object.fromEntries(camaras.map((c: any) => [c.clave, c[campo]]));
+/** Lo que usan los scripts del mapa y del comparador. */
+const lista = (c: any, f: (p: any) => unknown) => c.personas.map(f);
+const paraElNavegador = {
+  textos: textos.parecidos.comparador,
+  ...Object.fromEntries(
+    camaras.map((c: any) => [
+      c.clave,
+      {
+        ...c.datos,
+        slugs: lista(c, (p) => p.slug),
+        nombres: lista(c, (p) => p.nombre),
+        cortos: lista(c, (p) => p.corto),
+        partidos: lista(c, (p) => p.sigla ?? txc.sinPartidoRegistrado),
+        fichas: lista(c, (p) => p.url),
+        fotos: lista(c, (p) => p.foto),
+      },
+    ]),
+  ),
+};
+// "<" escapado para que ningún nombre pueda cerrar la etiqueta <script>.
+const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
+---
+
+<Base titulo={tx.titulo} descripcion={fill(tx.descripcion, { periodo })}>
+  <h1>{tx.titulo}</h1>
+  <p class="bajada">{tx.bajada}</p>
+  <script is:inline type="application/json" id="datos-parecidos" set:html={json} />
+  {
+    camaras.map((c: any) => (
+      <section aria-labelledby={`titulo-${c.clave}`}>
+        <h2 id={`titulo-${c.clave}`}>{c.nombre}</h2>
+        <MapaParecidos camara={c} nombre={c.nombre} clave={c.clave} />
+      </section>
+    ))
+  }
+  <section aria-labelledby="titulo-comparador">
+    <h2 id="titulo-comparador">{textos.parecidos.comparador.titulo}</h2>
+    <p class="bajada">{textos.parecidos.comparador.bajada}</p>
+    <ComparadorVotos camaras={camaras} />
+  </section>
+  <ul class="notas chico texto-suave lectura">
+    <li><strong>{tx.votarIgual}</strong> {tx.aproximacion}</li>
+    <li>{fill(tx.votaciones, { ...porClave("votaciones"), desacuerdo: DESACUERDO * 100 })}</li>
+    <li>{fill(tx.personas, { ...porClave("fuera"), minimo: MINIMO_EMITIDOS })} <a href={rutas.metodologia(rutas.anclasMetodologia.parecidos)}>{tx.comoSeCalcula}</a></li>
+  </ul>
+</Base>
+
+<style>
+  .bajada {
+    max-width: var(--ancho-lectura);
+    font-size: var(--tamano-titulo-3);
+    color: var(--color-texto-suave);
+  }
+  section {
+    margin-top: var(--espacio-6);
+    padding-top: var(--espacio-3);
+    border-top: var(--borde-ancho) solid var(--color-borde-fuerte);
+  }
+  section > h2 {
+    margin-top: 0;
+  }
+  .notas {
+    margin-top: var(--espacio-6);
+    padding-left: var(--espacio-4);
+  }
+  .notas li + li {
+    margin-top: var(--espacio-2);
+  }
+</style>
