@@ -6,7 +6,7 @@
     "senado": "Senado",
     "diputados": "Diputados",
     "votarIgual": "Votar igual no implica un acuerdo.",
-    "votaciones": "Se usan solo las votaciones nominales con desacuerdo, {senado} en el Senado y {diputados} en Diputados. Son aquellas en que la opción menos votada entre SI y NO tuvo al menos {desacuerdo}% de los votos.",
+    "votaciones": "Se usan las votaciones nominales con desacuerdo, sobre proyectos de ley y también sobre otros asuntos, como acuerdos o resoluciones. Son {senado} en el Senado y {diputados} en Diputados. Hay desacuerdo cuando la opción menos votada entre SI y NO tuvo al menos {desacuerdo}% de los votos.",
     "personas": "Están quienes emitieron voto en al menos {minimo} de ellas. Quedan fuera {senado} senadores y {diputados} diputados.",
     "aproximacion": "El mapa es una aproximación. La cifra exacta de cada par está en el comparador.",
     "comoSeCalcula": "Cómo se calcula"

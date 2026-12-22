@@ -2059,10 +2059,6 @@ content:
           - name: titulo
             label: "Quiénes apoyaron al Ejecutivo"
             type: string
-          - name: descripcion
-            label: "Senadores y diputados del período {periodo} agrupados según cuánt…"
-            type: text
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {periodo}."
           - name: bajada
             label: "Cada foto es un legislador. Están agrupados según cuántas veces v…"
             type: text
@@ -2167,10 +2163,10 @@ content:
             label: "Abstención"
             type: string
           - name: votoAusente
-            label: "Ausente"
+            label: "Sin voto emitido (AUSENTE)"
             type: string
           - name: votoNoVota
-            label: "No vota"
+            label: "Sin voto emitido (NO VOTA)"
             type: string
           - name: sinRegistro
             label: "No figura"
@@ -2179,16 +2175,26 @@ content:
             label: "Casi siempre es 3 de cada 4 votos o más. Casi nunca, 1 de cada 4 …"
             type: text
           - name: notaAusencias
-            label: "Las ausencias no cuentan como rechazo. La abstención no cuenta co…"
+            label: "No haber emitido voto no cuenta como rechazo. La abstención no…"
             type: text
           - name: notaDivididas
             label: "Entran solo las votaciones divididas, en las que al menos {desacu…"
             type: text
             description: "Partes automáticas, no las borres ni les cambies el nombre: {desacuerdo}."
-          - name: notaFuera
-            label: "Quienes votaron muy pocas veces no aparecen: {n} en esta vista."
+          - name: pocosVotos
+            label: "Votaron muy poco para agruparlos"
             type: string
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: pocosVotosNota
+            label: "Emitieron voto en menos de {minimo} de las {total} votaciones."
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}, {total}."
+          - name: pocosVotosCifra
+            label: "{favor} de {emitidos} a favor. Sin voto emitido en {resto}."
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {favor}, {emitidos}, {resto}."
+          - name: pocosVotosNinguno
+            label: "Ningún voto emitido."
+            type: string
           - name: notaPartido
             label: "El borde es el color del partido."
             type: string
@@ -2384,10 +2390,6 @@ content:
             description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
           - name: verQuienesVotanParecido
             label: "[Quiénes votan parecido, legislador por legislador]({url1})"
-            type: string
-            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
-          - name: verApoyo
-            label: "[Quiénes apoyaron al Ejecutivo]({url1})"
             type: string
             description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
           - name: sinLegisladoresEnEjercicio

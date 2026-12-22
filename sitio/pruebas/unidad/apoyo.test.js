@@ -70,6 +70,8 @@ test("las cifras salen de votos.csv: cada persona está en un grupo o queda fuer
         assert.deepEqual([v.cuentas[n].aFavor, v.cuentas[n].emitidos], [si, emitidos], p.nombre);
         const grupo = v.grupos.findIndex((g) => g.includes(n));
         assert.equal(grupo, emitidos >= v.minimo ? (4 * si >= 3 * emitidos ? 0 : 4 * si <= emitidos ? 2 : 1) : -1, p.nombre);
+        // Nadie que figure en una lista desaparece: o está en un grupo o está aparte.
+        assert.equal(v.fuera.includes(n), suyos.length > 0 && grupo === -1, p.nombre);
       });
     }
   }

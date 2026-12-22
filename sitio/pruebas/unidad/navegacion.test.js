@@ -33,7 +33,7 @@ test("el menú tiene una entrada por cada vista de análisis, con direcciones de
   // La tabla de votaciones nominales ya no tiene entrada propia; marca "Rankings" (siguiente prueba).
   assert.ok(!urls.includes(rutas.votacionesNominales()));
   assert.equal(new Set(urls).size, urls.length, "Direcciones repetidas en el menú");
-  // Todas las vistas de análisis tienen tarjeta en la portada, salvo la de apoyo al Ejecutivo (#163).
+  // Todas las vistas de análisis tienen bloque en la portada, salvo la de apoyo al Ejecutivo (#163), que lleva solo un enlace.
   assert.deepEqual(
     vistasDeAnalisis()
       .filter((v) => v.portada === false)

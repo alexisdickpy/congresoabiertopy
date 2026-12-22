@@ -317,7 +317,8 @@ test("quiénes votan parecido (#159): mapa, listas y comparador con las cifras d
     assert.equal(datos[clave].comun.length, (c.personas.length * (c.personas.length - 1)) / 2);
   }
   assert.ok(!html.includes("data:image"), "Las fotos no van incrustadas");
-  assert.ok(statSync(pagina(url)).size < 300_000, "La página pesa demasiado");
+  // Incluye la sección de apoyo al Ejecutivo (#163), con todas sus listas; comprimida pesa menos de 60 kB.
+  assert.ok(statSync(pagina(url)).size < 420_000, "La página pesa demasiado");
   assert.ok(html.includes(fijo(textos.parecidos.pagina.votarIgual)));
   assert.ok(html.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.parecidos)}"`));
   assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.parecidos}"`));
@@ -341,8 +342,8 @@ test("quiénes votan parecido (#159): mapa, listas y comparador con las cifras d
 });
 
 test("quiénes apoyaron al Ejecutivo (#163): listas y dibujo con las cifras del cálculo, aviso de votaciones nominales y lenguaje neutral", () => {
-  const url = rutas.apoyo();
-  const html = texto(url);
+  const url = rutas.parecidos();
+  const html = texto(url).split(`id="${rutas.anclaApoyo}"`)[1];
   const tx = textos.apoyo.pagina;
   const { camaras } = apoyo(periodos().find((p) => p.vigente).id);
   const datos = JSON.parse(leer(url).match(/id="datos-apoyo">([^]*?)<\/script>/)[1]);
@@ -361,17 +362,21 @@ test("quiénes apoyaron al Ejecutivo (#163): listas y dibujo con las cifras del 
         assert.equal(bloque.match(/<li/g)?.length ?? 0, personas.length);
         for (const n of personas) assert.ok(bloque.includes(`href="${c.personas[n].url}"`) && bloque.includes(`${v.cuentas[n].aFavor} de ${v.cuentas[n].emitidos}`), c.personas[n].nombre);
       }
+      // Quien votó muy poco no queda en un grupo, pero se muestra con su nombre y sus cifras.
+      const pocos = vista.split("data-pocos")[1]?.split("</ul>")[0] ?? "";
+      assert.equal(pocos.match(/<li/g)?.length ?? 0, v.fuera.length);
+      for (const n of v.fuera) assert.ok(pocos.includes(`href="${c.personas[n].url}"`), c.personas[n].nombre);
       for (const n of v.votaciones) assert.ok(vista.includes(`href="${c.votaciones[n].url}"`), String(c.votaciones[n].id));
     }
   }
   assert.ok(html.includes(fijo(tx.soloNominales)));
   assert.ok(html.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.apoyo)}"`));
   for (const ancla of [rutas.anclasMetodologia.apoyo, rutas.anclasMetodologia.tiposDeVotacion]) assert.ok(leer(rutas.metodologia()).includes(`id="${ancla}"`), ancla);
-  for (const otra of [rutas.partidos(), rutas.parecidos(), rutas.legisladores()]) assert.ok(leer(otra).includes(`href="${url}"`), `${otra} no enlaza ${url}`);
-  assert.ok(!leer(rutas.inicio()).includes(`href="${url}"`), "No va en la portada");
-  assert.ok(statSync(pagina(url)).size < 300_000, "La página pesa demasiado");
+  for (const otra of [rutas.inicio(), rutas.parecidos(), rutas.legisladores()]) assert.ok(leer(otra).includes(`href="${rutas.apoyo()}"`), `${otra} no enlaza la sección`);
+  assert.ok(!leer(rutas.inicio()).includes("dibujo-apoyo"), "La portada lleva solo el enlace");
   const visible = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ");
   assert.ok(!/\b(oficialis\w+|oposici[oó]n|opositor\w*|aliad[oa]s?|leal(es)?|traici[oó]n)\b/i.test(visible));
+  assert.ok(!/\bausen/i.test(visible), "Se dice \"sin voto emitido\"");
   assert.ok(!/\d ?%/.test(visible.replace(fijo(tx.notaDivididas), "").replace(/\d+% votó distinto/, "")), "Sin porcentajes por persona");
 });
 
@@ -654,7 +659,7 @@ test("ningún texto propio presenta AUSENTE como asistencia, faltas o inasistenc
   // sesiones)". Se toman de los textos editables, no se copian acá.
   const unEspacio = (t) => t.replace(/\s+/g, " ");
   const aclaraciones = [...new Set(todosLosTextos(textos.rankings).flatMap((t) => unEspacio(t).match(/\([^()]*\bno\b[^()]*\)/gi) ?? []))];
-  const urls = [rutas.inicio(), rutas.metodologia(), rutas.legisladores(), rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.apoyo(), rutas.partidos(), rutas.rankings(), ...paginasDeVotaciones(), ...algunasVotaciones(), ...legisladores().map((p) => p.url)];
+  const urls = [rutas.inicio(), rutas.metodologia(), rutas.legisladores(), rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.partidos(), rutas.rankings(), ...paginasDeVotaciones(), ...algunasVotaciones(), ...legisladores().map((p) => p.url)];
   for (const url of urls) {
     let visible = unEspacio(
       decodificar(
@@ -919,7 +924,7 @@ test("el menú y la portada enlazan a cada vista de análisis", () => {
   const menu = (url) => leer(url).match(/<nav aria-label="Principal"[\s\S]*?<\/nav>/)?.[0] ?? "";
   const unaLey = rutas.ley(leyes()[0].numero);
   const unLegislador = rutas.legislador(legisladores()[0].slug);
-  for (const url of [rutas.inicio(), rutas.leyes(), unaLey, rutas.legisladores(), unLegislador, rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.apoyo(), rutas.rankings(), ...paginasDeVotaciones(), ...paginasDeTemas(), rutas.buscar(), rutas.datosAbiertos(), rutas.metodologia()]) {
+  for (const url of [rutas.inicio(), rutas.leyes(), unaLey, rutas.legisladores(), unLegislador, rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.rankings(), ...paginasDeVotaciones(), ...paginasDeTemas(), rutas.buscar(), rutas.datosAbiertos(), rutas.metodologia()]) {
     const nav = menu(url);
     for (const e of menuPrincipal()) assert.ok(nav.includes(`href="${e.url}"`), `El menú de ${url} no enlaza ${e.url}`);
     assert.ok((nav.match(/aria-current="page"/g) ?? []).length <= 1, `Más de una entrada actual en ${url}`);

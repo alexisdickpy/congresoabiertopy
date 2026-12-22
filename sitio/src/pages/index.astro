@@ -4,6 +4,7 @@ import AnalisisPortada from "../components/AnalisisPortada.astro";
 import ComposicionCongreso from "../components/ComposicionCongreso.astro";
 import CuadroTemas from "../components/CuadroTemas.astro";
 import MapaDepartamentos from "../components/MapaDepartamentos.astro";
+import TarjetasEnlace from "../components/TarjetasEnlace.astro";
 import UltimaVotacion from "../components/UltimaVotacion.astro";
 import { leyes } from "../lib/catalogo.js";
 import { periodos } from "../lib/datos.js";
@@ -43,6 +44,7 @@ const mapa = mapaDeDiputados(vigente.id);
     </ul>
   </nav>
   <AnalisisPortada periodo={vigente.id} parte="tarjetas" />
+  <TarjetasEnlace tarjetas={[{ url: rutas.apoyo(), titulo: textos.apoyo.pagina.titulo, descripcion: textos.legisladores.listado.vistaApoyoDescripcion }]} />
   <div class="dos-acciones">
     <section aria-labelledby="test-portada">
       <h2 id="test-portada">{txc.testDeAfinidad}</h2>

@@ -75,7 +75,7 @@ const tipoDe = (p) => {
 const resultados = new Map();
 
 /**
- * Página "Quiénes apoyaron al Ejecutivo": por cámara, sus votaciones y personas y, por gobierno (y el
+ * Sección "Quiénes apoyaron al Ejecutivo": por cámara, sus votaciones y personas y, por gobierno (y el
  * consolidado), qué votaciones cuentan y quiénes están en cada grupo.
  */
 export function apoyo(periodo) {
@@ -119,7 +119,7 @@ export function apoyo(periodo) {
       const minimo = minimoDe(cuales.length);
       const cuentas = personas.map((p) => {
         const suyos = cuales.map((n) => p.votos[n]);
-        return { enLista: suyos.some(Boolean), emitidos: suyos.filter(esVotoEmitido).length, aFavor: suyos.filter((s) => s === "SI").length };
+        return { enLista: suyos.some(Boolean), sinVoto: suyos.filter((s) => s && !esVotoEmitido(s)).length, emitidos: suyos.filter(esVotoEmitido).length, aFavor: suyos.filter((s) => s === "SI").length };
       });
       const suficiente = cuales.length >= MINIMO_VOTACIONES;
       const entran = suficiente ? personas.map((_, n) => n).filter((n) => cuentas[n].emitidos >= minimo) : [];
@@ -133,7 +133,8 @@ export function apoyo(periodo) {
         minimo,
         cuentas,
         grupos: [0, 1, 2].map((g) => entran.filter((n) => grupoDe(cuentas[n].aFavor, cuentas[n].emitidos) === g).sort(orden)),
-        fuera: suficiente ? cuentas.filter((c) => c.enLista && c.emitidos < minimo).length : 0,
+        // Figuran en alguna de estas listas, pero emitieron muy pocos votos: van aparte, con sus cifras.
+        fuera: suficiente ? personas.map((_, n) => n).filter((n) => cuentas[n].enLista && cuentas[n].emitidos < minimo) : [],
         siglas: [...deSigla].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]), "es")).map(([sigla]) => sigla),
       };
     });

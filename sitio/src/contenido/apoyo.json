@@ -1,7 +1,6 @@
 {
   "pagina": {
     "titulo": "Quiénes apoyaron al Ejecutivo",
-    "descripcion": "Senadores y diputados del período {periodo} agrupados según cuántas veces votaron a favor de lo que pidió el Poder Ejecutivo.",
     "bajada": "Cada foto es un legislador. Están agrupados según cuántas veces votaron a favor de lo que pidió el Presidente.",
     "soloNominales": "**Solo cuenta votaciones nominales**, las que registran el voto de cada legislador. Se incluyen proyectos de ley, acuerdos para nombrar o ascender e intervenciones de municipalidades.",
     "ejecutivo": "Ejecutivo",
@@ -34,13 +33,16 @@
     "votoSi": "A favor",
     "votoNo": "En contra",
     "votoAbstencion": "Abstención",
-    "votoAusente": "Ausente",
-    "votoNoVota": "No vota",
+    "votoAusente": "Sin voto emitido",
+    "votoNoVota": "Sin voto emitido",
     "sinRegistro": "No figura",
     "notaGrupos": "Casi siempre es 3 de cada 4 votos o más. Casi nunca, 1 de cada 4 o menos.",
-    "notaAusencias": "Las ausencias no cuentan como rechazo. La abstención no cuenta como voto a favor.",
+    "notaAusencias": "No haber emitido voto no cuenta como rechazo. La abstención no cuenta como voto a favor.",
     "notaDivididas": "Entran solo las votaciones divididas, en las que al menos {desacuerdo}% votó distinto a la mayoría.",
-    "notaFuera": "Quienes votaron muy pocas veces no aparecen: {n} en esta vista.",
+    "pocosVotos": "Votaron muy poco para agruparlos",
+    "pocosVotosNota": "Emitieron voto en menos de {minimo} de las {total} votaciones.",
+    "pocosVotosCifra": "{favor} de {emitidos} a favor. Sin voto emitido en {resto}.",
+    "pocosVotosNinguno": "Ningún voto emitido.",
     "notaPartido": "El borde es el color del partido.",
     "comoSeCalcula": "Cómo se calcula"
   },

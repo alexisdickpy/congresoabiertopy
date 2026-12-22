@@ -1,15 +1,17 @@
 ---
 // Quiénes votan parecido (#159): por cámara, el mapa de coincidencias entre legisladores y, debajo, el
 // comparador "¿Quién vota como quién?". Todo sale de lib/parecidos.js en cada compilación; las cámaras
-// nunca se suman y el partido no se usa para agrupar.
+// nunca se suman y el partido no se usa para agrupar. Al final, quiénes apoyaron al Ejecutivo (#163), con
+// sus propias votaciones (lib/apoyo.js).
 import Base from "../layouts/Base.astro";
+import ApoyoEjecutivo from "../components/ApoyoEjecutivo.astro";
 import ComparadorVotos from "../components/ComparadorVotos.astro";
 import MapaParecidos from "../components/MapaParecidos.astro";
 import { comprimir } from "../lib/comparador.js";
 import { periodos } from "../lib/datos.js";
 import { DESACUERDO, MINIMO_EMITIDOS, parecidos } from "../lib/parecidos.js";
 import * as rutas from "../lib/rutas.js";
-import { textos, fill } from "../lib/contenido.js";
+import { textos, fill, md } from "../lib/contenido.js";
 const tx = textos.parecidos.pagina;
 const txc = textos.general.comunes;
 
@@ -50,6 +52,7 @@ const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
 <Base titulo={tx.titulo} descripcion={fill(tx.descripcion, { periodo })}>
   <h1>{tx.titulo}</h1>
   <p class="bajada">{tx.bajada}</p>
+  <p><a href={rutas.apoyo()}>{textos.apoyo.pagina.titulo} ↓</a></p>
   <script is:inline type="application/json" id="datos-parecidos" set:html={json} />
   {
     camaras.map((c: any) => (
@@ -68,8 +71,13 @@ const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
     <li><strong>{tx.votarIgual}</strong> {tx.aproximacion}</li>
     <li>{fill(tx.votaciones, { ...porClave("votaciones"), desacuerdo: DESACUERDO * 100 })}</li>
     <li>{fill(tx.personas, { ...porClave("fuera"), minimo: MINIMO_EMITIDOS })} <a href={rutas.metodologia(rutas.anclasMetodologia.parecidos)}>{tx.comoSeCalcula}</a></li>
-    <li><a href={rutas.apoyo()}>{textos.apoyo.pagina.titulo}</a></li>
   </ul>
+  <section id={rutas.anclaApoyo} aria-labelledby="titulo-apoyo">
+    <h2 id="titulo-apoyo">{textos.apoyo.pagina.titulo}</h2>
+    <p class="bajada">{textos.apoyo.pagina.bajada}</p>
+    <p class="solo-nominales" set:html={md(textos.apoyo.pagina.soloNominales, {})} />
+    <ApoyoEjecutivo periodo={periodo} />
+  </section>
 </Base>
 
 <style>
@@ -85,6 +93,12 @@ const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
   }
   section > h2 {
     margin-top: 0;
+  }
+  .solo-nominales {
+    max-width: var(--ancho-lectura);
+    margin-top: var(--espacio-4);
+    padding-left: var(--espacio-3);
+    border-left: var(--borde-grueso) solid var(--color-acento);
   }
   .notas {
     margin-top: var(--espacio-6);

@@ -155,8 +155,9 @@ export const parecidos = (slug) => (slug ? `/quienes-votan-parecido/?${parametro
 /** Parámetro de la dirección del comparador (?legislador=…). */
 export const parametroParecidos = "legislador";
 
-/** Quiénes apoyaron al Ejecutivo (#163): legisladores agrupados según sus votos a favor de los pedidos del Poder Ejecutivo. */
-export const apoyo = () => "/apoyo-al-ejecutivo/";
+/** Ancla de "Quiénes apoyaron al Ejecutivo" (#163), sección de la página de quiénes votan parecido. */
+export const anclaApoyo = "apoyo-al-ejecutivo";
+export const apoyo = () => `${parecidos()}#${anclaApoyo}`;
 
 /**
  * Votos de partidos y bancadas por tema (#37); con tema (identificador de temas.json), la página de ese tema.

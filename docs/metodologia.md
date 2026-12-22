@@ -112,7 +112,7 @@ No se incluyen las votaciones sobre otros tipos de expediente (resoluciones, dec
 
 Cada votación lleva el estado oficial del proyecto (`proyecto.estadoProyecto`), el de la última actualización de los datos y no el del día de la votación. En el período 2023-2028 los estados presentes son `PUBLICADO` (llegó a ser ley), `ARCHIVADO` y `EN TRAMITE`. Un proyecto en trámite aparece solo si ya tuvo al menos una votación nominal. La ficha filtra el resumen y el historial por estado (parámetro `?estado=` en la dirección), con un resumen calculado aparte para cada estado. Las votaciones enlazadas a una ley sancionada del período llevan a la votación dentro de la ficha de la ley; las demás, al expediente oficial en SILpy (`proyecto.appURL`). Una votación sobre un proyecto `PUBLICADO` no tiene ficha de ley porque su ley no figura entre las sancionadas del período, y también enlaza a SILpy.
 
-El sentido de un voto depende de lo que se vota en cada trámite (`tramitacion.descripcionEtapa` y `resultadoTramite`). Un `NO` puede rechazar el proyecto, pero también una modificación de la otra cámara o una objeción del Poder Ejecutivo, y en ese caso mantiene el proyecto. Por eso cada voto se muestra con su trámite y su resultado oficial, y no se calcula una cifra única de proyectos apoyados. La única página que cuenta votos a favor de alguien es [quiénes apoyaron al Ejecutivo](#quiénes-apoyaron-al-ejecutivo), limitada a las votaciones en que un `SI` acepta el pedido.
+El sentido de un voto depende de lo que se vota en cada trámite (`tramitacion.descripcionEtapa` y `resultadoTramite`). Un `NO` puede rechazar el proyecto, pero también una modificación de la otra cámara o una objeción del Poder Ejecutivo, y en ese caso mantiene el proyecto. Por eso cada voto se muestra con su trámite y su resultado oficial, y no se calcula una cifra única de proyectos apoyados. El único cálculo que cuenta votos a favor de alguien es [quiénes apoyaron al Ejecutivo](#quiénes-apoyaron-al-ejecutivo), limitado a las votaciones en que un `SI` acepta el pedido.
 
 Las leyes de su autoría son las leyes sancionadas del período en cuyo proyecto figura entre los autores (`autores.json`, registros con `_propio.delPeriodo`).
 
@@ -255,7 +255,7 @@ Comprobación. Las pruebas verifican que el resultado no cambia con el orden de 
 
 ## Quiénes apoyaron al Ejecutivo
 
-Decisión de alcance (#163). La página `/apoyo-al-ejecutivo/` agrupa las fotos de los legisladores según la parte de sus votos emitidos que fue a favor de lo que pidió el Poder Ejecutivo, con botones para elegir el gobierno y la cámara. El cálculo está en `sitio/src/lib/apoyo.js` y se rehace en cada compilación, sin lista de votaciones hecha a mano. No va en la portada.
+Decisión de alcance (#163). La sección `#apoyo-al-ejecutivo` de `/quienes-votan-parecido/` agrupa las fotos de los legisladores según la parte de sus votos emitidos que fue a favor de lo que pidió el Poder Ejecutivo, con botones para elegir el gobierno y la cámara. El cálculo está en `sitio/src/lib/apoyo.js` y se rehace en cada compilación, sin lista de votaciones hecha a mano. La portada solo lleva una tarjeta de enlace.
 
 - **Votaciones.** Solo nominales, sobre expedientes con `proyecto.iniciativa` = `PODER EJECUTIVO`, de cualquier tipo, ingresados desde el 15/08/2023. Las decisiones a mano alzada no registran el voto de cada persona y no entran.
 - **Solo donde SI acepta el pedido.** Primer o segundo trámite, y un texto oficial reconocido: "(Si) Aprobación…" en Diputados; en el Senado, una descripción que termina en el proyecto de ley, el acuerdo o un capítulo. Lo que no se reconoce queda fuera, así que una redacción nueva se omite en vez de contarse mal. Quedan fuera vetos, tercer trámite, mociones, dictámenes, postergaciones, montos sueltos del presupuesto y la destitución posterior a una intervención.
@@ -266,7 +266,7 @@ Decisión de alcance (#163). La página `/apoyo-al-ejecutivo/` agrupa las fotos 
 > parte a favor = votos `SI` ÷ votos emitidos (todo menos `AUSENTE` y `NO VOTA`)
 
 - **Grupos.** 3/4 o más, "casi siempre a favor"; 1/4 o menos, "casi nunca a favor"; el resto, "a veces a favor". La abstención es voto emitido, pero no a favor. El partido no interviene. No hay porcentajes: se escribe "7 de 8".
-- **Mínimos.** Votos emitidos en un tercio de las votaciones de la vista y nunca menos de 4; la página dice cuántas personas quedan fuera. Una vista con menos de 5 votaciones no muestra grupos y lo explica.
+- **Mínimos.** Votos emitidos en un tercio de las votaciones de la vista y nunca menos de 4; quienes no llegan se muestran aparte, con su foto y sus cifras. En la sección, `AUSENTE` y `NO VOTA` se escriben "sin voto emitido": en las dos no hay un voto, y ninguna indica si la persona estaba en la sesión. Una vista con menos de 5 votaciones no muestra grupos y lo explica.
 - **Títulos cortos.** Son propios (`sitio/src/contenido/apoyo.json`). Un pedido sin título corto lleva el oficial, recortado. Cada uno enlaza a su votación o a su expediente.
 - **Lectura.** Votar a favor no dice por qué se votó así. No se usan "oficialismo" ni "oposición".
 

@@ -1,5 +1,5 @@
 ---
-// Grupos de fotos de la página "Quiénes apoyaron al Ejecutivo" (#163), con botones para elegir el gobierno
+// Grupos de fotos de la sección "Quiénes apoyaron al Ejecutivo" (#163), con botones para elegir el gobierno
 // y la cámara. Sin JavaScript se leen todas las listas, una por combinación; con JavaScript, el dibujo de la
 // combinación elegida y, al tocar una foto, cómo votó esa persona en cada votación.
 import FotoLegislador from "./FotoLegislador.astro";
@@ -89,19 +89,32 @@ const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
     camaras.map((c: any) =>
       c.vistas.map((v: any) => (
         <section class="vista" data-vista={`${v.gobierno}-${c.clave}`} aria-label={`${tx[v.gobierno]}, ${c.nombre}`}>
-          <h2>{tx[v.gobierno]}, {c.nombre}</h2>
+          <h3 class="nombre-vista">{tx[v.gobierno]}, {c.nombre}</h3>
           <p class="resumen">{v.resumen}</p>
           {v.suficiente && (
             <Fragment>
               <ul class="siglas chico" aria-hidden="true">
                 {v.siglas.map((s: string) => <li class={claseDe.get(s) as string}><span class="pip" />{s ?? txc.sinPartidoRegistrado}</li>)}
               </ul>
+              {v.fuera.length > 0 && (
+                <div class="pocos" data-pocos>
+                  <h4>{tx.pocosVotos} <span class="chico texto-suave">{fill(tx.pocosVotosNota, { minimo: v.minimo, total: v.lista.length })}</span></h4>
+                  <ul class="chico">
+                    {v.fuera.map((n: number) => (
+                      <li>
+                        <FotoLegislador persona={c.personas[n]} />
+                        <span><a href={c.personas[n].url}>{c.personas[n].nombre}</a> <span class="texto-suave">{v.cuentas[n].emitidos ? fill(tx.pocosVotosCifra, { favor: v.cuentas[n].aFavor, emitidos: v.cuentas[n].emitidos, resto: v.cuentas[n].sinVoto }) : tx.pocosVotosNinguno}</span></span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <details open>
                 <summary>{tx.verLista}</summary>
                 <div class="listas">
                   {v.grupos.map((g: number[], k: number) => (
                     <section data-grupo-apoyo={k}>
-                      <h3>{NOMBRES_GRUPOS[k]} <span class="chico texto-suave">{v.cantidades[k]}</span></h3>
+                      <h4>{NOMBRES_GRUPOS[k]} <span class="chico texto-suave">{v.cantidades[k]}</span></h4>
                       <ul class="chico">
                         {g.map((n) => <li><a href={c.personas[n].url}>{c.personas[n].nombre}</a> <span class="texto-suave">{c.personas[n].sigla ?? txc.sinPartidoRegistrado}, {fraccion(v.cuentas[n])}</span></li>)}
                       </ul>
@@ -113,14 +126,13 @@ const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
                 <summary>{tx.verVotaciones}</summary>
                 {TIPOS.map(([tipo, nombre]) => [nombre, v.lista.filter((x: any) => x.tipo === tipo)] as [string, any[]]).filter(([, l]) => l.length).map(([nombre, l]) => (
                   <Fragment>
-                    <h3>{nombre} <span class="chico texto-suave">{l.length}</span></h3>
+                    <h4>{nombre} <span class="chico texto-suave">{l.length}</span></h4>
                     <ul class="votaciones chico">
                       {l.map((x) => <li><time datetime={x.fechaIso}>{x.fecha}</time> <a href={x.url}>{x.titulo}</a></li>)}
                     </ul>
                   </Fragment>
                 ))}
               </details>
-              {v.fuera > 0 && <p class="chico texto-suave">{fill(tx.notaFuera, { n: v.fuera })}</p>}
             </Fragment>
           )}
         </section>
@@ -414,7 +426,7 @@ const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
   }
   .detalle :global(.votos li) {
     display: grid;
-    grid-template-columns: 6.5rem 1fr;
+    grid-template-columns: 9.5rem 1fr;
     gap: var(--espacio-2);
     padding: var(--espacio-2) 0;
     border-top: var(--borde-ancho) solid var(--color-borde);
@@ -439,7 +451,7 @@ const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
   .detalle :global(.voto-abstencion) { --color-del-voto: var(--color-voto-abstencion); }
   .detalle :global(.voto-ausente),
   .detalle :global(.voto-no-vota) { --color-del-voto: var(--color-borde); }
-  .con-dibujo .vista h2 {
+  .con-dibujo .nombre-vista {
     display: none;
   }
   .vista,
@@ -458,7 +470,7 @@ const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
     grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
     gap: var(--espacio-4);
   }
-  .vista h3 {
+  .vista h4 {
     margin: var(--espacio-3) 0 var(--espacio-2);
     font-size: var(--tamano-base);
   }
@@ -475,6 +487,25 @@ const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
     gap: var(--espacio-2);
     align-items: center;
     margin: 0;
+  }
+  .pocos {
+    margin: var(--espacio-4) 0;
+  }
+  .pocos ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: var(--espacio-3) var(--espacio-4);
+  }
+  .pocos li {
+    display: flex;
+    gap: var(--espacio-3);
+    align-items: center;
+  }
+  .pocos li + li {
+    margin-top: 0;
+  }
+  .pocos li span > span {
+    display: block;
   }
   .votaciones time {
     margin-right: var(--espacio-2);
