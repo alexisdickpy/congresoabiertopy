@@ -105,6 +105,12 @@
       "textoDespues": "Los totales de cada votación son los que publica el Congreso. Los porcentajes se calculan sobre todos los legisladores que figuran en la lista de la votación, incluidos AUSENTE y NO VOTA, y siempre se muestran con su denominador, por ejemplo \"54 de 80 (67,5 %)\"."
     },
     {
+      "ancla": "que-votaciones-usa-cada-calculo",
+      "nivel": 2,
+      "titulo": "Qué votaciones usa cada cálculo",
+      "texto": "El Congreso hace votaciones nominales sobre proyectos de ley y también sobre otros asuntos, como resoluciones, declaraciones, acuerdos, designaciones e intervenciones. No todas las páginas usan las mismas.\n\n**Solo proyectos de ley**\n\n- Los votos de cada legislador en su ficha\n- La página de votaciones y la posición de cada partido\n- La coincidencia de votos entre partidos y bancadas\n- Los votos por tema y el perfil de cada partido\n- El test de afinidad\n- Los avisos del bot de Telegram\n\n**Todas las votaciones nominales**\n\n- Las ausencias, los NO VOTA y las abstenciones\n- Los votos distintos a la mayoría\n- Los rankings de más \"rebeldes\", más \"presentes\" y más \"ausentes\"\n- Quiénes votan parecido\n\n**Solo lo que pidió el Poder Ejecutivo**, sea o no proyecto de ley\n\n- Quiénes apoyaron al Ejecutivo"
+    },
+    {
       "ancla": "votos-de-cada-legislador",
       "nivel": 2,
       "titulo": "Votos y leyes de cada legislador",
@@ -163,6 +169,12 @@
       "nivel": 2,
       "titulo": "Quiénes votan parecido",
       "texto": "La página [Quiénes votan parecido](/quienes-votan-parecido/) compara a los legisladores de a dos, cada cámara por separado. Usa las votaciones nominales de cualquier tipo de expediente, no solo de proyectos de ley, pero únicamente las que tuvieron desacuerdo, es decir aquellas en que la opción menos votada entre SI y NO tuvo al menos {desacuerdoParecidos} % de los votos emitidos, porque en las casi unánimes todos votan igual. AUSENTE y NO VOTA no son votos emitidos. Están quienes emitieron voto en al menos {minimoEmitidos} de esas votaciones, incluidos quienes ya no ejercen.\n\nEl porcentaje de un par es la cantidad de votaciones en que los dos votaron lo mismo, dividida por aquellas en que los dos emitieron voto, por 100. Se necesitan al menos {minimoEnComun} votaciones en común. Solo se muestra 100 % si votaron igual en todas.\n\nEn el mapa, cada foto se ubica según esos porcentajes, sin tener en cuenta el partido, que solo da el color del borde. Es una aproximación, porque en un plano no caben todas las distancias exactas. Los grupos reúnen a quienes más coinciden. Para formarlos se repite el cálculo {repeticiones} veces, cada vez sin un {parteQuitada} % de los días de votación elegidos al azar, y se muestra la mayor cantidad de grupos que se mantiene casi igual en esas repeticiones. Por eso la cantidad de grupos puede cambiar cuando se actualizan los datos. El borde punteado señala a quien queda entre dos grupos, porque en las repeticiones cambia de grupo o porque coincide casi tanto con uno como con el otro.\n\nLos grupos no son bancadas ni alianzas, y sus nombres son solo números. Votar igual no implica un acuerdo."
+    },
+    {
+      "ancla": "quienes-apoyaron-al-ejecutivo",
+      "nivel": 2,
+      "titulo": "Quiénes apoyaron al Ejecutivo",
+      "texto": "La sección [Quiénes apoyaron al Ejecutivo](/quienes-votan-parecido/#apoyo-al-ejecutivo), en la página de quiénes votan parecido, agrupa a los legisladores según cuántas veces votaron a favor de lo que pidió el Poder Ejecutivo, cada cámara por separado. Usa solo votaciones nominales. Incluye proyectos de ley, acuerdos para nombrar o ascender e intervenciones de municipalidades, ingresados desde el 15 de agosto de 2023. El gobierno es el que estaba en funciones cuando ingresó el pedido: Santiago Peña hasta el 5 de noviembre de 2026 y Pedro Alliana desde el 6. \"Consolidado\" reúne a los dos.\n\nUn SI no siempre es un apoyo, porque depende de lo que se vota. Por eso entran solo las votaciones en que votar SI era aceptar el pedido, en general o por capítulos, en el primer o el segundo trámite. Quedan fuera los vetos, los cambios de la otra cámara, las mociones, las postergaciones y los montos sueltos del presupuesto. Tampoco entran las casi unánimes, en las que menos del {desacuerdoParecidos} % de los votos emitidos se apartó de la opción más votada. Si un pedido tuvo varias votaciones el mismo día, cuenta la primera que cumple. La selección es de Congreso Abierto, no un dato del Congreso, y se rehace sola con cada actualización.\n\n\"Casi siempre a favor\" es al menos 3 de cada 4 votos emitidos. \"Casi nunca a favor\", 1 de cada 4 o menos. La abstención es un voto emitido, pero no a favor. AUSENTE y NO VOTA no cuentan. Entra en un grupo quien emitió voto en al menos un tercio de las votaciones de esa vista, con un mínimo de {minimoEmitidosApoyo}. Los demás se muestran aparte, con sus cifras. Cada vista necesita al menos {minimoVotacionesApoyo} votaciones.\n\nVotar a favor no dice por qué se votó así, y muchas decisiones se toman sin votación nominal."
     },
     {
       "ancla": "posicion-de-cada-partido",

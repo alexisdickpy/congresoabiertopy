@@ -112,7 +112,7 @@ No se incluyen las votaciones sobre otros tipos de expediente (resoluciones, dec
 
 Cada votación lleva el estado oficial del proyecto (`proyecto.estadoProyecto`), el de la última actualización de los datos y no el del día de la votación. En el período 2023-2028 los estados presentes son `PUBLICADO` (llegó a ser ley), `ARCHIVADO` y `EN TRAMITE`. Un proyecto en trámite aparece solo si ya tuvo al menos una votación nominal. La ficha filtra el resumen y el historial por estado (parámetro `?estado=` en la dirección), con un resumen calculado aparte para cada estado. Las votaciones enlazadas a una ley sancionada del período llevan a la votación dentro de la ficha de la ley; las demás, al expediente oficial en SILpy (`proyecto.appURL`). Una votación sobre un proyecto `PUBLICADO` no tiene ficha de ley porque su ley no figura entre las sancionadas del período, y también enlaza a SILpy.
 
-El sentido de un voto depende de lo que se vota en cada trámite (`tramitacion.descripcionEtapa` y `resultadoTramite`). Un `NO` puede rechazar el proyecto, pero también una modificación de la otra cámara o una objeción del Poder Ejecutivo, y en ese caso mantiene el proyecto. Por eso cada voto se muestra con su trámite y su resultado oficial, y no se calcula una cifra única de proyectos apoyados.
+El sentido de un voto depende de lo que se vota en cada trámite (`tramitacion.descripcionEtapa` y `resultadoTramite`). Un `NO` puede rechazar el proyecto, pero también una modificación de la otra cámara o una objeción del Poder Ejecutivo, y en ese caso mantiene el proyecto. Por eso cada voto se muestra con su trámite y su resultado oficial, y no se calcula una cifra única de proyectos apoyados. El único cálculo que cuenta votos a favor de alguien es [quiénes apoyaron al Ejecutivo](#quiénes-apoyaron-al-ejecutivo), limitado a las votaciones en que un `SI` acepta el pedido.
 
 Las leyes de su autoría son las leyes sancionadas del período en cuyo proyecto figura entre los autores (`autores.json`, registros con `_propio.delPeriodo`).
 
@@ -252,6 +252,43 @@ Decisión de alcance (#159). La página `/quienes-votan-parecido/` muestra, por 
 Valores de referencia al 21/12/2026: 155 votaciones con desacuerdo en la Cámara de Senadores y 94 en la de Diputados; 46 y 73 personas; grupos de 34 y 12, y de 42, 27 y 4.
 
 Comprobación. Las pruebas verifican que el resultado no cambia con el orden de las personas ni con otras semillas, y recalculan a mano pares a partir de `votos.csv`. Las cifras se comprobaron además con un segundo cálculo independiente, en otro lenguaje.
+
+## Quiénes apoyaron al Ejecutivo
+
+Decisión de alcance (#163). La sección `#apoyo-al-ejecutivo` de `/quienes-votan-parecido/` agrupa las fotos de los legisladores según la parte de sus votos emitidos que fue a favor de lo que pidió el Poder Ejecutivo, con botones para elegir el gobierno y la cámara. El cálculo está en `sitio/src/lib/apoyo.js` y se rehace en cada compilación, sin lista de votaciones hecha a mano. La portada solo lleva una tarjeta de enlace.
+
+- **Votaciones.** Solo nominales, sobre expedientes con `proyecto.iniciativa` = `PODER EJECUTIVO`, de cualquier tipo, ingresados desde el 15/08/2023. Las decisiones a mano alzada no registran el voto de cada persona y no entran.
+- **Solo donde SI acepta el pedido.** Primer o segundo trámite, y un texto oficial reconocido: "(Si) Aprobación…" en Diputados; en el Senado, una descripción que termina en el proyecto de ley, el acuerdo o un capítulo. Lo que no se reconoce queda fuera, así que una redacción nueva se omite en vez de contarse mal. Quedan fuera vetos, tercer trámite, mociones, dictámenes, postergaciones, montos sueltos del presupuesto y la destitución posterior a una intervención.
+- **Solo las divididas.** Al menos el 10 % de los votos emitidos fuera de la opción más votada, contando las abstenciones. Es más amplio que el desacuerdo de "Quiénes votan parecido", que compara solo `SI` y `NO`.
+- **Una por pedido.** Si el mismo expediente tuvo varias votaciones en un día y una cámara, cuenta la primera que cumple.
+- **Gobierno.** El que estaba en funciones el día del ingreso: Santiago Peña desde el 15/08/2023, Pedro Alliana desde el 06/11/2026. Son datos propios (`GOBIERNOS`), porque la API no los trae. "Consolidado" reúne a los dos.
+
+> parte a favor = votos `SI` ÷ votos emitidos (todo menos `AUSENTE` y `NO VOTA`)
+
+- **Grupos.** 3/4 o más, "casi siempre a favor"; 1/4 o menos, "casi nunca a favor"; el resto, "a veces a favor". La abstención es voto emitido, pero no a favor. El partido no interviene. No hay porcentajes: se escribe "7 de 8".
+- **Mínimos.** Votos emitidos en un tercio de las votaciones de la vista y nunca menos de 4; quienes no llegan se muestran aparte, con su foto y sus cifras. En la sección, `AUSENTE` y `NO VOTA` se escriben "sin voto emitido": en las dos no hay un voto, y ninguna indica si la persona estaba en la sesión. Una vista con menos de 5 votaciones no muestra grupos y lo explica.
+- **Títulos cortos.** Son propios (`sitio/src/contenido/apoyo.json`). Un pedido sin título corto lleva el oficial, recortado. Cada uno enlaza a su votación o a su expediente.
+- **Lectura.** Votar a favor no dice por qué se votó así. No se usan "oficialismo" ni "oposición".
+
+Valores de referencia al 21/12/2026: 24 votaciones en el Senado (16 de Peña y 8 de Alliana), con grupos de 38, 3 y 8 personas en el consolidado; 14 en Diputados, todas de Peña, con grupos de 51, 16 y 12. Alliana todavía no tiene ninguna en Diputados.
+
+## Qué votaciones usa cada cálculo
+
+De las 1.209 votaciones nominales del período, 1.031 son sobre proyectos de ley y 178 sobre otros expedientes (resoluciones, declaraciones, acuerdos, designaciones, intervenciones y demás).
+
+| Cálculo | Votaciones |
+| --- | --- |
+| Votos en la ficha de cada legislador | Solo proyectos de ley |
+| Página de votaciones y posición de cada partido | Solo proyectos de ley |
+| Coincidencia entre partidos y bancadas | Solo proyectos de ley |
+| Votos por tema y perfil de cada partido | Solo proyectos de ley |
+| Test de afinidad | Solo proyectos de ley que llegaron a ser ley |
+| Avisos del bot de Telegram | Solo proyectos de ley |
+| Ausencias, `NO VOTA` y abstenciones | Todas |
+| Votos distintos a la mayoría | Todas |
+| Rankings | Todas |
+| Quiénes votan parecido | Todas, con desacuerdo |
+| Quiénes apoyaron al Ejecutivo | Pedidos del Poder Ejecutivo de cualquier tipo |
 
 ## Votaciones y posición de cada partido
 

@@ -861,6 +861,12 @@ content:
           - name: vistaParecidosDescripcion
             label: "Tarjeta de quiénes votan parecido: descripción"
             type: text
+          - name: vistaApoyoTitulo
+            label: "Tarjeta de quiénes apoyaron al Ejecutivo: título"
+            type: string
+          - name: vistaApoyoDescripcion
+            label: "Tarjeta de quiénes apoyaron al Ejecutivo: descripción"
+            type: text
           - name: vistaCoincidenciaTitulo
             label: "Tarjeta de coincidencia de votos: título"
             type: string
@@ -2039,6 +2045,173 @@ content:
           - name: pendienteDeClasificacion
             label: "Pendiente de clasificación"
             type: string
+  - name: paginaApoyo
+    label: "Quiénes apoyaron al Ejecutivo"
+    type: file
+    path: sitio/src/contenido/apoyo.json
+    format: json
+    operations: { create: false, delete: false }
+    fields:
+      - name: pagina
+        label: "Página"
+        type: object
+        fields:
+          - name: titulo
+            label: "Quiénes apoyaron al Ejecutivo"
+            type: string
+          - name: bajada
+            label: "Cada foto es un legislador. Están agrupados según cuántas veces v…"
+            type: text
+          - name: soloNominales
+            label: "Solo cuenta votaciones nominales, las que registran el voto de ca…"
+            type: text
+          - name: ejecutivo
+            label: "Ejecutivo"
+            type: string
+          - name: camara
+            label: "Cámara"
+            type: string
+          - name: consolidado
+            label: "Consolidado"
+            type: string
+          - name: pena
+            label: "Santiago Peña"
+            type: string
+          - name: alliana
+            label: "Pedro Alliana"
+            type: string
+          - name: senado
+            label: "Senado"
+            type: string
+          - name: diputados
+            label: "Diputados"
+            type: string
+          - name: casiSiempre
+            label: "Casi siempre a favor"
+            type: string
+          - name: aVeces
+            label: "A veces a favor"
+            type: string
+          - name: casiNunca
+            label: "Casi nunca a favor"
+            type: string
+          - name: senadores
+            label: "{n} senadores"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: unSenador
+            label: "1 senador"
+            type: string
+          - name: losDiputados
+            label: "{n} diputados"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: unDiputado
+            label: "1 diputado"
+            type: string
+          - name: resumen
+            label: "{n} votaciones, del {desde} al {hasta}."
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {desde}, {hasta}."
+          - name: sinPedidosDe
+            label: "Todavía no hay ninguna sobre pedidos de {gobierno}."
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {gobierno}."
+          - name: sinDatos
+            label: "Todavía no hay suficientes votaciones nominales de {camara} sobre…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {camara}, {gobierno}."
+          - name: tocaUnaFoto
+            label: "Tocá una foto para ver cómo votó."
+            type: string
+          - name: verLista
+            label: "Ver la lista de nombres"
+            type: string
+          - name: verVotaciones
+            label: "Ver las votaciones que se cuentan"
+            type: string
+          - name: fraccion
+            label: "{favor} de {emitidos}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {favor}, {emitidos}."
+          - name: aFavorEn
+            label: "A favor en {favor} de {emitidos} votos"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {favor}, {emitidos}."
+          - name: verFicha
+            label: "Ver su ficha"
+            type: string
+          - name: leyes
+            label: "Proyectos de ley"
+            type: string
+          - name: acuerdos
+            label: "Acuerdos para nombrar o ascender"
+            type: string
+          - name: intervenciones
+            label: "Intervenciones de municipalidades"
+            type: string
+          - name: otros
+            label: "Otros pedidos"
+            type: string
+          - name: votoSi
+            label: "A favor"
+            type: string
+          - name: votoNo
+            label: "En contra"
+            type: string
+          - name: votoAbstencion
+            label: "Abstención"
+            type: string
+          - name: votoAusente
+            label: "Sin voto emitido (AUSENTE)"
+            type: string
+          - name: votoNoVota
+            label: "Sin voto emitido (NO VOTA)"
+            type: string
+          - name: sinRegistro
+            label: "No figura"
+            type: string
+          - name: notaGrupos
+            label: "Casi siempre es 3 de cada 4 votos o más. Casi nunca, 1 de cada 4 …"
+            type: text
+          - name: notaAusencias
+            label: "No haber emitido voto no cuenta como rechazo. La abstención no…"
+            type: text
+          - name: notaDivididas
+            label: "Entran solo las votaciones divididas, en las que al menos {desacu…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {desacuerdo}."
+          - name: pocosVotos
+            label: "Votaron muy poco para agruparlos"
+            type: string
+          - name: pocosVotosNota
+            label: "Emitieron voto en menos de {minimo} de las {total} votaciones."
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}, {total}."
+          - name: pocosVotosCifra
+            label: "{favor} de {emitidos} a favor. Sin voto emitido en {resto}."
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {favor}, {emitidos}, {resto}."
+          - name: pocosVotosNinguno
+            label: "Ningún voto emitido."
+            type: string
+          - name: notaPartido
+            label: "El borde es el color del partido."
+            type: string
+          - name: comoSeCalcula
+            label: "Cómo se calcula"
+            type: string
+      - name: titulos
+        label: "Títulos cortos de los pedidos"
+        description: "Un pedido sin título corto se muestra con el oficial, recortado."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titulo}"
+        fields:
+          - { name: proyecto, label: "Número del expediente en SILpy", type: number }
+          - { name: titulo, label: "Título corto", type: string }
   - name: paginaParecidos
     label: "Quiénes votan parecido"
     type: file
@@ -2953,8 +3126,8 @@ content:
         label: Secciones
         type: object
         list:
-          min: 32
-          max: 32
+          min: 34
+          max: 34
           collapsible:
             collapsed: true
             summary: "{titulo}"

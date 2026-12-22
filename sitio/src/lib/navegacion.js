@@ -44,6 +44,16 @@ export const vistasDeAnalisis = () => [
     descripcion: textos.parecidos.pagina.bajada,
   },
   {
+    // Sección de la página de quiénes votan parecido (#163): sin entrada en el menú y, en la portada, solo
+    // una tarjeta de enlace, sin vista previa (components/AnalisisPortada.astro).
+    clave: "apoyo",
+    url: rutas.apoyo(),
+    enMenu: false,
+    portada: false,
+    titulo: textos.apoyo.pagina.titulo,
+    descripcion: textos.apoyo.pagina.bajada,
+  },
+  {
     // Desde #124 es una sección de la página de partidos: sin entrada propia en el menú.
     clave: "temas",
     url: rutas.votosPorTema(),
