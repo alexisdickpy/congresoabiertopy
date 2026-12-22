@@ -108,10 +108,10 @@ export const parametroOrdenComparativa = "orden";
 /** Vista comparativa ordenada por una cifra (lib/ordenComparativa.js, ORDENES). */
 export const votacionesNominalesOrdenadas = (orden) => `${votacionesNominales()}?${parametroOrdenComparativa}=${encodeURIComponent(orden)}`;
 
-/** Rankings de más "rebeldes" y más "ausentes" (#57); con sección, el ancla de esa lista (anclasRankings). */
+/** Rankings de más "rebeldes", más "presentes" y más "ausentes" (#57, #160); con sección, el ancla de esa lista (anclasRankings). */
 export const rankings = (seccion) => (seccion ? `/rankings/#${seccion}` : "/rankings/");
 /** Anclas (id) de cada lista de la página de rankings. */
-export const anclasRankings = { rebeldes: "mas-rebeldes", ausentes: "mas-ausentes" };
+export const anclasRankings = { rebeldes: "mas-rebeldes", presentes: "mas-presentes", ausentes: "mas-ausentes" };
 
 /**
  * Direcciones publicadas que cambiaron, cada una con su redirección permanente en public/_redirects (la

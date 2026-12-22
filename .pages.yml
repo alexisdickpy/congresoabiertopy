@@ -2157,6 +2157,15 @@ content:
             label: "{fraccion} votaciones"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {fraccion}."
+          - name: anilloVoto
+            label: "Leyenda del anillo: votó"
+            type: string
+          - name: anilloNoVota
+            label: "Leyenda del anillo: NO VOTA"
+            type: string
+          - name: anilloAusente
+            label: "Leyenda del anillo: AUSENTE"
+            type: string
       - name: pagina
         label: "Página"
         type: object
@@ -2169,11 +2178,15 @@ content:
             type: text
             description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}, {periodo}."
           - name: dosListasPorCamaraCon
-            label: "Dos listas por cámara con los {cantidad} legisladores del período…"
+            label: "Tres listas por cámara con los {cantidad} legisladores del período…"
             type: text
             description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}, {periodo}."
           - name: masRebeldesVotosDistintosA
             label: "Más \"rebeldes\", votos distintos a la mayoría de su partido"
+            type: text
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+          - name: masPresentesMenosAusencias
+            label: "Más \"presentes\", quienes menos figuran como AUSENTE"
             type: text
             description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
           - name: masAusentesAusenciasEnVotaciones
@@ -2241,6 +2254,29 @@ content:
           - name: partidoRegistradoEnLaApi
             label: "partido registrado en la API."
             type: string
+          - name: masPresentes
+            label: "Más \"presentes\""
+            type: string
+          - name: legisladoresConMenosAusencias
+            label: "Legisladores que menos figuran como AUSENTE en votaciones nominales."
+            type: string
+          - name: presentesVotacionesNominalesEnQue
+            label: "Porcentaje = votaciones nominales en que no figura como AUSENTE ÷…"
+            type: text
+          - name: minimoEntranALaLista3
+            label: "Mínimo (más presentes). Entran a la lista quienes figuran en…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}."
+          - name: noVotaCuentaComo
+            label: "NO VOTA. Estaba en la lista de la votación y no emitió voto…"
+            type: text
+          - name: figurarEnUnaVotacion
+            label: "Votación y sesión. Esta cifra cuenta votaciones nominales…"
+            type: text
+          - name: verComoSeArmaLaLista
+            label: "Ver cómo se arma esta lista"
+            type: string
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
           - name: masAusentes
             label: "Más \"ausentes\""
             type: string

@@ -91,6 +91,11 @@
   --color-cuadro-5: var(--color-mapa-5);
   --color-cifra-cuadro-fuerte: #ffffff;
   --tamano-foto-mapa: 2.5rem;
+  /* Anillo de participación de los rankings (#160): votó, NO VOTA (tono claro) y AUSENTE */
+  --grosor-anillo: 7px;
+  --color-anillo-voto: var(--color-acento);
+  --color-anillo-no-vota: color-mix(in srgb, var(--color-acento) 40%, var(--color-fondo));
+  --color-anillo-ausente: var(--color-borde);
   --ancho-mapa: 36rem;
 
   /* Tipografía */

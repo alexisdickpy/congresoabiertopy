@@ -1,17 +1,20 @@
 ---
-// Rankings del período vigente (alcance acordado en #57). Dos listas por cámara, cada una con su cifra
+// Rankings del período vigente (alcance acordado en #57). Tres listas por cámara, cada una con su cifra
 // de la vista comparativa, sin recalcularla, con numerador y denominador y un mínimo para entrar.
 // - Más "rebeldes" (lib/votosDistintos.js, #54), votos distintos a la mayoría de su partido. Debajo de
 //   cada lista se nombra a quienes no tienen con quién compararse.
 // - Más "ausentes" (lib/rankings.js), ausencias en votaciones nominales (#29), con la nota de que la
 //   fuente no dice el motivo y de que AUSENTE en una votación no es lo mismo que no ir a la sesión.
-// Las dos listas van lado a lado en pantallas anchas y una debajo de la otra en el celular. Los apodos
+// - Más "presentes" (lib/rankings.js, #160), quienes menos figuran como AUSENTE, con el mismo mínimo.
+// En pantallas anchas, más "rebeldes" lleva sus dos cámaras lado a lado y, debajo, más "presentes" va
+// junto a más "ausentes"; en el celular, todo en una columna. Los apodos
 // van entre comillas, con una línea neutral debajo. La tabla completa sigue en
 // /legisladores/votaciones-nominales/ y se enlaza desde aquí.
 import Base from "../layouts/Base.astro";
+import LeyendaAnillo from "../components/LeyendaAnillo.astro";
 import ListaRanking from "../components/ListaRanking.astro";
 import { periodos } from "../lib/datos.js";
-import { CANTIDAD_RANKING, masAusentes } from "../lib/rankings.js";
+import { CANTIDAD_RANKING, masAusentes, masPresentes } from "../lib/rankings.js";
 import * as rutas from "../lib/rutas.js";
 import { votosDistintosAlPartido } from "../lib/votosDistintos.js";
 import { textos, fill, md, crudo } from "../lib/contenido.js";
@@ -21,6 +24,7 @@ const txc = textos.general.comunes;
 const periodo = periodos().find((p) => p.vigente).id;
 const rebeldes = votosDistintosAlPartido(periodo);
 const ausentes = masAusentes(periodo);
+const presentes = masPresentes(periodo);
 const anclas = rutas.anclasRankings;
 const numero = (n: number) => n.toLocaleString("es-PY");
 const plural = (n: number, singular: string, varios: string) => `${numero(n)} ${n === 1 ? singular : varios}`;
@@ -38,13 +42,13 @@ const tabla = rutas.votacionesNominales();
     </p>
     <ul class="chico">
       <li set:html={md(tx.masRebeldesVotosDistintosA, { url1: crudo(`#${anclas.rebeldes}`) })} />
+      <li set:html={md(tx.masPresentesMenosAusencias, { url1: crudo(`#${anclas.presentes}`) })} />
       <li set:html={md(tx.masAusentesAusenciasEnVotaciones, { url1: crudo(`#${anclas.ausentes}`) })} />
     </ul>
     <p class="chico texto-suave" set:html={md(tx.lasCamarasSeMuestranPor, { url1: crudo(tabla) })} />
   </div>
 
-  <div class="columnas">
-  <section id={anclas.rebeldes} aria-labelledby="titulo-rebeldes">
+  <section id={anclas.rebeldes} class="una-lista" aria-labelledby="titulo-rebeldes">
     <h2 id="titulo-rebeldes">{tx.masRebeldes}</h2>
     <div class="lectura">
       <p class="subtitulo">{tx.legisladoresQueMasVecesVotaron}</p>
@@ -58,6 +62,7 @@ const tabla = rutas.votacionesNominales();
       </ul>
       <p class="chico texto-suave" set:html={md(tx.laFichaDeCadaLegislador, { url1: crudo(rutas.metodologia(rutas.anclasMetodologia.cuadroVotosDistintos)), url2: crudo(rutas.votacionesNominalesOrdenadas("partido")), url3: crudo(rutas.votacionesNominalesOrdenadas("bancada")) })} />
     </div>
+    <div class="columnas">
     {
       rebeldes.camaras.map((c: any) => (
         <section data-camara-votos-distintos>
@@ -92,6 +97,42 @@ const tabla = rutas.votacionesNominales();
         </section>
       ))
     }
+    </div>
+  </section>
+
+  <div class="columnas dos-listas">
+  <section id={anclas.presentes} aria-labelledby="titulo-presentes">
+    <h2 id="titulo-presentes">{tx.masPresentes}</h2>
+    <div class="lectura">
+      <p class="subtitulo">{tx.legisladoresConMenosAusencias}</p>
+      <p class="formula">
+        {tx.presentesVotacionesNominalesEnQue}
+      </p>
+      <ul class="chico">
+        <li set:html={md(tx.minimoEntranALaLista3, { minimo: presentes.minimo })} />
+        <li set:html={md(tx.noVotaCuentaComo, {  })} />
+        <li set:html={md(tx.figurarEnUnaVotacion, {  })} />
+      </ul>
+      <p class="chico texto-suave" set:html={md(tx.verComoSeArmaLaLista, { url1: crudo(rutas.metodologia(rutas.anclasMetodologia.cuadroAusencias)) })} />
+    </div>
+    {
+      presentes.camaras.map((c: any) => (
+        <section data-camara-presencias>
+          <h3>{c.camara ?? txc.sinDato}</h3>
+          <p class="chico texto-suave">{plural(c.votaciones, txc.votacionNominal, txc.votacionesNominales)} {tx.enEstaCamara}</p>
+          <LeyendaAnillo />
+          <ListaRanking filas={c.filas} cifra="presencias" />
+          {c.bajoMinimo > 0 && (
+            <div class="lectura chico notas">
+              <p>
+                {plural(c.bajoMinimo, tx.legisladorFigura, tx.legisladoresFiguran)} {fill(tx.enMenosDeVotacionesNominales, { minimo: presentes.minimo })} {c.bajoMinimo === 1 ? "entra" : "entran"} {tx.aLaListaSusCifras} 
+                <a href={rutas.votacionesNominalesOrdenadas("ausencias")}>{tx.tablaDeVotacionesNominales}</a>.
+              </p>
+            </div>
+          )}
+        </section>
+      ))
+    }
   </section>
 
   <section id={anclas.ausentes} aria-labelledby="titulo-ausentes">
@@ -114,6 +155,7 @@ const tabla = rutas.votacionesNominales();
         <section data-camara-ausencias>
           <h3>{c.camara ?? txc.sinDato}</h3>
           <p class="chico texto-suave">{plural(c.votaciones, txc.votacionNominal, txc.votacionesNominales)} {tx.enEstaCamara}</p>
+          <LeyendaAnillo />
           <ListaRanking filas={c.filas} cifra="ausencias" />
           {c.bajoMinimo > 0 && (
             <div class="lectura chico notas">
@@ -143,21 +185,29 @@ const tabla = rutas.votacionesNominales();
   .notas {
     margin-top: var(--espacio-3);
   }
-  /* Una columna por lista; en pantallas angostas pasan a una sola columna. */
+  /* Una columna por lista o por cámara; en pantallas angostas pasan a una sola columna. */
+  .una-lista {
+    margin-top: var(--espacio-6);
+  }
   .columnas {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
     gap: var(--espacio-3) var(--espacio-6);
-    margin-top: var(--espacio-6);
   }
-  /* Título, explicación y cada cámara comparten fila entre las dos listas: los cuadros arrancan a la misma altura. */
-  .columnas > section {
+  .dos-listas {
+    margin-top: var(--espacio-6);
+    padding-top: var(--espacio-5);
+    border-top: var(--borde-ancho) solid var(--color-borde-fuerte);
+  }
+  /* Título, explicación y cada cámara comparten fila entre más "presentes" y más "ausentes": los cuadros arrancan a la misma altura. */
+  .dos-listas > section {
     display: grid;
     grid-row: span 4;
     grid-template-rows: subgrid;
     min-width: 0;
   }
-  .columnas > section > h2 {
+  .una-lista > h2,
+  .dos-listas > section > h2 {
     margin-top: 0;
   }
 </style>

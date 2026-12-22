@@ -19,7 +19,7 @@ import { siglasDePartidos } from "../../src/lib/partidos.js";
 import { legible } from "../../src/lib/texto.js";
 import * as rutas from "../../src/lib/rutas.js";
 import { masAjustadas, votacionesDelAnio, votacionesDelPeriodo } from "../../src/lib/votaciones.js";
-import { MINIMO_VOTACIONES_AUSENCIAS, masAusentes } from "../../src/lib/rankings.js";
+import { MINIMO_VOTACIONES_AUSENCIAS, masAusentes, masPresentes } from "../../src/lib/rankings.js";
 import { votosDistintosAlPartido } from "../../src/lib/votosDistintos.js";
 import { votosPorTema } from "../../src/lib/votosPorTema.js";
 import { perfilesDePartidos } from "../../src/lib/perfilPartidos.js";
@@ -39,8 +39,8 @@ const leer = (url) => readFileSync(pagina(url), "utf-8");
 const texto = (url) => leer(url).replace(/\s+/g, " ");
 /** Comillas y "&" tal como se leen en la página (el HTML las escribe como &quot;, &#39; o &amp;). */
 const decodificar = (t) => t.replaceAll("&quot;", '"').replaceAll("&#34;", '"').replaceAll("&#39;", "'").replaceAll("&amp;", "&");
-/** Sin los apodos "rebeldes" y "ausentes" de los títulos, escritos con comillas angulares, rectas o tipográficas. */
-const sinApodos = (t) => t.replace(/[«"“'‘]\s*(rebeldes|ausentes)\s*[»"”'’]/gi, " ");
+/** Sin los apodos "rebeldes", "presentes" y "ausentes" de los títulos, escritos con comillas angulares, rectas o tipográficas. */
+const sinApodos = (t) => t.replace(/[«"“'‘]\s*(rebeldes|presentes|ausentes)\s*[»"”'’]/gi, " ");
 /** Todos los textos de un archivo de contenido, también los anidados. */
 const todosLosTextos = (valor) =>
   typeof valor === "string" ? [valor] : valor && typeof valor === "object" ? Object.values(valor).flatMap(todosLosTextos) : [];
@@ -283,7 +283,7 @@ test("coincidencia de votos: un bloque por grupo, cifras con su denominador, fó
 
 /** Si una lista de un ranking tiene al legislador con su enlace, su foto (si la tiene), su partido y su cifra. */
 function itemRanking(html, f, cifra = "mayoriaPartido") {
-  const atributo = cifra === "ausencias" ? "data-ausencias" : "data-votos-distintos";
+  const atributo = { ausencias: "data-ausencias", presencias: "data-presencias" }[cifra] ?? "data-votos-distintos";
   const item = html.match(new RegExp(`<li ${atributo}="${f.slug}"[^]*?</li>`))?.[0] ?? "";
   return (
     item.includes(`href="${f.url}"`) &&
@@ -302,7 +302,7 @@ test('rankings, más "rebeldes": cifras con su denominador, enlaces, fotos, mín
   assert.ok(completa.includes(fijo(textos.general.menu.rankings)));
   assert.ok(completa.includes(`href="#${rutas.anclasRankings.rebeldes}"`) && completa.includes(`href="#${rutas.anclasRankings.ausentes}"`));
   // Solo la parte de más "rebeldes".
-  const html = completa.match(new RegExp(`<section id="${rutas.anclasRankings.rebeldes}"[^]*?(?=<section id="${rutas.anclasRankings.ausentes}")`))?.[0] ?? "";
+  const html = completa.match(new RegExp(`<section id="${rutas.anclasRankings.rebeldes}"[^]*?(?=<section id="${rutas.anclasRankings.presentes}")`))?.[0] ?? "";
   assert.ok(html.includes(fijo(textos.general.menu.masRebeldes)));
   assert.ok(html.includes(fijo(textos.rankings.pagina.legisladoresQueMasVecesVotaron)));
   assert.ok(html.includes(fijo(textos.rankings.pagina.votosDistintosVotacionesEnQue)));
@@ -327,7 +327,7 @@ test('rankings, más "rebeldes": cifras con su denominador, enlaces, fotos, mín
   const visible = sinApodos(decodificar(completa.replace(/<header[\s\S]*?<\/header>/, " ").replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")));
   const calificativo = visible.match(/.{0,30}\b(mejor|peor|ranking|puesto|campe[oó]n|rebelde|d[ií]scolo|traici[oó]n|leal|vago|falt[oó]n)\b.{0,20}/i);
   assert.ok(!calificativo, `"${calificativo?.[0]}"`);
-  const ausentes = visible.match(/.{0,30}\bausentes\b.{0,20}/);
+  const ausentes = visible.match(/.{0,30}\b(ausentes|presentes)\b.{0,20}/);
   assert.ok(!ausentes, `"${ausentes?.[0]}"`);
   assert.ok(texto(rutas.votacionesNominales()).includes(`href="${rutas.rankings()}"`));
   assert.ok(completa.includes(`href="${rutas.votacionesNominales()}"`), "Rankings no enlaza la tabla completa");
@@ -358,6 +358,22 @@ test('rankings, más "ausentes": cifras con su denominador, enlaces, fotos, mín
   assert.deepEqual(orden, camaras.flatMap((c) => c.filas.map((f) => f.slug)));
   // La lista de ausentes no va en la portada.
   assert.ok(!leer(rutas.inicio()).includes("data-ausencias="), 'La portada muestra la lista de más "ausentes"');
+});
+
+test('rankings, más "presentes" (#160): junto a más "ausentes", con anillo, cifras, mínimo y notas', () => {
+  const periodo = periodos().find((p) => p.vigente).id;
+  const { camaras, minimo } = masPresentes(periodo);
+  const completa = texto(rutas.rankings());
+  assert.ok(completa.includes(`href="#${rutas.anclasRankings.presentes}"`));
+  const html = completa.match(new RegExp(`<section id="${rutas.anclasRankings.presentes}"[^]*?(?=<section id="${rutas.anclasRankings.ausentes}")`))?.[0] ?? "";
+  const tx = textos.rankings.pagina;
+  for (const t of [tx.masPresentes, tx.legisladoresConMenosAusencias, tx.presentesVotacionesNominalesEnQue, tx.minimoEntranALaLista3, tx.noVotaCuentaComo, tx.figurarEnUnaVotacion]) assert.ok(html.includes(fijo(t)), t);
+  assert.ok(html.includes(`al menos ${minimo} votaciones`));
+  assert.ok(html.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.cuadroAusencias)}"`));
+  for (const c of camaras) for (const f of c.filas) assert.ok(itemRanking(html, f, "presencias"), f.slug);
+  assert.deepEqual([...html.matchAll(/<li data-presencias="([^"]+)"/g)].map((m) => m[1]), camaras.flatMap((c) => c.filas.map((f) => f.slug)));
+  assert.equal(html.match(/class="foto"[^>]*style="--voto:[\d.]+%;--no-vota:[\d.]+%"/g)?.length, camaras.flatMap((c) => c.filas).length);
+  assert.ok(!leer(rutas.inicio()).includes("data-presencias="), 'La portada muestra la lista de más "presentes"');
 });
 
 test("mapa de diputados: una zona por departamento, la lista con cada diputado, la fuente y los enlaces", () => {
