@@ -146,15 +146,17 @@ La ficha muestra la cantidad con su denominador y su porcentaje, por ejemplo "23
 
 El Senado publica muchas menos votaciones nominales que Diputados, así que las cifras de las dos cámaras no se comparan directamente. La API no informa si un legislador `AUSENTE` tenía permiso o licencia. La vista comparativa (sección siguiente) usa este mismo cálculo.
 
-### Lista de más "ausentes"
+### Listas de más "presentes" y más "ausentes"
 
 Decisión de alcance (#57). La página `/rankings/` muestra, además de la lista de más "rebeldes", la de más "ausentes" con la línea "Legisladores con más ausencias en votaciones nominales". Por cámara, los **10** legisladores con mayor porcentaje de votaciones en que figuran como `AUSENTE` sobre las votaciones nominales de su lista, con la misma cifra de la ficha y de la vista comparativa (`ausencias`, sin recalcular), el numerador, el denominador, la foto, el partido y el enlace a su ficha. El cálculo está en `sitio/src/lib/rankings.js` (`masAusentes`).
 
-- **Mínimo.** Entran solo quienes figuran en al menos **50 votaciones nominales**, para que no encabecen la lista suplentes o reemplazos con pocas votaciones. En 2023-2028 deja fuera a 6 senadores y 2 diputados; entre ellos, un senador que figura en 17 votaciones con 9 `AUSENTE` (52,9 %) y que sin el mínimo encabezaría la lista del Senado. Con un mínimo de 50 o de 100 los diez primeros de cada cámara son los mismos.
+- **Mínimo.** Entran solo quienes figuran en al menos **100 votaciones nominales** (50 hasta #160), para que no encabecen las listas suplentes o reemplazos con pocas votaciones. Al 21/12/2026 deja fuera a 9 senadores y 2 diputados. Con 50 o con 100, los diez más "ausentes" de cada cámara son los mismos; en más "presentes" del Senado, con 50 encabezarían la lista dos personas que figuran en 60 y 62 votaciones.
 - **Orden.** El mismo de la lista de más "rebeldes" (`masAltos`), de mayor a menor porcentaje; a igual porcentaje, primero quien figura en más votaciones y, después, por apellido. Incluye a quienes ya no ejercen, señalados como tales. Debajo de cada lista se informa cuántos figuran en menos votaciones que el mínimo.
 - **Notas.** La página aclara que la fuente no dice el motivo de cada ausencia (licencias, representaciones oficiales o salir del recinto cuentan igual) y que `AUSENTE` en una votación no es lo mismo que no ir a la sesión. Sin "faltas" ni "inasistencias".
-- **Portada.** Esta lista no va en la portada.
-- **Título.** Más "ausentes", con la palabra entre comillas porque es un apodo y no una calificación del sitio.
+- **Más "presentes" (#160).** Debajo de la anterior, los 10 de cada cámara que menos figuran como `AUSENTE`, con el mismo mínimo, denominador y orden de desempate. La cifra es el complemento: votaciones en que no figura como `AUSENTE` ÷ votaciones en cuya lista figura (`masPresentes`). `NO VOTA` no es `AUSENTE` y cuenta en ese porcentaje. No mide la presencia en la sesión.
+- **Anillo de participación.** En las dos listas, el borde de cada foto muestra las partes de sus votaciones en que votó, figura como `NO VOTA` (tono más suave) y figura como `AUSENTE` (`participacion`). Las cifras van siempre escritas al lado.
+- **Portada.** Estas listas no van en la portada.
+- **Título.** Más "presentes" y más "ausentes", con la palabra entre comillas porque es un apodo y no una calificación del sitio.
 
 ## NO VOTA y abstenciones en votaciones nominales
 

@@ -1,14 +1,15 @@
 // Rankings de legisladores por cámara (alcance acordado en #57). Sin HTML. Usa las cifras de la vista
 // comparativa (lib/legisladores.js, comparativa), sin recalcularlas, y nunca suma las cámaras. La lista
-// de más "rebeldes" está en lib/votosDistintos.js; aquí, el orden común y la de más "ausentes" (cifra
-// ausencias, #29).
+// de más "rebeldes" está en lib/votosDistintos.js; aquí, el orden común y las de más "presentes" y más "ausentes" (#160),
+// que salen de la misma cifra (ausencias, #29).
 
+import { proporcion } from "./ficha.js";
 import { comparativa } from "./legisladores.js";
 
 /** Legisladores por cámara en cada ranking. */
 export const CANTIDAD_RANKING = 10;
-/** Votaciones nominales en su lista que necesita un legislador para entrar al ranking de ausencias. */
-export const MINIMO_VOTACIONES_AUSENCIAS = 50;
+/** Votaciones nominales en su lista que necesita un legislador para entrar a las listas de más "presentes" y más "ausentes". */
+export const MINIMO_VOTACIONES_AUSENCIAS = 100;
 
 /**
  * Hasta `cantidad` filas con al menos `minimo` en el denominador de su cifra (`cifra(fila)`, un objeto
@@ -37,11 +38,33 @@ export function ausenciasDeCamara(filas, { minimo = MINIMO_VOTACIONES_AUSENCIAS,
   };
 }
 
-/** Ranking de más "ausentes" de un período, por cámara, en el orden de la vista comparativa. */
-export function masAusentes(periodo) {
+/**
+ * Ranking de más "presentes" de una cámara: quienes menos figuran como AUSENTE, con el mismo mínimo y el
+ * mismo denominador. Cada fila suma `presencias`, las votaciones en que no figura como AUSENTE (votó o
+ * figura como NO VOTA).
+ */
+export function presenciasDeCamara(filas, { minimo = MINIMO_VOTACIONES_AUSENCIAS, cantidad = CANTIDAD_RANKING } = {}) {
+  const conPresencias = filas.map((f) => ({ ...f, presencias: proporcion(f.ausencias.total - f.ausencias.cantidad, f.ausencias.total) }));
   return {
-    periodo,
-    minimo: MINIMO_VOTACIONES_AUSENCIAS,
-    camaras: comparativa(periodo).camaras.map((c) => ({ camara: c.camara, votaciones: c.votaciones, ...ausenciasDeCamara(c.filas) })),
+    filas: masAltos(conPresencias, (f) => f.presencias, { minimo, cantidad }),
+    bajoMinimo: filas.filter((f) => f.ausencias.total < minimo).length,
   };
 }
+
+/** Partes del anillo de participación: votó, NO VOTA y AUSENTE. Suman 1. */
+export function participacion({ ausencias, noVota }) {
+  const parte = (n) => (ausencias.total ? n / ausencias.total : 0);
+  return { voto: parte(ausencias.total - ausencias.cantidad - noVota.cantidad), noVota: parte(noVota.cantidad), ausente: parte(ausencias.cantidad) };
+}
+
+const deUnPeriodo = (periodo, lista) => ({
+  periodo,
+  minimo: MINIMO_VOTACIONES_AUSENCIAS,
+  camaras: comparativa(periodo).camaras.map((c) => ({ camara: c.camara, votaciones: c.votaciones, ...lista(c.filas) })),
+});
+
+/** Ranking de más "ausentes" de un período, por cámara, en el orden de la vista comparativa. */
+export const masAusentes = (periodo) => deUnPeriodo(periodo, ausenciasDeCamara);
+
+/** Ranking de más "presentes" de un período, por cámara, en el orden de la vista comparativa. */
+export const masPresentes = (periodo) => deUnPeriodo(periodo, presenciasDeCamara);

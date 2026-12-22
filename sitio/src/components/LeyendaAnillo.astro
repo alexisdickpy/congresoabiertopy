@@ -1,0 +1,34 @@
+---
+// Leyenda del anillo de participación de las listas de más "presentes" y más "ausentes" (#160).
+import { textos } from "../lib/contenido.js";
+const tx = textos.rankings.lista;
+---
+
+<p class="leyenda-anillo chico texto-suave">
+  <span><i class="voto"></i> {tx.anilloVoto}</span>
+  <span><i class="no-vota"></i> {tx.anilloNoVota}</span>
+  <span><i class="ausente"></i> {tx.anilloAusente}</span>
+</p>
+
+<style>
+  .leyenda-anillo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-1) var(--espacio-4);
+  }
+  i {
+    display: inline-block;
+    width: var(--tamano-pip);
+    height: var(--tamano-pip);
+    border-radius: 50%;
+  }
+  .voto {
+    background: var(--color-anillo-voto);
+  }
+  .no-vota {
+    background: var(--color-anillo-no-vota);
+  }
+  .ausente {
+    background: var(--color-anillo-ausente);
+  }
+</style>

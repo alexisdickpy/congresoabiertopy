@@ -3,13 +3,15 @@
 // recibido. Cada legislador con su número de orden, su foto oficial (si la tiene), el nombre con enlace
 // a su ficha, el partido (texto oficial) y, a la derecha, el porcentaje de la cifra con el numerador y
 // el denominador. `cifra` es el campo de la vista comparativa que se muestra (mayoriaPartido para los
-// votos distintos a la mayoría de su partido, ausencias para las ausencias en votaciones nominales).
+// votos distintos a la mayoría de su partido, ausencias y presencias para las votaciones nominales en que
+// figura o no como AUSENTE). Con estas dos, la foto va dentro del anillo de participación (#160).
 // La usan la página de rankings y la portada.
 interface Props {
   filas: any[];
-  cifra: "mayoriaPartido" | "ausencias";
+  cifra: "mayoriaPartido" | "ausencias" | "presencias";
 }
 import { clasePartido } from "../lib/partidos.js";
+import { participacion } from "../lib/rankings.js";
 import { legible } from "../lib/texto.js";
 import { textos, fill } from "../lib/contenido.js";
 const tx = textos.rankings.lista;
@@ -17,15 +19,22 @@ const txc = textos.general.comunes;
 
 const { filas, cifra } = Astro.props;
 /** Atributo con el slug de cada legislador, para reconocer la lista en las pruebas. */
-const atributo = cifra === "ausencias" ? "data-ausencias" : "data-votos-distintos";
+const atributo = { ausencias: "data-ausencias", presencias: "data-presencias", mayoriaPartido: "data-votos-distintos" }[cifra];
+const conAnillo = cifra !== "mayoriaPartido";
+/** Dónde termina cada parte del anillo, en porcentaje. */
+const anillo = (f: any) => {
+  const p = participacion(f);
+  const texto = (x: number) => `${Math.round(x * 10000) / 100}%`;
+  return `--voto:${texto(p.voto)};--no-vota:${texto(p.voto + p.noVota)}`;
+};
 ---
 
-<ol class="lista-ranking">
+<ol class:list={["lista-ranking", { "con-anillo": conAnillo }]}>
   {
     filas.map((f, n) => (
       <li {...{ [atributo]: f.slug }}>
         <span class="numero texto-suave">{n + 1}</span>
-        {f.foto ? <img src={f.foto} alt="" width="48" height="48" loading="lazy" /> : <span class="sin-foto" aria-hidden="true" />}
+        <span class="foto" style={conAnillo ? anillo(f) : undefined}>{f.foto ? <img src={f.foto} alt="" width="48" height="48" loading="lazy" /> : <span class="sin-foto" aria-hidden="true" />}</span>
         <span class="persona">
           <a href={f.url}>{f.nombre}</a>
           {!f.vigente && <span class="chico texto-suave"> {tx.yaNoEjerce}</span>}
@@ -67,8 +76,20 @@ const atributo = cifra === "ausencias" ? "data-ausencias" : "data-votos-distinto
     object-fit: cover;
     background: var(--color-superficie);
   }
-  .sin-foto {
+  .sin-foto,
+  img {
     display: block;
+  }
+  /* Anillo de participación: votó, NO VOTA y, sin color, AUSENTE. Empieza arriba, como un reloj. */
+  .con-anillo .foto {
+    padding: var(--grosor-anillo);
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, var(--color-fondo) calc(100% - var(--grosor-anillo) + var(--borde-grueso)), transparent calc(100% - var(--grosor-anillo) + var(--borde-grueso) + 0.5px)),
+      conic-gradient(var(--color-anillo-voto) var(--voto), var(--color-anillo-no-vota) 0 var(--no-vota), var(--color-anillo-ausente) 0);
+  }
+  .con-anillo li {
+    grid-template-columns: var(--ancho-numero-lista) auto 1fr auto;
   }
   .persona {
     min-width: 0;
@@ -93,9 +114,11 @@ const atributo = cifra === "ausencias" ? "data-ausencias" : "data-votos-distinto
       grid-template-columns: var(--ancho-numero-lista) var(--tamano-foto-lista) 1fr;
       row-gap: var(--espacio-1);
     }
+    .con-anillo li {
+      grid-template-columns: var(--ancho-numero-lista) auto 1fr;
+    }
     .numero,
-    img,
-    .sin-foto {
+    .foto {
       grid-row: span 2;
     }
     .cifra {

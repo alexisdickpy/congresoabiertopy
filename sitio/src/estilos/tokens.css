@@ -37,6 +37,12 @@
   --color-voto-mocion-3: #5e6b1f;
   --color-voto-otro: #7d6650;
 
+  /* Anillo de participación de los rankings (#160): votó, NO VOTA (tono claro) y AUSENTE */
+  --grosor-anillo: 7px;
+  --color-anillo-voto: var(--color-acento);
+  --color-anillo-no-vota: color-mix(in srgb, var(--color-acento) 40%, var(--color-fondo));
+  --color-anillo-ausente: var(--color-borde);
+
   /* Color de cada partido */
   --color-partido-anr: #ef4444;
   --color-partido-plra: #3b82f6;
