@@ -73,6 +73,8 @@ export const anclasMetodologia = {
   partidoUnificado: "partido-unificado",
   coincidencia: "coincidencia-de-votos",
   parecidos: "quienes-votan-parecido",
+  apoyo: "quienes-apoyaron-al-ejecutivo",
+  tiposDeVotacion: "que-votaciones-usa-cada-calculo",
   posicionPartidos: "posicion-de-cada-partido",
   masAjustadas: "votaciones-mas-ajustadas",
   observaciones: "observaciones-sobre-los-datos",
@@ -152,6 +154,9 @@ export const parametroGrupoCoincidencia = "grupo";
 export const parecidos = (slug) => (slug ? `/quienes-votan-parecido/?${parametroParecidos}=${encodeURIComponent(slug)}` : "/quienes-votan-parecido/");
 /** Parámetro de la dirección del comparador (?legislador=…). */
 export const parametroParecidos = "legislador";
+
+/** Quiénes apoyaron al Ejecutivo (#163): legisladores agrupados según sus votos a favor de los pedidos del Poder Ejecutivo. */
+export const apoyo = () => "/apoyo-al-ejecutivo/";
 
 /**
  * Votos de partidos y bancadas por tema (#37); con tema (identificador de temas.json), la página de ese tema.

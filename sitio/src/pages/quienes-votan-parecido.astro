@@ -68,6 +68,7 @@ const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
     <li><strong>{tx.votarIgual}</strong> {tx.aproximacion}</li>
     <li>{fill(tx.votaciones, { ...porClave("votaciones"), desacuerdo: DESACUERDO * 100 })}</li>
     <li>{fill(tx.personas, { ...porClave("fuera"), minimo: MINIMO_EMITIDOS })} <a href={rutas.metodologia(rutas.anclasMetodologia.parecidos)}>{tx.comoSeCalcula}</a></li>
+    <li><a href={rutas.apoyo()}>{textos.apoyo.pagina.titulo}</a></li>
   </ul>
 </Base>
 

@@ -8,6 +8,7 @@ import { crudo, fill, md, textos } from "../lib/contenido.js";
 import { periodos } from "../lib/datos.js";
 import { observacionesDeLosDatos } from "../lib/metodologia.js";
 import { MINIMO_EN_COMUN } from "../lib/comparador.js";
+import { MINIMO_EMITIDOS as MINIMO_EMITIDOS_APOYO, MINIMO_VOTACIONES as MINIMO_VOTACIONES_APOYO } from "../lib/apoyo.js";
 import { DESACUERDO, MINIMO_EMITIDOS, PARTE_QUITADA, REPETICIONES } from "../lib/parecidos.js";
 import { siglasDePartidos, tablaDePartidos } from "../lib/partidos.js";
 import { temas, TEXTO_PENDIENTE } from "../lib/temas.js";
@@ -44,6 +45,8 @@ const valores = {
   desacuerdoParecidos: DESACUERDO * 100,
   minimoEmitidos: MINIMO_EMITIDOS,
   minimoEnComun: MINIMO_EN_COMUN,
+  minimoEmitidosApoyo: MINIMO_EMITIDOS_APOYO,
+  minimoVotacionesApoyo: MINIMO_VOTACIONES_APOYO,
   repeticiones: REPETICIONES,
   parteQuitada: PARTE_QUITADA * 100,
   partidosReunidos: agrupados.length > 0 ? fill(tx.hoySeReunen, { lista: reunidos }) : "",

@@ -1,0 +1,495 @@
+---
+// Grupos de fotos de la página "Quiénes apoyaron al Ejecutivo" (#163), con botones para elegir el gobierno
+// y la cámara. Sin JavaScript se leen todas las listas, una por combinación; con JavaScript, el dibujo de la
+// combinación elegida y, al tocar una foto, cómo votó esa persona en cada votación.
+import FotoLegislador from "./FotoLegislador.astro";
+import { apoyo, CONSOLIDADO, GOBIERNOS } from "../lib/apoyo.js";
+import { DESACUERDO } from "../lib/parecidos.js";
+import * as rutas from "../lib/rutas.js";
+import { textos, fill } from "../lib/contenido.js";
+const tx = textos.apoyo.pagina as Record<string, string>;
+const txc = textos.general.comunes;
+
+interface Props {
+  periodo: string;
+}
+const { periodo } = Astro.props;
+const NOMBRES_GRUPOS = [tx.casiSiempre, tx.aVeces, tx.casiNunca];
+const TIPOS = [["ley", tx.leyes], ["acuerdo", tx.acuerdos], ["intervencion", tx.intervenciones], ["otro", tx.otros]];
+/** Código de cada sentido de voto en los datos de la página. */
+const CODIGOS: Record<string, string> = { SI: "s", NO: "n", "ABSTENCIÓN/BLANCO": "b", AUSENTE: "a", "NO VOTA": "v" };
+const gobiernos = [CONSOLIDADO, ...GOBIERNOS.map((g) => g.clave)].map((clave) => ({ clave, nombre: tx[clave] }));
+const camaras = apoyo(periodo).camaras.map((c: any) => {
+  const senado = /SENADORES/i.test(c.camara);
+  const cuantos = (n: number) => (senado ? (n === 1 ? tx.unSenador : fill(tx.senadores, { n })) : n === 1 ? tx.unDiputado : fill(tx.losDiputados, { n }));
+  return {
+    ...c,
+    clave: senado ? "senado" : "diputados",
+    nombre: senado ? tx.senado : tx.diputados,
+    vistas: c.vistas.map((v: any) => {
+      // El consolidado avisa si todavía no hay votaciones sobre los pedidos de algún gobierno.
+      const faltan = v.gobierno === CONSOLIDADO ? c.vistas.filter((x: any) => x.votaciones.length === 0).map((x: any) => ` ${fill(tx.sinPedidosDe, { gobierno: tx[x.gobierno] })}`).join("") : "";
+      const lista = v.votaciones.map((n: number) => c.votaciones[n]);
+      return {
+        ...v,
+        lista,
+        resumen: v.suficiente ? fill(tx.resumen, { n: lista.length, desde: lista[0].fecha, hasta: lista.at(-1).fecha }) + faltan : fill(tx.sinDatos, { camara: senado ? tx.senado : tx.diputados, gobierno: tx[v.gobierno] }),
+        cantidades: v.grupos.map((g: number[]) => cuantos(g.length)),
+      };
+    }),
+  };
+});
+const claseDe = new Map(camaras.flatMap((c: any) => c.personas.map((p: any) => [p.sigla, p.clase])));
+const fraccion = (x: any) => fill(tx.fraccion, { favor: x.aFavor, emitidos: x.emitidos });
+
+const paraElNavegador = {
+  textos: tx,
+  camaras: Object.fromEntries(
+    camaras.map((c: any) => [
+      c.clave,
+      {
+        votaciones: c.votaciones.map((v: any) => [v.fecha, v.titulo, v.url]),
+        personas: c.personas.map((p: any) => [p.nombre, p.sigla ?? txc.sinPartidoRegistrado, p.url, p.votos.map((s: string | null) => (s ? CODIGOS[s] : "-")).join("")]),
+        vistas: Object.fromEntries(c.vistas.map((v: any) => [v.gobierno, { votaciones: v.votaciones, grupos: v.grupos, cantidades: v.cantidades }])),
+      },
+    ]),
+  ),
+};
+// "<" escapado para que ningún texto pueda cerrar la etiqueta <script>.
+const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
+---
+
+<div class="apoyo" id="apoyo">
+  <script is:inline type="application/json" id="datos-apoyo" set:html={json} />
+  <div class="controles" hidden>
+    <div class="selector" role="group" aria-label={tx.ejecutivo}>
+      {gobiernos.map((g, i) => <button type="button" data-gobierno={g.clave} aria-pressed={i === 0 ? "true" : "false"}>{g.nombre}</button>)}
+    </div>
+    <div class="selector" role="group" aria-label={tx.camara}>
+      {camaras.map((c: any, i: number) => <button type="button" data-camara={c.clave} aria-pressed={i === 0 ? "true" : "false"}>{c.nombre}</button>)}
+    </div>
+  </div>
+
+  <div class="dibujo" id="dibujo-apoyo" hidden>
+    <svg aria-hidden="true"></svg>
+    {[0, 1, 2].map((g) => <p class="nombre-grupo" data-grupo={g}><b>{NOMBRES_GRUPOS[g]}</b> <span class="chico texto-suave"></span></p>)}
+    {
+      camaras.map((c: any) =>
+        c.personas.map((p: any, n: number) => (
+          <button type="button" class="persona fuera" data-de={c.clave} data-n={n} aria-label={`${p.nombre}, ${p.sigla ?? txc.sinPartidoRegistrado}`} title={p.nombre} aria-pressed="false" tabindex="-1">
+            <FotoLegislador persona={p} />
+          </button>
+        )),
+      )
+    }
+  </div>
+  <div class="detalle" id="detalle-apoyo" hidden></div>
+
+  {
+    camaras.map((c: any) =>
+      c.vistas.map((v: any) => (
+        <section class="vista" data-vista={`${v.gobierno}-${c.clave}`} aria-label={`${tx[v.gobierno]}, ${c.nombre}`}>
+          <h2>{tx[v.gobierno]}, {c.nombre}</h2>
+          <p class="resumen">{v.resumen}</p>
+          {v.suficiente && (
+            <Fragment>
+              <ul class="siglas chico" aria-hidden="true">
+                {v.siglas.map((s: string) => <li class={claseDe.get(s) as string}><span class="pip" />{s ?? txc.sinPartidoRegistrado}</li>)}
+              </ul>
+              <details open>
+                <summary>{tx.verLista}</summary>
+                <div class="listas">
+                  {v.grupos.map((g: number[], k: number) => (
+                    <section data-grupo-apoyo={k}>
+                      <h3>{NOMBRES_GRUPOS[k]} <span class="chico texto-suave">{v.cantidades[k]}</span></h3>
+                      <ul class="chico">
+                        {g.map((n) => <li><a href={c.personas[n].url}>{c.personas[n].nombre}</a> <span class="texto-suave">{c.personas[n].sigla ?? txc.sinPartidoRegistrado}, {fraccion(v.cuentas[n])}</span></li>)}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+              </details>
+              <details open>
+                <summary>{tx.verVotaciones}</summary>
+                {TIPOS.map(([tipo, nombre]) => [nombre, v.lista.filter((x: any) => x.tipo === tipo)] as [string, any[]]).filter(([, l]) => l.length).map(([nombre, l]) => (
+                  <Fragment>
+                    <h3>{nombre} <span class="chico texto-suave">{l.length}</span></h3>
+                    <ul class="votaciones chico">
+                      {l.map((x) => <li><time datetime={x.fechaIso}>{x.fecha}</time> <a href={x.url}>{x.titulo}</a></li>)}
+                    </ul>
+                  </Fragment>
+                ))}
+              </details>
+              {v.fuera > 0 && <p class="chico texto-suave">{fill(tx.notaFuera, { n: v.fuera })}</p>}
+            </Fragment>
+          )}
+        </section>
+      )),
+    )
+  }
+  <p class="chico texto-suave notas">
+    {tx.notaGrupos} {tx.notaAusencias} {fill(tx.notaDivididas, { desacuerdo: DESACUERDO * 100 })} {tx.notaPartido}
+    <a href={rutas.metodologia(rutas.anclasMetodologia.apoyo)}>{tx.comoSeCalcula}</a>
+  </p>
+</div>
+
+<script>
+  import { fill } from "../lib/rellenar.js";
+  import { contorno, racimo } from "../lib/racimo.js";
+
+  const raiz = document.getElementById("apoyo")!;
+  const { textos: tx, camaras } = JSON.parse(document.getElementById("datos-apoyo")!.textContent!);
+  const dibujo = document.getElementById("dibujo-apoyo")!;
+  const detalle = document.getElementById("detalle-apoyo")!;
+  const svg = dibujo.querySelector("svg")!;
+  const nombres = [...dibujo.querySelectorAll<HTMLElement>(".nombre-grupo")];
+  const fotos = [...dibujo.querySelectorAll<HTMLButtonElement>(".persona")];
+  const vistas = [...raiz.querySelectorAll<HTMLElement>("[data-vista]")];
+  const botones = [...raiz.querySelectorAll<HTMLButtonElement>(".selector button")];
+  const elegido = { gobierno: botones.find((b) => b.dataset.gobierno)!.dataset.gobierno!, camara: botones.find((b) => b.dataset.camara)!.dataset.camara! };
+  let persona: HTMLButtonElement | null = null;
+  /** Fotos a la vista, en el orden de lectura, para moverse con las flechas. */
+  let enOrden: HTMLButtonElement[] = [];
+  const VOTOS: Record<string, [string, string]> = {
+    s: [tx.votoSi, "voto-si"], n: [tx.votoNo, "voto-no"], b: [tx.votoAbstencion, "voto-abstencion"],
+    a: [tx.votoAusente, "voto-ausente"], v: [tx.votoNoVota, "voto-no-vota"], "-": [tx.sinRegistro, "voto-ausente"],
+  };
+  const alto = parseFloat(getComputedStyle(document.documentElement).fontSize) * 4.5;
+
+  function crear(etiqueta: string, clase = "", ...hijos: (Node | string)[]) {
+    const e = document.createElement(etiqueta);
+    if (clase) e.className = clase;
+    e.append(...hijos);
+    return e;
+  }
+
+  function mostrarDetalle() {
+    detalle.replaceChildren();
+    for (const f of fotos) f.setAttribute("aria-pressed", String(f === persona));
+    if (!persona) {
+      detalle.append(crear("p", "texto-suave", tx.tocaUnaFoto));
+      return;
+    }
+    const c = camaras[elegido.camara];
+    const [nombre, sigla, url, votos] = c.personas[Number(persona.dataset.n)];
+    const cuales: number[] = c.vistas[elegido.gobierno].votaciones;
+    const suyos = cuales.map((n) => votos[n]);
+    const emitidos = suyos.filter((s) => "snb".includes(s)).length;
+    const ficha = crear("a", "", tx.verFicha) as HTMLAnchorElement;
+    ficha.href = url;
+    const foto = persona.querySelector(".foto-legislador")!.cloneNode(true) as HTMLElement;
+    const datos = crear("div", "", crear("strong", "", nombre), crear("span", "texto-suave", `${sigla}. ${fill(tx.aFavorEn, { favor: suyos.filter((s) => s === "s").length, emitidos })}.`), ficha);
+    datos.setAttribute("role", "status");
+    const lista = crear("ul", "chico votos");
+    cuales.forEach((n, k) => {
+      const [texto, clase] = VOTOS[suyos[k]];
+      const [fecha, titulo] = c.votaciones[n];
+      lista.append(crear("li", "", crear("span", `voto ${clase}`, crear("i"), texto), crear("span", "", titulo, crear("time", "texto-suave", fecha))));
+    });
+    detalle.append(crear("div", "quien", foto, datos), lista);
+  }
+
+  function dibujar() {
+    const vista = camaras[elegido.camara].vistas[elegido.gobierno];
+    for (const b of botones) b.setAttribute("aria-pressed", String(b.dataset.gobierno === elegido.gobierno || b.dataset.camara === elegido.camara));
+    for (const v of vistas) v.hidden = v.dataset.vista !== `${elegido.gobierno}-${elegido.camara}`;
+    const total = vista.grupos.flat().length;
+    dibujo.hidden = detalle.hidden = total === 0;
+    const deEsta = fotos.filter((f) => f.dataset.de === elegido.camara);
+    enOrden = vista.grupos.flat().map((n: number) => deEsta[n]);
+    if (persona && !enOrden.includes(persona)) persona = null;
+    for (const f of fotos) {
+      f.classList.toggle("fuera", !enOrden.includes(f));
+      f.tabIndex = -1;
+      // La carga diferida no siempre nota que la foto pasó a estar a la vista.
+      if (f.dataset.de === elegido.camara) f.querySelector("img")?.setAttribute("loading", "eager");
+      if (!enOrden.includes(f)) f.style.transform = "";
+    }
+    if (total) {
+      (persona ?? enOrden[0]).tabIndex = 0;
+      const ancho = dibujo.clientWidth;
+      const ALTO_NOMBRE = alto;
+      const COLUMNA = 200;
+      const centros: [number, number][] = [];
+      let lado = 64;
+      let grupos: ReturnType<typeof racimo>[] = [];
+      let altura = 0;
+      if (ancho >= 700) {
+        const anchos = () => grupos.map((r) => Math.max(COLUMNA, r.ancho));
+        for (; lado > 26; lado--) {
+          grupos = vista.grupos.map((g: number[]) => racimo(g.length, lado, 1.05));
+          if (anchos().reduce((a, b) => a + b, 0) + 40 <= ancho) break;
+        }
+        altura = Math.max(...grupos.map((r) => r.alto)) + ALTO_NOMBRE;
+        const aire = (ancho - anchos().reduce((a, b) => a + b, 0)) / 2;
+        let x = 0;
+        anchos().forEach((w) => {
+          centros.push([x + w / 2, ALTO_NOMBRE + (altura - ALTO_NOMBRE) / 2]);
+          x += w + aire;
+        });
+      } else {
+        lado = total > 60 ? 42 : 46;
+        grupos = vista.grupos.map((g: number[]) => {
+          let forma = 3;
+          let r = racimo(g.length, lado, forma);
+          while (r.ancho > ancho && forma > 0.3) r = racimo(g.length, lado, (forma -= 0.1));
+          return r;
+        });
+        for (const r of grupos) {
+          centros.push([ancho / 2, altura + ALTO_NOMBRE + r.alto / 2]);
+          altura += ALTO_NOMBRE + r.alto + 18;
+        }
+      }
+      dibujo.style.height = `${altura}px`;
+      dibujo.style.setProperty("--lado", `${lado}px`);
+      svg.replaceChildren();
+      grupos.forEach((r, k) => {
+        const [cx, cy] = centros[k];
+        vista.grupos[k].forEach((n: number, j: number) => {
+          const [x, y] = r.lugares[j];
+          deEsta[n].style.transform = `translate(${cx + x - lado / 2}px, ${cy + y - lado / 2}px)`;
+        });
+        if (r.lugares.length) {
+          const mancha = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          mancha.setAttribute("d", contorno(r.lugares.map(([x, y]: number[]) => [cx + x, cy + y]), r.margen));
+          svg.append(mancha);
+        }
+        nombres[k].style.left = `${cx}px`;
+        nombres[k].style.top = `${cy - r.alto / 2}px`;
+        nombres[k].querySelector("span")!.textContent = vista.cantidades[k];
+      });
+    }
+    mostrarDetalle();
+  }
+
+  for (const b of botones) {
+    b.addEventListener("click", () => {
+      dibujo.classList.add("con-movimiento");
+      if (b.dataset.gobierno) elegido.gobierno = b.dataset.gobierno;
+      else elegido.camara = b.dataset.camara!;
+      dibujar();
+    });
+  }
+  const elegirFoto = (f: HTMLButtonElement) => {
+    for (const x of enOrden) x.tabIndex = x === f ? 0 : -1;
+    persona = persona === f ? null : f;
+    mostrarDetalle();
+  };
+  for (const f of fotos) {
+    f.addEventListener("click", () => elegirFoto(f));
+    f.addEventListener("keydown", (e) => {
+      const paso = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!paso) return;
+      e.preventDefault();
+      const otra = enOrden[(enOrden.indexOf(f) + paso + enOrden.length) % enOrden.length];
+      f.tabIndex = -1;
+      otra.tabIndex = 0;
+      otra.focus();
+    });
+  }
+  raiz.classList.add("con-dibujo");
+  raiz.querySelector<HTMLElement>(".controles")!.hidden = false;
+  for (const d of raiz.querySelectorAll("details")) d.open = false;
+  let medido = 0;
+  new ResizeObserver(() => {
+    const ancho = raiz.clientWidth;
+    if (ancho === medido) return;
+    medido = ancho;
+    dibujo.classList.remove("con-movimiento");
+    dibujar();
+  }).observe(raiz);
+</script>
+
+<style>
+  .apoyo {
+    margin-top: var(--espacio-5);
+  }
+  .controles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-3) var(--espacio-5);
+    margin-bottom: var(--espacio-4);
+  }
+  .selector {
+    display: flex;
+  }
+  .controles[hidden],
+  .detalle[hidden],
+  .dibujo[hidden] {
+    display: none;
+  }
+  .selector button {
+    border-color: var(--color-borde-fuerte);
+    color: var(--color-texto);
+    border-radius: 0;
+  }
+  .selector button + button {
+    border-left: 0;
+  }
+  .selector button[aria-pressed="true"] {
+    background: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  .dibujo {
+    position: relative;
+    overflow-x: clip;
+    overflow-clip-margin: var(--espacio-2);
+  }
+  .dibujo svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: var(--color-superficie);
+  }
+  .nombre-grupo {
+    position: absolute;
+    width: 12.5rem;
+    margin: 0;
+    padding-bottom: var(--espacio-2);
+    transform: translate(-50%, -100%);
+    text-align: center;
+    line-height: var(--interlineado-titulo);
+  }
+  .nombre-grupo b {
+    display: block;
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-3);
+    font-weight: var(--peso-fuerte);
+  }
+  .persona {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+  }
+  .persona.fuera {
+    visibility: hidden;
+    opacity: 0;
+  }
+  .persona[aria-pressed="true"],
+  .persona:focus-visible {
+    z-index: 1;
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .con-movimiento .persona {
+      transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.3, 1), opacity 0.3s;
+    }
+  }
+  .detalle {
+    min-height: var(--alto-detalle-mapa);
+    margin-top: var(--espacio-4);
+    padding-top: var(--espacio-3);
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  .detalle :global(.quien) {
+    display: flex;
+    gap: var(--espacio-3);
+    align-items: center;
+    --lado: 4.5rem;
+  }
+  .detalle :global(.quien strong),
+  .detalle :global(.quien div span),
+  .detalle :global(.quien a) {
+    display: block;
+  }
+  .detalle :global(.quien strong) {
+    font-size: var(--tamano-titulo-3);
+  }
+  .detalle :global(.votos) {
+    margin: var(--espacio-3) 0 0;
+    padding: 0;
+    columns: 2 20rem;
+    column-gap: var(--espacio-5);
+    list-style: none;
+  }
+  .detalle :global(.votos li) {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: var(--espacio-2);
+    padding: var(--espacio-2) 0;
+    border-top: var(--borde-ancho) solid var(--color-borde);
+    break-inside: avoid;
+  }
+  .detalle :global(.votos time) {
+    display: block;
+  }
+  .detalle :global(.voto) {
+    font-weight: var(--peso-fuerte);
+  }
+  .detalle :global(.voto i) {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.4rem;
+    border-radius: 50%;
+    background: var(--color-del-voto, var(--color-borde-fuerte));
+  }
+  .detalle :global(.voto-si) { --color-del-voto: var(--color-voto-si); }
+  .detalle :global(.voto-no) { --color-del-voto: var(--color-voto-no); }
+  .detalle :global(.voto-abstencion) { --color-del-voto: var(--color-voto-abstencion); }
+  .detalle :global(.voto-ausente),
+  .detalle :global(.voto-no-vota) { --color-del-voto: var(--color-borde); }
+  .con-dibujo .vista h2 {
+    display: none;
+  }
+  .vista,
+  .notas {
+    margin-top: var(--espacio-4);
+  }
+  .siglas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-1) var(--espacio-4);
+    padding: 0;
+    list-style: none;
+  }
+  .listas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--espacio-4);
+  }
+  .vista h3 {
+    margin: var(--espacio-3) 0 var(--espacio-2);
+    font-size: var(--tamano-base);
+  }
+  .vista ul {
+    margin: var(--espacio-2) 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vista li + li {
+    margin-top: var(--espacio-1);
+  }
+  .vista .siglas li {
+    display: inline-flex;
+    gap: var(--espacio-2);
+    align-items: center;
+    margin: 0;
+  }
+  .votaciones time {
+    margin-right: var(--espacio-2);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-texto-suave);
+  }
+  summary {
+    min-height: 2.75rem;
+    display: list-item;
+    align-content: center;
+    cursor: pointer;
+  }
+  .notas {
+    max-width: var(--ancho-lectura);
+    padding-top: var(--espacio-3);
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+</style>

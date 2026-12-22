@@ -30,7 +30,7 @@ export const vistasDeAnalisis = () => [
     clave: "coincidencia",
     url: rutas.coincidencia(),
     urlMenu: rutas.partidos(),
-    incluye: [rutas.carpetaVotosPorTema(), rutas.parecidos()],
+    incluye: [rutas.carpetaVotosPorTema(), rutas.parecidos(), rutas.apoyo()],
     menu: tx.partidos,
     titulo: txc.coincidenciaDeVotosEntrePartidos,
     descripcion: tx.queTanSeguidoVotaronIgual,
@@ -42,6 +42,15 @@ export const vistasDeAnalisis = () => [
     enMenu: false,
     titulo: textos.parecidos.pagina.titulo,
     descripcion: textos.parecidos.pagina.bajada,
+  },
+  {
+    // Solo en las páginas de análisis (#163): sin entrada en el menú ni bloque en la portada.
+    clave: "apoyo",
+    url: rutas.apoyo(),
+    enMenu: false,
+    portada: false,
+    titulo: textos.apoyo.pagina.titulo,
+    descripcion: textos.apoyo.pagina.bajada,
   },
   {
     // Desde #124 es una sección de la página de partidos: sin entrada propia en el menú.

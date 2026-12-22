@@ -21,6 +21,8 @@
     "vistaMapaDescripcion": "Cuántos diputados tiene cada departamento y quiénes son.",
     "vistaParecidosTitulo": "Quiénes votan parecido",
     "vistaParecidosDescripcion": "Un mapa con las fotos de los legisladores, más cerca cuanto más veces votaron igual, y un comparador.",
+    "vistaApoyoTitulo": "Quiénes apoyaron al Ejecutivo",
+    "vistaApoyoDescripcion": "Senadores y diputados agrupados según cuántas veces votaron a favor de lo que pidió el Presidente.",
     "vistaCoincidenciaTitulo": "Coincidencia de votos entre partidos y bancadas",
     "vistaCoincidenciaDescripcion": "Qué tan seguido dos partidos o dos bancadas votaron lo mismo.",
     "enEjercicio": "En ejercicio",

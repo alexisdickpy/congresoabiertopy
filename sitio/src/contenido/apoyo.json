@@ -1,0 +1,189 @@
+{
+  "pagina": {
+    "titulo": "Quiénes apoyaron al Ejecutivo",
+    "descripcion": "Senadores y diputados del período {periodo} agrupados según cuántas veces votaron a favor de lo que pidió el Poder Ejecutivo.",
+    "bajada": "Cada foto es un legislador. Están agrupados según cuántas veces votaron a favor de lo que pidió el Presidente.",
+    "soloNominales": "**Solo cuenta votaciones nominales**, las que registran el voto de cada legislador. Se incluyen proyectos de ley, acuerdos para nombrar o ascender e intervenciones de municipalidades.",
+    "ejecutivo": "Ejecutivo",
+    "camara": "Cámara",
+    "consolidado": "Consolidado",
+    "pena": "Santiago Peña",
+    "alliana": "Pedro Alliana",
+    "senado": "Senado",
+    "diputados": "Diputados",
+    "casiSiempre": "Casi siempre a favor",
+    "aVeces": "A veces a favor",
+    "casiNunca": "Casi nunca a favor",
+    "senadores": "{n} senadores",
+    "unSenador": "1 senador",
+    "losDiputados": "{n} diputados",
+    "unDiputado": "1 diputado",
+    "resumen": "{n} votaciones, del {desde} al {hasta}.",
+    "sinPedidosDe": "Todavía no hay ninguna sobre pedidos de {gobierno}.",
+    "sinDatos": "Todavía no hay suficientes votaciones nominales de {camara} sobre pedidos de {gobierno}.",
+    "tocaUnaFoto": "Tocá una foto para ver cómo votó.",
+    "verLista": "Ver la lista de nombres",
+    "verVotaciones": "Ver las votaciones que se cuentan",
+    "fraccion": "{favor} de {emitidos}",
+    "aFavorEn": "A favor en {favor} de {emitidos} votos",
+    "verFicha": "Ver su ficha",
+    "leyes": "Proyectos de ley",
+    "acuerdos": "Acuerdos para nombrar o ascender",
+    "intervenciones": "Intervenciones de municipalidades",
+    "otros": "Otros pedidos",
+    "votoSi": "A favor",
+    "votoNo": "En contra",
+    "votoAbstencion": "Abstención",
+    "votoAusente": "Ausente",
+    "votoNoVota": "No vota",
+    "sinRegistro": "No figura",
+    "notaGrupos": "Casi siempre es 3 de cada 4 votos o más. Casi nunca, 1 de cada 4 o menos.",
+    "notaAusencias": "Las ausencias no cuentan como rechazo. La abstención no cuenta como voto a favor.",
+    "notaDivididas": "Entran solo las votaciones divididas, en las que al menos {desacuerdo}% votó distinto a la mayoría.",
+    "notaFuera": "Quienes votaron muy pocas veces no aparecen: {n} en esta vista.",
+    "notaPartido": "El borde es el color del partido.",
+    "comoSeCalcula": "Cómo se calcula"
+  },
+  "titulos": [
+    {
+      "proyecto": 128703,
+      "titulo": "Acuerdo: director general de Itaipú, Justo Zacarías Irún"
+    },
+    {
+      "proyecto": 128704,
+      "titulo": "Acuerdo: directores de Itaipú"
+    },
+    {
+      "proyecto": 129094,
+      "titulo": "Cambios al arancel consular"
+    },
+    {
+      "proyecto": 129157,
+      "titulo": "Medidas extraordinarias para las finanzas públicas"
+    },
+    {
+      "proyecto": 129229,
+      "titulo": "Acuerdo: representantes en el ente regulador de servicios sanitarios (ERSSAN)"
+    },
+    {
+      "proyecto": 129770,
+      "titulo": "Acuerdo: ascensos policiales de 2023"
+    },
+    {
+      "proyecto": 129781,
+      "titulo": "Supervisión estatal de las cajas de jubilaciones"
+    },
+    {
+      "proyecto": 130049,
+      "titulo": "Acuerdo: embajador Enrique Jara Ocampos"
+    },
+    {
+      "proyecto": 135481,
+      "titulo": "Creación del Registro Unificado Nacional"
+    },
+    {
+      "proyecto": 140170,
+      "titulo": "Acuerdo: embajador Juan Alberto Baiardi"
+    },
+    {
+      "proyecto": 144131,
+      "titulo": "Acuerdo: embajador Gustavo Leite"
+    },
+    {
+      "proyecto": 132080,
+      "titulo": "Cambios a la ley de energías renovables no convencionales"
+    },
+    {
+      "proyecto": 141771,
+      "titulo": "Cambio al presupuesto 2025 del Ministerio del Ambiente"
+    },
+    {
+      "proyecto": 149807,
+      "titulo": "Acuerdo: ascensos policiales a comisario general director"
+    },
+    {
+      "proyecto": 149808,
+      "titulo": "Acuerdo: ascensos policiales a comisario general inspector"
+    },
+    {
+      "proyecto": 151903,
+      "titulo": "Acuerdo con Estados Unidos sobre el estatuto de las fuerzas"
+    },
+    {
+      "proyecto": 160971,
+      "titulo": "Acuerdo: director del Banco Central, Fernando Escobar"
+    },
+    {
+      "proyecto": 160972,
+      "titulo": "Acuerdo: director del Banco Central, Gerardo Ruiz Díaz"
+    },
+    {
+      "proyecto": 161391,
+      "titulo": "Anticipo de créditos laborales a trabajadores"
+    },
+    {
+      "proyecto": 161291,
+      "titulo": "Acuerdo: director técnico de Itaipú, Luis Vellacich"
+    },
+    {
+      "proyecto": 161389,
+      "titulo": "Emisión de letras del Tesoro para cerrar 2026"
+    },
+    {
+      "proyecto": 160973,
+      "titulo": "Acuerdo: director general de Itaipú, Hugo Zárate"
+    },
+    {
+      "proyecto": 160959,
+      "titulo": "Acuerdo: director financiero de Itaipú, Derlis Gauto"
+    },
+    {
+      "proyecto": 160960,
+      "titulo": "Acuerdo: director administrativo de Itaipú, Jaime Céspedes"
+    },
+    {
+      "proyecto": 130100,
+      "titulo": "Alimentación escolar (\"Hambre Cero\")"
+    },
+    {
+      "proyecto": 129769,
+      "titulo": "Cambios a la ley de educación superior"
+    },
+    {
+      "proyecto": 132004,
+      "titulo": "Cambio al presupuesto 2024 del Ministerio de Industria"
+    },
+    {
+      "proyecto": 135663,
+      "titulo": "Régimen de integridad y prevención de la corrupción"
+    },
+    {
+      "proyecto": 133663,
+      "titulo": "Financiamiento del Fondo Monetario Internacional"
+    },
+    {
+      "proyecto": 138362,
+      "titulo": "Cambios al régimen del IPS"
+    },
+    {
+      "proyecto": 138341,
+      "titulo": "Reforma del tren de cercanías"
+    },
+    {
+      "proyecto": 142905,
+      "titulo": "Intervención de la Municipalidad de Ciudad del Este"
+    },
+    {
+      "proyecto": 142202,
+      "titulo": "Sistema Nacional de Pagos"
+    },
+    {
+      "proyecto": 145072,
+      "titulo": "Fusión de la secretaría de repatriados con Cancillería"
+    },
+    {
+      "proyecto": 153012,
+      "titulo": "Tren de cercanías: disposiciones especiales"
+    }
+  ]
+}

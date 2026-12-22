@@ -15,6 +15,7 @@ import { comparativa, conProyectosDeLey, ficha, legisladores, listado } from "..
 import { mapaDeDiputados } from "../../src/lib/mapa.js";
 import { observacionesDeLosDatos } from "../../src/lib/metodologia.js";
 import { menuPrincipal, vistasDeAnalisis } from "../../src/lib/navegacion.js";
+import { apoyo } from "../../src/lib/apoyo.js";
 import { parecidos } from "../../src/lib/parecidos.js";
 import { composicion, vistaPrevia } from "../../src/lib/portada.js";
 import { siglasDePartidos } from "../../src/lib/partidos.js";
@@ -339,6 +340,41 @@ test("quiénes votan parecido (#159): mapa, listas y comparador con las cifras d
   assert.ok(!calificativo, `"${calificativo?.[0]}"`);
 });
 
+test("quiénes apoyaron al Ejecutivo (#163): listas y dibujo con las cifras del cálculo, aviso de votaciones nominales y lenguaje neutral", () => {
+  const url = rutas.apoyo();
+  const html = texto(url);
+  const tx = textos.apoyo.pagina;
+  const { camaras } = apoyo(periodos().find((p) => p.vigente).id);
+  const datos = JSON.parse(leer(url).match(/id="datos-apoyo">([^]*?)<\/script>/)[1]);
+  for (const [k, clave] of ["senado", "diputados"].entries()) {
+    const c = camaras[k];
+    assert.equal(html.match(new RegExp(`class="persona fuera" data-de="${clave}"`, "g")).length, c.personas.length);
+    for (const v of c.vistas) {
+      const vista = html.split(`data-vista="${v.gobierno}-${clave}"`)[1].split("data-vista=")[0];
+      assert.deepEqual(datos.camaras[clave].vistas[v.gobierno].grupos, v.grupos);
+      if (!v.suficiente) {
+        assert.ok(!vista.includes("data-grupo-apoyo"), `${v.gobierno} ${clave}: sin grupos`);
+        continue;
+      }
+      for (const [g, personas] of v.grupos.entries()) {
+        const bloque = vista.split(`data-grupo-apoyo="${g}"`)[1].split("</section>")[0];
+        assert.equal(bloque.match(/<li/g)?.length ?? 0, personas.length);
+        for (const n of personas) assert.ok(bloque.includes(`href="${c.personas[n].url}"`) && bloque.includes(`${v.cuentas[n].aFavor} de ${v.cuentas[n].emitidos}`), c.personas[n].nombre);
+      }
+      for (const n of v.votaciones) assert.ok(vista.includes(`href="${c.votaciones[n].url}"`), String(c.votaciones[n].id));
+    }
+  }
+  assert.ok(html.includes(fijo(tx.soloNominales)));
+  assert.ok(html.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.apoyo)}"`));
+  for (const ancla of [rutas.anclasMetodologia.apoyo, rutas.anclasMetodologia.tiposDeVotacion]) assert.ok(leer(rutas.metodologia()).includes(`id="${ancla}"`), ancla);
+  for (const otra of [rutas.partidos(), rutas.parecidos(), rutas.legisladores()]) assert.ok(leer(otra).includes(`href="${url}"`), `${otra} no enlaza ${url}`);
+  assert.ok(!leer(rutas.inicio()).includes(`href="${url}"`), "No va en la portada");
+  assert.ok(statSync(pagina(url)).size < 300_000, "La página pesa demasiado");
+  const visible = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ");
+  assert.ok(!/\b(oficialis\w+|oposici[oó]n|opositor\w*|aliad[oa]s?|leal(es)?|traici[oó]n)\b/i.test(visible));
+  assert.ok(!/\d ?%/.test(visible.replace(fijo(tx.notaDivididas), "").replace(/\d+% votó distinto/, "")), "Sin porcentajes por persona");
+});
+
 /** Si una lista de un ranking tiene al legislador con su enlace, su foto (si la tiene), su partido y su cifra. */
 function itemRanking(html, f, cifra = "mayoriaPartido") {
   const atributo = { ausencias: "data-ausencias", presencias: "data-presencias" }[cifra] ?? "data-votos-distintos";
@@ -618,7 +654,7 @@ test("ningún texto propio presenta AUSENTE como asistencia, faltas o inasistenc
   // sesiones)". Se toman de los textos editables, no se copian acá.
   const unEspacio = (t) => t.replace(/\s+/g, " ");
   const aclaraciones = [...new Set(todosLosTextos(textos.rankings).flatMap((t) => unEspacio(t).match(/\([^()]*\bno\b[^()]*\)/gi) ?? []))];
-  const urls = [rutas.inicio(), rutas.metodologia(), rutas.legisladores(), rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.partidos(), rutas.rankings(), ...paginasDeVotaciones(), ...algunasVotaciones(), ...legisladores().map((p) => p.url)];
+  const urls = [rutas.inicio(), rutas.metodologia(), rutas.legisladores(), rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.apoyo(), rutas.partidos(), rutas.rankings(), ...paginasDeVotaciones(), ...algunasVotaciones(), ...legisladores().map((p) => p.url)];
   for (const url of urls) {
     let visible = unEspacio(
       decodificar(
@@ -883,7 +919,7 @@ test("el menú y la portada enlazan a cada vista de análisis", () => {
   const menu = (url) => leer(url).match(/<nav aria-label="Principal"[\s\S]*?<\/nav>/)?.[0] ?? "";
   const unaLey = rutas.ley(leyes()[0].numero);
   const unLegislador = rutas.legislador(legisladores()[0].slug);
-  for (const url of [rutas.inicio(), rutas.leyes(), unaLey, rutas.legisladores(), unLegislador, rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.rankings(), ...paginasDeVotaciones(), ...paginasDeTemas(), rutas.buscar(), rutas.datosAbiertos(), rutas.metodologia()]) {
+  for (const url of [rutas.inicio(), rutas.leyes(), unaLey, rutas.legisladores(), unLegislador, rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.apoyo(), rutas.rankings(), ...paginasDeVotaciones(), ...paginasDeTemas(), rutas.buscar(), rutas.datosAbiertos(), rutas.metodologia()]) {
     const nav = menu(url);
     for (const e of menuPrincipal()) assert.ok(nav.includes(`href="${e.url}"`), `El menú de ${url} no enlaza ${e.url}`);
     assert.ok((nav.match(/aria-current="page"/g) ?? []).length <= 1, `Más de una entrada actual en ${url}`);
@@ -1130,7 +1166,7 @@ test("ajustes de páginas (#98): tarjetas de enlace, 5 votaciones ajustadas por 
   const periodo = periodos().find((p) => p.vigente).id;
   const tarjetas = (html) => [...html.matchAll(/<a class="tarjeta-enlace" href="([^"]+)"/g)].map((m) => m[1]);
   const legis = texto(rutas.legisladores());
-  assert.deepEqual(tarjetas(legis), [rutas.votacionesNominales(), rutas.mapaDiputados(), rutas.parecidos(), rutas.coincidencia()]);
+  assert.deepEqual(tarjetas(legis), [rutas.votacionesNominales(), rutas.mapaDiputados(), rutas.parecidos(), rutas.apoyo(), rutas.coincidencia()]);
   assert.ok(legis.includes(fijo(textos.legisladores.listado.vistaCoincidenciaDescripcion)));
 
   const vot = texto(rutas.votaciones());

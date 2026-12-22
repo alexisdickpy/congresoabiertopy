@@ -22,7 +22,7 @@ test("el menú tiene una entrada por cada vista de análisis, con direcciones de
   const urls = menuPrincipal().map((e) => e.url);
   for (const v of vistasDeAnalisis().filter((v) => v.enMenu !== false)) assert.ok(urls.includes(v.urlMenu ?? v.url), `Falta ${v.urlMenu ?? v.url} en el menú`);
   // Desde #124 los votos por tema son una sección de Partidos y "Datos abiertos" está solo en el pie.
-  assert.deepEqual(vistasDeAnalisis().filter((v) => v.enMenu === false).map((v) => v.clave), ["parecidos", "temas"]);
+  assert.deepEqual(vistasDeAnalisis().filter((v) => v.enMenu === false).map((v) => v.clave), ["parecidos", "apoyo", "temas"]);
   assert.ok(!urls.includes(rutas.votosPorTema()) && !urls.includes(rutas.datosAbiertos()));
   assert.deepEqual(
     menuPrincipal().map((e) => e.texto),
@@ -33,12 +33,12 @@ test("el menú tiene una entrada por cada vista de análisis, con direcciones de
   // La tabla de votaciones nominales ya no tiene entrada propia; marca "Rankings" (siguiente prueba).
   assert.ok(!urls.includes(rutas.votacionesNominales()));
   assert.equal(new Set(urls).size, urls.length, "Direcciones repetidas en el menú");
-  // Todas las vistas de análisis tienen tarjeta en la portada.
+  // Todas las vistas de análisis tienen tarjeta en la portada, salvo la de apoyo al Ejecutivo (#163).
   assert.deepEqual(
     vistasDeAnalisis()
       .filter((v) => v.portada === false)
       .map((v) => v.clave),
-    [],
+    ["apoyo"],
   );
 });
 
@@ -50,6 +50,7 @@ test("la entrada actual es la de ruta más larga que contiene la dirección", ()
   assert.equal(entradaActual(menu, rutas.coincidencia()).texto, "Partidos");
   assert.equal(entradaActual(menu, rutas.partidos()).texto, "Partidos");
   assert.equal(entradaActual(menu, rutas.parecidos()).texto, "Partidos");
+  assert.equal(entradaActual(menu, rutas.apoyo()).texto, "Partidos");
   assert.equal(entradaActual(menu, rutas.votosPorTema("salud")).texto, "Partidos");
   assert.equal(entradaActual(menu, rutas.partidos("asociacion-nacional-republicana-anr")).texto, "Partidos");
   assert.equal(entradaActual(menu, rutas.rankings()).texto, "Rankings");

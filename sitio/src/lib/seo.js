@@ -174,6 +174,7 @@ export function direccionesDelSitemap() {
     ...perfilesDePartidos(periodos().find((p) => p.vigente).id).map((p) => p.url),
     rutas.coincidencia(),
     rutas.parecidos(),
+    rutas.apoyo(),
     rutas.rankings(),
     rutas.estadisticas(),
     rutas.proyectos(),
