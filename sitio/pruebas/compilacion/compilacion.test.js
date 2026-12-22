@@ -294,6 +294,8 @@ test("quiénes votan parecido (#159): mapa, listas y comparador con las cifras d
     const mapa = html.split(`data-mapa="${clave}"`)[1].split("</details>")[0];
     assert.equal(mapa.match(/class="persona"/g).length, c.personas.length, clave);
     assert.equal(mapa.match(/<section data-grupo-parecidos=/g).length, c.grupos.length, clave);
+    // Cada grupo dice con palabras cuántas personas tiene: en los dos dibujos y en la lista.
+    for (const g of c.grupos) assert.ok(mapa.split(`${g.length} ${clave === "senado" ? "senadores" : "diputados"}<`).length > 3, `${clave}: ${g.length}`);
     assert.equal(mapa.match(/class="foto-legislador[^"]*entre-dos/g)?.length ?? 0, c.personas.filter((p) => p.entreDos).length);
     for (const p of c.personas) {
       assert.ok(mapa.includes(`href="${p.url}"`), p.nombre);

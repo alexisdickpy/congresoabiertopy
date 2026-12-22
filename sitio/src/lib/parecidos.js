@@ -338,27 +338,28 @@ export function ubicar({ distancia, grupos }, { ancho, alto, r, semilla = SEMILL
   return { ancho, alto, r, puntos: x.map((p) => p.map(redondear)), contornos, nombres: lugaresDeNombres({ puntos: x, grupos, e, ancho, alto, r }) };
 }
 
-/** Lugar libre para el nombre de cada grupo: cerca de su grupo, sin tapar fotos ni otros nombres. */
+/** Lugar libre para el nombre de cada grupo y, debajo, cuántas personas tiene: cerca de su grupo, sin tapar fotos ni otros nombres. */
 function lugaresDeNombres({ puntos, grupos, e, ancho, alto, r }) {
   const letra = ancho > 600 ? 22 : 17;
-  const mitad = letra * 2.9;
+  const mitad = letra * 2.6;
+  const medioAlto = letra * 1.1;
   const puestos = [];
   for (const [k, g] of grupos.entries()) {
     const cx = promedio(g.map((i) => puntos[i][0]));
     const cy = promedio(g.map((i) => puntos[i][1]));
     let mejor = { costo: Infinity, x: cx, y: cy };
     for (let x = mitad + 2; x <= ancho - mitad - 2; x += 6) {
-      for (let y = letra; y <= alto - letra / 2; y += 6) {
+      for (let y = medioAlto + 2; y <= alto - medioAlto - 2; y += 6) {
         let cerca = Infinity;
         let grupo = -1;
         for (let i = 0; i < puntos.length && cerca >= r; i++) {
-          const d = Math.hypot(Math.max(0, Math.abs(puntos[i][0] - x) - mitad), Math.max(0, Math.abs(puntos[i][1] - y) - letra / 2));
+          const d = Math.hypot(Math.max(0, Math.abs(puntos[i][0] - x) - mitad), Math.max(0, Math.abs(puntos[i][1] - y) - medioAlto));
           if (d < cerca) {
             cerca = d;
             grupo = e[i];
           }
         }
-        if (cerca < r * 1.25 || grupo !== k || puestos.some((q) => Math.abs(q.x - x) < 2 * mitad && Math.abs(q.y - y) < letra * 1.5)) continue;
+        if (cerca < r * 1.25 || grupo !== k || puestos.some((q) => Math.abs(q.x - x) < 2 * mitad && Math.abs(q.y - y) < 2 * medioAlto)) continue;
         const costo = cerca * 2 + Math.hypot(x - cx, y - cy);
         if (costo < mejor.costo) mejor = { costo, x, y };
       }

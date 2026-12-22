@@ -15,6 +15,8 @@
     "etiqueta": "Mapa de coincidencia de votos, {camara}",
     "ayudaTeclado": "Con las flechas se pasa de una foto a otra.",
     "grupo": "Grupo {n}",
+    "senadores": "{n} senadores",
+    "diputados": "{n} diputados",
     "entreDosGrupos": "queda entre dos grupos",
     "tocaUnaFoto": "Tocá una foto para ver con quiénes coincide más.",
     "coincideMasCon": "Coincide más con",

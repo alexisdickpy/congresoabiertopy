@@ -33,6 +33,8 @@ const siglas = [...c.personas.reduce((m: any, p: any) => m.set(p.sigla, { clase:
 const partido = (p: any) => p.sigla ?? txc.sinPartidoRegistrado;
 /** Hacia qué lado se abre la etiqueta con el nombre, para que no se salga del dibujo. */
 const lado = (n: number) => (ancho.puntos[n][0] < ancho.ancho * 0.12 ? "izquierda" : ancho.puntos[n][0] > ancho.ancho * 0.88 ? "derecha" : undefined);
+/** "34 senadores": cuántas personas tiene un grupo, dicho con palabras. */
+const cuantos = (g: number[]) => fill(clave === "senado" ? tx.senadores : tx.diputados, { n: g.length });
 const variosGrupos = c.grupos.length > 1;
 ---
 
@@ -53,7 +55,7 @@ const variosGrupos = c.grupos.length > 1;
         <svg class={`fondo ${k}`} viewBox={`0 0 ${m.ancho} ${m.alto}`} aria-hidden="true">
           {variosGrupos && m.contornos.map((d: string) => <path class="mancha" d={d} />)}
           <g class="lineas" />
-          {variosGrupos && m.nombres.map((t: any, i: number) => <text class="nombre-grupo" x={t.x} y={t.y + t.letra / 3} font-size={t.letra} text-anchor="middle">{fill(tx.grupo, { n: i + 1 })} · {c.grupos[i].length}</text>)}
+          {variosGrupos && m.nombres.map((t: any, i: number) => <text class="nombre-grupo" x={t.x} y={t.y - t.letra * 0.15} font-size={t.letra} text-anchor="middle">{fill(tx.grupo, { n: i + 1 })}<tspan class="cuantos" x={t.x} dy={t.letra * 1.1} font-size={t.letra * 0.75}>{cuantos(c.grupos[i])}</tspan></text>)}
         </svg>
       ))
     }
@@ -82,7 +84,7 @@ const variosGrupos = c.grupos.length > 1;
       {
         c.grupos.map((g: number[], i: number) => (
           <section data-grupo-parecidos={i + 1}>
-            <h3>{fill(tx.grupo, { n: i + 1 })} <span class="texto-suave">· {g.length}</span></h3>
+            <h3>{fill(tx.grupo, { n: i + 1 })} <span class="texto-suave">· {cuantos(g)}</span></h3>
             <ul class="chico">
               {g.map((n) => c.personas[n]).map((p: any) => (
                 <li data-parecido={p.slug}><span class={`pip ${p.clase}`}></span> <a href={p.url}>{p.nombre}</a> <span class="texto-suave">{partido(p)}{!p.vigente && `, ${tx.yaNoEjerce}`}{p.entreDos && `, ${tx.entreDosGrupos}`}</span></li>
@@ -235,6 +237,11 @@ const variosGrupos = c.grupos.length > 1;
     font-family: var(--fuente-titulo);
     font-weight: var(--peso-titulo);
     fill: var(--color-texto);
+  }
+  .mapa-parecidos .cuantos {
+    font-family: var(--fuente-texto);
+    font-weight: normal;
+    fill: var(--color-texto-suave);
   }
   .mapa-parecidos .lineas line {
     stroke: var(--color-acento);

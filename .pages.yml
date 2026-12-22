@@ -2098,6 +2098,14 @@ content:
             label: "Grupo {n}"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: senadores
+            label: "{n} senadores"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: diputados
+            label: "{n} diputados"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
           - name: entreDosGrupos
             label: "queda entre dos grupos"
             type: string
