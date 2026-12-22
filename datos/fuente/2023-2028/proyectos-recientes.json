@@ -1,32 +1,6 @@
 [
   {
     "_propio": {
-      "autores": "LUIS FEDERICO FRANCO ALFARO",
-      "fechaIngreso": "2026-09-22"
-    },
-    "acapite": "QUE CONCEDE PENSIÓN GRACIABLE AL SEÑOR CANCIO ROGER BERNAL VEGA, presentado por el Diputado Nacional Federico Franco.",
-    "appURL": "https://silpy.congreso.gov.py/expediente/158991",
-    "autores": [
-      {
-        "apellidos": "FRANCO ALFARO",
-        "idLegislador": 101442,
-        "nombres": "LUIS FEDERICO"
-      }
-    ],
-    "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
-    "descripcionSubEtapa": "DICTAMEN DE COMISIÓN",
-    "estadoProyecto": "EN TRAMITE",
-    "expedienteCamara": "D-2695558",
-    "fechaIngresoExpediente": "22/09/2026",
-    "idProyecto": 158991,
-    "iniciativa": "PARLAMENTARIA",
-    "ministerios": [],
-    "origenProyecto": "CAMARA DE DIPUTADOS",
-    "tipoProyecto": "PROYECTO DE LEY",
-    "urgencia": "ORDINARIO"
-  },
-  {
-    "_propio": {
       "autores": "Rafael Augusto Filizzola Serra, Ignacio Iramain Chilavert, Esperanza Martínez de Portillo, Gladys Lucía Mendoza de Esparza, Ramona Yolanda Paredes",
       "fechaIngreso": "2026-09-23"
     },

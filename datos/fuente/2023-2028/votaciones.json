@@ -94075,5 +94075,212 @@
       "numeroSesion": "211",
       "resultadoTramite": "APROBADO"
     }
+  },
+  {
+    "_propio": {
+      "cantidadVotos": 45,
+      "enlaceLey": "sin_ley",
+      "fuente": "SILpy",
+      "idLeyes": [],
+      "periodoLegislativo": "2023-2028",
+      "totalesCoinciden": true,
+      "totalesRecalculados": {
+        "ABSTENCIÓN/BLANCO": 7,
+        "AUSENTE": 6,
+        "NO": 3,
+        "NO VOTA": 1,
+        "SI": 28
+      }
+    },
+    "appURL": "https://silpy.congreso.gov.py/votacion/109625",
+    "descripcion": "Se presta el Acuerdo Constitucional, se comunica al Poder Ejecutivo.",
+    "idVotacion": 109625,
+    "observacion": "Se comunica al Poder Ejecutivo.",
+    "proyecto": {
+      "acapite": "MENSAJE DEL PODER EJECUTIVO N.° 449.- MINISTERIO DE DEFENSA NACIONAL, DE FECHA 27 DE NOVIEMBRE DE 2026, POR LA CUAL SOLICITA EL ACUERDO CONSTITUCIONAL CORRESPONDIENTE PARA EL ASCENSO AL GRADO INMEDIATO SUPERIOR DE OFICIALES GENERALES, ALMIRANTE Y SUPERIORES DE LAS FUERZAS ARMADAS DE LA NACIÓN, DE CONFORMIDAD A LA CONSTITUCIÓN NACIONAL Y LA LEY N.º 1115/1997.",
+      "appURL": "https://silpy.congreso.gov.py/expediente/161922",
+      "estadoProyecto": "COMUNICADO",
+      "expedienteCamara": "S-2604385",
+      "idProyecto": 161922,
+      "tipoProyecto": "ACUERDO CONSTITUCIONAL (Art. 224. C.N.)"
+    },
+    "totalAbstencion": 7,
+    "totalAusente": 6,
+    "totalNO": 3,
+    "totalNoVota": 1,
+    "totalSI": 28,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-12-16"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "16/12/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-12-16"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/113042",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "16/12/2026",
+        "idSesion": 113042,
+        "numeroSesion": "211",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": null,
+      "numeroSesion": "211",
+      "resultadoTramite": "APROBADO"
+    }
+  },
+  {
+    "_propio": {
+      "cantidadVotos": 45,
+      "enlaceLey": "sin_ley",
+      "fuente": "SILpy",
+      "idLeyes": [],
+      "periodoLegislativo": "2023-2028",
+      "totalesCoinciden": true,
+      "totalesRecalculados": {
+        "ABSTENCIÓN/BLANCO": 5,
+        "AUSENTE": 6,
+        "NO": 3,
+        "NO VOTA": 3,
+        "SI": 28
+      }
+    },
+    "appURL": "https://silpy.congreso.gov.py/votacion/109626",
+    "descripcion": "Se presta el Acuerdo Constitucional, se comunica al Poder Ejecutivo.",
+    "idVotacion": 109626,
+    "observacion": "Se comunica al Poder Ejecutivo.",
+    "proyecto": {
+      "acapite": "MENSAJE DEL PODER EJECUTIVO N.° 448.- MINISTERIO DE DEFENSA NACIONAL, DE FECHA 27 DE NOVIEMBRE DE 2026, POR EL CUAL SOLICITA EL ACUERDO CONSTITUCIONAL CORRESPONDIENTE PARA EL ASCENSO AL GRADO INMEDIATO SUPERIOR DE OFICIALES SUPERIORES DE LAS FUERZAS ARMADAS DE LA NACIÓN, DE CONFORMIDAD A LA CONSTITUCIÓN NACIONAL Y LA LEY N.º 1115/1997.",
+      "appURL": "https://silpy.congreso.gov.py/expediente/161921",
+      "estadoProyecto": "COMUNICADO",
+      "expedienteCamara": "S-2604384",
+      "idProyecto": 161921,
+      "tipoProyecto": "ACUERDO CONSTITUCIONAL (Art. 224. C.N.)"
+    },
+    "totalAbstencion": 5,
+    "totalAusente": 6,
+    "totalNO": 3,
+    "totalNoVota": 3,
+    "totalSI": 28,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-12-16"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "16/12/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-12-16"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/113042",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "16/12/2026",
+        "idSesion": 113042,
+        "numeroSesion": "211",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": null,
+      "numeroSesion": "211",
+      "resultadoTramite": "APROBADO"
+    }
+  },
+  {
+    "_propio": {
+      "cantidadVotos": 45,
+      "enlaceLey": "sin_ley",
+      "fuente": "SILpy",
+      "idLeyes": [],
+      "periodoLegislativo": "2023-2028",
+      "totalesCoinciden": true,
+      "totalesRecalculados": {
+        "ABSTENCIÓN/BLANCO": 7,
+        "AUSENTE": 6,
+        "NO": 3,
+        "NO VOTA": 3,
+        "SI": 26
+      }
+    },
+    "appURL": "https://silpy.congreso.gov.py/votacion/109627",
+    "descripcion": "Se presta el Acuerdo Constitucional, se comunica al Poder Ejecutivo.",
+    "idVotacion": 109627,
+    "observacion": "Se comunica al Poder Ejecutivo.",
+    "proyecto": {
+      "acapite": "MENSAJE DEL PODER EJECUTIVO N.° 452.- MINISTERIO DEL INTERIOR, DE FECHA 1 DE DICIEMBRE DE 2026, POR EL CUAL SOLICITA EL ACUERDO CONSTITUCIONAL DE RIGOR PARA CONFERIR EL ASCENSO AL GRADO DE COMISARIO GENERAL INSPECTOR A COMISARIOS PRINCIPALES MCP DE LA POLICÍA NACIONAL, CONFORME A LO PREVISTO EN LA CONSTITUCIÓN NACIONAL Y LAS DISPOSICIONES DE LA LEY N° 7280/2024.",
+      "appURL": "https://silpy.congreso.gov.py/expediente/161981",
+      "estadoProyecto": "COMUNICADO",
+      "expedienteCamara": "S-2604387",
+      "idProyecto": 161981,
+      "tipoProyecto": "ACUERDO CONSTITUCIONAL (Art. 224. C.N.)"
+    },
+    "totalAbstencion": 7,
+    "totalAusente": 6,
+    "totalNO": 3,
+    "totalNoVota": 3,
+    "totalSI": 26,
+    "tramitacion": {
+      "_propio": {
+        "fechaTramite": "2026-12-16"
+      },
+      "camaraTramite": "CAMARA DE SENADORES",
+      "descripcionEtapa": "Primer trámite constitucional",
+      "descripcionSubEtapa": "Discusión Plenario",
+      "fechaTramite": "16/12/2026",
+      "idSesion": {
+        "_propio": {
+          "fechaSesion": "2026-12-16"
+        },
+        "appURL": "https://silpy.congreso.gov.py/sesion/113042",
+        "camaraSesion": "CAMARA DE SENADORES",
+        "fechaSesion": "16/12/2026",
+        "idSesion": 113042,
+        "numeroSesion": "211",
+        "periodoParlamentarioDTO": {
+          "_propio": {
+            "fechaInicio": "2026-07-01",
+            "fechaTermino": "2027-06-30"
+          },
+          "fechaInicio": "01/07/2026",
+          "fechaTermino": "30/06/2027",
+          "idPeriodoLegislativo": 100536,
+          "idPeriodoParlamentario": 100267,
+          "periodoLegislativo": "2023-2028",
+          "periodoParlamentario": "2026-2027"
+        },
+        "tipoSesion": "ORDINARIA"
+      },
+      "idTramitacion": null,
+      "numeroSesion": "211",
+      "resultadoTramite": "APROBADO"
+    }
   }
 ]
