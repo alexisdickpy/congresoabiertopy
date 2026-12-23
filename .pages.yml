@@ -2425,6 +2425,41 @@ content:
           - name: ordenDeLasTarjetas
             label: "Los partidos van de más a menos legisladores en ejercicio."
             type: text
+      - name: mayoria
+        label: "Votos con la mayoría de su partido"
+        type: object
+        fields:
+          - name: titulo
+            label: "Votos con la mayoría de su partido"
+            type: string
+          - name: intro
+            label: "De los votos que emitieron los legisladores de cada partido, cuán…"
+            type: text
+          - name: enTodas
+            label: "En todas las votaciones"
+            type: string
+          - name: conDesacuerdo
+            label: "Solo en votaciones con desacuerdo"
+            type: string
+          - name: detalle
+            label: "{fraccion} votos, en {votaciones} votaciones"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {fraccion}, {votaciones}."
+          - name: queEsDesacuerdo
+            label: "Muchas votaciones son casi unánimes y suben la primera cifra. La …"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {desacuerdo}."
+          - name: sinCifra
+            label: "Sin cifra en esta cámara: {partidos}. Nunca votaron {minimo} o má…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {partidos}, {minimo}."
+          - name: aviso
+            label: "Coincidir más o menos no es mejor ni peor. El partido es el que l…"
+            type: text
+          - name: verPorLegislador
+            label: "[Las cifras de cada legislador]({url1}) · [Cómo se calcula]({url2…"
+            type: text
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
       - name: perfil
         label: "Perfil de cada partido"
         type: object
@@ -3153,8 +3188,8 @@ content:
         label: Secciones
         type: object
         list:
-          min: 34
-          max: 34
+          min: 35
+          max: 35
           collapsible:
             collapsed: true
             summary: "{titulo}"

@@ -26,6 +26,7 @@ import { MINIMO_VOTACIONES_AUSENCIAS, masAusentes, masPresentes } from "../../sr
 import { votosDistintosAlPartido } from "../../src/lib/votosDistintos.js";
 import { votosPorTema } from "../../src/lib/votosPorTema.js";
 import { perfilesDePartidos } from "../../src/lib/perfilPartidos.js";
+import { mayoriaDelPartido, mayoriaPorPartido } from "../../src/lib/mayoriaPartido.js";
 import { escalaDelCuadro, nivelDe } from "../../src/lib/coincidencia.js";
 import { compartirVotacion } from "../../src/lib/compartir.js";
 import { CAMPOS, scriptTurnstile } from "../../src/lib/formulario.js";
@@ -1049,6 +1050,31 @@ test("partidos: composición, perfiles con las cifras de los votos por tema, enl
     for (const f of cuadro.filas) for (const c of f.celdas.filter((x) => x?.suficiente)) assert.ok(coinc.includes(`<td class="nivel-${nivelDe(c, escala)}"`), `Nivel de ${f.id}`);
   }
   assert.equal(coinc.split('class="escala-cuadro').length - 1, coincidencia(periodo).cuadros.length, "Leyenda de cada cuadro");
+});
+
+test("partidos: votos con la mayoría de su partido, por cámara y en cada perfil (#176)", () => {
+  const periodo = periodos().find((p) => p.vigente).id;
+  const tx = textos.partidos.mayoria;
+  const html = texto(rutas.partidos());
+  const seccion = html.split(`id="${rutas.anclaMayoriaPartido}"`)[1].split('class="tarjetas-partidos"')[0];
+  const camaras = mayoriaPorPartido(periodo);
+  assert.equal(seccion.split("data-mayoria-camara=").length - 1, camaras.length);
+  for (const c of camaras) {
+    const bloque = seccion.split(`data-mayoria-camara="${c.camara}"`)[1].split("data-mayoria-camara=")[0];
+    assert.deepEqual([...bloque.matchAll(/data-mayoria="([^"]+)"/g)].map((m) => m[1]), c.partidos.map((p) => p.id), c.camara);
+    for (const p of c.partidos) for (const x of [p.todas, p.desacuerdo]) if (x.votaciones) assert.ok(bloque.includes(x.fraccion) && bloque.includes(x.porcentajeTexto), `${c.camara} ${p.sigla}`);
+    if (c.sinCifra.length) assert.ok(bloque.includes(c.sinCifra.map((p) => p.sigla).join(", ")), `Partidos sin cifra de ${c.camara}`);
+  }
+  assert.ok(seccion.includes(fijo(tx.aviso)), "Falta el aviso");
+  const enlace = `href="${rutas.metodologia(rutas.anclasMetodologia.mayoriaPartido)}"`;
+  assert.ok(seccion.includes(enlace), "Falta el enlace a la metodología");
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.mayoriaPartido}"`), "Falta la sección en la metodología");
+  for (const p of perfilesDePartidos(periodo)) {
+    const perfil = texto(p.url);
+    const cifras = mayoriaDelPartido(periodo, p.id);
+    assert.equal(perfil.includes("data-mayoria-perfil"), cifras.length > 0, p.url);
+    for (const m of cifras) assert.ok(perfil.includes(m.todas.fraccion), `${p.url} ${m.camara}`);
+  }
 });
 
 test("metodología: glosario con sus términos y las siglas de los partidos (#92)", () => {
