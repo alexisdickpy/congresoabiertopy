@@ -14,13 +14,13 @@
   },
   "unidad": {
     "titulo": "Unidad de voto en cada partido",
-    "intro": "Cuántos votos de los legisladores de cada partido coincidieron con la opción más votada dentro de su propio partido, en todas las votaciones nominales del período. AUSENTE y NO VOTA no son votos emitidos, así que no cuentan.",
+    "intro": "Qué parte de los votos de cada partido coincidió con la opción más votada dentro de ese mismo partido, en todas las votaciones nominales del período.",
     "columnaPartido": "Partido",
     "detalle": "{fraccion} votos",
-    "unoSolo": "Un solo votante",
-    "pocosVotantes": "Menos de {minimo} votantes",
-    "sinLegisladores": "Sin legisladores",
-    "nota": "Solo cuentan las votaciones en que votaron al menos {minimo} legisladores del partido en esa cámara, porque con menos no hay una mayoría con la que comparar. Muchas votaciones son casi unánimes, y por eso los porcentajes son altos. Un porcentaje mayor o menor no es mejor ni peor. El partido es el que la API registra para el período, no necesariamente el de la fecha de cada votación.",
+    "columnaVotos": "Votos iguales a la mayoría del partido",
+    "columnaPorcentaje": "Porcentaje",
+    "sinCifra": "Sin porcentaje por no llegar a {minimo} votantes: {partidos}.",
+    "nota": "Muchas votaciones son casi unánimes, y por eso los porcentajes son altos. Un porcentaje mayor o menor no es mejor ni peor.",
     "verPorLegislador": "[Las cifras de cada legislador]({url1}) · [Cómo se calcula]({url2})"
   },
   "perfil": {

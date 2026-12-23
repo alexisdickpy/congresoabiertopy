@@ -2433,7 +2433,7 @@ content:
             label: "Unidad de voto en cada partido"
             type: string
           - name: intro
-            label: "Cuántos votos de los legisladores de cada partido coincidieron co…"
+            label: "Qué parte de los votos de cada partido coincidió con la opción má…"
             type: text
           - name: columnaPartido
             label: "Partido"
@@ -2442,20 +2442,19 @@ content:
             label: "{fraccion} votos"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {fraccion}."
-          - name: unoSolo
-            label: "Un solo votante"
+          - name: columnaVotos
+            label: "Votos iguales a la mayoría del partido"
             type: string
-          - name: pocosVotantes
-            label: "Menos de {minimo} votantes"
+          - name: columnaPorcentaje
+            label: "Porcentaje"
             type: string
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}."
-          - name: sinLegisladores
-            label: "Sin legisladores"
+          - name: sinCifra
+            label: "Sin porcentaje por no llegar a {minimo} votantes: {partidos}."
             type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}, {partidos}."
           - name: nota
-            label: "Solo cuentan las votaciones en que votaron al menos {minimo} legi…"
+            label: "Muchas votaciones son casi unánimes, y por eso los porcentajes so…"
             type: text
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}."
           - name: verPorLegislador
             label: "[Las cifras de cada legislador]({url1}) · [Cómo se calcula]({url2…"
             type: text

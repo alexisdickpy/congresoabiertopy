@@ -1052,21 +1052,19 @@ test("partidos: composición, perfiles con las cifras de los votos por tema, enl
   assert.equal(coinc.split('class="escala-cuadro').length - 1, coincidencia(periodo).cuadros.length, "Leyenda de cada cuadro");
 });
 
-test("partidos: tabla de unidad de voto con todos los partidos, una columna por cámara y el motivo si no hay cifra (#176)", () => {
+test("partidos: unidad de voto, un cuadro por cámara con todos sus partidos, con cifra o nombrados al pie (#176)", () => {
   const periodo = periodos().find((p) => p.vigente).id;
-  const tx = textos.partidos.unidad;
   const seccion = texto(rutas.partidos()).split(`id="${rutas.anclaUnidadDeVoto}"`)[1].split("</section>")[0];
   const { camaras, partidos } = unidadDeVoto(periodo);
-  const filas = [...seccion.matchAll(/<tr[^>]*data-unidad="([^"]+)"[^]*?<\/tr>/g)];
-  assert.deepEqual(filas.map((f) => f[1]), partidos.map((p) => p.id));
-  assert.deepEqual(new Set(partidos.map((p) => p.id)), new Set(perfilesDePartidos(periodo).map((p) => p.id)), "Están todos los partidos");
-  for (const [n, p] of partidos.entries()) {
-    const celdas = [...filas[n][0].matchAll(/<td[^]*?<\/td>/g)].map((m) => m[0]);
-    assert.equal(celdas.length, camaras.length, p.id);
-    for (const [k, c] of p.celdas.entries()) {
-      if (c?.votaciones) assert.ok(celdas[k].includes(c.porcentajeTexto) && celdas[k].includes(c.fraccion), p.id);
-      else assert.ok(celdas[k].includes(!c ? tx.sinLegisladores : c.maximo === 1 ? tx.unoSolo : tx.pocosVotantes.replace("{minimo}", MINIMO_VOTANTES)) && !celdas[k].includes("%"), p.id);
-    }
+  for (const [n, c] of camaras.entries()) {
+    const cuadro = seccion.split(`data-unidad-camara="${c.camara}"`)[1].split("data-unidad-camara=")[0];
+    const filas = [...cuadro.matchAll(/<tr[^>]*data-unidad="([^"]+)"[^]*?<\/tr>/g)];
+    const conCifra = partidos.filter((p) => p.celdas[n]?.votaciones);
+    assert.deepEqual(filas.map((f) => f[1]), conCifra.map((p) => p.id), c.camara);
+    for (const [k, p] of conCifra.entries()) assert.ok(filas[k][0].includes(p.celdas[n].porcentajeTexto) && filas[k][0].includes(p.celdas[n].fraccion), `${c.camara} ${p.id}`);
+    const siglas = partidos.filter((p) => p.celdas[n] && !p.celdas[n].votaciones).map((p) => p.sigla).join(", ");
+    const pie = textos.partidos.unidad.sinCifra.replace("{minimo}", MINIMO_VOTANTES).replace("{partidos}", siglas);
+    assert.equal(cuadro.includes(pie), siglas.length > 0, `Partidos sin cifra de ${c.camara}`);
   }
   assert.ok(seccion.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.unidadDeVoto)}"`), "Falta el enlace a la metodología");
   assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.unidadDeVoto}"`), "Falta la sección en la metodología");

@@ -16,7 +16,6 @@ import { periodos } from "../../lib/datos.js";
 import { perfilesDePartidos } from "../../lib/perfilPartidos.js";
 import * as rutas from "../../lib/rutas.js";
 import { legible } from "../../lib/texto.js";
-import { MINIMO_VOTANTES } from "../../lib/unidadDeVoto.js";
 import { votosPorTema } from "../../lib/votosPorTema.js";
 import { textos, fill, md, crudo } from "../../lib/contenido.js";
 const tx = textos.partidos.indice;
@@ -55,7 +54,7 @@ const plural = (n: number, singular: string, varios: string) => `${numero(n)} ${
     <h2 id="titulo-unidad-de-voto">{txu.titulo}</h2>
     <p class="lectura">{txu.intro}</p>
     <UnidadDeVoto periodo={periodo} />
-    <p class="chico texto-suave lectura">{fill(txu.nota, { minimo: MINIMO_VOTANTES })}</p>
+    <p class="chico texto-suave lectura">{txu.nota}</p>
     <p class="chico" set:html={md(txu.verPorLegislador, { url1: crudo(rutas.votacionesNominalesOrdenadas("partido")), url2: crudo(rutas.metodologia(rutas.anclasMetodologia.unidadDeVoto)) })} />
   </section>
 

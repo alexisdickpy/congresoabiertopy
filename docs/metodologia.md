@@ -208,13 +208,13 @@ Desde #57 la lista está en la página `/rankings/`, junto a la de más "ausente
 
 ### Unidad de voto en cada partido
 
-Decisión de alcance (#176). La tabla "Unidad de voto en cada partido" de `/partidos/` muestra, por cámara, cuántos votos emitidos por los legisladores de cada partido coincidieron con la mayoría del partido. El cálculo está en `sitio/src/lib/unidadDeVoto.js`.
+Decisión de alcance (#176). La sección "Unidad de voto en cada partido" de `/partidos/` muestra, con un cuadro por cámara, cuántos votos emitidos por los legisladores de cada partido coincidieron con la mayoría del partido. El cálculo está en `sitio/src/lib/unidadDeVoto.js`.
 
 > votos iguales a la mayoría de su partido ÷ votos emitidos por el partido en las votaciones que cuentan × 100
 
 - **Votaciones.** Todas las nominales del período, con la misma mayoría que #39 (`mayoriasDelPeriodo`). Los empates quedan fuera. Muchas son casi unánimes, y la página avisa que por eso los porcentajes son altos.
 - **Al menos tres votantes** (`MINIMO_VOTANTES`). Con dos, si difieren hay empate, así que la cifra solo podría dar 100%. Las cifras por legislador (#39) sí incluyen las votaciones con dos votantes, y por eso su suma puede diferir un poco.
-- **Todos los partidos.** Los que no tienen cifra en una cámara figuran con el motivo (un solo votante a la vez, menos de tres votantes o sin legisladores).
+- **Todos los partidos.** Los que emitieron votos en una cámara y nunca llegaron a tres votantes se nombran sin cifra al pie de su cuadro.
 - **Orden.** De más a menos legisladores en ejercicio, no por la cifra. Sin calificativos y sin sumar cámaras.
 - **Partido.** El que la API registra para el período, sin fecha.
 
