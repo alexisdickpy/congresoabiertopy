@@ -2443,7 +2443,7 @@ content:
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {fraccion}."
           - name: unoSolo
-            label: "Un solo legislador"
+            label: "Un solo votante"
             type: string
           - name: pocosVotantes
             label: "Menos de {minimo} votantes"

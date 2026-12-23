@@ -214,7 +214,7 @@ Decisión de alcance (#176). La tabla "Unidad de voto en cada partido" de `/part
 
 - **Votaciones.** Todas las nominales del período, con la misma mayoría que #39 (`mayoriasDelPeriodo`). Los empates quedan fuera. Muchas son casi unánimes, y la página avisa que por eso los porcentajes son altos.
 - **Al menos tres votantes** (`MINIMO_VOTANTES`). Con dos, si difieren hay empate, así que la cifra solo podría dar 100%. Las cifras por legislador (#39) sí incluyen las votaciones con dos votantes, y por eso su suma puede diferir un poco.
-- **Todos los partidos.** Los que no tienen cifra en una cámara figuran con el motivo (un solo legislador, menos de tres votantes o sin legisladores).
+- **Todos los partidos.** Los que no tienen cifra en una cámara figuran con el motivo (un solo votante a la vez, menos de tres votantes o sin legisladores).
 - **Orden.** De más a menos legisladores en ejercicio, no por la cifra. Sin calificativos y sin sumar cámaras.
 - **Partido.** El que la API registra para el período, sin fecha.
 
