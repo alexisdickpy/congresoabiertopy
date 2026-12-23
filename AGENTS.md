@@ -4,6 +4,18 @@ Para agentes de IA (Claude Code, Codex, Copilot, Antigravity u otro) y personas,
 
 Observatorio legislativo independiente del Congreso Nacional de Paraguay: [congresoabiertopy.com](https://congresoabiertopy.com). Alcance actual: período 2023-2028, con un diseño que permita sumar otros períodos sin rehacer el sistema.
 
+## Qué hay pendiente
+
+El estado está en los Issues, no en este archivo:
+
+```bash
+gh issue list --search "-label:aparcado"   # disponible para empezar
+gh issue list --label aparcado             # para más adelante
+gh pr list                                 # en curso o a la espera de autorización
+```
+
+Sin `gh`, lo mismo se ve en las pestañas Issues y Pull requests de GitHub. **Lo aparcado no se empieza sin el visto bueno de Alexis.** Para retomar una tarea alcanza con leer esta guía, el Issue y su último comentario; el resto se abre solo si la tarea lo pide.
+
 ## Cómo se trabaja
 
 1. **Una tarea = un Issue**, con objetivo, criterios de aceptación, dependencias, pruebas y definición de terminado. Si faltan los criterios, se proponen y se acuerdan antes de programar.
@@ -14,7 +26,7 @@ Observatorio legislativo independiente del Congreso Nacional de Paraguay: [congr
 6. **No integrar en `main` sin autorización de Alexis Dick, responsable del proyecto.** Integrar publica el sitio y, si cambian `bot/` o `contacto/`, también esos servicios.
 7. **Traspaso.** Al terminar o interrumpir, subir la rama y comentar en el Issue: qué se hizo, qué falta, cómo probarlo, decisiones y siguiente paso. Lo que no está subido no existe para los demás.
 
-Alexis no programa: explicarle en español simple y decirle exactamente qué hacer cuando algo dependa de él. El tablero "Development Roadmap" de GitHub muestra el estado; si no hay acceso a él, alcanza con el Issue.
+Alexis no programa: explicarle en español simple y decirle exactamente qué hacer cuando algo dependa de él. El tablero "Development Roadmap" de GitHub muestra lo mismo; quien tenga acceso mueve ahí su Issue al empezar y al terminar. Un Issue que se posterga lleva la etiqueta `aparcado`.
 
 ## Reglas que no se negocian
 
