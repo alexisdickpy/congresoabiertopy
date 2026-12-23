@@ -194,10 +194,10 @@ content:
             label: "Votaciones"
             type: string
           - name: votacionesYPosicionDeCada
-            label: "Votaciones y posición de cada partido"
+            label: "Portada: título de las últimas votaciones"
             type: string
           - name: lasVotacionesNominalesSobreProyectos
-            label: "Las votaciones nominales sobre proyectos de ley con su resultado…"
+            label: "Portada: texto debajo de las últimas votaciones"
             type: text
           - name: partidos
             label: "Partidos"
