@@ -494,6 +494,33 @@ content:
             label: "{fraccion}, sin %"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {fraccion}."
+      - name: colaborar
+        label: "Cuadro para colaborar (al final)"
+        type: object
+        description: "Los avisos que aparecen al enviar están en \"Textos de los elementos interactivos\", sección Formulario de contacto."
+        fields:
+          - name: titulo
+            label: "Título"
+            type: string
+          - name: texto
+            label: "Texto debajo del título"
+            type: text
+          - name: ejemplo
+            label: "Ejemplo en gris dentro del cuadro"
+            type: string
+          - name: correo
+            label: "Campo del correo para responder"
+            type: string
+          - name: enviar
+            label: "Botón para enviar"
+            type: string
+          - name: privacidad
+            label: "Aviso de privacidad"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlPrivacidad}. Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+          - name: asunto
+            label: "Asunto del correo que recibe el proyecto"
+            type: string
       - name: textos
         label: "Otros textos"
         type: object
@@ -3492,6 +3519,9 @@ content:
             type: string
           - name: faltaVerificacion
             label: "Falta terminar la verificación contra robots"
+            type: string
+          - name: mensajeVacio
+            label: "Error: el mensaje está vacío"
             type: string
           - name: errorMensaje
             label: "Error: falta el mensaje o es demasiado largo"

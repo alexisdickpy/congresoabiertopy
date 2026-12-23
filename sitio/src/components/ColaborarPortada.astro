@@ -1,0 +1,165 @@
+---
+// Cuadro para colaborar al final de la portada (#172): mensaje, correo opcional para responder y envío sin
+// salir de la página. Usa el mismo Worker que el formulario de contacto (contacto/), que lo manda por
+// correo sin guardarlo. La verificación contra robots se carga recién cuando alguien usa el cuadro y se ve
+// solo si pide una acción. Textos en contenido/portada.json (colaborar) y contenido/interaccion.json (avisos).
+import CopiarCorreo from "./CopiarCorreo.astro";
+import * as rutas from "../lib/rutas.js";
+import { crudo, md, textos } from "../lib/contenido.js";
+import { CAMPOS, LIMITES, claveTurnstile } from "../lib/formulario.js";
+const tx = textos.portada.colaborar;
+const txf = textos.contacto.formulario;
+const id = (campo: string) => `colaborar-${campo}`;
+---
+
+<section class="colaborar" aria-labelledby="titulo-colaborar">
+  <h2 id="titulo-colaborar">{tx.titulo}</h2>
+  <p class="bajada">{tx.texto}</p>
+  <form method="post" action={rutas.apiContacto()} data-colaborar>
+    <div class="marco">
+      <label class="solo-lectores" for={id(CAMPOS.mensaje)}>{txf.mensaje}</label>
+      <textarea id={id(CAMPOS.mensaje)} name={CAMPOS.mensaje} rows="4" maxlength={LIMITES.mensaje} placeholder={tx.ejemplo} required></textarea>
+      <div class="fila">
+        <label class="solo-lectores" for={id(CAMPOS.correo)}>{tx.correo}</label>
+        <input id={id(CAMPOS.correo)} name={CAMPOS.correo} type="email" maxlength={LIMITES.correo} autocomplete="email" placeholder={tx.correo} />
+        <button type="submit" class="boton">{tx.enviar}</button>
+      </div>
+    </div>
+    <input type="hidden" name={CAMPOS.asunto} value={tx.asunto} />
+    <input type="hidden" name={CAMPOS.pagina} value={rutas.absoluta(rutas.inicio())} />
+    <div class="trampa" aria-hidden="true">
+      <label for={id(CAMPOS.trampa)}>{txf.trampa}</label>
+      <input id={id(CAMPOS.trampa)} name={CAMPOS.trampa} type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="cf-turnstile" data-sitekey={claveTurnstile(import.meta.env)} data-language="es" data-size="flexible" data-appearance="interaction-only"></div>
+    <p class="aviso" role="status" aria-live="polite" data-aviso></p>
+    <div class="alternativa" data-alternativa hidden>
+      <p>{txf.siFalla}</p>
+      <CopiarCorreo />
+    </div>
+    <p class="nota" set:html={md(tx.privacidad, { urlPrivacidad: crudo(rutas.privacidad()) })} />
+  </form>
+</section>
+
+<script>
+  import interaccion from "../contenido/interaccion.json";
+  import { conectarEnvio } from "../lib/envioContacto.js";
+  import { scriptTurnstile } from "../lib/formulario.js";
+
+  const formulario = document.querySelector<HTMLFormElement>("[data-colaborar]");
+  if (formulario) {
+    // Los avisos los muestra el propio cuadro, en lugar de los globos del navegador.
+    formulario.noValidate = true;
+    const mostrar = conectarEnvio(formulario, interaccion.contacto, { espera: 8000 });
+    formulario.addEventListener("input", () => mostrar("", ""));
+    let cargado = false;
+    const cargarTurnstile = () => {
+      if (cargado) return;
+      cargado = true;
+      const script = document.createElement("script");
+      script.src = scriptTurnstile;
+      script.async = true;
+      document.head.append(script);
+    };
+    for (const evento of ["focusin", "input", "submit"]) formulario.addEventListener(evento, cargarTurnstile);
+  }
+</script>
+
+<style>
+  .colaborar {
+    max-width: var(--ancho-lectura);
+    margin: var(--espacio-7) auto 0;
+    text-align: center;
+  }
+  .colaborar h2 {
+    margin: 0 0 var(--espacio-3);
+  }
+  .bajada {
+    margin: 0 0 var(--espacio-5);
+    color: var(--color-texto-suave);
+  }
+  .marco {
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-radius: var(--radio);
+    background: var(--color-superficie);
+    text-align: left;
+  }
+  .marco:focus-within {
+    border-color: var(--color-foco);
+  }
+  .marco textarea,
+  .marco input {
+    box-sizing: border-box;
+    border: 0;
+    background: transparent;
+    color: var(--color-texto);
+    font: inherit;
+  }
+  .marco textarea {
+    display: block;
+    width: 100%;
+    padding: var(--espacio-3) var(--espacio-4);
+    resize: vertical;
+  }
+  .marco ::placeholder {
+    color: var(--color-texto-suave);
+    opacity: 1;
+  }
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-2);
+    padding: var(--espacio-2);
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  .fila input {
+    flex: 1 1 15rem;
+    min-width: 0;
+    padding: var(--espacio-2);
+  }
+  /* El campo del correo queda en 1rem, para que el celular no acerque la página; solo se achica el ejemplo. */
+  .fila ::placeholder {
+    font-size: var(--tamano-minimo);
+  }
+  .fila button {
+    margin-left: auto;
+    border: 0;
+  }
+  .fila button[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  /* Fuera de la vista para las personas, pero en la página para los robots que completan todo. */
+  .trampa {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .cf-turnstile {
+    margin-top: var(--espacio-3);
+  }
+  .aviso {
+    margin: var(--espacio-3) 0 0;
+    font-weight: var(--peso-fuerte);
+  }
+  .aviso:empty {
+    display: none;
+  }
+  .aviso[data-tipo="ok"] {
+    color: var(--color-voto-si);
+  }
+  .aviso[data-tipo="error"] {
+    color: var(--color-voto-no);
+  }
+  .alternativa :global(.copiar-correo) {
+    justify-content: center;
+  }
+  .nota {
+    margin: var(--espacio-3) 0 0;
+    color: var(--color-texto-suave);
+    font-size: var(--tamano-chico);
+  }
+</style>

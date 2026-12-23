@@ -54,67 +54,23 @@ const id = (campo: string) => `contacto-${campo}`;
 
 <script>
   import interaccion from "../contenido/interaccion.json";
-  import { AVISOS_DE_ERROR, CAMPOS } from "../lib/formulario.js";
-  const ti = interaccion.contacto as Record<string, string>;
-
-  declare global {
-    interface Window {
-      turnstile?: { reset: (contenedor?: Element) => void };
-    }
-  }
+  import { conectarEnvio } from "../lib/envioContacto.js";
+  import { CAMPOS } from "../lib/formulario.js";
 
   for (const formulario of document.querySelectorAll<HTMLFormElement>("[data-formulario-contacto]")) {
-    const campo = (nombre: string) => formulario.elements.namedItem(nombre) as HTMLInputElement | null;
-    const boton = formulario.querySelector<HTMLButtonElement>("button[type=submit]")!;
-    const aviso = formulario.querySelector<HTMLElement>("[data-aviso]")!;
-    const alternativa = formulario.querySelector<HTMLElement>("[data-alternativa]")!;
-    const turnstile = formulario.querySelector(".cf-turnstile") ?? undefined;
-
     // La página y el asunto llegan en la dirección desde "Reportar un error" y las tarjetas de Colabora.
     const parametros = new URLSearchParams(location.search);
-    const pagina = parametros.get(formulario.dataset.parametroPagina!);
-    const asunto = parametros.get(formulario.dataset.parametroAsunto!);
-    if (pagina) campo(CAMPOS.pagina)!.value = pagina;
-    if (asunto) campo(CAMPOS.asunto)!.value = asunto;
-
-    const mostrar = (texto: string, tipo: "ok" | "error" | "", conAlternativa = false) => {
-      aviso.textContent = texto;
-      aviso.dataset.tipo = tipo;
-      alternativa.hidden = !conAlternativa;
+    const completar = () => {
+      for (const [nombre, parametro] of [
+        [CAMPOS.pagina, formulario.dataset.parametroPagina!],
+        [CAMPOS.asunto, formulario.dataset.parametroAsunto!],
+      ]) {
+        const valor = parametros.get(parametro);
+        if (valor) (formulario.elements.namedItem(nombre) as HTMLInputElement).value = valor;
+      }
     };
-
-    formulario.addEventListener("submit", async (evento) => {
-      evento.preventDefault();
-      if (!campo(CAMPOS.turnstile)?.value) {
-        mostrar(ti.faltaVerificacion, "error");
-        return;
-      }
-      boton.disabled = true;
-      mostrar(ti.enviando, "");
-      let resultado: { ok?: boolean; error?: string } = {};
-      try {
-        const respuesta = await fetch(formulario.action, {
-          method: "POST",
-          headers: { accept: "application/json" },
-          body: new URLSearchParams(new FormData(formulario) as unknown as Record<string, string>),
-        });
-        resultado = await respuesta.json();
-      } catch {
-        resultado = { ok: false };
-      }
-      boton.disabled = false;
-      // Cada prueba de Turnstile sirve para un solo envío.
-      window.turnstile?.reset(turnstile);
-      if (resultado.ok) {
-        formulario.reset();
-        if (pagina) campo(CAMPOS.pagina)!.value = pagina;
-        if (asunto) campo(CAMPOS.asunto)!.value = asunto;
-        mostrar(ti.enviado, "ok");
-        return;
-      }
-      const clave = AVISOS_DE_ERROR[resultado.error as keyof typeof AVISOS_DE_ERROR];
-      mostrar(clave ? ti[clave] : ti.errorGeneral, "error", !clave || clave === AVISOS_DE_ERROR.verificacion);
-    });
+    completar();
+    conectarEnvio(formulario, interaccion.contacto, { alEnviar: completar });
   }
 </script>
 

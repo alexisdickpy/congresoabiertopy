@@ -652,7 +652,8 @@ test("tabla calculada servida y enlazada desde datos abiertos", () => {
 test("ningún texto propio presenta AUSENTE como asistencia, faltas o inasistencias", () => {
   // Se revisan los textos del sitio, sin los valores oficiales (títulos de proyectos y leyes, que
   // pueden tratar de asistencia social y se muestran sin cambios). La firma dice "con asistencia de
-  // IA", el único uso permitido de la palabra.
+  // IA", el único uso permitido de la palabra. El cuadro para colaborar dice "no hace falta
+  // saber programar", que no habla de legisladores (#172).
   const prohibidas = /inasistencia|asistencia(?! de IA)|\bfalta|\bfaltó|días ausente/i;
   // Se permiten las aclaraciones de los rankings que niegan esa lectura: frases entre paréntesis con un "no",
   // como "(…, por lo cual el listado no implica necesariamente que son los legisladores que más faltaron a
@@ -669,7 +670,9 @@ test("ningún texto propio presenta AUSENTE como asistencia, faltas o inasistenc
           .replace(/<span class="titulo[^>]*>[^<]*<\/span>/g, " ")
           .replace(/<[^>]+>/g, " "),
       ),
-    ).replaceAll(fijo(textos.general.pie.desarrolladoPorAlexisDickCon), " ");
+    )
+      .replaceAll(fijo(textos.general.pie.desarrolladoPorAlexisDickCon), " ")
+      .replaceAll(fijo(textos.portada.colaborar.texto), " ");
     for (const aclaracion of aclaraciones) visible = visible.replaceAll(aclaracion, " ");
     const encontrado = visible.match(new RegExp(`.{0,30}(${prohibidas.source}).{0,20}`, "i"));
     assert.ok(!encontrado, `En ${url}, "${encontrado?.[0]}"`);
@@ -818,8 +821,22 @@ test("el formulario de contacto envía al Worker los campos que espera, con Turn
   assert.ok(html.includes('class="cf-turnstile" data-sitekey="'), "Falta Turnstile");
   assert.ok(html.includes(`src="${scriptTurnstile}"`));
   assert.ok(html.includes(`href="${rutas.privacidad()}"`), "Falta el aviso de privacidad");
-  // Turnstile se carga solo en Contacto.
-  for (const url of [rutas.inicio(), rutas.colabora(), rutas.leyes()]) assert.ok(!leer(url).includes(scriptTurnstile), url);
+  // Turnstile se carga con la página solo en Contacto; en la portada, al usar el cuadro para colaborar.
+  for (const url of [rutas.inicio(), rutas.colabora(), rutas.leyes()]) assert.ok(!leer(url).includes(`src="${scriptTurnstile}"`), url);
+});
+
+test("la portada termina con el cuadro para colaborar, que envía al mismo Worker (#172)", () => {
+  const html = leer(rutas.inicio());
+  const tx = textos.portada.colaborar;
+  const cuadro = html.split('class="colaborar"')[1]?.split("</section>")[0] ?? "";
+  assert.ok(html.indexOf('data-analisis="votaciones"') < html.indexOf('class="colaborar"'), "El cuadro va después de las votaciones");
+  assert.ok(cuadro.includes(`action="${rutas.apiContacto()}"`));
+  assert.match(cuadro, new RegExp(`<textarea[^>]*name="${CAMPOS.mensaje}"[^>]*required`));
+  for (const nombre of [CAMPOS.pagina, CAMPOS.correo, CAMPOS.asunto, CAMPOS.trampa]) assert.ok(cuadro.includes(`name="${nombre}"`), `Falta el campo ${nombre}`);
+  for (const valor of [tx.titulo, tx.texto, tx.ejemplo, tx.correo, tx.enviar, tx.asunto]) assert.ok(cuadro.includes(valor), `Falta "${valor}"`);
+  assert.ok(cuadro.includes('data-appearance="interaction-only"'), "Falta Turnstile");
+  assert.ok(cuadro.includes(`href="${rutas.privacidad()}"`), "Falta el aviso de privacidad");
+  for (const url of [rutas.colabora(), rutas.leyes()]) assert.ok(!leer(url).includes('class="colaborar"'), `El cuadro va solo en la portada: ${url}`);
 });
 
 test("las fichas enlazan a la metodología", () => {
