@@ -18,7 +18,7 @@ export const LIMITES = { mensaje: 5000, pagina: 300, correo: 254 };
 /** Motivo de error que devuelve el Worker → texto de contenido/interaccion.json (contacto). */
 export const AVISOS_DE_ERROR = { mensaje: "errorMensaje", correo: "errorCorreo", verificacion: "errorVerificacion" };
 
-/** Script de Cloudflare Turnstile, la verificación contra robots. Solo se carga en la página de contacto. */
+/** Script de Cloudflare Turnstile, la verificación contra robots. Se carga en Contacto y, en la portada, al usar el cuadro para colaborar (#172). */
 export const scriptTurnstile = "https://challenges.cloudflare.com/turnstile/v0/api.js";
 /** Clave de prueba de Turnstile, que siempre aprueba: para desarrollo y vistas previas. */
 export const CLAVE_PRUEBA_TURNSTILE = "1x00000000000000000000AA";

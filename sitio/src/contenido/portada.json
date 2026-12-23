@@ -63,6 +63,15 @@
     "votacionesEnQueCadaPartido": "Votaciones en que cada partido tuvo la misma posición que {referencia}",
     "sin": "{fraccion}, sin %"
   },
+  "colaborar": {
+    "titulo": "¿Cómo te gustaría colaborar?",
+    "texto": "Cuéntanos qué mejorarías, qué error encontraste o en qué te gustaría ayudar. No hace falta saber programar.",
+    "ejemplo": "Me gustaría ayudar a revisar los temas de las leyes…",
+    "correo": "Tu correo, si quieres una respuesta (opcional)",
+    "enviar": "Enviar",
+    "privacidad": "Tu mensaje llega solo por correo al proyecto y no se guarda en este sitio. Más detalles en [Privacidad]({urlPrivacidad}).",
+    "asunto": "Propuesta para colaborar desde la portada"
+  },
   "textos": {
     "senadores": "Senadores",
     "diputados": "Diputados"
