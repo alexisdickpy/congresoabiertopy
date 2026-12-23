@@ -2,6 +2,48 @@
   "sincronizaciones": [
     {
       "archivosModificados": [
+        "fuente/2023-2028/proyectos-recientes.json",
+        "diccionario.md"
+      ],
+      "cambios": {
+        "legisladores": {
+          "agregados": 0,
+          "eliminados": 0,
+          "modificados": 0
+        },
+        "leyes": {
+          "agregados": 0,
+          "eliminados": 0,
+          "modificados": 0
+        },
+        "votaciones": {
+          "agregados": 0,
+          "eliminados": 0,
+          "modificados": 0
+        }
+      },
+      "cantidades": {
+        "autores": 2304,
+        "comisiones": 2854,
+        "expedientes": 18477,
+        "legisladores": 146,
+        "legisladoresVigentes": 127,
+        "leyes": 587,
+        "numerosDeLey": 570,
+        "tramitaciones": 14106,
+        "votaciones": 1209,
+        "votos": 85324
+      },
+      "consultas": 1019,
+      "expedientesActualizados": false,
+      "fecha": "2026-12-23T14:59:31Z",
+      "leyesNuevas": [],
+      "modo": "incremental",
+      "periodo": "2023-2028",
+      "resultado": "correcta"
+    },
+    {
+      "archivosModificados": [
         "fuente/2023-2028/votaciones.json",
         "fuente/2023-2028/votaciones-silpy.json",
         "fuente/2023-2028/votos.csv",
