@@ -576,7 +576,7 @@ test("votaciones: una página por año con cada votación, sus totales, la posic
 test("votaciones: página principal con los años, las más ajustadas, fórmulas y títulos neutrales", () => {
   const periodo = periodos().find((p) => p.vigente).id;
   const html = texto(rutas.votaciones());
-  assert.ok(html.includes(fijo(textos.general.menu.votacionesYPosicionDeCada)));
+  assert.ok(html.includes(fijo(textos.votaciones.pagina.votacionesYPosicionDeCada)));
   assert.ok(html.includes(fijo(textos.votaciones.pagina.posicionDeUnPartidoLa)));
   for (const a of votacionesDelPeriodo(periodo).anios) assert.ok(html.includes(`href="${a.url}"`), a.url);
   for (const ancla of [rutas.anclasMetodologia.posicionPartidos, rutas.anclasMetodologia.masAjustadas]) {
@@ -978,6 +978,7 @@ test("el menú y la portada enlazan a cada vista de análisis", () => {
   for (const c of previa.votosDistintos) for (const f of c.filas) assert.ok(itemVotosDistintos(html, f), `Falta ${f.slug} en la portada`);
   const enPortada = [...html.matchAll(/<li data-votacion="(\d+)"/g)].map((m) => Number(m[1]));
   assert.deepEqual(enPortada, previa.votaciones.map((v) => v.id), "Últimas votaciones de la portada");
+  for (const t of [textos.general.menu.votacionesYPosicionDeCada, textos.general.menu.lasVotacionesNominalesSobreProyectos]) assert.ok(html.includes(fijo(t)), `Falta "${t}" en la portada`);
   // La tarjeta de votaciones va después de las demás.
   const posiciones = vistasDeAnalisis().filter((v) => v.portada !== false).map((v) => [v.clave, html.indexOf(`data-analisis="${v.clave}"`)]);
   const votaciones = posiciones.find(([clave]) => clave === "votaciones")[1];

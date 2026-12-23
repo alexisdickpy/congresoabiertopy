@@ -59,8 +59,8 @@
   },
   "menu": {
     "votaciones": "Votaciones",
-    "votacionesYPosicionDeCada": "Votaciones y posición de cada partido",
-    "lasVotacionesNominalesSobreProyectos": "Las votaciones nominales sobre proyectos de ley con su resultado oficial y lo que votó la mayoría de cada partido. Aquí, las más recientes.",
+    "votacionesYPosicionDeCada": "Últimas votaciones",
+    "lasVotacionesNominalesSobreProyectos": "Las más recientes sobre proyectos de ley, entre las dos cámaras, con su resultado y lo que votó la mayoría de cada partido. Solo se incluyen las votaciones nominales, donde queda registrado el voto de cada legislador.",
     "partidos": "Partidos",
     "queTanSeguidoVotaronIgual": "Qué tan seguido votaron igual los partidos y las bancadas de cada cámara en las votaciones nominales sobre proyectos de ley.",
     "temas": "Temas",
