@@ -12,6 +12,17 @@
     "sinLegisladoresEnEjercicio": "Sin legisladores en ejercicio",
     "ordenDeLasTarjetas": "Los partidos van de más a menos legisladores en ejercicio."
   },
+  "unidad": {
+    "titulo": "Unidad de voto en cada partido",
+    "intro": "Qué parte de los votos de cada partido coincidió con la opción más votada dentro de ese mismo partido, en todas las votaciones nominales del período.",
+    "columnaPartido": "Partido",
+    "detalle": "{fraccion} votos",
+    "columnaVotos": "Votos iguales a la mayoría del partido",
+    "columnaPorcentaje": "Porcentaje",
+    "sinCifra": "Sin porcentaje por no llegar a {minimo} votantes: {partidos}.",
+    "nota": "Muchas votaciones son casi unánimes, y por eso los porcentajes son altos. Un porcentaje mayor o menor no es mejor ni peor.",
+    "verPorLegislador": "[Las cifras de cada legislador]({url1}) · [Cómo se calcula]({url2})"
+  },
   "perfil": {
     "titulo": "{nombre}: votos por tema",
     "descripcion": "Cómo votaron los legisladores de {nombre} en las votaciones nominales sobre proyectos de ley de cada tema, período legislativo {periodo}, cada cámara por separado.",

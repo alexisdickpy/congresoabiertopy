@@ -1,13 +1,15 @@
 ---
 // Partidos (#93): empieza con la composición actual de cada cámara (la misma de la portada), sigue con
 // los cuadros de coincidencia entre todos los pares de partidos de cada cámara (#108, los mismos de
-// /coincidencia-de-votos/) y con una tarjeta por partido que enlaza a su perfil temático
+// /coincidencia-de-votos/), con la unidad de voto en cada partido
+// (lib/unidadDeVoto.js, #176) y con una tarjeta por partido que enlaza a su perfil temático
 // (lib/perfilPartidos.js). Termina con los votos de partidos por tema (lib/votosPorTema.js, #37): una
 // tarjeta por tema con la cantidad de votaciones nominales de cada cámara y el enlace a su página. Esa
 // sección era la página /votos-por-tema/, que ahora redirige aquí (#124). Ninguna cifra suma las dos cámaras.
 import Base from "../../layouts/Base.astro";
 import ComposicionCongreso from "../../components/ComposicionCongreso.astro";
 import CuadroCoincidencia from "../../components/CuadroCoincidencia.astro";
+import UnidadDeVoto from "../../components/UnidadDeVoto.astro";
 import { NOMBRE_VOTOS_POR_TEMA } from "../../lib/calculados.js";
 import { coincidencia } from "../../lib/coincidencia.js";
 import { periodos } from "../../lib/datos.js";
@@ -23,6 +25,7 @@ const perfiles = perfilesDePartidos(periodo);
 const { cuadros, umbral } = coincidencia(periodo);
 const txc = textos.coincidencia.pagina;
 const txt = textos.temas.indice;
+const txu = textos.partidos.unidad;
 const temas = votosPorTema(periodo);
 const numero = (n: number) => n.toLocaleString("es-PY");
 const plural = (n: number, singular: string, varios: string) => `${numero(n)} ${n === 1 ? singular : varios}`;
@@ -45,6 +48,14 @@ const plural = (n: number, singular: string, varios: string) => `${numero(n)} ${
     }
     <p class="chico" set:html={md(tx.verLaCoincidencia, { url1: crudo(rutas.coincidencia()) })} />
     <p class="chico" set:html={md(tx.verQuienesVotanParecido, { url1: crudo(rutas.parecidos()) })} />
+  </section>
+
+  <section class="unidad" id={rutas.anclaUnidadDeVoto} aria-labelledby="titulo-unidad-de-voto">
+    <h2 id="titulo-unidad-de-voto">{txu.titulo}</h2>
+    <p class="lectura">{txu.intro}</p>
+    <UnidadDeVoto periodo={periodo} />
+    <p class="chico texto-suave lectura">{txu.nota}</p>
+    <p class="chico" set:html={md(txu.verPorLegislador, { url1: crudo(rutas.votacionesNominalesOrdenadas("partido")), url2: crudo(rutas.metodologia(rutas.anclasMetodologia.unidadDeVoto)) })} />
   </section>
 
   <h2>{tx.perfilDeCadaPartido}</h2>
@@ -94,6 +105,10 @@ const plural = (n: number, singular: string, varios: string) => `${numero(n)} ${
 </Base>
 
 <style>
+  .unidad {
+    margin-bottom: var(--espacio-6);
+    scroll-margin-top: var(--espacio-4);
+  }
   .coincidencia {
     margin-bottom: var(--espacio-6);
   }

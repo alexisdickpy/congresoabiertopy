@@ -206,6 +206,20 @@ Desde #57 la lista está en la página `/rankings/`, junto a la de más "ausente
 - **Portada.** El bloque Más "rebeldes" va primero entre las vistas de análisis (#92) y muestra los **5** primeros de cada cámara con la misma lista, senadores a la izquierda y diputados a la derecha, con los puestos alineados por fila, y el enlace a `/rankings/`. Es la única vista previa de la portada con nombres de personas. La tabla de votaciones nominales por legislador no tiene tarjeta en la portada.
 - **Título.** Más "rebeldes", con la palabra entre comillas porque es un apodo y no una calificación del sitio, y debajo una línea descriptiva ("Legisladores que más veces votaron distinto a la mayoría de su partido"). Ningún otro texto califica el voto.
 
+### Unidad de voto en cada partido
+
+Decisión de alcance (#176). La sección "Unidad de voto en cada partido" de `/partidos/` muestra, con un cuadro por cámara, cuántos votos emitidos por los legisladores de cada partido coincidieron con la mayoría del partido. El cálculo está en `sitio/src/lib/unidadDeVoto.js`.
+
+> votos iguales a la mayoría de su partido ÷ votos emitidos por el partido en las votaciones que cuentan × 100
+
+- **Votaciones.** Todas las nominales del período, con la misma mayoría que #39 (`mayoriasDelPeriodo`). Los empates quedan fuera. Muchas son casi unánimes, y la página avisa que por eso los porcentajes son altos.
+- **Al menos tres votantes** (`MINIMO_VOTANTES`). Con dos, si difieren hay empate, así que la cifra solo podría dar 100%. Las cifras por legislador (#39) sí incluyen las votaciones con dos votantes, y por eso su suma puede diferir un poco.
+- **Todos los partidos.** Los que emitieron votos en una cámara y nunca llegaron a tres votantes se nombran sin cifra al pie de su cuadro.
+- **Orden.** De más a menos legisladores en ejercicio, no por la cifra. Sin calificativos y sin sumar cámaras.
+- **Partido.** El que la API registra para el período, sin fecha.
+
+Comprobación. Las pruebas recalculan las cifras desde `votos.csv` y las comparan con la suma de las cifras por legislador, descontadas las votaciones con dos votantes.
+
 ## Coincidencia de votos entre partidos y entre bancadas
 
 Decisión de alcance (#43). La página `/coincidencia-de-votos/` muestra qué tan seguido tuvieron la misma posición dos partidos o dos bancadas en las votaciones nominales.

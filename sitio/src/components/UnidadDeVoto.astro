@@ -1,0 +1,131 @@
+---
+// Unidad de voto en cada partido (lib/unidadDeVoto.js, #176): un cuadro compacto por cámara, lado a lado, con
+// una fila por partido (sigla, barra de 0 a 100% y porcentaje con sus cantidades). Los partidos sin cifra en
+// esa cámara van juntos en una línea al pie.
+import { MINIMO_VOTANTES, unidadDeVoto } from "../lib/unidadDeVoto.js";
+import { legible } from "../lib/texto.js";
+import { textos, fill } from "../lib/contenido.js";
+const tx = textos.partidos.unidad;
+
+interface Props {
+  periodo: string;
+}
+const { periodo } = Astro.props;
+const { camaras, partidos } = unidadDeVoto(periodo);
+const cuadros = camaras.map((c, n) => {
+  const filas = partidos.map((p) => ({ ...p, celda: p.celdas[n] })).filter((p) => p.celda);
+  return { ...c, conCifra: filas.filter((p) => p.celda.votaciones), sinCifra: filas.filter((p) => !p.celda.votaciones) };
+});
+---
+
+<div class="unidad-de-voto">
+  {
+    cuadros.map((c) => (
+      <div class="cuadro" data-unidad-camara={c.camara}>
+        <table>
+          <caption>{c.nombre}</caption>
+          <thead class="solo-lectores">
+            <tr>
+              <th scope="col">{tx.columnaPartido}</th>
+              <th scope="col">{tx.columnaVotos}</th>
+              <th scope="col">{tx.columnaPorcentaje}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {c.conCifra.map((p) => (
+              <tr class={p.clase} data-unidad={p.id}>
+                <th scope="row">
+                  <span class="pip"></span> <a href={p.url} title={legible(p.nombre)}>{p.sigla}</a>
+                </th>
+                <td class="barra">
+                  <span class="pista" aria-hidden="true"><span class="relleno" style={`width:${p.celda.porcentaje * 100}%`}></span></span>
+                  <span class="cantidad texto-suave">{fill(tx.detalle, { fraccion: p.celda.fraccion })}</span>
+                </td>
+                <td class="porcentaje">{p.celda.porcentajeTexto}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {c.sinCifra.length > 0 && (
+          <p class="sin-cifra texto-suave" data-sin-cifra>
+            {fill(tx.sinCifra, { minimo: MINIMO_VOTANTES, partidos: c.sinCifra.map((p) => p.sigla).join(", ") })}
+          </p>
+        )}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .unidad-de-voto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: var(--espacio-4);
+    max-width: 56rem;
+    margin: var(--espacio-4) 0 var(--espacio-3);
+  }
+  .cuadro {
+    display: flex;
+    flex-direction: column;
+    padding: var(--espacio-4);
+    border: var(--borde-ancho) solid var(--color-borde);
+    border-radius: var(--radio);
+  }
+  table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+  }
+  caption {
+    padding: 0 0 var(--espacio-2);
+    text-align: left;
+    font-size: var(--tamano-titulo-3);
+    font-weight: var(--peso-fuerte);
+    color: var(--color-texto);
+  }
+  tbody th,
+  tbody td {
+    padding: var(--espacio-2) 0;
+    border: 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  tbody th {
+    width: 6rem;
+    white-space: nowrap;
+    font-weight: var(--peso-fuerte);
+  }
+  /* La barra queda a la altura de la sigla y del porcentaje. */
+  .pista {
+    display: block;
+    height: var(--alto-barra-votos);
+    margin: var(--espacio-1) 0;
+    background: var(--color-superficie);
+  }
+  .relleno {
+    display: block;
+    height: 100%;
+    background: var(--color-partido, var(--color-borde-fuerte));
+    box-shadow: inset 0 0 0 var(--borde-ancho) var(--borde-partido, transparent);
+  }
+  .cantidad,
+  .sin-cifra {
+    font-size: var(--tamano-minimo);
+  }
+  .cantidad {
+    display: block;
+    line-height: 1.2;
+  }
+  tbody .porcentaje {
+    width: 5rem;
+    text-align: right;
+    font-size: var(--tamano-cifra-lista);
+    line-height: 1.2;
+    font-weight: var(--peso-fuerte);
+    font-variant-numeric: tabular-nums;
+  }
+  .sin-cifra {
+    margin: auto 0 0;
+    padding-top: var(--espacio-2);
+  }
+</style>

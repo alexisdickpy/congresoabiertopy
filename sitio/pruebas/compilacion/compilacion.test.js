@@ -26,6 +26,7 @@ import { MINIMO_VOTACIONES_AUSENCIAS, masAusentes, masPresentes } from "../../sr
 import { votosDistintosAlPartido } from "../../src/lib/votosDistintos.js";
 import { votosPorTema } from "../../src/lib/votosPorTema.js";
 import { perfilesDePartidos } from "../../src/lib/perfilPartidos.js";
+import { MINIMO_VOTANTES, unidadDeVoto } from "../../src/lib/unidadDeVoto.js";
 import { escalaDelCuadro, nivelDe } from "../../src/lib/coincidencia.js";
 import { compartirVotacion } from "../../src/lib/compartir.js";
 import { CAMPOS, scriptTurnstile } from "../../src/lib/formulario.js";
@@ -1049,6 +1050,24 @@ test("partidos: composición, perfiles con las cifras de los votos por tema, enl
     for (const f of cuadro.filas) for (const c of f.celdas.filter((x) => x?.suficiente)) assert.ok(coinc.includes(`<td class="nivel-${nivelDe(c, escala)}"`), `Nivel de ${f.id}`);
   }
   assert.equal(coinc.split('class="escala-cuadro').length - 1, coincidencia(periodo).cuadros.length, "Leyenda de cada cuadro");
+});
+
+test("partidos: unidad de voto, un cuadro por cámara con todos sus partidos, con cifra o nombrados al pie (#176)", () => {
+  const periodo = periodos().find((p) => p.vigente).id;
+  const seccion = texto(rutas.partidos()).split(`id="${rutas.anclaUnidadDeVoto}"`)[1].split("</section>")[0];
+  const { camaras, partidos } = unidadDeVoto(periodo);
+  for (const [n, c] of camaras.entries()) {
+    const cuadro = seccion.split(`data-unidad-camara="${c.camara}"`)[1].split("data-unidad-camara=")[0];
+    const filas = [...cuadro.matchAll(/<tr[^>]*data-unidad="([^"]+)"[^]*?<\/tr>/g)];
+    const conCifra = partidos.filter((p) => p.celdas[n]?.votaciones);
+    assert.deepEqual(filas.map((f) => f[1]), conCifra.map((p) => p.id), c.camara);
+    for (const [k, p] of conCifra.entries()) assert.ok(filas[k][0].includes(p.celdas[n].porcentajeTexto) && filas[k][0].includes(p.celdas[n].fraccion), `${c.camara} ${p.id}`);
+    const siglas = partidos.filter((p) => p.celdas[n] && !p.celdas[n].votaciones).map((p) => p.sigla).join(", ");
+    const pie = textos.partidos.unidad.sinCifra.replace("{minimo}", MINIMO_VOTANTES).replace("{partidos}", siglas);
+    assert.equal(cuadro.includes(pie), siglas.length > 0, `Partidos sin cifra de ${c.camara}`);
+  }
+  assert.ok(seccion.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.unidadDeVoto)}"`), "Falta el enlace a la metodología");
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.unidadDeVoto}"`), "Falta la sección en la metodología");
 });
 
 test("metodología: glosario con sus términos y las siglas de los partidos (#92)", () => {

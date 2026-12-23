@@ -2425,6 +2425,40 @@ content:
           - name: ordenDeLasTarjetas
             label: "Los partidos van de más a menos legisladores en ejercicio."
             type: text
+      - name: unidad
+        label: "Unidad de voto en cada partido"
+        type: object
+        fields:
+          - name: titulo
+            label: "Unidad de voto en cada partido"
+            type: string
+          - name: intro
+            label: "Qué parte de los votos de cada partido coincidió con la opción má…"
+            type: text
+          - name: columnaPartido
+            label: "Partido"
+            type: string
+          - name: detalle
+            label: "{fraccion} votos"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {fraccion}."
+          - name: columnaVotos
+            label: "Votos iguales a la mayoría del partido"
+            type: string
+          - name: columnaPorcentaje
+            label: "Porcentaje"
+            type: string
+          - name: sinCifra
+            label: "Sin porcentaje por no llegar a {minimo} votantes: {partidos}."
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}, {partidos}."
+          - name: nota
+            label: "Muchas votaciones son casi unánimes, y por eso los porcentajes so…"
+            type: text
+          - name: verPorLegislador
+            label: "[Las cifras de cada legislador]({url1}) · [Cómo se calcula]({url2…"
+            type: text
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
       - name: perfil
         label: "Perfil de cada partido"
         type: object
@@ -3153,8 +3187,8 @@ content:
         label: Secciones
         type: object
         list:
-          min: 34
-          max: 34
+          min: 35
+          max: 35
           collapsible:
             collapsed: true
             summary: "{titulo}"
