@@ -29,7 +29,6 @@ desktop.ini
 sitio/public/compartir.png
 
 # Archivos de trabajo locales que no deben publicarse
-CLAUDE.md
 CLAUDE.local.md
 .claude/
 privado/

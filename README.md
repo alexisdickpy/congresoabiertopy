@@ -9,9 +9,9 @@ Observatorio legislativo independiente y portal de datos abiertos para explorar 
 - Catálogo de leyes sancionadas en el período legislativo 2023-2028, con enlaces a la fuente oficial.
 - Ficha de cada ley, con quién la presentó, sus votaciones nominales y el voto de cada legislador, partido y bancada.
 - Ficha de cada legislador del período, con su partido, su bancada, sus votos en las votaciones nominales sobre proyectos de ley (hayan llegado a ser ley o no, con filtro por estado oficial del proyecto) y las leyes de su autoría.
+- Leyes por tema, indicadores de participación en votaciones, coincidencia entre partidos y rankings.
+- Test de afinidad basado en votaciones reales y avisos por Telegram.
 - Datos abiertos descargables.
-
-Más adelante se agregarán la clasificación por temas, indicadores de participación en votaciones, un test de afinidad basado en votaciones reales y avisos por Telegram cuando se sancione una nueva ley.
 
 ## Fuente de los datos
 
@@ -29,13 +29,17 @@ La copia propia de los datos está en [`datos/`](datos/), en JSON y en CSV (para
 - [Diccionario de datos](datos/diccionario.md), con lo que significa cada columna y si es un valor oficial o calculado por este proyecto (las columnas propias empiezan con `_propio`).
 - [Cómo están organizados los archivos](datos/README.md).
 
-Se pueden reutilizar libremente bajo [CC BY 4.0](LICENSE-DATOS.md), citando "Origen de los datos: Datos Abiertos Poder Legislativo" y la fecha de actualización. Los mismos archivos se pueden descargar desde la página [`/datos/`](https://congreso.alexisdick.com/datos/) del sitio.
+Se pueden reutilizar libremente bajo [CC BY 4.0](LICENSE-DATOS.md), citando "Origen de los datos: Datos Abiertos Poder Legislativo" y la fecha de actualización. Los mismos archivos se pueden descargar desde la página [`/datos/`](https://congresoabiertopy.com/datos/) del sitio.
 
 ## Sitio
 
 El sitio está en [`sitio/`](sitio/). Usa Astro con salida estática y búsqueda con Pagefind, sin servidor ni base de datos. Cómo compilarlo y cómo está organizado se explica en [`sitio/README.md`](sitio/README.md).
 
 Se publica en [congresoabiertopy.com](https://congresoabiertopy.com) con Cloudflare Pages conectado al repositorio, que lo compila y publica solo con cada cambio en `main`.
+
+## Colaborar
+
+Cómo colaborar está en [`CONTRIBUTING.md`](CONTRIBUTING.md). La guía para retomar el trabajo, para personas y agentes de IA, en [`AGENTS.md`](AGENTS.md).
 
 ## Privacidad
 
