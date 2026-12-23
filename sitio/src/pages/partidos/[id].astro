@@ -4,20 +4,16 @@
 // oficiales, el denominador y el enlace a la página del tema, que tiene la lista de votaciones. Las cifras
 // son las mismas de los votos por tema (#37). Sin cifra única de apoyo y sin sumar cámaras.
 import Base from "../../layouts/Base.astro";
-import MayoriaPartido from "../../components/MayoriaPartido.astro";
 import TablaTemasPartido from "../../components/TablaTemasPartido.astro";
 import { NOMBRE_VOTOS_POR_TEMA } from "../../lib/calculados.js";
 import { periodos } from "../../lib/datos.js";
 import { valorDePartido } from "../../lib/coincidencia.js";
-import { mayoriaDelPartido } from "../../lib/mayoriaPartido.js";
-import { DESACUERDO } from "../../lib/parecidos.js";
 import { perfilesDePartidos } from "../../lib/perfilPartidos.js";
 import * as rutas from "../../lib/rutas.js";
 import { legible } from "../../lib/texto.js";
 import { textos, fill, md, crudo } from "../../lib/contenido.js";
 const tx = textos.partidos.perfil;
 const txc = textos.general.comunes;
-const txm = textos.partidos.mayoria;
 
 export function getStaticPaths() {
   const periodo = periodos().find((p) => p.vigente).id;
@@ -25,7 +21,6 @@ export function getStaticPaths() {
 }
 
 const { periodo, partido } = Astro.props;
-const mayoria = mayoriaDelPartido(periodo, partido.id);
 const numero = (n: number) => n.toLocaleString("es-PY");
 const nombreCamara = new Map(partido.camaras.map((c: any) => [c.camara, c.nombre]));
 const nombre = legible(partido.nombre) + (partido.nombreConocido && partido.nombreConocido !== partido.sigla ? ` (${partido.nombreConocido})` : "");
@@ -62,18 +57,6 @@ const conSigla = partido.sigla && partido.sigla !== partido.nombre ? `${partido.
   {partido.tablas.length === 0 && <p class="chico texto-suave">{tx.sinVotos}</p>}
   {partido.tablas.map((t: any) => <TablaTemasPartido tabla={t} titulo={fill(tx.tablaTitulo, { camara: t.nombre })} />)}
 
-  {
-    mayoria.length > 0 && (
-      <section data-mayoria-perfil>
-        <h2>{txm.titulo}</h2>
-        <p class="lectura">{txm.intro}</p>
-        <div class="columnas-mayoria">{mayoria.map((m: any) => <MayoriaPartido filas={[m]} encabezado="camara" />)}</div>
-        <p class="chico texto-suave lectura">{fill(txm.queEsDesacuerdo, { desacuerdo: DESACUERDO * 100 })} {txm.aviso}</p>
-        <p class="chico" set:html={md(txm.verPorLegislador, { url1: crudo(rutas.votacionesNominalesOrdenadas("partido")), url2: crudo(rutas.metodologia(rutas.anclasMetodologia.mayoriaPartido)) })} />
-      </section>
-    )
-  }
-
   <h2>{tx.masSobreEstePartido}</h2>
   <ul class="chico">
     <li><a href={rutas.legisladoresDePartido(partido.id)}>{tx.susLegisladores}</a></li>
@@ -83,11 +66,6 @@ const conSigla = partido.sigla && partido.sigla !== partido.nombre ? `${partido.
 </Base>
 
 <style>
-  .columnas-mayoria {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    gap: 0 var(--espacio-6);
-  }
   .datos-partido {
     display: grid;
     gap: var(--espacio-2);

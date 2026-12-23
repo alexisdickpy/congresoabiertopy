@@ -206,19 +206,19 @@ Desde #57 la lista está en la página `/rankings/`, junto a la de más "ausente
 - **Portada.** El bloque Más "rebeldes" va primero entre las vistas de análisis (#92) y muestra los **5** primeros de cada cámara con la misma lista, senadores a la izquierda y diputados a la derecha, con los puestos alineados por fila, y el enlace a `/rankings/`. Es la única vista previa de la portada con nombres de personas. La tabla de votaciones nominales por legislador no tiene tarjeta en la portada.
 - **Título.** Más "rebeldes", con la palabra entre comillas porque es un apodo y no una calificación del sitio, y debajo una línea descriptiva ("Legisladores que más veces votaron distinto a la mayoría de su partido"). Ningún otro texto califica el voto.
 
-### Votos con la mayoría de su partido
+### Unidad de voto en cada partido
 
-Decisión de alcance (#176). La sección "Votos con la mayoría de su partido" de `/partidos/` y el perfil de cada partido muestran, por cámara, cuántos votos emitidos por sus legisladores coincidieron con la mayoría del partido. El cálculo está en `sitio/src/lib/mayoriaPartido.js`.
+Decisión de alcance (#176). La tabla "Unidad de voto en cada partido" de `/partidos/` muestra, por cámara, cuántos votos emitidos por los legisladores de cada partido coincidieron con la mayoría del partido. El cálculo está en `sitio/src/lib/unidadDeVoto.js`.
 
 > votos iguales a la mayoría de su partido ÷ votos emitidos por el partido en las votaciones que cuentan × 100
 
-- **Votaciones.** Todas las nominales del período, con la misma mayoría que #39 (`mayoriasDelPeriodo`). Los empates quedan fuera.
-- **Al menos tres votantes** (`MINIMO_VOTANTES`). Con dos, si difieren hay empate, así que la cifra solo podría dar 100%. Las cifras por legislador (#39) sí incluyen las votaciones con dos votantes, y por eso su suma puede diferir un poco. Los partidos sin ninguna votación con tres votantes se nombran sin cifra.
-- **Votaciones con desacuerdo.** Segunda cifra, solo con las votaciones en que el menor entre `SI` y `NO` es al menos 10% de los votos emitidos en la cámara (`conDesacuerdo`, #159), porque las casi unánimes suben la primera.
+- **Votaciones.** Todas las nominales del período, con la misma mayoría que #39 (`mayoriasDelPeriodo`). Los empates quedan fuera. Muchas son casi unánimes, y la página avisa que por eso los porcentajes son altos.
+- **Al menos tres votantes** (`MINIMO_VOTANTES`). Con dos, si difieren hay empate, así que la cifra solo podría dar 100%. Las cifras por legislador (#39) sí incluyen las votaciones con dos votantes, y por eso su suma puede diferir un poco.
+- **Todos los partidos.** Los que no tienen cifra en una cámara figuran con el motivo (un solo legislador, menos de tres votantes o sin legisladores).
 - **Orden.** De más a menos legisladores en ejercicio, no por la cifra. Sin calificativos y sin sumar cámaras.
 - **Partido.** El que la API registra para el período, sin fecha.
 
-Comprobación. Las pruebas recalculan las cifras desde `votos.csv` y las comparan con la suma de las cifras por legislador más las votaciones con dos votantes.
+Comprobación. Las pruebas recalculan las cifras desde `votos.csv` y las comparan con la suma de las cifras por legislador, descontadas las votaciones con dos votantes.
 
 ## Coincidencia de votos entre partidos y entre bancadas
 

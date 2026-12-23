@@ -26,7 +26,7 @@ import { MINIMO_VOTACIONES_AUSENCIAS, masAusentes, masPresentes } from "../../sr
 import { votosDistintosAlPartido } from "../../src/lib/votosDistintos.js";
 import { votosPorTema } from "../../src/lib/votosPorTema.js";
 import { perfilesDePartidos } from "../../src/lib/perfilPartidos.js";
-import { mayoriaDelPartido, mayoriaPorPartido } from "../../src/lib/mayoriaPartido.js";
+import { MINIMO_VOTANTES, unidadDeVoto } from "../../src/lib/unidadDeVoto.js";
 import { escalaDelCuadro, nivelDe } from "../../src/lib/coincidencia.js";
 import { compartirVotacion } from "../../src/lib/compartir.js";
 import { CAMPOS, scriptTurnstile } from "../../src/lib/formulario.js";
@@ -1052,29 +1052,24 @@ test("partidos: composición, perfiles con las cifras de los votos por tema, enl
   assert.equal(coinc.split('class="escala-cuadro').length - 1, coincidencia(periodo).cuadros.length, "Leyenda de cada cuadro");
 });
 
-test("partidos: votos con la mayoría de su partido, por cámara y en cada perfil (#176)", () => {
+test("partidos: tabla de unidad de voto con todos los partidos, una columna por cámara y el motivo si no hay cifra (#176)", () => {
   const periodo = periodos().find((p) => p.vigente).id;
-  const tx = textos.partidos.mayoria;
-  const html = texto(rutas.partidos());
-  const seccion = html.split(`id="${rutas.anclaMayoriaPartido}"`)[1].split('class="tarjetas-partidos"')[0];
-  const camaras = mayoriaPorPartido(periodo);
-  assert.equal(seccion.split("data-mayoria-camara=").length - 1, camaras.length);
-  for (const c of camaras) {
-    const bloque = seccion.split(`data-mayoria-camara="${c.camara}"`)[1].split("data-mayoria-camara=")[0];
-    assert.deepEqual([...bloque.matchAll(/data-mayoria="([^"]+)"/g)].map((m) => m[1]), c.partidos.map((p) => p.id), c.camara);
-    for (const p of c.partidos) for (const x of [p.todas, p.desacuerdo]) if (x.votaciones) assert.ok(bloque.includes(x.fraccion) && bloque.includes(x.porcentajeTexto), `${c.camara} ${p.sigla}`);
-    if (c.sinCifra.length) assert.ok(bloque.includes(c.sinCifra.map((p) => p.sigla).join(", ")), `Partidos sin cifra de ${c.camara}`);
+  const tx = textos.partidos.unidad;
+  const seccion = texto(rutas.partidos()).split(`id="${rutas.anclaUnidadDeVoto}"`)[1].split("</section>")[0];
+  const { camaras, partidos } = unidadDeVoto(periodo);
+  const filas = [...seccion.matchAll(/<tr[^>]*data-unidad="([^"]+)"[^]*?<\/tr>/g)];
+  assert.deepEqual(filas.map((f) => f[1]), partidos.map((p) => p.id));
+  assert.deepEqual(new Set(partidos.map((p) => p.id)), new Set(perfilesDePartidos(periodo).map((p) => p.id)), "Están todos los partidos");
+  for (const [n, p] of partidos.entries()) {
+    const celdas = [...filas[n][0].matchAll(/<td[^]*?<\/td>/g)].map((m) => m[0]);
+    assert.equal(celdas.length, camaras.length, p.id);
+    for (const [k, c] of p.celdas.entries()) {
+      if (c?.votaciones) assert.ok(celdas[k].includes(c.porcentajeTexto) && celdas[k].includes(c.fraccion), p.id);
+      else assert.ok(celdas[k].includes(!c ? tx.sinLegisladores : c.maximo === 1 ? tx.unoSolo : tx.pocosVotantes.replace("{minimo}", MINIMO_VOTANTES)) && !celdas[k].includes("%"), p.id);
+    }
   }
-  assert.ok(seccion.includes(fijo(tx.aviso)), "Falta el aviso");
-  const enlace = `href="${rutas.metodologia(rutas.anclasMetodologia.mayoriaPartido)}"`;
-  assert.ok(seccion.includes(enlace), "Falta el enlace a la metodología");
-  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.mayoriaPartido}"`), "Falta la sección en la metodología");
-  for (const p of perfilesDePartidos(periodo)) {
-    const perfil = texto(p.url);
-    const cifras = mayoriaDelPartido(periodo, p.id);
-    assert.equal(perfil.includes("data-mayoria-perfil"), cifras.length > 0, p.url);
-    for (const m of cifras) assert.ok(perfil.includes(m.todas.fraccion), `${p.url} ${m.camara}`);
-  }
+  assert.ok(seccion.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.unidadDeVoto)}"`), "Falta el enlace a la metodología");
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.unidadDeVoto}"`), "Falta la sección en la metodología");
 });
 
 test("metodología: glosario con sus términos y las siglas de los partidos (#92)", () => {

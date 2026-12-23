@@ -1,0 +1,90 @@
+---
+// Unidad de voto en cada partido (lib/unidadDeVoto.js, #176): una tabla con todos los partidos y una columna
+// por cámara, cada una con su cifra y sus cantidades. Sin cifra, la celda dice por qué.
+import { MINIMO_VOTANTES, unidadDeVoto } from "../lib/unidadDeVoto.js";
+import { legible } from "../lib/texto.js";
+import { textos, fill } from "../lib/contenido.js";
+const tx = textos.partidos.unidad;
+
+interface Props {
+  periodo: string;
+}
+const { periodo } = Astro.props;
+const { camaras, partidos } = unidadDeVoto(periodo);
+const sinCifra = (c: any) => (!c ? tx.sinLegisladores : c.maximo === 1 ? tx.unoSolo : fill(tx.pocosVotantes, { minimo: MINIMO_VOTANTES }));
+---
+
+<table class="unidad-de-voto">
+  <caption class="solo-lectores">{tx.titulo}</caption>
+  <thead>
+    <tr>
+      <th scope="col">{tx.columnaPartido}</th>
+      {camaras.map((c) => <th scope="col">{c.nombre}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {
+      partidos.map((p) => (
+        <tr class={p.clase} data-unidad={p.id}>
+          <th scope="row">
+            <span class="pip"></span> <a href={p.url}>{p.sigla}</a>
+            {p.nombre !== p.sigla && <span class="largo chico texto-suave">{legible(p.nombre)}</span>}
+          </th>
+          {p.celdas.map((c) =>
+            c?.votaciones ? (
+              <td>
+                <strong>{c.porcentajeTexto}</strong>
+                <span class="pista" aria-hidden="true"><span class="relleno" style={`width:${c.porcentaje * 100}%`}></span></span>
+                <span class="chico texto-suave">{fill(tx.detalle, { fraccion: c.fraccion })}</span>
+              </td>
+            ) : (
+              <td class="chico texto-suave">{sinCifra(c)}</td>
+            ),
+          )}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .unidad-de-voto {
+    width: 100%;
+    max-width: 52rem;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-bottom: var(--espacio-3);
+  }
+  th,
+  td {
+    padding: var(--espacio-2) var(--espacio-3) var(--espacio-2) 0;
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
+    text-align: left;
+    vertical-align: top;
+  }
+  tbody th {
+    font-weight: var(--peso-fuerte);
+  }
+  .largo {
+    display: none;
+    font-weight: normal;
+  }
+  .pista {
+    display: block;
+    height: var(--alto-barra-fina);
+    margin: var(--espacio-1) 0;
+    background: var(--color-superficie);
+  }
+  .relleno {
+    display: block;
+    height: 100%;
+    background: var(--color-partido, var(--color-borde-fuerte));
+    box-shadow: inset 0 0 0 var(--borde-ancho) var(--borde-partido, transparent);
+  }
+  /* En el celular alcanza con la sigla, que enlaza al perfil. */
+  @media (min-width: 40rem) {
+    .largo {
+      display: block;
+    }
+  }
+</style>

@@ -1,23 +1,22 @@
 ---
 // Partidos (#93): empieza con la composición actual de cada cámara (la misma de la portada), sigue con
 // los cuadros de coincidencia entre todos los pares de partidos de cada cámara (#108, los mismos de
-// /coincidencia-de-votos/), con los votos que coincidieron con la mayoría de su partido
-// (lib/mayoriaPartido.js, #176) y con una tarjeta por partido que enlaza a su perfil temático
+// /coincidencia-de-votos/), con la unidad de voto en cada partido
+// (lib/unidadDeVoto.js, #176) y con una tarjeta por partido que enlaza a su perfil temático
 // (lib/perfilPartidos.js). Termina con los votos de partidos por tema (lib/votosPorTema.js, #37): una
 // tarjeta por tema con la cantidad de votaciones nominales de cada cámara y el enlace a su página. Esa
 // sección era la página /votos-por-tema/, que ahora redirige aquí (#124). Ninguna cifra suma las dos cámaras.
 import Base from "../../layouts/Base.astro";
 import ComposicionCongreso from "../../components/ComposicionCongreso.astro";
 import CuadroCoincidencia from "../../components/CuadroCoincidencia.astro";
-import MayoriaPartido from "../../components/MayoriaPartido.astro";
+import UnidadDeVoto from "../../components/UnidadDeVoto.astro";
 import { NOMBRE_VOTOS_POR_TEMA } from "../../lib/calculados.js";
 import { coincidencia } from "../../lib/coincidencia.js";
 import { periodos } from "../../lib/datos.js";
-import { MINIMO_VOTANTES, mayoriaPorPartido } from "../../lib/mayoriaPartido.js";
-import { DESACUERDO } from "../../lib/parecidos.js";
 import { perfilesDePartidos } from "../../lib/perfilPartidos.js";
 import * as rutas from "../../lib/rutas.js";
 import { legible } from "../../lib/texto.js";
+import { MINIMO_VOTANTES } from "../../lib/unidadDeVoto.js";
 import { votosPorTema } from "../../lib/votosPorTema.js";
 import { textos, fill, md, crudo } from "../../lib/contenido.js";
 const tx = textos.partidos.indice;
@@ -27,8 +26,7 @@ const perfiles = perfilesDePartidos(periodo);
 const { cuadros, umbral } = coincidencia(periodo);
 const txc = textos.coincidencia.pagina;
 const txt = textos.temas.indice;
-const txm = textos.partidos.mayoria;
-const mayorias = mayoriaPorPartido(periodo);
+const txu = textos.partidos.unidad;
 const temas = votosPorTema(periodo);
 const numero = (n: number) => n.toLocaleString("es-PY");
 const plural = (n: number, singular: string, varios: string) => `${numero(n)} ${n === 1 ? singular : varios}`;
@@ -53,24 +51,12 @@ const plural = (n: number, singular: string, varios: string) => `${numero(n)} ${
     <p class="chico" set:html={md(tx.verQuienesVotanParecido, { url1: crudo(rutas.parecidos()) })} />
   </section>
 
-  <section class="mayoria" id={rutas.anclaMayoriaPartido} aria-labelledby="titulo-mayoria-partido">
-    <h2 id="titulo-mayoria-partido">{txm.titulo}</h2>
-    <p class="lectura">{txm.intro}</p>
-    <div class="columnas-mayoria">
-      {
-        mayorias.map((c: any) => (
-          <section data-mayoria-camara={c.camara}>
-            <h3>{c.nombre}</h3>
-            <MayoriaPartido filas={c.partidos} />
-            {c.sinCifra.length > 0 && (
-              <p class="chico texto-suave">{fill(txm.sinCifra, { partidos: c.sinCifra.map((p: any) => p.sigla).join(", "), minimo: MINIMO_VOTANTES })}</p>
-            )}
-          </section>
-        ))
-      }
-    </div>
-    <p class="chico texto-suave lectura">{fill(txm.queEsDesacuerdo, { desacuerdo: DESACUERDO * 100 })} {txm.aviso}</p>
-    <p class="chico" set:html={md(txm.verPorLegislador, { url1: crudo(rutas.votacionesNominalesOrdenadas("partido")), url2: crudo(rutas.metodologia(rutas.anclasMetodologia.mayoriaPartido)) })} />
+  <section class="unidad" id={rutas.anclaUnidadDeVoto} aria-labelledby="titulo-unidad-de-voto">
+    <h2 id="titulo-unidad-de-voto">{txu.titulo}</h2>
+    <p class="lectura">{txu.intro}</p>
+    <UnidadDeVoto periodo={periodo} />
+    <p class="chico texto-suave lectura">{fill(txu.nota, { minimo: MINIMO_VOTANTES })}</p>
+    <p class="chico" set:html={md(txu.verPorLegislador, { url1: crudo(rutas.votacionesNominalesOrdenadas("partido")), url2: crudo(rutas.metodologia(rutas.anclasMetodologia.unidadDeVoto)) })} />
   </section>
 
   <h2>{tx.perfilDeCadaPartido}</h2>
@@ -120,15 +106,9 @@ const plural = (n: number, singular: string, varios: string) => `${numero(n)} ${
 </Base>
 
 <style>
-  .mayoria {
+  .unidad {
     margin-bottom: var(--espacio-6);
     scroll-margin-top: var(--espacio-4);
-  }
-  .columnas-mayoria {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    gap: var(--espacio-4) var(--espacio-6);
-    margin-bottom: var(--espacio-3);
   }
   .coincidencia {
     margin-bottom: var(--espacio-6);

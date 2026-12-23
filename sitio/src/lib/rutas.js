@@ -68,7 +68,7 @@ export const anclasMetodologia = {
   noVotaAbstencion: "no-vota-y-abstenciones",
   mayoria: "votos-distintos-a-la-mayoria",
   cuadroVotosDistintos: "cuadro-de-votos-distintos",
-  mayoriaPartido: "votos-con-la-mayoria-de-su-partido",
+  unidadDeVoto: "unidad-de-voto-en-cada-partido",
   cuadroAusencias: "cuadro-de-ausencias",
   afiliacion: "partido-y-bancada",
   partidoUnificado: "partido-unificado",
@@ -169,8 +169,8 @@ export const votosPorTema = (tema) => (tema ? `${carpetaVotosPorTema()}${encodeU
 export const carpetaVotosPorTema = () => "/votos-por-tema/";
 /** Ancla (id) de la sección de votos por tema en la página de partidos. */
 export const anclaVotosPorTema = "votos-por-tema";
-/** Sección de /partidos/ con los votos que coincidieron con la mayoría de su partido (#176). */
-export const anclaMayoriaPartido = "mayoria-del-partido";
+/** Sección de /partidos/ con la unidad de voto en cada partido (#176). */
+export const anclaUnidadDeVoto = "unidad-de-voto";
 
 /** Partidos (#93): índice con la composición actual; con identificador (partido unificado, #42), el perfil temático de ese partido. */
 export const partidos = (id) => (id ? `/partidos/${encodeURIComponent(id)}/` : "/partidos/");

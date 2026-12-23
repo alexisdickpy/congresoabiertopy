@@ -2425,37 +2425,37 @@ content:
           - name: ordenDeLasTarjetas
             label: "Los partidos van de más a menos legisladores en ejercicio."
             type: text
-      - name: mayoria
-        label: "Votos con la mayoría de su partido"
+      - name: unidad
+        label: "Unidad de voto en cada partido"
         type: object
         fields:
           - name: titulo
-            label: "Votos con la mayoría de su partido"
+            label: "Unidad de voto en cada partido"
             type: string
           - name: intro
-            label: "De los votos que emitieron los legisladores de cada partido, cuán…"
+            label: "Cuántos votos de los legisladores de cada partido coincidieron co…"
             type: text
-          - name: enTodas
-            label: "En todas las votaciones"
-            type: string
-          - name: conDesacuerdo
-            label: "Solo en votaciones con desacuerdo"
+          - name: columnaPartido
+            label: "Partido"
             type: string
           - name: detalle
-            label: "{fraccion} votos, en {votaciones} votaciones"
+            label: "{fraccion} votos"
             type: string
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {fraccion}, {votaciones}."
-          - name: queEsDesacuerdo
-            label: "Muchas votaciones son casi unánimes y suben la primera cifra. La …"
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {fraccion}."
+          - name: unoSolo
+            label: "Un solo legislador"
+            type: string
+          - name: pocosVotantes
+            label: "Menos de {minimo} votantes"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}."
+          - name: sinLegisladores
+            label: "Sin legisladores"
+            type: string
+          - name: nota
+            label: "Solo cuentan las votaciones en que votaron al menos {minimo} legi…"
             type: text
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {desacuerdo}."
-          - name: sinCifra
-            label: "Sin cifra en esta cámara: {partidos}. Nunca votaron {minimo} o má…"
-            type: text
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {partidos}, {minimo}."
-          - name: aviso
-            label: "Coincidir más o menos no es mejor ni peor. El partido es el que l…"
-            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}."
           - name: verPorLegislador
             label: "[Las cifras de cada legislador]({url1}) · [Cómo se calcula]({url2…"
             type: text
