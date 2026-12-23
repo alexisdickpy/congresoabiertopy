@@ -61,7 +61,7 @@ npm test --prefix contacto
 python3 -m unittest discover -s importador/pruebas -t .   # en Windows: python
 ```
 
-Son las mismas pruebas que GitHub ejecuta en cada PR. Una sincronización automática actualiza `datos/` en `main` todos los días, así que `main` avanza sola.
+La primera compilación puede tardar varios minutos, porque dibuja las imágenes para compartir de todas las votaciones; las siguientes solo rehacen las que cambiaron. Son las mismas pruebas que GitHub ejecuta en cada PR. Una sincronización automática actualiza `datos/` en `main` todos los días, así que `main` avanza sola.
 
 ## Leer solo lo necesario
 
