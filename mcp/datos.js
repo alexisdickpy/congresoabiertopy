@@ -122,16 +122,15 @@ export function normalizar(texto) {
     .trim();
 }
 
-/** `normalizar` para muchos textos de una vez. Cada uno queda con un espacio adelante y puede tener espacios de más. */
-export function normalizarVarios(textos) {
-  return textos
-    .join("\u0001")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]+/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9 \u0001]+/g, " ")
-    .split("\u0001")
-    .map((t) => ` ${t}`);
+const LETRAS = { a: "[aáàâäã]", e: "[eéèêë]", i: "[iíìîï]", o: "[oóòôöõ]", u: "[uúùûü]", n: "[nñ]", c: "[cç]" };
+
+/**
+ * Comprueba si un texto oficial tiene todas las palabras (o el comienzo de cada una), sin importar acentos ni
+ * mayúsculas. Compara directo sobre el original: normalizar cientos de títulos cuesta mucho más.
+ */
+export function comparador(palabras) {
+  const reglas = palabras.map((p) => new RegExp(`(?:^|[^a-z0-9áéíóúüñ])${[...p].map((c) => LETRAS[c] ?? c).join("")}`, "i"));
+  return (texto) => reglas.every((regla) => regla.test(texto));
 }
 
 const COMUNES = new Set("a al con de del el en la las lo los o para por que se su un una y ley leyes proyecto proyectos senador senadora senadores diputado diputada diputados legislador legisladora legisladores sobre".split(" "));
@@ -149,6 +148,24 @@ export function terminos(texto) {
  */
 export function buscarEnIndice(texto, palabras) {
   const CLAVE = '"palabras":"';
+  const idHasta = (fin) => {
+    const i = texto.lastIndexOf('"id":', fin) + 5;
+    return JSON.parse(texto.slice(i, texto.indexOf(",", i)));
+  };
+  // Lo más común es que haya registros con todas: se mira solo donde está la palabra más larga, que suele ser la menos repetida.
+  const [larga, ...otras] = [...palabras].sort((a, b) => b.length - a.length);
+  const completos = [];
+  for (let i = texto.indexOf(larga, texto.indexOf(INICIO) + INICIO.length); i >= 0; ) {
+    const antes = texto.charCodeAt(i - 1);
+    if (antes === 32 || (antes === 34 && texto.startsWith(CLAVE, i - CLAVE.length))) {
+      const fin = texto.indexOf('"', i);
+      const registro = ` ${texto.slice(texto.lastIndexOf('"', i - 1) + 1, fin)}`;
+      if (otras.every((p) => registro.includes(` ${p}`))) completos.push(idHasta(fin));
+      i = texto.indexOf(larga, fin);
+    } else i = texto.indexOf(larga, i + 1);
+  }
+  if (completos.length || !otras.length) return { ids: completos, parcial: false };
+  // Si no, se cuentan las palabras de cada registro.
   const aciertos = new Map(); // fin del texto de cada registro → cuántas palabras tiene
   for (const p of palabras) {
     let i = texto.indexOf(p, texto.indexOf(INICIO) + INICIO.length);
@@ -167,9 +184,6 @@ export function buscarEnIndice(texto, palabras) {
     .filter(([, n]) => n === maximo)
     .map(([fin]) => fin)
     .sort((a, b) => a - b)
-    .map((fin) => {
-      const i = texto.lastIndexOf('"id":', fin) + 5;
-      return JSON.parse(texto.slice(i, texto.indexOf(",", i)));
-    });
+    .map(idHasta);
   return { ids, parcial: ids.length > 0 && maximo < palabras.length };
 }

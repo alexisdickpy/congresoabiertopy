@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { buscarEnIndice, registrosDeLista, terminos, tramoDeLista } from "../datos.js";
+import { buscarEnIndice, comparador, registrosDeLista, terminos, tramoDeLista } from "../datos.js";
 import { HERRAMIENTAS, MAXIMO_RESPUESTA } from "../herramientas.js";
 import { ARCHIVOS, contexto, usar } from "./apoyo.js";
 
@@ -98,4 +98,11 @@ test("lectura parcial: igual que interpretar todo, también con otro formato", (
   assert.equal(tramoDeLista('{"meta":{},"datos":{}}', 0, 5), null);
   assert.deepEqual(tramoDeLista('{"meta":{},"datos":[]}', 0, 5), { total: 0, elementos: [] });
   assert.deepEqual(buscarEnIndice("", ["a"]), { ids: [], parcial: false });
+});
+
+test("comparador: acentos, mayúsculas y comienzos de palabra", () => {
+  const t = "QUE MODIFICA LA “EDUCACIÓN” DEL ÑEEMBUCÚ S-2604363";
+  for (const p of ["educacion", "educ", "neembucu", "2604363", "modifica"]) assert.ok(comparador([p])(t), p);
+  for (const p of ["ucacion", "difica", "604363"]) assert.ok(!comparador([p])(t), p);
+  assert.ok(!comparador(["educacion", "salud"])(t));
 });

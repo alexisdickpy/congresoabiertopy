@@ -43,11 +43,11 @@ jobs:
         run: |
           node medicion/medir.js esperar "$URL"
           # Una conexión de registro por vuelta: Cloudflare deja de mandar eventos si pasa mucho en una sola.
-          for vuelta in 1 2 3 4 5 6; do
+          for vuelta in 1 2 3 4 5 6 7 8; do
             node node_modules/wrangler/bin/wrangler.js tail --env medicion --format json >> "$RUNNER_TEMP/eventos.txt" 2>> "$RUNNER_TEMP/tail.txt" &
             TAIL=$!
             sleep 7
-            node medicion/medir.js enviar "$URL" || touch "$RUNNER_TEMP/fallo"
+            node medicion/medir.js enviar "$URL" "$vuelta" || touch "$RUNNER_TEMP/fallo"
             sleep 5
             kill -INT $TAIL; wait $TAIL || true
           done

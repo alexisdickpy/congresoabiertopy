@@ -1,6 +1,6 @@
 // Herramientas del servidor MCP: qué se puede consultar y cómo se arma cada respuesta.
 // Un conjunto nuevo de la API ya se puede leer con ver_conjuntos y leer_datos, sin tocar este archivo.
-import { buscarEnIndice, ErrorDeConsulta, leer, leerTexto, metaDe, normalizarVarios, registrosDeLista, terminos, tramoDeLista } from "./datos.js";
+import { buscarEnIndice, comparador, ErrorDeConsulta, leer, leerTexto, metaDe, registrosDeLista, terminos, tramoDeLista } from "./datos.js";
 
 /** Tope de caracteres por respuesta, para no llenar la conversación. */
 export const MAXIMO_RESPUESTA = 60000;
@@ -125,9 +125,8 @@ async function votosDeLegislador(ctx, { legislador, sentido, texto: consulta, fe
     return !(fechaHasta && iso(v.fechaTramite) > fechaHasta);
   });
   if (palabras.length) {
-    // Se normalizan todos los títulos juntos: de a uno, son cientos de pasadas.
-    const titulos = normalizarVarios(votos.map((v) => `${v._propio.tituloCorto} ${v.expedienteCamara} ${v._propio.leyes.join(" ")}`));
-    votos = votos.filter((_, n) => palabras.every((p) => titulos[n].includes(` ${p}`)));
+    const coincide = comparador(palabras);
+    votos = votos.filter((v) => coincide(`${v._propio.tituloCorto} ${v.expedienteCamara} ${v._propio.leyes.join(" ")}`));
   }
   const porSentido = {};
   for (const v of votos) porSentido[v.sentidoVotacion ?? "SIN DATO"] = (porSentido[v.sentidoVotacion ?? "SIN DATO"] ?? 0) + 1;

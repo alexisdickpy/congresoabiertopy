@@ -1,12 +1,12 @@
 // Mide en Cloudflare el procesamiento de las consultas más pesadas (README.md).
 //   node medicion/medir.js esperar URL         espera a que la copia recién publicada responda siempre
-//   node medicion/medir.js enviar URL          hace cada consulta una vez y comprueba que responda bien
+//   node medicion/medir.js enviar URL VUELTA   hace cada consulta una vez y comprueba que responda bien
 //   node medicion/medir.js resumir ARCHIVO     resume la salida de `wrangler tail --format json`
 import { readFileSync } from "node:fs";
 
 import { CONSULTAS } from "./consultas.js";
 
-const [accion, valor] = process.argv.slice(2);
+const [accion, valor, vuelta = 0] = process.argv.slice(2);
 
 const pedir = (n) =>
   fetch(`${valor}?consulta=${n}`, {
@@ -23,7 +23,10 @@ if (accion === "esperar") {
   }
 } else if (accion === "enviar") {
   let fallos = 0;
-  for (const [n, [name, args]] of CONSULTAS.entries()) {
+  for (let k = 0; k < CONSULTAS.length; k++) {
+    // Cada vuelta empieza en otra consulta: el registro suele cortarse antes del final.
+    const n = (k + vuelta * 5) % CONSULTAS.length;
+    const [name, args] = CONSULTAS[n];
     const r = await pedir(n);
     const cuerpo = await r.text();
     if (r.status !== 200 || JSON.parse(cuerpo).result?.isError !== false) {
