@@ -16,6 +16,11 @@
         "issue": 194
       },
       {
+        "titulo": "Palabras del Senado",
+        "texto": "El mismo análisis para los senadores, si sus actas recogen lo que dijo cada uno.",
+        "issue": 204
+      },
+      {
         "titulo": "Más votaciones de Diputados",
         "texto": "Votaciones nominales que la cámara publica por sesión y que no están en los datos abiertos del Congreso.",
         "issue": 195
@@ -44,6 +49,21 @@
         "titulo": "Remuneración mensual",
         "texto": "Cuánto figura en la nómina oficial para cada legislador.",
         "issue": 52
+      },
+      {
+        "titulo": "Asistencia de los diputados",
+        "texto": "Quiénes figuran en la planilla de cada sesión. No es lo mismo que votar: es otra cifra, aparte de las ausencias en votaciones nominales.",
+        "issue": 200
+      },
+      {
+        "titulo": "Quórum en el Senado",
+        "texto": "Si las actas permiten contar las sesiones que no se hicieron por falta de quórum.",
+        "issue": 201
+      },
+      {
+        "titulo": "Autores de leyes con varios proyectos",
+        "texto": "Contar a los autores de todos los proyectos que terminaron en una misma ley.",
+        "issue": 191
       }
     ]
   },
