@@ -445,7 +445,6 @@
       "diputados": "La lista no informa viáticos. La fecha es la que figura en ella: a veces es la del viaje y a veces la de entrega del informe."
     },
     "buscador": {
-      "camara": "Cámara",
       "buscar": "Buscar un viaje",
       "anio": "Año",
       "todos": "Todos",
@@ -484,9 +483,12 @@
       ]
     },
     "lista": "Buscar en todos los viajes",
+    "elegirCamara": "Elegir cámara",
     "graficos": {
       "unViaje": "1 viaje",
       "nViajes": "{n} viajes",
+      "viaje": "viaje",
+      "viajes": "viajes",
       "verDe": "de {nombre}, ver en la lista",
       "cifras": {
         "viajes": "viajes",
@@ -505,6 +507,7 @@
       },
       "quienes": {
         "titulo": "Quiénes figuran en más viajes",
+        "puesto": "Puesto",
         "nota": "Cada punto es un viaje y su color dice para qué fue. Más viajes no es mejor ni peor: algunos cargos, como representar al país en el Parlasur, incluyen sesiones en el exterior.",
         "mas": "Ver los otros {n} legisladores"
       },

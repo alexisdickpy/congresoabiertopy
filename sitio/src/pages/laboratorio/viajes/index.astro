@@ -41,10 +41,9 @@ const metodo = {
   <p class="lectura" set:html={md(tx.separadas)} />
 
   <div class="pagina-viajes">
-  <fieldset class="elegir-camara" hidden>
-    <legend>{tx.buscador.camara}</legend>
-    {camaras.map((c, i) => <label><input type="radio" name="camara" value={c.id} checked={i === 0} /> {tx.camaras[c.id as keyof typeof tx.camaras]}</label>)}
-  </fieldset>
+    <div class="selector" role="group" aria-label={tx.elegirCamara} hidden>
+      {camaras.map((c, i) => <button type="button" data-ver={c.id} aria-pressed={i === 0 ? "true" : "false"}>{tx.camaras[c.id as keyof typeof tx.camaras]}</button>)}
+    </div>
 
     {camaras.map((c) => (
       <section data-camara={c.id} aria-labelledby={`graficos-${c.id}`}>
@@ -125,12 +124,12 @@ const metodo = {
   const anio = form.querySelector("select")!;
   const pagina = document.querySelector<HTMLElement>(".pagina-viajes")!;
   const detalles = pagina.querySelector<HTMLDetailsElement>("#lista")!;
-  const eleccion = pagina.querySelector<HTMLElement>(".elegir-camara")!;
+  const eleccion = pagina.querySelector<HTMLElement>(".selector")!;
   const graficos = [...pagina.querySelectorAll<HTMLElement>("[data-camara]")].filter((el) => el.tagName === "SECTION");
-  const camaras = [...pagina.querySelectorAll<HTMLInputElement>("[name=camara]")];
+  const camaras = [...eleccion.querySelectorAll<HTMLButtonElement>("[data-ver]")];
   const resultado = form.querySelector<HTMLElement>("[data-resultado]")!;
   const listas = [...document.querySelectorAll<HTMLElement>("[data-lista]")].map((el) => ({ el, viajes: [...el.querySelectorAll<HTMLElement>(".viajes > li")] }));
-  const elegida = () => camaras.find((c) => c.checked)!.value;
+  const elegida = () => camaras.find((c) => c.getAttribute("aria-pressed") === "true")!.dataset.ver!;
 
   function aplicar() {
     const palabras = palabrasDe(texto.value);
@@ -150,23 +149,29 @@ const metodo = {
   const p = new URLSearchParams(location.search);
   texto.value = p.get(form.dataset.buscar!) ?? "";
   anio.value = [...anio.options].some((o) => o.value === p.get(form.dataset.anio!)) ? p.get(form.dataset.anio!)! : "";
-  for (const c of camaras) c.checked = c.value === p.get(form.dataset.camara!) || (c === camaras[0] && !camaras.some((x) => x.value === p.get(form.dataset.camara!)));
+  const elegir = (id: string | null) => {
+    const boton = camaras.find((c) => c.dataset.ver === id) ?? camaras[0];
+    for (const c of camaras) c.setAttribute("aria-pressed", String(c === boton));
+  };
+  elegir(p.get(form.dataset.camara!));
   form.hidden = false;
   eleccion.hidden = false;
   if (texto.value || anio.value || location.hash === "#lista") detalles.open = true;
   aplicar();
   let espera: ReturnType<typeof setTimeout>;
-  pagina.addEventListener("input", () => {
+  const actualizar = () => {
+    aplicar();
+    const nuevos = new URLSearchParams();
+    if (elegida() !== camaras[0].dataset.ver) nuevos.set(form.dataset.camara!, elegida());
+    if (texto.value.trim()) nuevos.set(form.dataset.buscar!, texto.value.trim());
+    if (anio.value) nuevos.set(form.dataset.anio!, anio.value);
+    history.replaceState(null, "", String(nuevos) ? `?${nuevos}` : location.pathname);
+  };
+  form.addEventListener("input", () => {
     clearTimeout(espera);
-    espera = setTimeout(() => {
-      aplicar();
-      const nuevos = new URLSearchParams();
-      if (!camaras[0].checked) nuevos.set(form.dataset.camara!, elegida());
-      if (texto.value.trim()) nuevos.set(form.dataset.buscar!, texto.value.trim());
-      if (anio.value) nuevos.set(form.dataset.anio!, anio.value);
-      history.replaceState(null, "", String(nuevos) ? `?${nuevos}` : location.pathname);
-    }, 150);
+    espera = setTimeout(actualizar, 150);
   });
+  for (const c of camaras) c.addEventListener("click", () => { elegir(c.dataset.ver!); actualizar(); });
   form.addEventListener("submit", (e) => e.preventDefault());
 
   // De un gráfico a la lista: busca ese país o ese legislador.
@@ -200,20 +205,25 @@ const metodo = {
 </script>
 
 <style>
-  .elegir-camara {
+  .selector {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacio-2) var(--espacio-5);
     margin: var(--espacio-5) 0;
-    padding: 0;
-    border: 0;
   }
-  .elegir-camara legend {
-    padding: 0;
-    font-size: var(--tamano-chico);
-    font-weight: bold;
+  .selector button {
+    border-color: var(--color-borde-fuerte);
+    border-radius: 0;
+    color: var(--color-texto);
   }
-  .elegir-camara[hidden],
+  .selector button + button {
+    border-left: 0;
+  }
+  .selector button[aria-pressed="true"] {
+    border-color: var(--color-acento);
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  .selector[hidden],
   [data-camara][hidden] {
     display: none;
   }

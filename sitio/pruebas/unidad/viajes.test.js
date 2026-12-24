@@ -68,6 +68,12 @@ test("una persona repetida en el mismo viaje cuenta una vez, y el no realizado n
   assert.deepEqual(g.meses.map((m) => m.total), [1, 0, 1]);
 });
 
+test("quienes tienen la misma cantidad comparten el puesto", () => {
+  const { personas } = graficos(viajes().camaras[0]);
+  assert.equal(personas[0].puesto, 1);
+  for (const [i, p] of personas.entries()) if (i) assert.equal(p.puesto, p.total === personas[i - 1].total ? personas[i - 1].puesto : i + 1);
+});
+
 test("el mapa respeta la distancia real y no superpone países", () => {
   assert.ok(Math.abs(desdeAsuncion(-34.6, -58.4).km - 1040) < 25);
   for (const c of viajes().camaras) {

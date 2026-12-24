@@ -1,13 +1,13 @@
 ---
 // Gráficos de los viajes de una cámara (#199): para qué, a dónde, quiénes y cuándo. El color es siempre el motivo del
 // viaje, nunca el partido. Cada fila enlaza a la lista filtrada.
-import FotoLegislador from "../components/FotoLegislador.astro";
-import { fill } from "../lib/contenido.js";
+import { fill, textos as textosSitio } from "../lib/contenido.js";
 import * as rutas from "../lib/rutas.js";
 import textos from "./textos.json";
 import { graficos, MOTIVOS, radioDe, rotular, ubicar } from "./viajesGraficos.js";
 const { camara } = Astro.props;
 const tx = textos.viajes.graficos;
+const txc = textosSitio.rankings.lista;
 const g = graficos(camara);
 const de = camara.id as "senado" | "diputados";
 const nombreMotivo = (m: string) => tx.motivos[m as keyof typeof tx.motivos];
@@ -37,6 +37,7 @@ function porciones(p: any) {
 const mayorPais = g.paises[0].total;
 const mayorMes = Math.max(...g.meses.map((m: any) => m.total));
 const PRIMEROS = 10;
+const DESTACADOS = 3;
 const grupos = (lista: any[]) => [lista.slice(0, PRIMEROS), lista.slice(PRIMEROS)];
 ---
 
@@ -54,21 +55,24 @@ const grupos = (lista: any[]) => [lista.slice(0, PRIMEROS), lista.slice(PRIMEROS
 
   <h3>{tx.quienes.titulo}</h3>
   <p class="chico texto-suave lectura">{tx.quienes.nota}</p>
-  {grupos(g.personas).map((lista, parte) => {
+  {[g.personas.slice(0, DESTACADOS), g.personas.slice(DESTACADOS, PRIMEROS), g.personas.slice(PRIMEROS)].map((lista, parte) => {
     const filas = (
-      <ol class="personas">
+      <ol class:list={["personas", { destacados: parte === 0 }]}>
         {lista.map((p: any) => (
           <li>
-            <FotoLegislador persona={{ ...p, clase: "", fotoChica: p.foto }} />
-            <div>
-              <p class="quien"><a href={p.url}>{p.corto}</a>{p.otraCamara && <span class="chico texto-suave"> {tx.otraCamara[de]}</span>}<a class="total" href={enlace(p.nombre)} data-filtrar={p.nombre}>{viajesDe(p.total)}<span class="solo-lectores"> {fill(tx.verDe, { nombre: p.nombre })}. {desglose(p.motivos)}</span></a></p>
-              <p class="puntos" aria-hidden="true">{p.viajes.map((v: any) => <i class={`m-${v.motivo}`} data-globo={`${v.destino}${v.fecha ? ` · ${fecha(v.fecha)}` : ""}\n${corta(v.texto)}`}></i>)}</p>
+            <span class="puesto texto-suave"><span class="solo-lectores">{tx.quienes.puesto} </span>{p.puesto}</span>
+            <span class="foto" style={parte === 0 ? `--parte:${Math.sqrt(p.total / g.personas[0].total).toFixed(3)}` : undefined}>{p.foto ? <img src={parte === 0 ? p.foto.replace("/chicas/", "/") : p.foto} alt="" width={parte === 0 ? 320 : 128} height={parte === 0 ? 320 : 128} loading="lazy" /> : <span class="sin-foto" aria-hidden="true"></span>}</span>
+            <div class="persona">
+              <a href={p.url}>{p.nombre}</a>{!p.vigente && <span class="chico texto-suave"> {txc.yaNoEjerce}</span>}
+              <span class="partido chico texto-suave">{[p.otraCamara && tx.otraCamara[de], p.partido ?? textosSitio.general.comunes.sinPartidoRegistrado].filter(Boolean).join(" · ")}</span>
             </div>
+            <p class="puntos" aria-hidden="true">{p.viajes.map((v: any) => <i class={`m-${v.motivo}`} data-globo={`${v.destino}${v.fecha ? ` · ${fecha(v.fecha)}` : ""}\n${corta(v.texto)}`}></i>)}</p>
+            <a class="total" href={enlace(p.nombre)} data-filtrar={p.nombre}><strong>{p.total}</strong> <span class="chico">{p.total === 1 ? tx.viaje : tx.viajes}</span><span class="solo-lectores"> {fill(tx.verDe, { nombre: p.nombre })}. {desglose(p.motivos)}</span></a>
           </li>
         ))}
       </ol>
     );
-    return parte === 0 ? filas : lista.length > 0 && <details><summary>{fill(tx.quienes.mas, { n: String(lista.length) })}</summary>{filas}</details>;
+    return parte < 2 ? filas : lista.length > 0 && <details><summary>{fill(tx.quienes.mas, { n: String(lista.length) })}</summary>{filas}</details>;
   })}
 
   <h3>{tx.donde.titulo}</h3>
@@ -174,34 +178,92 @@ const grupos = (lista: any[]) => [lista.slice(0, PRIMEROS), lista.slice(PRIMEROS
     margin-right: var(--espacio-2);
     border-radius: 50%;
   }
-  .personas {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(26rem, 100%), 1fr));
-    gap: var(--espacio-4) var(--espacio-6);
-    margin-top: var(--espacio-4);
-  }
+  /* Como las listas de la página de rankings (ListaRanking.astro), con los puntos en el medio. */
   .personas li {
-    --color-partido: var(--color-borde-fuerte);
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--espacio-3);
+    grid-template-columns: var(--ancho-numero-lista) var(--tamano-foto-lista) minmax(0, 1fr) minmax(0, 1fr) 4.5rem;
+    gap: var(--espacio-1) var(--espacio-3);
     align-items: center;
+    padding: var(--espacio-3) 0;
+    border-top: var(--borde-ancho) solid var(--color-borde);
   }
-  .quien {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--espacio-2);
-    align-items: baseline;
+  .puesto {
+    text-align: center;
+  }
+  .foto img,
+  .sin-foto {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--color-superficie);
+  }
+  .partido {
+    display: block;
   }
   .total {
-    margin-left: auto;
-    font-size: var(--tamano-chico);
+    color: inherit;
+    text-align: right;
+    text-decoration-color: var(--color-borde-fuerte);
+  }
+  .total strong {
+    font-size: var(--tamano-cifra-lista);
+  }
+  /* Los tres primeros, en grande. El área de la foto es proporcional a la cantidad de viajes. */
+  .destacados {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--espacio-5);
+    margin: var(--espacio-4) 0 var(--espacio-5);
+  }
+  .destacados li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-2);
+    padding: 0;
+    border: 0;
+    text-align: center;
+  }
+  .destacados .puesto {
+    display: none;
+  }
+  .destacados .foto {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: var(--tamano-foto-legislador);
+  }
+  .destacados .foto img,
+  .destacados .sin-foto {
+    width: calc(var(--tamano-foto-legislador) * var(--parte));
+  }
+  .destacados .total {
+    order: -1;
+    text-align: center;
+  }
+  .destacados .foto {
+    order: -2;
+  }
+  .destacados .total strong {
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-1);
+    line-height: 1;
+  }
+  .destacados .persona {
     font-weight: var(--peso-fuerte);
+  }
+  .destacados .persona .chico {
+    font-weight: var(--peso-normal);
+  }
+  .destacados .puntos {
+    justify-content: center;
+    max-width: 15rem;
   }
   .puntos {
     display: flex;
     flex-wrap: wrap;
-    margin-top: var(--espacio-1);
   }
   /* El borde transparente agranda la zona sensible sin separar más los puntos. */
   .puntos i {
@@ -322,6 +384,34 @@ const grupos = (lista: any[]) => [lista.slice(0, PRIMEROS), lista.slice(PRIMEROS
   @media (max-width: 48rem) {
     .destinos {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .personas:not(.destacados) li {
+      grid-template-columns: var(--ancho-numero-lista) var(--tamano-foto-lista) minmax(0, 1fr) auto;
+    }
+    .personas:not(.destacados) .puntos {
+      grid-row: 2;
+      grid-column: 3 / -1;
+    }
+    /* Uno debajo del otro, con la foto a la izquierda. */
+    .destacados {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .destacados li {
+      display: grid;
+      grid-template-columns: 7rem minmax(0, 1fr);
+      gap: var(--espacio-1) var(--espacio-4);
+      text-align: left;
+    }
+    .destacados .foto {
+      --tamano-foto-legislador: 7rem;
+      grid-row: 1 / span 3;
+    }
+    .destacados .total {
+      text-align: left;
+    }
+    .destacados .puntos {
+      justify-content: flex-start;
+      max-width: none;
     }
   }
 </style>

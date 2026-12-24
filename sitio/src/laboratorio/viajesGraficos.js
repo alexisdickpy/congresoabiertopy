@@ -6,7 +6,7 @@
 // - La misma persona, con la misma fecha y el mismo país, cuenta una sola vez aunque figure repetida.
 // - El motivo se clasifica por lo que dice la lista, sin interpretarlo (motivoDe).
 import { fuente } from "../lib/datos.js";
-import { normalizar } from "../lib/texto.js";
+import { legible, normalizar } from "../lib/texto.js";
 
 /** Países de destino: expresión que los reconoce en el texto normalizado y coordenadas de su capital. */
 const PAISES = [
@@ -152,7 +152,8 @@ function agrupar(lista, claves) {
 
 /** Cuentas de una cámara de viajes().camaras. */
 export function graficos({ id, viajes }) {
-  const deCamara = new Map(fuente("2023-2028", "legisladores.json").map((l) => [String(l.idLegislador), /DIPUTADOS/.test(l.camaraParlamentario) ? "diputados" : "senado"]));
+  const oficial = new Map(fuente("2023-2028", "legisladores.json").map((l) => [String(l.idLegislador), l]));
+  const deCamara = (l) => (/DIPUTADOS/.test(l?.camaraParlamentario) ? "diputados" : "senado");
   const vistos = new Set();
   const lista = [];
   let noRealizados = 0;
@@ -176,12 +177,16 @@ export function graficos({ id, viajes }) {
   const personas = [...agrupar(lista, (x) => [x.persona.id]).values()]
     .map((suyos) => ({
       ...suyos[0].persona,
-      otraCamara: deCamara.get(suyos[0].persona.id) !== id,
+      otraCamara: deCamara(oficial.get(suyos[0].persona.id)) !== id,
+      partido: legible(oficial.get(suyos[0].persona.id)?.partidoPolitico),
+      vigente: Boolean(oficial.get(suyos[0].persona.id)?._propio?.vigente),
       total: suyos.length,
       motivos: contar(suyos),
       viajes: [...suyos].sort((a, b) => MOTIVOS.indexOf(a.motivo) - MOTIVOS.indexOf(b.motivo) || (a.mes ?? "").localeCompare(b.mes ?? "")),
     }))
-    .sort(orden);
+    .sort(orden)
+    // Quienes tienen la misma cantidad comparten el puesto.
+    .map((p, _, todas) => ({ ...p, puesto: 1 + todas.filter((x) => x.total > p.total).length }));
   const paises = [...agrupar(lista, (x) => x.paises)].map(([nombre, suyos]) => ({ nombre, total: suyos.length, motivos: contar(suyos) })).sort(orden);
 
   const porMes = agrupar(lista.filter((x) => x.mes), (x) => [x.mes]);
