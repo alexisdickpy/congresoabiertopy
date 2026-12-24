@@ -41,13 +41,19 @@ jobs:
           echo "URL=$URL/mcp" >> "$GITHUB_ENV"
       - name: Medir
         run: |
-          node node_modules/wrangler/bin/wrangler.js tail --env medicion --format json > "$RUNNER_TEMP/eventos.txt" 2> "$RUNNER_TEMP/tail.txt" &
-          sleep 25
-          node medicion/medir.js enviar "$URL" || echo "Hubo consultas con error"
-          sleep 20
-          kill %1 || true
-          cat "$RUNNER_TEMP/tail.txt"
+          node medicion/medir.js esperar "$URL"
+          # Una conexión de registro por vuelta: Cloudflare deja de mandar eventos si pasa mucho en una sola.
+          for vuelta in 1 2 3 4 5 6; do
+            node node_modules/wrangler/bin/wrangler.js tail --env medicion --format json >> "$RUNNER_TEMP/eventos.txt" 2>> "$RUNNER_TEMP/tail.txt" &
+            TAIL=$!
+            sleep 7
+            node medicion/medir.js enviar "$URL" || touch "$RUNNER_TEMP/fallo"
+            sleep 5
+            kill -INT $TAIL; wait $TAIL || true
+          done
+          sed -E 's/[a-z0-9.-]+\.workers\.dev/***/g' "$RUNNER_TEMP/tail.txt"
           node medicion/medir.js resumir "$RUNNER_TEMP/eventos.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+          test ! -e "$RUNNER_TEMP/fallo"
       - name: Conectar con el cliente oficial
         run: node medicion/cliente.mjs "$URL"
       - name: Borrar la copia temporal

@@ -122,14 +122,14 @@ export function normalizar(texto) {
     .trim();
 }
 
-/** `normalizar` para muchos textos de una vez. Cada uno queda con un espacio adelante. */
+/** `normalizar` para muchos textos de una vez. Cada uno queda con un espacio adelante y puede tener espacios de más. */
 export function normalizarVarios(textos) {
   return textos
     .join("\u0001")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]+/g, "")
     .toLowerCase()
-    .replace(/[^a-z0-9\u0001]+/g, " ")
+    .replace(/[^a-z0-9 \u0001]+/g, " ")
     .split("\u0001")
     .map((t) => ` ${t}`);
 }

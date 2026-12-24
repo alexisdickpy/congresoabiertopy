@@ -1,30 +1,37 @@
 // Mide en Cloudflare el procesamiento de las consultas más pesadas (README.md).
-//   node medicion/medir.js enviar URL          repite cada consulta y comprueba que responda bien
+//   node medicion/medir.js esperar URL         espera a que la copia recién publicada responda siempre
+//   node medicion/medir.js enviar URL          hace cada consulta una vez y comprueba que responda bien
 //   node medicion/medir.js resumir ARCHIVO     resume la salida de `wrangler tail --format json`
 import { readFileSync } from "node:fs";
 
 import { CONSULTAS } from "./consultas.js";
 
 const [accion, valor] = process.argv.slice(2);
-const VECES = 12;
 
-if (accion === "enviar") {
+const pedir = (n) =>
+  fetch(`${valor}?consulta=${n}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: CONSULTAS[n][0], arguments: CONSULTAS[n][1] } }),
+  });
+
+if (accion === "esperar") {
+  for (let seguidas = 0, intentos = 0; seguidas < 20; intentos++) {
+    if (intentos > 200) throw new Error("La copia temporal no responde");
+    seguidas = (await pedir(CONSULTAS.length - 1)).ok ? seguidas + 1 : 0;
+    await new Promise((listo) => setTimeout(listo, 500));
+  }
+} else if (accion === "enviar") {
   let fallos = 0;
-  for (let vez = 0; vez < VECES; vez++) {
-    for (const [n, [name, args]] of CONSULTAS.entries()) {
-      const r = await fetch(`${valor}?consulta=${n}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
-        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }),
-      });
-      const cuerpo = await r.text();
-      if (r.status !== 200 || JSON.parse(cuerpo).result?.isError !== false) {
-        fallos++;
-        console.log(`Falló ${name} ${JSON.stringify(args)}: ${r.status} ${cuerpo.slice(0, 200)}`);
-      }
+  for (const [n, [name, args]] of CONSULTAS.entries()) {
+    const r = await pedir(n);
+    const cuerpo = await r.text();
+    if (r.status !== 200 || JSON.parse(cuerpo).result?.isError !== false) {
+      fallos++;
+      console.log(`Falló ${name} ${JSON.stringify(args)}: ${r.status} ${cuerpo.slice(0, 200)}`);
     }
   }
-  console.log(`${VECES * CONSULTAS.length} consultas, ${fallos} con error`);
+  console.log(`${CONSULTAS.length} consultas, ${fallos} con error`);
   process.exitCode = fallos ? 1 : 0;
 } else {
   // Los eventos vienen uno detrás del otro, en una o varias líneas: se separan contando llaves fuera de las cadenas.
