@@ -34,14 +34,17 @@ jobs:
         run: npm install --no-save --no-package-lock wrangler@4 @modelcontextprotocol/sdk
       - name: Publicar la copia temporal
         run: |
-          npx wrangler deploy --env medicion | tee "$RUNNER_TEMP/despliegue.txt"
-          echo "URL=$(grep -oE 'https://[^ ]+workers\.dev' "$RUNNER_TEMP/despliegue.txt" | head -1)/mcp" >> "$GITHUB_ENV"
+          # El registro es público: la dirección temporal de la cuenta no se muestra.
+          npx wrangler deploy --env medicion > "$RUNNER_TEMP/despliegue.txt" 2>&1 || { sed -E 's/[a-z0-9.-]+\.workers\.dev/***/g' "$RUNNER_TEMP/despliegue.txt"; exit 1; }
+          URL=$(grep -oE 'https://[^ ]+workers\.dev' "$RUNNER_TEMP/despliegue.txt" | head -1)
+          echo "::add-mask::${URL#https://}"
+          echo "URL=$URL/mcp" >> "$GITHUB_ENV"
       - name: Medir
         run: |
-          npx wrangler tail --env medicion --format json > "$RUNNER_TEMP/eventos.txt" 2> "$RUNNER_TEMP/tail.txt" &
+          node node_modules/wrangler/bin/wrangler.js tail --env medicion --format json > "$RUNNER_TEMP/eventos.txt" 2> "$RUNNER_TEMP/tail.txt" &
           sleep 25
           node medicion/medir.js enviar "$URL" || echo "Hubo consultas con error"
-          sleep 10
+          sleep 20
           kill %1 || true
           cat "$RUNNER_TEMP/tail.txt"
           node medicion/medir.js resumir "$RUNNER_TEMP/eventos.txt" | tee -a "$GITHUB_STEP_SUMMARY"

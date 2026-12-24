@@ -49,11 +49,27 @@ export function metaDe(texto) {
   return JSON.parse(`${texto.slice(0, i).replace(/,\s*$/, "")}}`).meta;
 }
 
+const SEPARADOR = "}},{"; // entre dos registros de un listado: cada uno termina en su _propio
+
 /** Tramo de un archivo cuyo `datos` es una lista, o null si `datos` es un objeto. */
 export function tramoDeLista(texto, desde, limite) {
   let i = texto.indexOf(INICIO) + INICIO.length;
   if (texto[i] !== "[") return null;
   i++;
+  // Camino rápido: buscar el separador es mucho menos trabajo que recorrer el texto.
+  const inicios = [i];
+  for (let j = texto.indexOf(SEPARADOR, i); j >= 0; j = texto.indexOf(SEPARADOR, j + 3)) inicios.push(j + 3);
+  if (inicios.length > 1) {
+    const tramo = inicios.slice(desde, desde + limite);
+    if (!tramo.length) return { total: inicios.length, elementos: [] };
+    const siguiente = inicios[desde + limite];
+    try {
+      const elementos = JSON.parse(`[${texto.slice(tramo[0], siguiente ? siguiente - 1 : texto.lastIndexOf("]"))}]`);
+      if (elementos.length === tramo.length) return { total: inicios.length, elementos };
+    } catch {
+      // El separador aparece también dentro de un registro: se recorre todo.
+    }
+  }
   const elementos = [];
   let total = 0;
   const saltarEspacios = () => {
@@ -81,7 +97,7 @@ export function registrosDeLista(texto, direcciones) {
   for (let i = texto.indexOf(INICIO); faltan.size && (i = texto.indexOf(CLAVE, i)) >= 0; i += CLAVE.length) {
     const api = texto.slice(i + CLAVE.length, texto.indexOf('"', i + CLAVE.length));
     if (!faltan.delete(api)) continue;
-    const previo = texto.lastIndexOf("}},{", i);
+    const previo = texto.lastIndexOf(SEPARADOR, i);
     const inicio = previo < 0 ? texto.indexOf("[", texto.indexOf(INICIO)) + 1 : previo + 3;
     try {
       const r = JSON.parse(texto.slice(inicio, texto.indexOf("}}", i) + 2));

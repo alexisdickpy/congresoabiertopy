@@ -27,14 +27,21 @@ if (accion === "enviar") {
   console.log(`${VECES * CONSULTAS.length} consultas, ${fallos} con error`);
   process.exitCode = fallos ? 1 : 0;
 } else {
-  // Los eventos vienen uno detrás del otro, cada uno en varias líneas.
-  const eventos = readFileSync(valor, "utf8").split(/\n(?=\{)/).flatMap((t) => {
-    try {
-      return [JSON.parse(t)];
-    } catch {
-      return [];
-    }
-  });
+  // Los eventos vienen uno detrás del otro, en una o varias líneas: se separan contando llaves fuera de las cadenas.
+  const salida = readFileSync(valor, "utf8");
+  const eventos = [];
+  let nivel = 0;
+  let inicio = 0;
+  let enCadena = false;
+  for (let i = 0; i < salida.length; i++) {
+    const c = salida[i];
+    if (enCadena) {
+      if (c === "\\") i++;
+      else if (c === '"') enCadena = false;
+    } else if (c === '"' && nivel) enCadena = true;
+    else if (c === "{" && nivel++ === 0) inicio = i;
+    else if (c === "}" && --nivel === 0) eventos.push(JSON.parse(salida.slice(inicio, i + 1)));
+  }
   const grupos = new Map();
   for (const e of eventos) {
     const n = new URL(e.event?.request?.url ?? "x:/").searchParams?.get("consulta");
@@ -42,9 +49,9 @@ if (accion === "enviar") {
     grupos.set(n, [...(grupos.get(n) ?? []), e]);
   }
   console.log(`${eventos.length} eventos. Campos: ${Object.keys(eventos[0] ?? {}).join(", ")}`);
-  console.log("| Consulta | Veces | CPU mediana (ms) | CPU máxima (ms) | Resultado |\n|---|---|---|---|---|");
+  console.log("| Consulta | Veces | CPU primera (ms) | CPU mediana (ms) | CPU máxima (ms) | Resultado |\n|---|---|---|---|---|---|");
   for (const [n, lista] of [...grupos].sort((a, b) => a[0] - b[0])) {
     const cpu = lista.map((e) => e.cpuTime).sort((a, b) => a - b);
-    console.log(`| ${CONSULTAS[n][0]} ${JSON.stringify(CONSULTAS[n][1])} | ${lista.length} | ${cpu[cpu.length >> 1]} | ${cpu.at(-1)} | ${[...new Set(lista.map((e) => e.outcome))].join(", ")} |`);
+    console.log(`| ${CONSULTAS[n][0]} ${JSON.stringify(CONSULTAS[n][1])} | ${lista.length} | ${lista[0].cpuTime} | ${cpu[cpu.length >> 1]} | ${cpu.at(-1)} | ${[...new Set(lista.map((e) => e.outcome))].join(", ")} |`);
   }
 }
