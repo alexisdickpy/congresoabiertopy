@@ -1,13 +1,15 @@
-# Actualización semanal de las votaciones y los audios de Diputados para la versión de prueba (#195, #196, #217).
+# Actualización semanal de los debates, las palabras, las votaciones y los audios de Diputados para la versión de prueba
+# (#194, #195, #196, #198, #217).
 #
 # - Corre desde main, porque GitHub solo ejecuta las tareas programadas de la rama principal, pero confirma en la rama
 #   laboratorio: no cambia nada del sitio publicado.
 # - La lista de sesiones, los legisladores y las votaciones oficiales son los de main, que se sincronizan a diario. Se usan
 #   para leer y comparar, y no se confirman en laboratorio.
-# - Lee las sesiones de los últimos 60 días. Lanzada a mano con "completa", vuelve a leer todas.
-# - Si la fuente falla, viene incompleta o los datos nuevos no pasan las pruebas, no se confirma nada y la ejecución queda
-#   como fallida (GitHub avisa por correo). También avisa, después de confirmar, si hay un nombre para revisar a mano.
-name: Votaciones y audios de Diputados
+# - Lee las sesiones y los diarios nuevos y los de los últimos 60 días. Lanzada a mano con "completa", vuelve a leer todo.
+# - Si una fuente falla o viene incompleta, se conserva su última copia y se confirma lo demás. Si los datos nuevos no
+#   pasan las pruebas, no se confirma nada. En los dos casos la ejecución queda como fallida y GitHub avisa por correo.
+#   También avisa si hay algo para revisar a mano.
+name: Debates, votaciones y audios de Diputados
 
 on:
   schedule:
@@ -15,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       completa:
-        description: "Volver a leer todas las sesiones desde enero de 2025"
+        description: "Volver a leer todas las sesiones y todos los diarios"
         type: boolean
         default: false
 
@@ -41,47 +43,70 @@ jobs:
           cache: npm
           cache-dependency-path: sitio/package-lock.json
 
-      - name: Leer las votaciones y los audios
+      # El de Ubuntu (Poppler) pega palabras y nombres en estos PDF. Este es el oficial de Xpdf, siempre la misma versión.
+      # Si no se puede instalar, los debates quedan con su última copia y lo demás sigue.
+      - name: Instalar el pdftotext de Xpdf
+        continue-on-error: true
+        env:
+          ARCHIVO: xpdf-tools-linux-4.06
+          HUELLA: 940c137cbd1856e45813da1a25c12e8dd3dc8997b8ea735feb858684603031e3
+        run: |
+          cd "$RUNNER_TEMP"
+          # Las versiones viejas pasan a la carpeta old.
+          curl -sSfL -o xpdf.tar.gz "https://dl.xpdfreader.com/$ARCHIVO.tar.gz" || curl -sSfL -o xpdf.tar.gz "https://dl.xpdfreader.com/old/$ARCHIVO.tar.gz"
+          echo "$HUELLA  xpdf.tar.gz" | sha256sum --check
+          tar -xzf xpdf.tar.gz "$ARCHIVO/bin64/pdftotext"
+          echo "$RUNNER_TEMP/$ARCHIVO/bin64" >> "$GITHUB_PATH"
+
+      - name: Leer los debates, las votaciones y los audios
         env:
           RECIENTES: ${{ !inputs.completa && '--recientes' || '' }}
         run: |
           set -o pipefail
           git fetch -q --depth 1 origin main
           git restore --source=FETCH_HEAD --worktree datos/fuente
-          for programa in votaciones audios; do
-            python3 -m "laboratorio.$programa" "$RUNNER_TEMP/sesiones" $RECIENTES 2>&1 | tee -a "$RUNNER_TEMP/resumen.txt" || fallo=1
-          done
+          leer() { python3 -m "laboratorio.$@" 2>&1 | tee -a "$RUNNER_TEMP/resumen.txt" || echo "$1" >> "$RUNNER_TEMP/fallas.txt"; }
+          leer debates "$RUNNER_TEMP/diarios" $RECIENTES
+          leer palabras
+          leer votaciones "$RUNNER_TEMP/sesiones" $RECIENTES
+          leer audios "$RUNNER_TEMP/sesiones" $RECIENTES
           cat "$RUNNER_TEMP/resumen.txt" >> "$GITHUB_STEP_SUMMARY"
           git restore datos/fuente
-          exit ${fallo:-0}
 
       - name: Comprobar los datos
         run: |
-          python3 -m unittest laboratorio.pruebas.test_votaciones laboratorio.pruebas.test_audios
+          python3 -m unittest laboratorio.pruebas.test_debates laboratorio.pruebas.test_votaciones laboratorio.pruebas.test_audios
           cd sitio
           npm ci --silent
           node pruebas/unidad/laboratorio.test.js
           node pruebas/unidad/audios.test.js
+          node pruebas/unidad/debates.test.js
 
       - name: Confirmar en la rama laboratorio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add laboratorio/datos/votaciones-diputados.json laboratorio/datos/audios-diputados.json
+          git add laboratorio/datos/debates laboratorio/datos/debates-lectura.json laboratorio/datos/*-diputados.json
           if git diff --cached --quiet; then
             echo "Nada que confirmar."
             exit 0
           fi
-          git commit -q -m "Votaciones y audios de Diputados actualizados"
+          git commit -q -m "Debates, votaciones y audios de Diputados actualizados"
           for intento in 1 2 3; do
             git push origin HEAD:laboratorio && exit 0
             git pull --rebase origin laboratorio
           done
           exit 1
 
-      - name: Avisar si hay algo para revisar a mano
+      - name: Avisar si algo falló o hay que revisarlo a mano
         run: |
-          if grep '^REVISAR' "$RUNNER_TEMP/resumen.txt"; then
-            echo "::error::Hay votaciones o audios para revisar a mano. El detalle está en el resumen."
-            exit 1
+          avisar=0
+          if [ -s "$RUNNER_TEMP/fallas.txt" ]; then
+            echo "::error::No se pudo leer y quedó la última copia: $(paste -sd' ' "$RUNNER_TEMP/fallas.txt"). El detalle está en el resumen."
+            avisar=1
           fi
+          if grep '^REVISAR' "$RUNNER_TEMP/resumen.txt"; then
+            echo "::error::Hay datos para revisar a mano. El detalle está en el resumen."
+            avisar=1
+          fi
+          exit $avisar
