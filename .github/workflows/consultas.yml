@@ -1,0 +1,44 @@
+# Despliega el servicio de consultas (consultas/, #169) en congresoabiertopy.com/api/consultas y lo prueba.
+# Por ahora solo atiende a la versión de prueba del Laboratorio. No toca el sitio.
+
+name: Despliegue de las consultas en lenguaje natural
+
+on:
+  push:
+    branches: [issue-169-medicion]
+    paths: [".github/workflows/consultas.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: consultas
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: consultas
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: sitio/.node-version
+      - name: Pruebas
+        run: npm test
+      - name: Instalar las herramientas
+        run: npm install --no-save --no-package-lock wrangler@4
+      - name: Desplegar
+        run: npx wrangler deploy
+      - name: Probar el servicio publicado
+        run: |
+          npx wrangler tail congreso-abierto-consultas --format json > "$RUNNER_TEMP/registro.txt" 2> /dev/null &
+          sleep 20
+          node probar.mjs "$RUNNER_TEMP/registro.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"
