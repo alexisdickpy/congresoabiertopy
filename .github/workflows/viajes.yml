@@ -59,6 +59,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version-file: sitio/.node-version
+          cache: npm
+          cache-dependency-path: sitio/package-lock.json
 
       - name: Avisar si hay algo para revisar a mano
         run: |
@@ -68,5 +70,6 @@ jobs:
             revisar=1
           fi
           cd sitio
+          npm ci --silent
           node pruebas/unidad/viajes.test.js || { echo "::error::Los datos nuevos no pasan las pruebas de la página: puede ser un país que falta en PAISES."; revisar=1; }
           exit $revisar
