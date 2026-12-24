@@ -1,4 +1,4 @@
-# Configuración del Worker de consultas en lenguaje natural (#169). Todavía no está desplegado. No usa secretos.
+# Configuración del Worker de consultas en lenguaje natural (#169). Se despliega a mano (.github/workflows/consultas.yml). No usa secretos.
 name = "congreso-abierto-consultas"
 main = "worker.js"
 compatibility_date = "2026-10-01"
