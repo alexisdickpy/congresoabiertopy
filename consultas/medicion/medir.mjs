@@ -59,9 +59,10 @@ if (orden === "enviar") {
       for (const [i, q] of pendientes) {
         const inicio = Date.now();
         let r = await pedir(PRECIOS[nombre].id, armar(q.pregunta));
-        if (r.error) {
+        // Se reintentan los cortes de conexión, no las respuestas equivocadas.
+        for (let k = 0; r.error && k < 5; k++) {
           await esperar(3000);
-          r = { ...(await pedir(PRECIOS[nombre].id, armar(q.pregunta))), reintento: true };
+          r = { ...(await pedir(PRECIOS[nombre].id, armar(q.pregunta))), reintentos: k + 1 };
         }
         filas[i] = { id: q.id, ...r };
         await esperar(Math.max(0, 1000 * SIMULTANEAS / POR_SEGUNDO - (Date.now() - inicio)));
