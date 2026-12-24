@@ -3462,17 +3462,21 @@ content:
           - name: direccionesTitulo
             label: "Direcciones disponibles"
             type: string
-          - name: direccion
-            label: "Dirección"
+          - name: comoLeer
+            label: "Cómo leer las direcciones (antes del ejemplo)"
+            type: text
+          - name: disponibles
+            label: "{cantidad} disponibles"
             type: string
-          - name: contenido
-            label: "Contenido"
-            type: string
-          - name: cantidad
-            label: "Archivos"
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: irA
+            label: "Ir a un conjunto de datos (para lectores de pantalla)"
             type: string
           - name: verEjemplo
             label: "Ver un ejemplo"
+            type: string
+          - name: abrir
+            label: "Abrir (botón de las listas completas)"
             type: string
           - name: respuestaTitulo
             label: "Cómo es cada respuesta"
@@ -3575,10 +3579,11 @@ content:
           - { name: nombre, label: Nombre, type: string }
           - { name: descripcion, label: "Descripción", type: text }
           - name: archivos
-            label: "Descripción de cada dirección (no cambiar la cantidad ni el orden)"
+            label: "Título y descripción de cada dirección (no cambiar la cantidad ni el orden)"
             type: object
             list: true
             fields:
+              - { name: titulo, label: "Título", type: string }
               - { name: descripcion, label: "Descripción", type: string }
   - name: metodologia
     label: "Metodología"
