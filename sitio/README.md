@@ -44,6 +44,7 @@ Para el rediseño (Fase 4) hay tres reglas. Ningún color, tipografía ni medida
 | `/buscar/` | Búsqueda con Pagefind en las fichas de leyes y legisladores y en los proyectos de ley del período, con filtro por tipo (`?q=…&tipo=ley|proyecto`). |
 | `/datos/` | Descarga de los datos abiertos. |
 | `/datos/api/` | Documentación de la API pública. |
+| `/datos/mcp/` | Cómo conectar un asistente de IA. El servidor es otro servicio, [`mcp/`](../mcp/README.md). |
 | `/api/v1/…` | Archivos JSON de la API ([docs/api.md](../docs/api.md)). |
 
 Los valores oficiales se muestran tal como los publica el Congreso. Las fechas ISO de `_propio` se usan solo para ordenar y para el año del filtro (se toma la fecha de sanción más antigua de los registros de cada número).

@@ -189,6 +189,7 @@ export function direccionesDelSitemap() {
     ...conProyectosDeLey().map((p) => rutas.expedientesLegislador(p.slug)),
     rutas.datosAbiertos(),
     rutas.documentacionApi(),
+    rutas.documentacionMcp(),
     rutas.metodologia(),
     rutas.privacidad(),
     rutas.sobreElProyecto(),

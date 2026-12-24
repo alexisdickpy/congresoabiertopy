@@ -26,6 +26,7 @@ const descripcion =
     <p set:html={md(tx.losArchivosDeValoresOficiales, { url1: crudo(rutas.archivoDatos("diccionario.md")) })} />
     <p set:html={md(tx.lasFotosDeLosLegisladores, { rutaFotos: "/datos/fotos/{período}/{idLegislador}.jpg" })} />
     <p set:html={md(tx.enlaceApi, { urlApi: crudo(rutas.documentacionApi()) })} />
+    <p set:html={md(tx.enlaceAsistentes, { urlAsistentes: crudo(rutas.documentacionMcp()) })} />
   </div>
   {
     grupos.map((g) => (

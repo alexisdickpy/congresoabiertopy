@@ -1,0 +1,45 @@
+# Despliega el servidor MCP (mcp/) en Cloudflare, en congresoabiertopy.com/mcp. Se ejecuta al cambiar mcp/ en main
+# o a mano. Sin el secreto CLOUDFLARE_API_TOKEN no hace nada. Más información en mcp/README.md.
+
+name: Despliegue del servidor MCP
+
+on:
+  push:
+    branches: [main]
+    paths: ["mcp/**", ".github/workflows/mcp.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Comprobar los secretos
+        id: secretos
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::Falta CLOUDFLARE_API_TOKEN (mcp/README.md). No se despliega."
+            echo "listo=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "listo=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.secretos.outputs.listo == 'si'
+
+      - name: Pruebas
+        if: steps.secretos.outputs.listo == 'si'
+        working-directory: mcp
+        run: npm test
+
+      - name: Desplegar
+        if: steps.secretos.outputs.listo == 'si'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: mcp

@@ -18,6 +18,8 @@ No hay servidor ni base de datos. `npm run build` genera los archivos con los mi
 
 `/api/contacto` es de un Worker aparte ([contacto/](../contacto/)), con su propia ruta exacta. La API no usa esa dirección.
 
+El [servidor MCP](../mcp/README.md) lee estos archivos para responder a asistentes de IA. Un cambio en la forma de los índices de búsqueda o de los listados puede afectarlo: lo comprueba `sitio/pruebas/unidad/mcp.test.js`.
+
 ## Direcciones
 
 El [índice](https://congresoabiertopy.com/api/v1/index.json) las lista todas, con cantidad y ejemplo.

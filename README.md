@@ -12,6 +12,7 @@ Observatorio legislativo independiente y portal de datos abiertos para explorar 
 - Leyes por tema, indicadores de participación en votaciones, coincidencia entre partidos y rankings.
 - Test de afinidad basado en votaciones reales y avisos por Telegram.
 - Datos abiertos descargables y una [API pública](docs/api.md), gratuita y sin clave.
+- [Servidor MCP](mcp/README.md) para consultar los datos desde asistentes de IA.
 
 ## Fuente de los datos
 
