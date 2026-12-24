@@ -1,46 +1,38 @@
 ---
-// Las dos formas de usar los datos fuera del sitio (#218): el MCP, con una conversación de ejemplo, y la
-// API, con una respuesta recortada. Los dos ejemplos salen de la última ley publicada, con los mismos valores
-// que da la API (lib/ejemploPortada.js). Textos en contenido/portada.json (usarDatos).
-import { actualizacion, cita } from "../lib/catalogo.js";
+// Las dos formas de usar los datos fuera del sitio (#218), en dos paneles bajos: el MCP, con una pregunta de
+// ejemplo, y la API, con una respuesta recortada. Los ejemplos salen de la última ley publicada, con los mismos
+// valores que da la API (lib/ejemploPortada.js). Textos en contenido/portada.json (usarDatos).
 import { ejemploDeUso } from "../lib/ejemploPortada.js";
 import * as rutas from "../lib/rutas.js";
-import { crudo, fill, md, textos } from "../lib/contenido.js";
+import { md, textos } from "../lib/contenido.js";
 const tx = textos.portada.usarDatos;
-
 const ley = ejemploDeUso();
-const { cita: fuente } = cita();
-const asistentes = textos.asistentes.chat.slice(0, 5).map((a: { nombre: string }) => a.nombre).join(", ");
 ---
 
 <section class="usar-datos" aria-labelledby="titulo-usar-datos">
   <h2 id="titulo-usar-datos">{tx.titulo}</h2>
-  <p class="lectura">{tx.bajada}</p>
   <div class="paneles">
     <article class="panel" data-uso="mcp">
-      <p class="etiqueta">{tx.mcpEtiqueta}</p>
-      <h3>{tx.mcpTitulo}</h3>
-      <p>{fill(tx.mcpTexto, { asistentes })}</p>
-      <div class="muestra chat">
-        <p class="rotulo">{tx.ejemplo}</p>
-        <p class="pregunta">{tx.pregunta}</p>
-        <div class="respuesta">
-          <p set:html={md(tx.respuesta, { numero: ley.numero, fecha: ley.fecha, titulo: ley.titulo, url: crudo(ley.url) })} />
-          <p class="fuente">{fuente} · {actualizacion().texto}</p>
-        </div>
+      <div class="texto">
+        <h3>{tx.mcpTitulo}</h3>
+        <p>{tx.mcpTexto}</p>
+        <a class="boton chico" href={rutas.documentacionMcp()}>{tx.mcpBoton}</a>
       </div>
-      <p class="accion"><a class="boton" href={rutas.documentacionMcp()}>{tx.mcpBoton}</a></p>
+      <div class="muestra">
+        <p class="pregunta">{tx.pregunta}</p>
+        <p class="respuesta" set:html={md(tx.respuesta, { numero: ley.numero, fecha: ley.fecha })} />
+      </div>
     </article>
     <article class="panel" data-uso="api">
-      <p class="etiqueta">{tx.apiEtiqueta}</p>
-      <h3>{tx.apiTitulo}</h3>
-      <p>{tx.apiTexto}</p>
-      <div class="muestra codigo">
-        <p class="rotulo">{tx.ejemplo}</p>
-        <p class="direccion"><b>GET</b> <a href={ley.api}>{ley.api}</a></p>
-        <pre tabindex="0"><code>{'{\n  "meta": { … },\n  "datos": [\n    {\n'}{ley.campos.map(([campo, valor]: [string, string]) => <Fragment>{"      "}<span class="campo">"{campo}"</span>: {JSON.stringify(valor)}{",\n"}</Fragment>)}{"      …\n    },\n    …\n  ]\n}"}</code></pre>
+      <div class="texto">
+        <h3>{tx.apiTitulo}</h3>
+        <p>{tx.apiTexto}</p>
+        <a class="boton chico" href={rutas.documentacionApi()}>{tx.apiBoton}</a>
       </div>
-      <p class="accion"><a class="boton" href={rutas.documentacionApi()}>{tx.apiBoton}</a></p>
+      <div class="muestra codigo">
+        <p><b>GET</b> {ley.api}</p>
+        {ley.campos.map(([campo, valor]: [string, string]) => <p><span class="campo">"{campo}"</span>: "{valor}"</p>)}
+      </div>
     </article>
   </div>
 </section>
@@ -56,97 +48,71 @@ const asistentes = textos.asistentes.chat.slice(0, 5).map((a: { nombre: string }
   }
   .paneles {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
     gap: var(--espacio-4);
-    margin-top: var(--espacio-4);
   }
+  /* Texto a la izquierda y ejemplo a la derecha; en el celular, el ejemplo queda debajo. */
   .panel {
     --color-panel: var(--color-acento);
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
     min-width: 0;
-    padding: var(--espacio-5);
     border: var(--borde-ancho) solid var(--color-borde);
-    border-top: var(--foco-ancho) solid var(--color-panel);
     border-radius: var(--radio);
-    background: color-mix(in srgb, var(--color-panel) 6%, var(--color-superficie));
+    background: var(--color-superficie);
+    font-size: var(--tamano-chico);
   }
   .panel[data-uso="api"] {
     --color-panel: var(--color-enlace);
   }
-  .panel p {
+  .panel p,
+  .panel h3 {
     margin: 0;
   }
-  .panel h3 {
-    margin: var(--espacio-1) 0 var(--espacio-2);
-    font-family: var(--fuente-titulo);
-    font-size: var(--tamano-titulo-2);
-    font-weight: var(--peso-titulo);
-  }
-  .panel .etiqueta {
-    color: var(--color-panel);
-    font-size: var(--tamano-chico);
-    font-weight: var(--peso-fuerte);
-  }
-  /* El ejemplo ocupa el alto que sobra, para que los dos botones queden a la misma altura. */
-  .muestra {
-    flex: 1;
-    margin: var(--espacio-4) 0;
-    padding: var(--espacio-4);
-    border: var(--borde-ancho) solid var(--color-borde);
-    border-radius: var(--radio);
-    background: var(--color-fondo);
-    font-size: var(--tamano-chico);
-  }
-  .panel .rotulo {
-    margin-bottom: var(--espacio-3);
-    color: var(--color-texto-suave);
-    font-size: var(--tamano-minimo);
-  }
-  .chat {
+  .texto {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espacio-2);
+    padding: var(--espacio-4);
   }
-  .panel .pregunta {
-    align-self: flex-end;
-    max-width: 85%;
-    margin-bottom: var(--espacio-3);
+  .texto p {
+    flex: 1;
+  }
+  .muestra {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--espacio-2);
+    min-width: 0;
+    padding: var(--espacio-4);
+    background: color-mix(in srgb, var(--color-panel) 16%, var(--color-fondo));
+    font-size: var(--tamano-minimo);
+  }
+  .panel .pregunta,
+  .panel .respuesta {
+    max-width: 90%;
     padding: var(--espacio-2) var(--espacio-3);
-    border-radius: var(--espacio-3) var(--espacio-3) 0 var(--espacio-3);
+    border-radius: var(--espacio-3);
+  }
+  .pregunta {
+    align-self: flex-end;
+    border-bottom-right-radius: 0;
     background: var(--color-panel);
     color: var(--color-sobre-acento);
     font-weight: var(--peso-fuerte);
   }
   .respuesta {
-    max-width: 92%;
-    padding: var(--espacio-3);
-    border-radius: var(--espacio-3) var(--espacio-3) var(--espacio-3) 0;
-    background: var(--color-superficie);
+    align-self: flex-start;
+    border-bottom-left-radius: 0;
+    background: var(--color-fondo);
   }
-  .panel .fuente {
-    margin-top: var(--espacio-2);
-    color: var(--color-texto-suave);
-    font-size: var(--tamano-minimo);
-  }
-  .direccion {
+  .codigo {
+    gap: var(--espacio-1);
     font-family: var(--fuente-mono);
     overflow-wrap: anywhere;
   }
-  .direccion b {
-    color: var(--color-panel);
-  }
-  .codigo pre {
-    margin: var(--espacio-3) 0 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-  .codigo code {
-    padding: 0;
-    background: transparent;
-  }
+  .codigo b,
   .campo {
     color: var(--color-panel);
   }

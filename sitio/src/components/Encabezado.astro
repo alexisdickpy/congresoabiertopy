@@ -33,7 +33,7 @@ const actual = entradaActual(enlaces, Astro.url.pathname);
       <ul>
         {
           enlaces.map((e) => (
-            <li>
+            <li class:list={{ "solo-escritorio": e.soloEscritorio }}>
               <a href={e.url} aria-current={e === actual ? "page" : undefined}>
                 {e.texto}
               </a>
@@ -116,6 +116,11 @@ const actual = entradaActual(enlaces, Astro.url.pathname);
     margin: 0;
     padding: 0;
     font-size: var(--tamano-chico);
+  }
+  @media (max-width: 68rem) {
+    .solo-escritorio {
+      display: none;
+    }
   }
   nav a,
   nav a:visited {

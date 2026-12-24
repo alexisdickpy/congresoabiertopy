@@ -247,6 +247,12 @@ content:
           - name: contacto
             label: "Contacto"
             type: string
+          - name: api
+            label: "API (menú, solo en computadora)"
+            type: string
+          - name: mcp
+            label: "MCP (menú, solo en computadora)"
+            type: string
           - name: buscarLeyes
             label: "Buscar (menú)"
             type: string
@@ -529,43 +535,30 @@ content:
           - name: titulo
             label: "Usa estos datos donde quieras"
             type: string
-          - name: bajada
-            label: "Lo que muestra este sitio también se puede consultar desde un…"
-            type: text
-          - name: ejemplo
-            label: "Ejemplo con la última ley publicada"
-            type: string
-          - name: mcpEtiqueta
-            label: "MCP · Para conversar"
-            type: string
           - name: mcpTitulo
-            label: "Pregúntale a tu asistente de IA"
+            label: "Título del panel MCP"
             type: string
           - name: mcpTexto
-            label: "Conecta {asistentes} u otro asistente y pregúntale por leyes,…"
+            label: "Conecta Claude, ChatGPT, Gemini u otro asistente de IA y pregú…"
             type: text
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {asistentes}."
           - name: pregunta
-            label: "¿Cuál es la última ley sancionada?"
+            label: "¿Cuál es la última ley?"
             type: string
           - name: respuesta
-            label: "La **Ley N° {numero}**, sancionada el {fecha}: {titulo} [Ver l…"
+            label: "La **Ley N° {numero}**, sancionada el {fecha}."
             type: text
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {numero}, {fecha}, {titulo}, {url}. Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {numero}, {fecha}."
           - name: mcpBoton
             label: "Conectar mi asistente"
             type: string
-          - name: apiEtiqueta
-            label: "API · Para programar"
-            type: string
           - name: apiTitulo
-            label: "Crea algo con los datos"
+            label: "Título del panel API"
             type: string
           - name: apiTexto
-            label: "Una dirección para cada conjunto de datos, lista para leer des…"
+            label: "Lee los datos desde una aplicación, un sitio web o una planill…"
             type: text
           - name: apiBoton
-            label: "Ver la API"
+            label: "Ver la documentación"
             type: string
       - name: colaborar
         label: "Cuadro para colaborar (al final)"

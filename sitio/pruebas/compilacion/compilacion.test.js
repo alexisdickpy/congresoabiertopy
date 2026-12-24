@@ -763,7 +763,7 @@ test("la portada presenta el MCP y la API con la última ley, y el pie los enlaz
   const ejemplo = ejemploDeUso();
   const [ultima] = JSON.parse(readFileSync(join(dist, ejemplo.api), "utf-8")).datos;
   for (const [campo, valor] of ejemplo.campos) assert.equal(valor, ultima[campo]);
-  assert.ok(seccion.includes(`href="${ejemplo.url}"`) && seccion.includes(ejemplo.fecha) && seccion.includes(textos.general.sitio.cita));
+  assert.ok(seccion.includes(ejemplo.numero) && seccion.includes(ejemplo.fecha));
   assert.ok(!/undefined|\{\w+\}/.test(seccion));
   for (const url of [rutas.inicio(), rutas.leyes()]) {
     const pie = leer(url).split("<footer")[1];
