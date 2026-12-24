@@ -1,0 +1,50 @@
+// Mide en Cloudflare el procesamiento de las consultas más pesadas (README.md).
+//   node medicion/medir.js enviar URL          repite cada consulta y comprueba que responda bien
+//   node medicion/medir.js resumir ARCHIVO     resume la salida de `wrangler tail --format json`
+import { readFileSync } from "node:fs";
+
+import { CONSULTAS } from "./consultas.js";
+
+const [accion, valor] = process.argv.slice(2);
+const VECES = 12;
+
+if (accion === "enviar") {
+  let fallos = 0;
+  for (let vez = 0; vez < VECES; vez++) {
+    for (const [n, [name, args]] of CONSULTAS.entries()) {
+      const r = await fetch(`${valor}?consulta=${n}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }),
+      });
+      const cuerpo = await r.text();
+      if (r.status !== 200 || JSON.parse(cuerpo).result?.isError !== false) {
+        fallos++;
+        console.log(`Falló ${name} ${JSON.stringify(args)}: ${r.status} ${cuerpo.slice(0, 200)}`);
+      }
+    }
+  }
+  console.log(`${VECES * CONSULTAS.length} consultas, ${fallos} con error`);
+  process.exitCode = fallos ? 1 : 0;
+} else {
+  // Los eventos vienen uno detrás del otro, cada uno en varias líneas.
+  const eventos = readFileSync(valor, "utf8").split(/\n(?=\{)/).flatMap((t) => {
+    try {
+      return [JSON.parse(t)];
+    } catch {
+      return [];
+    }
+  });
+  const grupos = new Map();
+  for (const e of eventos) {
+    const n = new URL(e.event?.request?.url ?? "x:/").searchParams?.get("consulta");
+    if (n === null || n === undefined) continue;
+    grupos.set(n, [...(grupos.get(n) ?? []), e]);
+  }
+  console.log(`${eventos.length} eventos. Campos: ${Object.keys(eventos[0] ?? {}).join(", ")}`);
+  console.log("| Consulta | Veces | CPU mediana (ms) | CPU máxima (ms) | Resultado |\n|---|---|---|---|---|");
+  for (const [n, lista] of [...grupos].sort((a, b) => a[0] - b[0])) {
+    const cpu = lista.map((e) => e.cpuTime).sort((a, b) => a - b);
+    console.log(`| ${CONSULTAS[n][0]} ${JSON.stringify(CONSULTAS[n][1])} | ${lista.length} | ${cpu[cpu.length >> 1]} | ${cpu.at(-1)} | ${[...new Set(lista.map((e) => e.outcome))].join(", ")} |`);
+  }
+}
