@@ -17,6 +17,7 @@ import { observacionesDeLosDatos } from "../../src/lib/metodologia.js";
 import { menuPrincipal, vistasDeAnalisis } from "../../src/lib/navegacion.js";
 import { apoyo } from "../../src/lib/apoyo.js";
 import { parecidos } from "../../src/lib/parecidos.js";
+import { composicionPorBancada } from "../../src/lib/bancadas.js";
 import { composicion, vistaPrevia } from "../../src/lib/portada.js";
 import { siglasDePartidos } from "../../src/lib/partidos.js";
 import { legible } from "../../src/lib/texto.js";
@@ -1104,6 +1105,28 @@ test("partidos: temas en que se concentra cada partido, con porcentajes, cantida
   assert.ok(seccion.includes(fijo(textos.partidos.proyectos.nota)), "Falta el aviso");
   assert.ok(seccion.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.proyectosPorPartido)}"`), "Falta el enlace a la metodología");
   assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.proyectosPorPartido}"`), "Falta la sección en la metodología");
+});
+
+test("partidos: todas las bancadas de cada cámara, con un punto por legislador (#183)", () => {
+  const periodo = periodos().find((p) => p.vigente).id;
+  const html = texto(rutas.partidos());
+  const seccion = decodificar(html.split(`id="${rutas.anclaBancadas}"`)[1].split("</section>")[0]);
+  assert.ok(html.indexOf('id="titulo-composicion"') < html.indexOf(`id="${rutas.anclaBancadas}"`), "No va después de la composición");
+  for (const c of composicionPorBancada(periodo)) {
+    const panel = seccion.split(`data-bancadas-camara="${c.camara}"`)[1].split("data-bancadas-camara=")[0];
+    const filas = panel.split("<details").slice(1);
+    const esperadas = c.grupos.flatMap((g) => g.filas);
+    assert.equal(filas.length, esperadas.length, c.camara);
+    esperadas.forEach((x, n) => {
+      const [resumen, integrantes] = filas[n].split("</summary>");
+      assert.ok(resumen.includes(x.nombre ? legible(x.nombre) : textos.partidos.bancadas.sinBancada), x.nombre);
+      assert.equal(resumen.match(/class="pip /g).length, x.cantidad, x.nombre);
+      for (const l of x.integrantes) assert.ok(integrantes.includes(`href="${l.url}"`), l.nombre);
+    });
+  }
+  assert.ok(seccion.includes(fijo(textos.partidos.bancadas.nota)), "Falta el aviso");
+  assert.ok(seccion.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.bancadas)}"`), "Falta el enlace a la metodología");
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.bancadas}"`), "Falta la sección en la metodología");
 });
 
 test("proyectos: cuadro de temas al inicio, con enlaces que filtran la lista (#178)", () => {

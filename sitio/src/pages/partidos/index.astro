@@ -1,11 +1,13 @@
 ---
-// Partidos (#93): empieza con la composición actual de cada cámara (la misma de la portada), sigue con
+// Partidos (#93): empieza con la composición actual de cada cámara (la misma de la portada) y su
+// división en bancadas (lib/bancadas.js, #183), sigue con
 // los cuadros de coincidencia entre todos los pares de partidos de cada cámara (#108, los mismos de
 // /coincidencia-de-votos/), con la unidad de voto en cada partido (lib/unidadDeVoto.js, #176) y con los
 // temas en que se concentran los proyectos de cada partido (lib/proyectosPorPartido.js, #178). Termina con los enlaces a cómo votó cada
 // partido en cada tema: los perfiles (lib/perfilPartidos.js) y las páginas de tema (lib/votosPorTema.js, #37).
 // Esa sección era la página /votos-por-tema/, que ahora redirige aquí (#124). Ninguna cifra suma las dos cámaras.
 import Base from "../../layouts/Base.astro";
+import BancadasPorCamara from "../../components/BancadasPorCamara.astro";
 import ComposicionCongreso from "../../components/ComposicionCongreso.astro";
 import CuadroCoincidencia from "../../components/CuadroCoincidencia.astro";
 import ProyectosPorPartido from "../../components/ProyectosPorPartido.astro";
@@ -25,6 +27,7 @@ const perfiles = perfilesDePartidos(periodo);
 const { cuadros, umbral } = coincidencia(periodo);
 const txc = textos.coincidencia.pagina;
 const txt = textos.temas.indice;
+const txb = textos.partidos.bancadas;
 const txu = textos.partidos.unidad;
 const txp = textos.partidos.proyectos;
 const temas = votosPorTema(periodo);
@@ -33,6 +36,14 @@ const temas = votosPorTema(periodo);
 <Base titulo={tx.partidos} descripcion={fill(tx.descripcion, { periodo })}>
   <h1>{tx.partidos}</h1>
   <ComposicionCongreso periodo={periodo} nota={tx.notaComposicion} />
+
+  <section class="bancadas" id={rutas.anclaBancadas} aria-labelledby="titulo-bancadas">
+    <h2 id="titulo-bancadas">{txb.titulo}</h2>
+    <p class="lectura">{txb.intro}</p>
+    <BancadasPorCamara periodo={periodo} />
+    <p class="chico texto-suave lectura">{txb.nota}</p>
+    <p class="chico" set:html={md(txb.enlaces, { url1: crudo(rutas.coincidencia()), url2: crudo(rutas.metodologia(rutas.anclasMetodologia.bancadas)) })} />
+  </section>
 
   <section class="coincidencia" data-coincidencia>
     <h2>{tx.coincidenciaTitulo}</h2>
@@ -91,6 +102,7 @@ const temas = votosPorTema(periodo);
 </Base>
 
 <style>
+  .bancadas,
   .unidad,
   .proyectos {
     margin-bottom: var(--espacio-6);

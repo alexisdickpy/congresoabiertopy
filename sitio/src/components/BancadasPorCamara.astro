@@ -1,0 +1,207 @@
+---
+// Cómo se divide cada cámara en bancadas (lib/bancadas.js, #183): una fila por bancada con su nombre
+// oficial y un punto por legislador con el color de su partido actual; al abrirla, sus integrantes. Las
+// bancadas van agrupadas por partido. Un botón pasa de una cámara a la otra; sin JavaScript se ven las dos.
+import { OTROS, VARIOS, composicionPorBancada } from "../lib/bancadas.js";
+import { legible } from "../lib/texto.js";
+import { textos, fill } from "../lib/contenido.js";
+const tx = textos.partidos.bancadas;
+const txc = textos.general.comunes;
+
+interface Props {
+  periodo: string;
+}
+const { periodo } = Astro.props;
+const camaras = composicionPorBancada(periodo);
+const TITULOS: Record<string, string> = { [VARIOS]: tx.variosPartidos, [OTROS]: tx.otros };
+const sinBancada = (n: number) => (n === 0 ? "" : n === 1 ? tx.unoSinBancada : fill(tx.variosSinBancada, { cantidad: n }));
+const detalle = (g: any) => fill(g.bancadas === 1 ? tx.detallePartidoUnaBancada : tx.detallePartido, { legisladores: g.cantidad, bancadas: g.bancadas });
+const sigla = (texto: string | null) => texto ?? txc.sinPartidoRegistrado;
+// Con un solo partido alcanza la sigla; con varios, la cantidad de cada uno.
+const partidosDe = (x: any) => x.partidos.map((p: any) => (x.partidos.length > 1 ? `${sigla(p.sigla)} ${p.cantidad}` : sigla(p.sigla))).join(" · ");
+---
+
+<div class="bancadas-por-camara">
+  <div class="selector" role="group" aria-label={tx.elegirCamara} data-selector-bancadas hidden>
+    {camaras.map((c: any, i: number) => <button type="button" data-ver={c.camara} aria-pressed={i === 0 ? "true" : "false"}>{c.nombre}</button>)}
+  </div>
+  {
+    camaras.map((c: any) => (
+      <div data-bancadas-camara={c.camara}>
+        <h3 class="nombre-camara">{c.nombre}</h3>
+        <p class="resumen">
+          {fill(tx.resumen, { legisladores: c.total, bancadas: c.bancadas, deUnaPersona: c.deUnaPersona })} {sinBancada(c.sinBancada)}
+        </p>
+        {c.grupos.map((g: any) => (
+          <div class="grupo" data-grupo={g.id}>
+            <h4>
+              {g.url ? (
+                <Fragment>
+                  <span class={`pip ${g.clase}`}></span> <a href={g.url}>{g.sigla}</a> <span class="detalle texto-suave">{detalle(g)}</span>
+                </Fragment>
+              ) : (
+                TITULOS[g.id]
+              )}
+            </h4>
+            <ul class="filas">
+              {g.filas.map((x: any) => (
+                <li>
+                  <details data-bancada={x.nombre ?? ""}>
+                    <summary>
+                      <span class="nombre">
+                        {x.nombre ? legible(x.nombre) : tx.sinBancada}
+                        {!g.url && <span class="texto-suave"> · {partidosDe(x)}</span>}
+                      </span>
+                      <b class="cantidad">{x.cantidad}</b>
+                      <span class="puntos" aria-hidden="true">
+                        {x.integrantes.map((l: any) => <span class={`pip ${l.clase}`} title={`${l.nombre} · ${sigla(l.sigla)}`}></span>)}
+                      </span>
+                    </summary>
+                    <ul class="integrantes">
+                      {x.integrantes.map((l: any) => (
+                        <li>
+                          <a href={l.url}>{l.nombre}</a> <span class="texto-suave">{sigla(l.sigla)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  // Con JavaScript se ve una cámara por vez; al abrir, la primera.
+  const selector = document.querySelector<HTMLElement>("[data-selector-bancadas]");
+  if (selector) {
+    const botones = [...selector.querySelectorAll("button")];
+    const paneles = [...document.querySelectorAll<HTMLElement>("[data-bancadas-camara]")];
+    const elegir = (camara: string) => {
+      for (const b of botones) b.setAttribute("aria-pressed", String(b.dataset.ver === camara));
+      for (const p of paneles) p.hidden = p.dataset.bancadasCamara !== camara;
+    };
+    selector.hidden = false;
+    for (const p of paneles) p.classList.add("con-selector");
+    elegir(botones[0].dataset.ver!);
+    for (const b of botones) b.addEventListener("click", () => elegir(b.dataset.ver!));
+  }
+</script>
+
+<style>
+  .bancadas-por-camara {
+    margin: var(--espacio-4) 0 var(--espacio-3);
+  }
+  .selector {
+    display: flex;
+    margin-bottom: var(--espacio-3);
+  }
+  .selector[hidden] {
+    display: none;
+  }
+  .selector button {
+    border-color: var(--color-borde-fuerte);
+    color: var(--color-texto);
+    border-radius: 0;
+  }
+  .selector button + button {
+    border-left: 0;
+  }
+  .selector button[aria-pressed="true"] {
+    background: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  .nombre-camara {
+    margin: 0 0 var(--espacio-2);
+    font-size: var(--tamano-titulo-3);
+  }
+  .con-selector .nombre-camara {
+    display: none;
+  }
+  .resumen {
+    margin: 0;
+    font-weight: var(--peso-fuerte);
+  }
+  .grupo {
+    margin-top: var(--espacio-4);
+  }
+  h4 {
+    margin: 0 0 var(--espacio-1);
+    font-size: var(--tamano-titulo-3);
+  }
+  .detalle {
+    font-family: var(--fuente-texto);
+    font-size: var(--tamano-chico);
+    font-weight: normal;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .filas {
+    display: grid;
+    gap: 0 var(--espacio-6);
+    align-items: start;
+  }
+  .filas > li {
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--espacio-1) var(--espacio-3);
+    padding: var(--espacio-2) 0;
+    cursor: pointer;
+    font-size: var(--tamano-chico);
+    line-height: 1.3;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover .nombre {
+    text-decoration: underline;
+  }
+  .cantidad {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Señal de que la fila se abre. */
+  .cantidad::after {
+    content: "+";
+    display: inline-block;
+    width: var(--espacio-4);
+    text-align: right;
+    color: var(--color-enlace);
+  }
+  [open] .cantidad::after {
+    content: "−";
+  }
+  .puntos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-1);
+    grid-column: 1 / -1;
+  }
+  .puntos .pip {
+    width: var(--tamano-punto-bancada);
+    height: var(--tamano-punto-bancada);
+  }
+  .integrantes {
+    padding: 0 0 var(--espacio-3);
+    font-size: var(--tamano-chico);
+  }
+  .integrantes li {
+    padding: var(--espacio-1) 0;
+  }
+  @media (min-width: 48rem) {
+    .filas {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

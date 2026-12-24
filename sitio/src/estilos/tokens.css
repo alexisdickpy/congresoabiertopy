@@ -155,6 +155,7 @@
   --ancho-nombre-barra: 16rem;
   --ancho-celda-cuadro: 4.75rem;
   --tamano-punto: 0.625rem;
+  --tamano-punto-bancada: 0.875rem; /* un punto por legislador en cada bancada (#183) */
   --ancho-tarjeta-partido: 16rem; /* en qué temas se concentra cada partido (#178) */
   --punto-quiebre-movil: 48rem; /* referencia: las media queries no aceptan variables */
 }

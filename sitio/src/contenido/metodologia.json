@@ -270,6 +270,12 @@
       "bloque": "partidos"
     },
     {
+      "ancla": "composicion-por-bancada",
+      "nivel": 3,
+      "titulo": "Composición por bancada",
+      "texto": "La sección [¿Cómo se divide cada cámara en bancadas?](/partidos/#bancadas) muestra a los mismos legisladores que la composición por partido, es decir, quienes están en ejercicio según la API, sin los senadores vitalicios. Cada punto es una persona y cada cámara va por separado.\n\n- **Bancadas.** Cada nombre oficial distinto es una bancada. No se unen bancadas con nombres parecidos ni se les cambia el nombre. Quien no tiene bancada en la API figura como \"Sin bancada registrada\" y no cuenta como bancada.\n- **Partido.** Es el partido actual, incluidos los cambios conocidos que la API todavía no registra. Da el color de cada punto y ordena la lista, sin cambiar la bancada oficial. Las bancadas con integrantes de un solo partido van debajo de ese partido. Si una reúne a personas de varios, va aparte, con la cantidad de cada uno. Los partidos con una sola bancada y los independientes van juntos al final.\n- **Orden.** De más a menos legisladores.\n\nLa API publica una sola bancada por legislador y período, sin fecha. La lista muestra la que figura hoy, no los cambios anteriores."
+    },
+    {
       "ancla": "transformaciones",
       "nivel": 2,
       "titulo": "Qué hace el sitio con los datos",
