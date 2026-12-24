@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { mosaico } from "../../src/lib/mosaico.js";
-import { resumenPorTema } from "../../src/lib/resumenTemas.js";
+import { proyectosPorTema, resumenPorTema } from "../../src/lib/resumenTemas.js";
 
 const CERCA = 1e-9;
 
@@ -44,16 +44,13 @@ test("mosaico: el mayor queda arriba a la izquierda y las proporciones son razon
 });
 
 test("mosaico con los datos reales: un rectángulo por tema con leyes y cada uno legible", () => {
-  for (const conPendiente of [true, false]) {
-    const cuadros = resumenPorTema("2023-2028", { conPendiente }).filter((c) => c.leyes > 0);
-    assert.ok(cuadros.length > 0);
-    const rects = revisar(
-      cuadros.map((c) => c.leyes),
-      5,
-      3,
-    );
+  const leyes = [true, false].map((conPendiente) => resumenPorTema("2023-2028", { conPendiente }).map((c) => c.leyes).filter(Boolean));
+  const proyectos = proyectosPorTema("2023-2028").filter((t) => t.enMosaico).map((t) => t.cantidad);
+  for (const [cantidades, alto] of [...leyes.map((x) => [x, 3]), [proyectos, 2]]) {
+    assert.ok(cantidades.length > 0);
+    const rects = revisar(cantidades, 5, alto);
     // A 60rem (el ancho desde el que se dibuja el mosaico) el lado menor de cada rectángulo debe dejar
-    // lugar a la cifra y al nombre: al menos 4rem. Proporción 5:3, la de CuadroTemas.astro.
+    // lugar a la cifra y al nombre: al menos 4rem. Proporción 5:3, o 5:2 con los proyectos (CuadroTemas.astro).
     for (const r of rects) assert.ok(Math.min(r.ancho, r.alto) * (60 / 5) >= 4, `rectángulo muy chico: ${JSON.stringify(r)}`);
   }
 });

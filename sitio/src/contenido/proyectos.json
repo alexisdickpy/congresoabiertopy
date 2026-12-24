@@ -16,6 +16,8 @@
     "t1VotacionNominal": "1 votación nominal",
     "votacionesNominalesVerLaUltima": "{votaciones} votaciones nominales, ver la última",
     "sinVotacionNominal2": " · Sin votación nominal",
-    "enElPlenario": " · {resultado} en el plenario, {fecha}"
+    "enElPlenario": " · {resultado} en el plenario, {fecha}",
+    "listaDeProyectos": "Lista de proyectos",
+    "irALaLista": "Ir a la lista y los filtros"
   }
 }

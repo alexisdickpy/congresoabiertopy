@@ -4,10 +4,12 @@
 // color del tema (#92) y enlace al catálogo filtrado por ese tema. En pantallas angostas pasa a filas
 // apiladas con una barra proporcional. Debajo, una lista con todas las cifras, incluidos los proyectos
 // votados sin ley. Se usa en el catálogo de leyes, con los proyectos por estado oficial, y en la portada
-// (`portada`), con solo el total de proyectos votados sin ley y sin "Pendiente de clasificación".
+// (`portada`), con solo el total de proyectos votados sin ley y sin "Pendiente de clasificación". En la
+// página de proyectos (`proyectos`, #178) cuenta todos los proyectos de ley, cada tema filtra su lista, el
+// mosaico es más bajo y los temas sin lugar para su nombre van debajo, en una línea.
 import * as rutas from "../lib/rutas.js";
 import { mosaico } from "../lib/mosaico.js";
-import { resumenPorTema } from "../lib/resumenTemas.js";
+import { proyectosPorTema, resumenPorTema } from "../lib/resumenTemas.js";
 import { textos, fill, md, crudo } from "../lib/contenido.js";
 const tx = textos.portada.cuadroTemas;
 
@@ -15,10 +17,15 @@ interface Props {
   periodo: string;
   nivel?: 2 | 3;
   portada?: boolean;
+  proyectos?: boolean;
 }
-const { periodo, nivel = 2, portada = false } = Astro.props;
+const { periodo, nivel = 2, portada = false, proyectos = false } = Astro.props;
 const Titulo = `h${nivel}`;
-const cuadros = resumenPorTema(periodo, { conPendiente: !portada });
+// `cantidad` da el tamaño de cada rectángulo: proyectos o leyes, según la página.
+const cuadros: any[] = proyectos ? proyectosPorTema(periodo) : resumenPorTema(periodo, { conPendiente: !portada }).map((c) => ({ ...c, cantidad: c.leyes }));
+const t = proyectos
+  ? { titulo: tx.proyectosPorTema, nota: tx.clasificacionProyectos, uno: tx.proyectoDeLey, varios: tx.proyectosDeLey, area: tx.areaProporcionalProyectos, columna: tx.columnaProyectos }
+  : { titulo: tx.leyesPorTema, nota: tx.clasificacionDelObservatorioNoDel, uno: tx.leySancionada, varios: tx.leyesSancionadas, area: tx.areaProporcional, columna: tx.columnaLeyes };
 const numero = (n: number) => n.toLocaleString("es-PY");
 const plural = (n: number, singular: string, varios: string) => `${numero(n)} ${n === 1 ? singular : varios}`;
 const sinLey = (c: any) => c.archivados + c.enTramite + c.otros;
@@ -31,11 +38,12 @@ const detalleSinLey = (c: any) =>
 
 // Proporción del mosaico (ancho:alto); el contenedor usa la misma en CSS para que las áreas se respeten.
 const ANCHO = 5;
-const ALTO = 3;
-const conLeyes = cuadros.filter((c) => c.leyes > 0);
-const mayor = Math.max(...conLeyes.map((c) => c.leyes));
+const ALTO = proyectos ? 2 : 3;
+const conAlguno = cuadros.filter((c) => c.cantidad > 0 && c.enMosaico !== false);
+const aparte = cuadros.filter((c) => c.enMosaico === false);
+const mayor = Math.max(...conAlguno.map((c) => c.cantidad));
 const rects = mosaico(
-  conLeyes.map((c) => c.leyes),
+  conAlguno.map((c) => c.cantidad),
   ANCHO,
   ALTO,
 );
@@ -46,22 +54,22 @@ const LADO_CHICO = 5;
 const chico = (r: any) => Math.min(r.ancho, r.alto) * (DESDE / ANCHO) < LADO_CHICO;
 const pct = (n: number) => `${+(n * 100).toFixed(4)}%`;
 const estilo = (r: any, c: any) =>
-  `--x: ${pct(r.x / ANCHO)}; --y: ${pct(r.y / ALTO)}; --ancho: ${pct(r.ancho / ANCHO)}; --alto: ${pct(r.alto / ALTO)}; --proporcion: ${pct(c.leyes / mayor)}`;
+  `--x: ${pct(r.x / ANCHO)}; --y: ${pct(r.y / ALTO)}; --ancho: ${pct(r.ancho / ANCHO)}; --alto: ${pct(r.alto / ALTO)}; --proporcion: ${pct(c.cantidad / mayor)}`;
 ---
 
 <section class="cuadro-temas" aria-labelledby="titulo-cuadro-temas">
-  <Titulo id="titulo-cuadro-temas">{tx.leyesPorTema}</Titulo>
-  <p class="chico texto-suave" set:html={md(tx.clasificacionDelObservatorioNoDel, { url1: crudo(rutas.metodologia(rutas.anclasMetodologia.temas)) })} />
+  <Titulo id="titulo-cuadro-temas">{t.titulo}</Titulo>
+  <p class="chico texto-suave" set:html={md(t.nota, { url1: crudo(rutas.metodologia(rutas.anclasMetodologia.temas)) })} />
   <div class="marco">
     <ul class="mosaico" style={`--proporcion-mosaico: ${ANCHO} / ${ALTO}`}>
       {
-        conLeyes.map((c, i) => (
+        conAlguno.map((c, i) => (
           <li class:list={["bloque", { chico: chico(rects[i]) }]} data-tema={c.id} style={estilo(rects[i], c)}>
             <a href={c.url}>
               <span class="nombre">{c.nombre}</span>
               <span class="cifra">
-                {numero(c.leyes)}
-                <span class="solo-lectores"> {c.leyes === 1 ? tx.leySancionada : tx.leyesSancionadas}</span>
+                {numero(c.cantidad)}
+                <span class="solo-lectores"> {c.cantidad === 1 ? t.uno : t.varios}</span>
               </span>
             </a>
           </li>
@@ -69,15 +77,19 @@ const estilo = (r: any, c: any) =>
       }
     </ul>
   </div>
-  <p class="chico texto-suave">{tx.areaProporcional}</p>
+  <p class="chico texto-suave">
+    {t.area}
+    {aparte.length > 0 && tx.otrosTemas}
+    {aparte.map((c, i) => <Fragment>{i > 0 && " · "}<a href={c.url}>{c.nombre}</a> ({numero(c.cantidad)})</Fragment>)}
+  </p>
   <details class="lista-cifras">
     <summary>{tx.verCifras}</summary>
     <table>
       <thead>
         <tr>
           <th scope="col">{tx.columnaTema}</th>
-          <th scope="col" class="numero">{tx.columnaLeyes}</th>
-          <th scope="col" class="numero">{tx.columnaSinLey}</th>
+          <th scope="col" class="numero">{t.columna}</th>
+          {!proyectos && <th scope="col" class="numero">{tx.columnaSinLey}</th>}
         </tr>
       </thead>
       <tbody>
@@ -89,11 +101,13 @@ const estilo = (r: any, c: any) =>
                   {c.nombre}
                 </a>
               </th>
-              <td class="numero">{numero(c.leyes)}</td>
-              <td class="numero">
-                {numero(sinLey(c))}
-                {!portada && detalleSinLey(c).length > 0 && <span class="chico texto-suave"> ({detalleSinLey(c).join(" · ")})</span>}
-              </td>
+              <td class="numero">{numero(c.cantidad)}</td>
+              {!proyectos && (
+                <td class="numero">
+                  {numero(sinLey(c))}
+                  {!portada && detalleSinLey(c).length > 0 && <span class="chico texto-suave"> ({detalleSinLey(c).join(" · ")})</span>}
+                </td>
+              )}
             </tr>
           ))
         }

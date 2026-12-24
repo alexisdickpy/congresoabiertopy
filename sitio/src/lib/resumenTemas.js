@@ -12,6 +12,7 @@
 import { leyes } from "./catalogo.js";
 import { indice, valor } from "./ficha.js";
 import { esDeProyectoDeLey } from "./legisladores.js";
+import { proyectosDeLey } from "./proyectos.js";
 import * as rutas from "./rutas.js";
 import { PENDIENTE, TEXTO_PENDIENTE, temas, temasDeProyectos } from "./temas.js";
 
@@ -57,4 +58,21 @@ export function resumenPorTema(periodo, { conPendiente = true } = {}) {
     })
     .filter((t) => (t.id !== PENDIENTE || conPendiente) && ((t.id !== PENDIENTE && !t.reserva) || t.leyes + t.archivados + t.enTramite + t.otros > 0))
     .sort((a, b) => b.leyes - a.leyes || a.orden - b.orden);
+}
+
+/** Parte del total de proyectos desde la que un tema tiene lugar para su nombre en el mosaico. */
+const MINIMO_EN_MOSAICO = 0.015;
+
+/**
+ * Proyectos de ley del período por tema (#178), los de la lista de /proyectos/: { id, nombre, url, cantidad,
+ * enMosaico }, de más a menos. Un proyecto con dos temas cuenta en los dos.
+ */
+export function proyectosPorTema(periodo) {
+  const lista = proyectosDeLey(periodo);
+  const cuadros = temas()
+    .map((t) => ({ ...t, url: rutas.proyectosPorTema(t.id), cantidad: lista.filter((p) => p.temas.filtro.includes(t.id)).length }))
+    .filter((t) => t.cantidad > 0)
+    .sort((a, b) => b.cantidad - a.cantidad);
+  const total = cuadros.reduce((n, t) => n + t.cantidad, 0);
+  return cuadros.map((t) => ({ ...t, enMosaico: t.cantidad / total >= MINIMO_EN_MOSAICO }));
 }

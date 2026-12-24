@@ -1,0 +1,221 @@
+---
+// Proyectos por tema y partido (lib/proyectosPorPartido.js, #178): un cuadro por cámara, lado a lado, con los
+// temas en filas y los partidos en columnas. El área de cada círculo es la cantidad de proyectos, con la misma
+// escala en las dos cámaras; un círculo hueco avisa que más de la mitad la firmó una sola persona del partido.
+// A la vista, los TEMAS_A_LA_VISTA con más proyectos; el desplegable tiene todos, en una tabla con los firmantes.
+import { proyectosPorPartido } from "../lib/proyectosPorPartido.js";
+import { legible } from "../lib/texto.js";
+import { textos, fill } from "../lib/contenido.js";
+const tx = textos.partidos.proyectos;
+
+interface Props {
+  periodo: string;
+}
+const { periodo } = Astro.props;
+const TEMAS_A_LA_VISTA = 6;
+const { maximo, camaras } = proyectosPorPartido(periodo);
+const numero = (n: number) => n.toLocaleString("es-PY");
+const cuantos = (n: number) => (n === 1 ? tx.unProyecto : fill(tx.variosProyectos, { cantidad: numero(n) }));
+const firmantes = (n: number) => (n === 1 ? tx.unFirmante : fill(tx.variosFirmantes, { cantidad: numero(n) }));
+// Con un solo firmante ya se entiende: el aviso va cuando hay más.
+const aviso = (x: any) => (x.concentrada && x.firmantes > 1 ? fill(tx.deUnaPersona, { cantidad: numero(x.deUnaPersona) }) : null);
+const detalle = (p: any, t: any, x: any) => `${p.sigla}, ${t.nombre}: ${[cuantos(x.proyectos), firmantes(x.firmantes), aviso(x)].filter(Boolean).join(", ")}`;
+---
+
+<div class="proyectos-por-partido">
+  {
+    camaras.map((c: any) => (
+      <div class="cuadro" data-proyectos-camara={c.camara}>
+        <h3>{c.nombre}</h3>
+        <div class="grilla" role="table" aria-label={fill(tx.etiquetaGrafico, { camara: c.nombre })} style={`--partidos: ${c.partidos.length}`}>
+          <div class="fila cabecera" role="row">
+            <span class="tema-fila" role="columnheader"><span class="solo-lectores">{tx.columnaTema}</span></span>
+            {c.partidos.map((p: any) => (
+              <span class="partido" role="columnheader"><a href={p.url} title={legible(p.nombre)}>{p.sigla}</a></span>
+            ))}
+          </div>
+          {c.temas.slice(0, TEMAS_A_LA_VISTA).map((t: any) => (
+            <div class="fila" role="row" data-fila-tema={t.id}>
+              <span class="tema-fila" role="rowheader">{t.nombre}</span>
+              {t.celdas.map((x: any, n: number) =>
+                x ? (
+                  <span class={`celda ${c.partidos[n].clase}`} role="cell" title={detalle(c.partidos[n], t, x)}>
+                    <span class="lugar" aria-hidden="true">
+                      <span class:list={["circulo", { hueco: x.concentrada }]} style={`--parte: ${Math.sqrt(x.proyectos / maximo).toFixed(3)}`}></span>
+                    </span>
+                    {numero(x.proyectos)}
+                  </span>
+                ) : (
+                  <span class="celda texto-suave" role="cell">
+                    <span class="lugar" aria-hidden="true"></span>0
+                  </span>
+                ),
+              )}
+            </div>
+          ))}
+        </div>
+        <details>
+          <summary>{fill(tx.verTodos, { temas: c.temas.length })}</summary>
+          <div class="desplazable" tabindex="0" role="region" aria-label={fill(tx.etiquetaTabla, { camara: c.nombre })}>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{tx.columnaTema}</th>
+                  {c.partidos.map((p: any) => <th scope="col">{p.sigla}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {[{ id: "todos", nombre: tx.todosLosTemas, celdas: c.partidos }, ...c.temas].map((t: any) => (
+                  <tr data-cifras-tema={t.id}>
+                    <th scope="row">{t.nombre}</th>
+                    {t.celdas.map((x: any) => (
+                      <td>
+                        {x ? <b>{numero(x.proyectos)}</b> : 0}
+                        {x && <span class="texto-suave">{firmantes(x.firmantes)}</span>}
+                        {x && aviso(x) && <span class="texto-suave">{aviso(x)}</span>}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    ))
+  }
+</div>
+<ul class="referencias chico" aria-label={tx.referencias}>
+  <li><span class="circulo" aria-hidden="true"></span> {tx.circuloLleno}</li>
+  <li><span class="circulo hueco" aria-hidden="true"></span> {tx.circuloHueco}</li>
+</ul>
+
+<style>
+  .proyectos-por-partido {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+    align-items: start;
+    gap: var(--espacio-4);
+    margin: var(--espacio-4) 0 var(--espacio-3);
+  }
+  .cuadro {
+    min-width: 0;
+    padding: var(--espacio-4);
+    border: var(--borde-ancho) solid var(--color-borde);
+    border-radius: var(--radio);
+    container-type: inline-size;
+  }
+  h3 {
+    margin: 0 0 var(--espacio-2);
+    font-size: var(--tamano-titulo-3);
+  }
+  /* Angosto: el nombre del tema va arriba de sus círculos. */
+  .fila {
+    display: grid;
+    grid-template-columns: repeat(var(--partidos), minmax(0, 1fr));
+    align-items: center;
+    padding: var(--espacio-2) 0;
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  .cabecera {
+    align-items: end;
+    border-top: 0;
+    padding-top: 0;
+  }
+  .tema-fila {
+    grid-column: 1 / -1;
+    font-size: var(--tamano-chico);
+    line-height: 1.2;
+  }
+  .partido,
+  .celda {
+    text-align: center;
+    font-size: var(--tamano-minimo);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .partido {
+    font-weight: var(--peso-fuerte);
+  }
+  .celda:not(.texto-suave) {
+    font-weight: var(--peso-fuerte);
+  }
+  .lugar {
+    display: grid;
+    place-items: center;
+    height: var(--diametro-circulo);
+  }
+  .circulo {
+    display: inline-block;
+    box-sizing: border-box;
+    width: max(var(--diametro-circulo-minimo), var(--diametro-circulo) * var(--parte));
+    aspect-ratio: 1;
+    border: var(--borde-grueso) solid var(--borde-partido, var(--color-partido));
+    border-radius: 50%;
+    background: var(--color-partido);
+  }
+  .circulo.hueco {
+    background: none;
+  }
+  @container (min-width: 27rem) {
+    .fila {
+      grid-template-columns: minmax(0, 2.6fr) repeat(var(--partidos), minmax(0, 1fr));
+      padding: var(--espacio-1) 0;
+    }
+    .tema-fila {
+      grid-column: auto;
+      padding-right: var(--espacio-2);
+    }
+  }
+  details {
+    margin-top: var(--espacio-3);
+  }
+  summary {
+    cursor: pointer;
+    color: var(--color-enlace);
+  }
+  .desplazable {
+    overflow-x: auto;
+    margin-top: var(--espacio-2);
+  }
+  table {
+    margin: 0;
+    border-collapse: collapse;
+    font-size: var(--tamano-minimo);
+  }
+  th,
+  td {
+    padding: var(--espacio-2);
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
+    text-align: left;
+    vertical-align: top;
+    font-variant-numeric: tabular-nums;
+  }
+  /* El tema queda a la vista al desplazar la tabla hacia el costado. */
+  th:first-child {
+    position: sticky;
+    left: 0;
+    min-width: 7rem;
+    background: var(--color-fondo);
+  }
+  td {
+    min-width: 6rem;
+    line-height: 1.3;
+  }
+  td span {
+    display: block;
+  }
+  .referencias {
+    --color-partido: var(--color-texto-suave);
+    --parte: 0.4;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-1) var(--espacio-5);
+    margin: 0 0 var(--espacio-3);
+    padding: 0;
+  }
+  .referencias .circulo {
+    vertical-align: -0.1em;
+  }
+</style>

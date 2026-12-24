@@ -27,6 +27,12 @@ export const datosAbiertos = () => "/datos/";
 export const privacidad = () => "/privacidad/";
 export const estadisticas = () => "/estadisticas/";
 export const proyectos = () => "/proyectos/";
+/** Ancla (id) de los filtros y la lista en la página de proyectos, debajo del cuadro de temas (#178). */
+export const anclaListaProyectos = "lista-de-proyectos";
+/** Parámetro de la dirección de la lista de proyectos (?tema=…). */
+export const parametroTemaProyectos = "tema";
+/** Lista de proyectos filtrada por un tema de la clasificación propia. */
+export const proyectosPorTema = (tema) => `${proyectos()}?${parametroTemaProyectos}=${encodeURIComponent(tema)}#${anclaListaProyectos}`;
 /** Páginas del proyecto (#133): qué es, cómo colaborar y cómo escribir. */
 export const sobreElProyecto = () => "/sobre-el-proyecto/";
 export const colabora = () => "/colabora/";
@@ -69,6 +75,7 @@ export const anclasMetodologia = {
   mayoria: "votos-distintos-a-la-mayoria",
   cuadroVotosDistintos: "cuadro-de-votos-distintos",
   unidadDeVoto: "unidad-de-voto-en-cada-partido",
+  proyectosPorPartido: "proyectos-por-tema-y-partido",
   cuadroAusencias: "cuadro-de-ausencias",
   afiliacion: "partido-y-bancada",
   partidoUnificado: "partido-unificado",
@@ -171,6 +178,8 @@ export const carpetaVotosPorTema = () => "/votos-por-tema/";
 export const anclaVotosPorTema = "votos-por-tema";
 /** Sección de /partidos/ con la unidad de voto en cada partido (#176). */
 export const anclaUnidadDeVoto = "unidad-de-voto";
+/** Sección de /partidos/ con los proyectos por tema y partido (#178). */
+export const anclaProyectosPorPartido = "proyectos-por-tema";
 
 /** Partidos (#93): índice con la composición actual; con identificador (partido unificado, #42), el perfil temático de ese partido. */
 export const partidos = (id) => (id ? `/partidos/${encodeURIComponent(id)}/` : "/partidos/");
