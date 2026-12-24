@@ -1,0 +1,327 @@
+---
+// Gráficos de los viajes de una cámara (#199): para qué, a dónde, quiénes y cuándo. El color es siempre el motivo del
+// viaje, nunca el partido. Cada fila enlaza a la lista filtrada.
+import FotoLegislador from "../components/FotoLegislador.astro";
+import { fill } from "../lib/contenido.js";
+import * as rutas from "../lib/rutas.js";
+import textos from "./textos.json";
+import { graficos, MOTIVOS, radioDe, rotular, ubicar } from "./viajesGraficos.js";
+const { camara } = Astro.props;
+const tx = textos.viajes.graficos;
+const g = graficos(camara);
+const de = camara.id as "senado" | "diputados";
+const nombreMotivo = (m: string) => tx.motivos[m as keyof typeof tx.motivos];
+const usados = MOTIVOS.filter((m) => g.motivos[m] > 0);
+const viajesDe = (n: number) => (n === 1 ? tx.unViaje : fill(tx.nViajes, { n: String(n) }));
+const desglose = (motivos: Record<string, number>) => MOTIVOS.filter((m) => motivos[m]).map((m) => `${nombreMotivo(m)}: ${motivos[m]}`).join(" · ");
+const enlace = (texto: string) => `${rutas.viajes()}?${new URLSearchParams({ ...(de === "senado" ? {} : { [rutas.parametroCamaraViajes]: de }), [rutas.parametroBuscar]: texto })}#lista`;
+const fecha = (iso: string) => iso.split("-").reverse().join("/");
+const mesLargo = (id: string) => new Date(`${id}-15T12:00:00Z`).toLocaleDateString("es-PY", { month: "long", year: "numeric", timeZone: "UTC" });
+const corta = (x: string) => (x.length > 150 ? `${x.slice(0, 150).replace(/\s+\S*$/, "")}…` : x);
+
+const LADO = 185;
+const puntos = ubicar(g.paises, LADO).sort((a: any, b: any) => b.r - a.r);
+const conNombre = new Set(g.paises.slice(0, 5).map((p: any) => p.nombre));
+const ANILLOS = [5000, 10000, 20000];
+/** Porciones de un círculo por motivo: trazos de un círculo de la mitad del radio y del ancho del radio. */
+function porciones(p: any) {
+  const vuelta = Math.PI * p.r;
+  let antes = 0;
+  return MOTIVOS.filter((m) => p.motivos[m]).map((m) => {
+    const largo = (p.motivos[m] / p.total) * vuelta;
+    const x = { m, trazo: `${largo.toFixed(2)} ${(vuelta - largo).toFixed(2)}`, inicio: (-antes).toFixed(2) };
+    antes += largo;
+    return x;
+  });
+}
+const mayorPais = g.paises[0].total;
+const mayorMes = Math.max(...g.meses.map((m: any) => m.total));
+const PRIMEROS = 10;
+const grupos = (lista: any[]) => [lista.slice(0, PRIMEROS), lista.slice(PRIMEROS)];
+---
+
+<div class="graficos-viajes">
+  <p class="cifras">
+    <span><strong>{g.total}</strong> {tx.cifras.viajes}</span>
+    <span><strong>{g.personas.length}</strong> {tx.cifras.legisladores}</span>
+    <span><strong>{g.paises.length}</strong> {tx.cifras.paises}</span>
+  </p>
+  <p class="chico texto-suave">{tx.unidad}</p>
+
+  <h3>{tx.para.titulo}</h3>
+  <div class="franja" aria-hidden="true">{usados.map((m) => <span class={`m-${m}`} style={`flex-grow:${g.motivos[m]}`} data-globo={`${nombreMotivo(m)}\n${viajesDe(g.motivos[m])}`}></span>)}</div>
+  <ul class="leyenda">{usados.map((m) => <li><i class={`m-${m}`}></i><span>{nombreMotivo(m)}</span> <strong>{g.motivos[m]}</strong></li>)}</ul>
+
+  <h3>{tx.quienes.titulo}</h3>
+  <p class="chico texto-suave lectura">{tx.quienes.nota}</p>
+  {grupos(g.personas).map((lista, parte) => {
+    const filas = (
+      <ol class="personas">
+        {lista.map((p: any) => (
+          <li>
+            <FotoLegislador persona={{ ...p, clase: "", fotoChica: p.foto }} />
+            <div>
+              <p class="quien"><a href={p.url}>{p.corto}</a>{p.otraCamara && <span class="chico texto-suave"> {tx.otraCamara[de]}</span>}<a class="total" href={enlace(p.nombre)} data-filtrar={p.nombre}>{viajesDe(p.total)}<span class="solo-lectores"> {fill(tx.verDe, { nombre: p.nombre })}. {desglose(p.motivos)}</span></a></p>
+              <p class="puntos" aria-hidden="true">{p.viajes.map((v: any) => <i class={`m-${v.motivo}`} data-globo={`${v.destino}${v.fecha ? ` · ${fecha(v.fecha)}` : ""}\n${corta(v.texto)}`}></i>)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    );
+    return parte === 0 ? filas : lista.length > 0 && <details><summary>{fill(tx.quienes.mas, { n: String(lista.length) })}</summary>{filas}</details>;
+  })}
+
+  <h3>{tx.donde.titulo}</h3>
+  <p class="chico texto-suave lectura">{tx.donde.nota}</p>
+  <div class="destinos">
+    <svg viewBox="-200 -200 400 400" role="img" aria-label={fill(tx.donde.etiqueta, { paises: g.paises.slice(0, 5).map((p: any) => `${p.nombre} ${p.total}`).join(", ") })}>
+      {ANILLOS.map((km) => <circle class="anillo" r={(radioDe(km) * LADO).toFixed(1)} />)}
+      {puntos.map((p: any) => <line class="ruta" x2={p.x.toFixed(1)} y2={p.y.toFixed(1)} />)}
+      {ANILLOS.map((km) => <text class="km" y={(radioDe(km) * LADO + 3).toFixed(1)}>{fill(tx.donde.km, { km: km.toLocaleString("es-PY") })}</text>)}
+      <circle class="centro" r="4" />
+      {puntos.map((p: any) => (
+        <g class="pais" transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`} data-filtrar={p.nombre} data-globo={`${p.nombre} · ${viajesDe(p.total)}\n${desglose(p.motivos)}`}>
+          <circle class="toque" r={Math.max(p.r, 9).toFixed(1)} />
+          {porciones(p).map((x) => <circle class={`porcion m-${x.m}`} r={(p.r / 2).toFixed(2)} stroke-width={p.r.toFixed(2)} stroke-dasharray={x.trazo} stroke-dashoffset={x.inicio} transform="rotate(-90)" />)}
+        </g>
+      ))}
+      {rotular(puntos, conNombre).map((t: any) => <text class="nombre" x={t.x.toFixed(1)} y={t.y.toFixed(1)} text-anchor={t.ancla}>{t.nombre}</text>)}
+    </svg>
+    <div>
+      {grupos(g.paises).map((lista, parte) => {
+        const filas = (
+          <ol class="paises">
+            {lista.map((p: any) => (
+              <li><a href={enlace(p.nombre)} data-filtrar={p.nombre} data-globo={`${p.nombre} · ${viajesDe(p.total)}\n${desglose(p.motivos)}`}><span>{p.nombre}</span><span class="pista"><span class="barra" style={`width:${((p.total / mayorPais) * 100).toFixed(1)}%`}>{MOTIVOS.filter((m) => p.motivos[m]).map((m) => <i class={`m-${m}`} style={`flex-grow:${p.motivos[m]}`}></i>)}</span></span><strong>{p.total}</strong></a></li>
+            ))}
+          </ol>
+        );
+        return parte === 0 ? filas : lista.length > 0 && <details><summary>{fill(tx.donde.mas, { n: String(lista.length) })}</summary>{filas}</details>;
+      })}
+      {g.motivos.interior > 0 && <p class="chico texto-suave">{fill(tx.donde.interior, { n: String(g.motivos.interior) })}</p>}
+    </div>
+  </div>
+
+  <h3>{tx.cuando.titulo}</h3>
+  <p class="chico texto-suave lectura">{fill(tx.cuando.nota[de], { mes: mesLargo(g.meses.find((m: any) => m.total === mayorMes).id), n: String(mayorMes) })}</p>
+  <ol class="meses">
+    {g.meses.map((m: any, i: number) => (
+      <li data-globo={`${mesLargo(m.id)} · ${viajesDe(m.total)}${m.total ? `\n${desglose(m.motivos)}` : ""}`}>
+        <span class="solo-lectores">{mesLargo(m.id)}: {viajesDe(m.total)}</span>
+        <span class="columna" aria-hidden="true" style={`height:${((m.total / mayorMes) * 100).toFixed(1)}%`}>{[...MOTIVOS].reverse().filter((x) => m.motivos[x]).map((x) => <i class={`m-${x}`} style={`flex-grow:${m.motivos[x]}`}></i>)}</span>
+        {(m.id.endsWith("-01") || (i === 0 && Number(m.id.slice(5)) < 10)) && <span class="anio" aria-hidden="true">{m.id.slice(0, 4)}</span>}
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .m-parlasur { --motivo: var(--color-viaje-parlasur); }
+  .m-parlamentos { --motivo: var(--color-viaje-parlamentos); }
+  .m-exterior { --motivo: var(--color-viaje-exterior); }
+  .m-interior { --motivo: var(--color-viaje-interior); }
+  i,
+  .franja span {
+    background: var(--motivo);
+  }
+  p {
+    margin: 0;
+  }
+  h3 {
+    margin: var(--espacio-6) 0 var(--espacio-2);
+  }
+  ol,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .graficos-viajes {
+    max-width: 60rem;
+    margin-top: var(--espacio-4);
+  }
+  .cifras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-3) var(--espacio-6);
+    margin-bottom: var(--espacio-2);
+  }
+  .cifras strong {
+    display: block;
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-1);
+    line-height: 1;
+  }
+  .franja {
+    display: flex;
+    gap: 2px;
+    height: 1.75rem;
+  }
+  .franja span {
+    min-width: 2px;
+    border-radius: var(--radio);
+  }
+  .leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2) var(--espacio-5);
+    margin-top: var(--espacio-3);
+  }
+  .leyenda i {
+    display: inline-block;
+    width: var(--tamano-pip);
+    height: var(--tamano-pip);
+    margin-right: var(--espacio-2);
+    border-radius: 50%;
+  }
+  .personas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(26rem, 100%), 1fr));
+    gap: var(--espacio-4) var(--espacio-6);
+    margin-top: var(--espacio-4);
+  }
+  .personas li {
+    --color-partido: var(--color-borde-fuerte);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--espacio-3);
+    align-items: center;
+  }
+  .quien {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--espacio-2);
+    align-items: baseline;
+  }
+  .total {
+    margin-left: auto;
+    font-size: var(--tamano-chico);
+    font-weight: var(--peso-fuerte);
+  }
+  .puntos {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: var(--espacio-1);
+  }
+  /* El borde transparente agranda la zona sensible sin separar más los puntos. */
+  .puntos i {
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background-clip: padding-box;
+  }
+  .destinos {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--espacio-5);
+    align-items: center;
+    margin-top: var(--espacio-3);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .anillo {
+    fill: none;
+    stroke: var(--color-borde);
+  }
+  .ruta {
+    stroke: var(--color-borde-fuerte);
+    stroke-width: 0.75;
+    opacity: 0.5;
+  }
+  .centro {
+    fill: var(--color-texto);
+  }
+  .toque {
+    fill: transparent;
+  }
+  .porcion {
+    fill: none;
+    stroke: var(--motivo);
+  }
+  .pais {
+    cursor: pointer;
+  }
+  svg text {
+    paint-order: stroke;
+    stroke: var(--color-fondo);
+    stroke-width: 3;
+    pointer-events: none;
+  }
+  .km {
+    fill: var(--color-texto-suave);
+    font-size: 9.5px;
+    text-anchor: middle;
+  }
+  .nombre {
+    fill: var(--color-texto);
+    font-size: 13px;
+    font-weight: var(--peso-fuerte);
+  }
+  .paises a {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr) 2rem;
+    gap: var(--espacio-2);
+    align-items: center;
+    padding: var(--espacio-1) 0;
+    color: inherit;
+    font-size: var(--tamano-chico);
+    text-decoration: none;
+  }
+  .paises a:hover > span:first-child {
+    text-decoration: underline;
+  }
+  .paises strong {
+    text-align: right;
+  }
+  /* Sin separación entre colores: en las barras cortas cambiaría las proporciones. */
+  .barra {
+    display: flex;
+    min-width: 4px;
+    height: 0.875rem;
+    overflow: hidden;
+    border-radius: var(--radio);
+  }
+  details {
+    margin-top: var(--espacio-3);
+  }
+  .meses {
+    display: flex;
+    height: 10rem;
+    margin: var(--espacio-4) 0 var(--espacio-6);
+    border-bottom: var(--borde-ancho) solid var(--color-borde-fuerte);
+  }
+  .meses li {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    padding: 0 1px;
+  }
+  .meses li:hover {
+    background: var(--color-superficie);
+  }
+  .columna {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 3px 3px 0 0;
+  }
+  .anio {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: var(--espacio-1);
+    color: var(--color-texto-suave);
+    font-size: var(--tamano-minimo);
+  }
+  @media (max-width: 48rem) {
+    .destinos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

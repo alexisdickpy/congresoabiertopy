@@ -85,6 +85,7 @@ python -m laboratorio.viajes CARPETA   # CARPETA fuera del repositorio: guarda a
 Escribe `datos/viajes.json`. El sitio del Senado falla a ratos: si se detiene, volver a correrlo sigue donde quedó.
 
 - **Fuentes:** las listas de transparencia de [Diputados](https://diputados.gov.py/transparencia/viajes-parlamentarios) y del [Senado](https://www.senado.gov.py/index.php/enlaces-adicionales/menu-transparencia-activa/sub-menu-detalles-de-viajes-nacionales-e-internacionales.html), esta desde julio de 2023. Van por separado: no se suman ni se comparan.
+- **Gráficos:** las cuentas salen de `sitio/src/laboratorio/viajesGraficos.js`. La unidad es un legislador en un viaje. No cuentan los no realizados, los repetidos ni los que no nombran a los legisladores. Un país nuevo en las listas hay que agregarlo a `PAISES`: una prueba avisa.
 - **Alcance:** solo legisladores del período. De las demás filas queda la cantidad, sin nombres. La lista del Senado no dice el cargo: se exige el primer apellido, y las erratas y los homónimos conocidos están en el módulo.
 - **Fechas:** la de Diputados es a veces la del viaje y a veces la de entrada del informe. Las que no pueden ser se conservan y llevan `fechaDudosa`.
 - **Viáticos:** solo los publica el Senado. Devolver todo no prueba que el viaje no se hizo: eso se muestra únicamente si la lista lo dice.

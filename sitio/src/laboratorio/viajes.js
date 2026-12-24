@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { normalizar } from "../lib/texto.js";
+import { paisesDe } from "./viajesGraficos.js";
 import { fichas } from "./votaciones.js";
 
 const RUTA = resolve(process.cwd(), "..", "laboratorio", "datos", "viajes.json");
@@ -36,7 +37,7 @@ function claveDeViaje(v, nombres) {
     const mes = new Date(`${f}T12:00:00Z`).toLocaleDateString("es-PY", { month: "long", year: "numeric", timeZone: "UTC" });
     return `${f.split("-").reverse().join("/")} ${mes}`;
   });
-  return normalizar([...nombres, v.grupo, v.destino, v.motivo, ...largas].filter(Boolean).join(" "));
+  return normalizar([...nombres, v.grupo, v.destino, ...paisesDe(v.destino), v.motivo, ...largas].filter(Boolean).join(" "));
 }
 
 let guardado;

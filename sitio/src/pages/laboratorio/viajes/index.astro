@@ -1,10 +1,12 @@
 ---
-// Viajes oficiales de los legisladores (#199), según la lista de cada cámara. Sin totales ni rankings: las listas no son
-// completas ni comparables. Versión de prueba: no se indexa.
+// Viajes oficiales de los legisladores (#199), según la lista de cada cámara: primero los gráficos y después la lista.
+// Las cámaras no se suman ni se comparan. Versión de prueba: no se indexa.
 import Base from "../../../layouts/Base.astro";
 import Aviso from "../../../laboratorio/Aviso.astro";
+import GraficosViajes from "../../../laboratorio/GraficosViajes.astro";
 import textos from "../../../laboratorio/textos.json";
 import { viajes } from "../../../laboratorio/viajes.js";
+import { graficos } from "../../../laboratorio/viajesGraficos.js";
 import { crudo, fill, md } from "../../../lib/contenido.js";
 import * as rutas from "../../../lib/rutas.js";
 const tx = textos.viajes;
@@ -18,7 +20,12 @@ const alcance = { desde: mesLargo(datos.senado.desdeMes), hasta: mesLargo(datos.
 const cuando = (v: any) =>
   !v.hasta ? fill(tx.enLista, { fecha: fecha(v.fecha) }) : v.hasta === v.fecha ? fill(tx.undia, { desde: fecha(v.fecha) }) : fill(tx.rango, { desde: fecha(v.fecha), hasta: fecha(v.hasta) });
 const detalle = (v: any) => [cuando(v), v.tipo && tx.tipos[v.tipo as keyof typeof tx.tipos], v.organismo?.startsWith("CONGRESO") && tx.congreso].filter(Boolean).join(" · ");
+const cuentas = camaras.map(graficos);
+const sumar = (campo: "noRealizados" | "repetidos" | "sinNombres") => String(cuentas.reduce((n, c) => n + c[campo], 0));
 const metodo = {
+  noRealizados: sumar("noRealizados"),
+  repetidos: sumar("repetidos"),
+  sinNombres: sumar("sinNombres"),
   senado: crudo(datos.senado.fuente),
   diputados: crudo(datos.diputados.fuente),
   otrasSenado: String(datos.senado.otrasFilas),
@@ -33,59 +40,72 @@ const metodo = {
   <p class="lectura">{tx.intro}</p>
   <p class="lectura" set:html={md(tx.separadas)} />
 
-  <form class="filtro-viajes" role="search" hidden data-buscar={rutas.parametroBuscar} data-anio={rutas.parametroAnio} data-camara={rutas.parametroCamaraViajes} data-textos={JSON.stringify(tx.buscador)}>
-    <fieldset class="entera">
-      <legend>{tx.buscador.camara}</legend>
-      {camaras.map((c, i) => <label><input type="radio" name="camara" value={c.id} checked={i === 0} /> {tx.camaras[c.id as keyof typeof tx.camaras]}</label>)}
-    </fieldset>
-    <p>
-      <label for="buscar-viaje">{tx.buscador.buscar}</label>
-      <input type="search" id="buscar-viaje" autocomplete="off" aria-describedby="ayuda-viaje" />
-    </p>
-    <p>
-      <label for="anio-viaje">{tx.buscador.anio}</label>
-      <select id="anio-viaje">
-        <option value="">{tx.buscador.todos}</option>
-        {anios.map((a) => <option value={a}>{a}</option>)}
-      </select>
-    </p>
-    <p class="chico texto-suave entera" id="ayuda-viaje">{tx.buscador.ayuda}</p>
-    <p class="entera" role="status" data-resultado></p>
-  </form>
+  <div class="pagina-viajes">
+  <fieldset class="elegir-camara" hidden>
+    <legend>{tx.buscador.camara}</legend>
+    {camaras.map((c, i) => <label><input type="radio" name="camara" value={c.id} checked={i === 0} /> {tx.camaras[c.id as keyof typeof tx.camaras]}</label>)}
+  </fieldset>
 
-  {camaras.map((c) => (
-    <section data-lista={c.id} aria-labelledby={`lista-${c.id}`}>
-      <h2 id={`lista-${c.id}`}>{tx.camaras[c.id as keyof typeof tx.camaras]}</h2>
-      <p class="lectura chico">{fill(tx.alcance[c.id as keyof typeof tx.alcance], alcance)}</p>
-      <ol class="viajes" data-paginar={POR_PAGINA}>
-        {c.viajes.map((v: any) => (
-          <li data-clave={v.clave} data-anio={v.mesLista?.slice(0, 4) ?? (v.fechaDudosa ? "" : v.fecha.slice(0, 4))}>
-            <p class="dia"><time datetime={v.fecha}><strong>{Number(v.fecha.slice(8))}</strong> {mes(v.fecha)}<br />{v.fecha.slice(0, 4)}</time></p>
-            <div>
-              <h3>{v.destino}</h3>
-              <p class="chico texto-suave">{detalle(v)}</p>
-              {v.fechaDudosa && <p class="chico texto-suave">{v.mesLista ? fill(tx.fechaDudosaMes, { mes: mesLargo(v.mesLista) }) : tx.fechaDudosa}</p>}
-              <p class="motivo">{v.motivo}</p>
-              {v.grupo && <p class="chico">{fill(tx.grupo, { nombre: v.grupo })}</p>}
-              <ul class="viajeros">
-                {v.viajeros.map((p: any) => (
-                  <li>
-                    <p><a href={p.url}>{p.nombre}</a> <span class="chico texto-suave">{p.sigla}</span></p>
-                    {p.noRealizado && <p class="chico"><strong>{tx.noRealizado}</strong></p>}
-                    {p.asignado && <p class="chico texto-suave">{fill(tx.viatico, { asignado: p.asignado, devuelto: p.devuelto })}</p>}
-                    {p.informes && <p class="chico">{p.informes.length ? p.informes.map((u: string) => <a href={u}>{tx.informe}<span class="solo-lectores"> ({p.nombre}, {v.destino})</span></a>) : tx.sinInforme}</p>}
-                  </li>
-                ))}
-              </ul>
-              {c.id === "diputados" && <p class="chico">{v.informes.length ? v.informes.map((u: string) => <a href={u}>{tx.informe}<span class="solo-lectores"> ({v.destino}, {fecha(v.fecha)})</span></a>) : tx.sinInforme}</p>}
-              {v.otrasFechas && <p class="chico texto-suave">{fill(tx.otraFecha, { fechas: v.otrasFechas.map(fecha).join(", ") })}</p>}
-              {v.lista && <p class="chico"><a href={v.lista}>{tx.verLista}</a></p>}
-            </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-  ))}
+    {camaras.map((c) => (
+      <section data-camara={c.id} aria-labelledby={`graficos-${c.id}`}>
+        <h2 id={`graficos-${c.id}`}>{tx.camaras[c.id as keyof typeof tx.camaras]}</h2>
+        <p class="lectura chico">{fill(tx.alcance[c.id as keyof typeof tx.alcance], alcance)}</p>
+        <GraficosViajes camara={c} />
+      </section>
+    ))}
+
+    <details id="lista">
+      <summary><h2>{tx.lista}</h2></summary>
+    <form class="filtro-viajes" role="search" hidden data-buscar={rutas.parametroBuscar} data-anio={rutas.parametroAnio} data-camara={rutas.parametroCamaraViajes} data-textos={JSON.stringify(tx.buscador)}>
+      <p>
+        <label for="buscar-viaje">{tx.buscador.buscar}</label>
+        <input type="search" id="buscar-viaje" autocomplete="off" aria-describedby="ayuda-viaje" />
+      </p>
+      <p>
+        <label for="anio-viaje">{tx.buscador.anio}</label>
+        <select id="anio-viaje">
+          <option value="">{tx.buscador.todos}</option>
+          {anios.map((a) => <option value={a}>{a}</option>)}
+        </select>
+      </p>
+      <p class="chico texto-suave entera" id="ayuda-viaje">{tx.buscador.ayuda}</p>
+      <p class="entera" role="status" data-resultado></p>
+    </form>
+
+    {camaras.map((c) => (
+      <section data-lista={c.id} aria-labelledby={`lista-${c.id}`}>
+        <h3 id={`lista-${c.id}`}>{tx.camaras[c.id as keyof typeof tx.camaras]}</h3>
+        <ol class="viajes" data-paginar={POR_PAGINA}>
+          {c.viajes.map((v: any) => (
+            <li data-clave={v.clave} data-anio={v.mesLista?.slice(0, 4) ?? (v.fechaDudosa ? "" : v.fecha.slice(0, 4))}>
+              <p class="dia"><time datetime={v.fecha}><strong>{Number(v.fecha.slice(8))}</strong> {mes(v.fecha)}<br />{v.fecha.slice(0, 4)}</time></p>
+              <div>
+                <h4>{v.destino}</h4>
+                <p class="chico texto-suave">{detalle(v)}</p>
+                {v.fechaDudosa && <p class="chico texto-suave">{v.mesLista ? fill(tx.fechaDudosaMes, { mes: mesLargo(v.mesLista) }) : tx.fechaDudosa}</p>}
+                <p class="motivo">{v.motivo}</p>
+                {v.grupo && <p class="chico">{fill(tx.grupo, { nombre: v.grupo })}</p>}
+                <ul class="viajeros">
+                  {v.viajeros.map((p: any) => (
+                    <li>
+                      <p><a href={p.url}>{p.nombre}</a> <span class="chico texto-suave">{p.sigla}</span></p>
+                      {p.noRealizado && <p class="chico"><strong>{tx.noRealizado}</strong></p>}
+                      {p.asignado && <p class="chico texto-suave">{fill(tx.viatico, { asignado: p.asignado, devuelto: p.devuelto })}</p>}
+                      {p.informes && <p class="chico">{p.informes.length ? p.informes.map((u: string) => <a href={u}>{tx.informe}<span class="solo-lectores"> ({p.nombre}, {v.destino})</span></a>) : tx.sinInforme}</p>}
+                    </li>
+                  ))}
+                </ul>
+                {c.id === "diputados" && <p class="chico">{v.informes.length ? v.informes.map((u: string) => <a href={u}>{tx.informe}<span class="solo-lectores"> ({v.destino}, {fecha(v.fecha)})</span></a>) : tx.sinInforme}</p>}
+                {v.otrasFechas && <p class="chico texto-suave">{fill(tx.otraFecha, { fechas: v.otrasFechas.map(fecha).join(", ") })}</p>}
+                {v.lista && <p class="chico"><a href={v.lista}>{tx.verLista}</a></p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+    </details>
+  </div>
 
   <section aria-labelledby="como-se-hizo">
     <h2 id="como-se-hizo">{tx.metodo.titulo}</h2>
@@ -103,13 +123,18 @@ const metodo = {
   const tx = JSON.parse(form.dataset.textos!);
   const texto = form.querySelector<HTMLInputElement>("[type=search]")!;
   const anio = form.querySelector("select")!;
-  const camaras = [...form.querySelectorAll<HTMLInputElement>("[name=camara]")];
+  const pagina = document.querySelector<HTMLElement>(".pagina-viajes")!;
+  const detalles = pagina.querySelector<HTMLDetailsElement>("#lista")!;
+  const eleccion = pagina.querySelector<HTMLElement>(".elegir-camara")!;
+  const graficos = [...pagina.querySelectorAll<HTMLElement>("[data-camara]")].filter((el) => el.tagName === "SECTION");
+  const camaras = [...pagina.querySelectorAll<HTMLInputElement>("[name=camara]")];
   const resultado = form.querySelector<HTMLElement>("[data-resultado]")!;
   const listas = [...document.querySelectorAll<HTMLElement>("[data-lista]")].map((el) => ({ el, viajes: [...el.querySelectorAll<HTMLElement>(".viajes > li")] }));
   const elegida = () => camaras.find((c) => c.checked)!.value;
 
   function aplicar() {
     const palabras = palabrasDe(texto.value);
+    for (const g of graficos) g.hidden = g.dataset.camara !== elegida();
     for (const { el, viajes } of listas) {
       let cantidad = 0;
       for (const v of viajes) {
@@ -127,9 +152,11 @@ const metodo = {
   anio.value = [...anio.options].some((o) => o.value === p.get(form.dataset.anio!)) ? p.get(form.dataset.anio!)! : "";
   for (const c of camaras) c.checked = c.value === p.get(form.dataset.camara!) || (c === camaras[0] && !camaras.some((x) => x.value === p.get(form.dataset.camara!)));
   form.hidden = false;
+  eleccion.hidden = false;
+  if (texto.value || anio.value || location.hash === "#lista") detalles.open = true;
   aplicar();
   let espera: ReturnType<typeof setTimeout>;
-  form.addEventListener("input", () => {
+  pagina.addEventListener("input", () => {
     clearTimeout(espera);
     espera = setTimeout(() => {
       aplicar();
@@ -141,9 +168,84 @@ const metodo = {
     }, 150);
   });
   form.addEventListener("submit", (e) => e.preventDefault());
+
+  // De un gráfico a la lista: busca ese país o ese legislador.
+  pagina.addEventListener("click", (e) => {
+    const destino = (e.target as Element).closest<HTMLElement>("[data-filtrar]");
+    if (!destino || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    texto.value = destino.dataset.filtrar!;
+    anio.value = "";
+    detalles.open = true;
+    texto.dispatchEvent(new Event("input", { bubbles: true }));
+    detalles.scrollIntoView();
+    texto.focus({ preventScroll: true });
+  });
+
+  // Detalle de cada marca, con el mouse o al tocarla.
+  const globo = Object.assign(document.createElement("div"), { className: "globo-viajes", hidden: true });
+  document.body.append(globo);
+  document.addEventListener("pointerover", (e) => {
+    const marca = (e.target as Element).closest<HTMLElement>("[data-globo]");
+    globo.hidden = !marca;
+    if (!marca) return;
+    const [titulo, ...resto] = marca.dataset.globo!.split("\n");
+    globo.replaceChildren(Object.assign(document.createElement("strong"), { textContent: titulo }), resto.join(" "));
+    const m = marca.getBoundingClientRect();
+    const { width, height } = globo.getBoundingClientRect();
+    globo.style.left = `${Math.max(8, Math.min(m.left + m.width / 2 - width / 2, document.documentElement.clientWidth - width - 8))}px`;
+    globo.style.top = `${m.top - height - 8 > 0 ? m.top - height - 8 : m.bottom + 8}px`;
+  });
+  addEventListener("scroll", () => (globo.hidden = true), { passive: true });
 </script>
 
 <style>
+  .elegir-camara {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2) var(--espacio-5);
+    margin: var(--espacio-5) 0;
+    padding: 0;
+    border: 0;
+  }
+  .elegir-camara legend {
+    padding: 0;
+    font-size: var(--tamano-chico);
+    font-weight: bold;
+  }
+  .elegir-camara[hidden],
+  [data-camara][hidden] {
+    display: none;
+  }
+  #lista {
+    padding: var(--espacio-4) 0;
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  #lista > summary {
+    cursor: pointer;
+  }
+  summary h2 {
+    display: inline;
+  }
+  :global(.globo-viajes) {
+    position: fixed;
+    z-index: 10;
+    max-width: min(20rem, calc(100vw - 1rem));
+    padding: var(--espacio-2) var(--espacio-3);
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-radius: var(--radio);
+    background: var(--color-superficie);
+    color: var(--color-texto);
+    font-size: var(--tamano-minimo);
+    line-height: 1.4;
+    pointer-events: none;
+  }
+  :global(.globo-viajes[hidden]) {
+    display: none;
+  }
+  :global(.globo-viajes strong) {
+    display: block;
+  }
   .filtro-viajes {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 10rem;
@@ -158,19 +260,6 @@ const metodo = {
   }
   .filtro-viajes p {
     margin: 0;
-  }
-  .filtro-viajes fieldset {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacio-2) var(--espacio-5);
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-  .filtro-viajes legend {
-    padding: 0;
-    font-size: var(--tamano-chico);
-    font-weight: bold;
   }
   .filtro-viajes .entera {
     grid-column: 1 / -1;
@@ -211,8 +300,11 @@ const metodo = {
     font-size: var(--tamano-titulo-1);
     line-height: 1;
   }
-  h3 {
+  h4 {
     margin: 0;
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-3);
+    font-weight: var(--peso-titulo);
   }
   .viajeros {
     display: grid;

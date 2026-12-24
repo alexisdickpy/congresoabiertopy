@@ -4,6 +4,7 @@ import test from "node:test";
 import textos from "../../src/laboratorio/textos.json" with { type: "json" };
 import { contiene, palabrasDe } from "../../src/laboratorio/filtroVideos.js";
 import { juntar, separarAviso, viajes } from "../../src/laboratorio/viajes.js";
+import { desdeAsuncion, graficos, motivoDe, paisesDe, ubicar } from "../../src/laboratorio/viajesGraficos.js";
 
 test("el aviso de viaje no realizado se separa del motivo", () => {
   for (const x of ["Sesión del Parlasur. Viaje no realizado", "Sesión del Parlasur. (Viaje no realizado)", "Sesión del Parlasur VIAJE NO REALIZADO.", "Sesión del Parlasur. (Viaje no realizado devolvio la totalidad del viático)"]) {
@@ -34,4 +35,46 @@ test("los ejemplos del buscador encuentran viajes en las dos listas", () => {
 
 test("todo aviso de viaje no realizado se reconoce", () => {
   for (const v of viajes().camaras[0].viajes) assert.ok(!/no\s+realizado/i.test(v.motivo), v.motivo);
+});
+
+test("el país y el motivo salen de lo que dice la lista", () => {
+  assert.deepEqual(paisesDe("Taiwán (China)"), ["Taiwán"]);
+  assert.deepEqual(paisesDe("Paris (Francia) Jerusalen (Israel)"), ["Francia", "Israel"]);
+  assert.deepEqual(paisesDe("Washington D.C., EE.UU."), ["Estados Unidos"]);
+  assert.equal(motivoDe({ motivo: "Sesión ordinaria del Parlamentodel Mercosur.", tipo: "exterior" }), "parlasur");
+  assert.equal(motivoDe({ motivo: "Reunión del PARLATINO" }), "parlamentos");
+  assert.equal(motivoDe({ motivo: "Visita oficial" }), "exterior");
+  assert.equal(motivoDe({ motivo: "Foro del Parlasur", tipo: "interior" }), "interior");
+});
+
+test("las cuentas de los gráficos cierran con las listas y todo destino tiene país", () => {
+  for (const c of viajes().camaras) {
+    const g = graficos(c);
+    const sumar = (x) => Object.values(x).reduce((a, b) => a + b, 0);
+    assert.deepEqual(g.sinPais, [], c.id);
+    assert.equal(g.total + g.noRealizados + g.repetidos, c.viajes.flatMap((v) => v.viajeros).length);
+    assert.equal(sumar(g.motivos), g.total);
+    assert.equal(g.personas.reduce((n, p) => n + p.total, 0), g.total);
+    assert.ok(g.meses.reduce((n, m) => n + m.total, 0) <= g.total);
+    for (const x of [...g.personas, ...g.paises, ...g.meses]) assert.equal(sumar(x.motivos), x.total);
+    for (const p of [...g.paises, ...g.personas]) assert.ok(c.viajes.some((v) => contiene(v.clave, palabrasDe(p.nombre))), p.nombre);
+  }
+});
+
+test("una persona repetida en el mismo viaje cuenta una vez, y el no realizado no cuenta", () => {
+  const v = (cambios) => ({ fecha: "2026-03-01", tipo: "exterior", destino: "Lima (Perú)", motivo: "Foro", viajeros: [{ id: "1", nombre: "A" }], ...cambios });
+  const g = graficos({ id: "senado", viajes: [v(), v({ motivo: "Foro 2" }), v({ fecha: "2026-05-01" }), v({ viajeros: [{ id: "2", nombre: "B", noRealizado: true }] })] });
+  assert.deepEqual([g.total, g.repetidos, g.noRealizados, g.personas.length], [2, 1, 1, 1]);
+  assert.deepEqual(g.meses.map((m) => m.total), [1, 0, 1]);
+});
+
+test("el mapa respeta la distancia real y no superpone países", () => {
+  assert.ok(Math.abs(desdeAsuncion(-34.6, -58.4).km - 1040) < 25);
+  for (const c of viajes().camaras) {
+    const puntos = ubicar(graficos(c).paises, 185);
+    for (const [i, a] of puntos.entries()) {
+      assert.ok(Math.abs(Math.hypot(a.x, a.y) - a.d) < 0.01);
+      for (const b of puntos.slice(i + 1)) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= a.r + b.r, `${a.nombre} y ${b.nombre}`);
+    }
+  }
 });
