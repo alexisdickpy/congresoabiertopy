@@ -1,10 +1,12 @@
 ---
 // Listado general de proyectos de ley del período (lib/proyectos.js), con o sin votación nominal, con su
-// estado oficial y su enlace. Filtros en el navegador; sin JavaScript se ve la lista completa.
+// estado oficial y su enlace. Empieza con el cuadro de temas de la portada, con proyectos en lugar de leyes
+// (#178); cada tema filtra la lista (?tema=…). Filtros en el navegador; sin JavaScript se ve la lista completa.
 import Base from "../layouts/Base.astro";
 import { periodos } from "../lib/datos.js";
 import { proyectosDeLey } from "../lib/proyectos.js";
 import { temas } from "../lib/temas.js";
+import CuadroTemas from "../components/CuadroTemas.astro";
 import EtiquetasTema from "../components/EtiquetasTema.astro";
 import * as rutas from "../lib/rutas.js";
 import { textos, fill, md, crudo } from "../lib/contenido.js";
@@ -28,10 +30,14 @@ const numero = (n: number) => n.toLocaleString("es-PY");
   <div class="lectura">
     <p>
       {fill(tx.proyectosDeLeyDelPeriodo, { proyectos: numero(proyectos.length), periodo: periodo, sinNominal: numero(sinNominal) })}
+      <a href={`#${rutas.anclaListaProyectos}`}>{tx.irALaLista}</a>
     </p>
     <p class="chico texto-suave" set:html={md(tx.losProyectosSinVotacionNominal, { url1: crudo(rutas.metodologia(rutas.anclasMetodologia.proyectos)) })} />
   </div>
 
+  <CuadroTemas periodo={periodo} proyectos />
+
+  <h2 id={rutas.anclaListaProyectos}>{tx.listaDeProyectos}</h2>
   <form class="filtro" id="filtro-proyectos" role="search" hidden>
     <div class="texto"><label for="proyecto-texto">{tx.palabrasDelTituloOExpediente}</label><input type="search" id="proyecto-texto" autocomplete="off" /></div>
     <div><label for="proyecto-estado">{txc.estado}</label><select id="proyecto-estado" data-campo="estado"><option value="">{txc.todos}</option>{estados.map(([v, t]) => <option value={v as string}>{t}</option>)}</select></div>
@@ -49,6 +55,7 @@ const numero = (n: number) => n.toLocaleString("es-PY");
 <script>
   import interaccion from "../contenido/interaccion.json";
   import { fill } from "../lib/rellenar.js";
+  import { anclaListaProyectos, parametroTemaProyectos } from "../lib/rutas.js";
   const ti = interaccion.proyectos;
   const form = document.getElementById("filtro-proyectos") as HTMLFormElement;
   const estado = document.getElementById("proyecto-estado-filtro")!;
@@ -68,6 +75,27 @@ const numero = (n: number) => n.toLocaleString("es-PY");
     }
     estado.textContent = fill(ti.resultado, { visibles: cantidad.toLocaleString("es-PY"), total: items.length.toLocaleString("es-PY") });
   };
+  // Tema elegido en la dirección o en el cuadro de temas, sin volver a cargar la página.
+  const tema = document.getElementById("proyecto-tema") as HTMLSelectElement;
+  const elegirTema = (consulta: string) => {
+    const pedido = new URLSearchParams(consulta).get(parametroTemaProyectos) ?? "";
+    tema.value = [...tema.options].some((o) => o.value === pedido) ? pedido : "";
+  };
+  elegirTema(location.search);
+  for (const enlace of document.querySelectorAll<HTMLAnchorElement>(".cuadro-temas a[href*='?']")) {
+    enlace.addEventListener("click", (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      form.reset();
+      elegirTema(enlace.search);
+      history.replaceState(null, "", enlace.href);
+      aplicar();
+      document.getElementById(anclaListaProyectos)!.scrollIntoView();
+    });
+  }
+  tema.addEventListener("change", () => {
+    history.replaceState(null, "", tema.value ? `?${parametroTemaProyectos}=${encodeURIComponent(tema.value)}` : location.pathname);
+  });
   form.hidden = false;
   form.addEventListener("input", aplicar);
   form.addEventListener("submit", (e) => e.preventDefault());
@@ -79,7 +107,7 @@ const numero = (n: number) => n.toLocaleString("es-PY");
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
     gap: var(--espacio-3);
-    margin: var(--espacio-5) 0 var(--espacio-3);
+    margin: 0 0 var(--espacio-3);
   }
   .filtro[hidden] {
     display: none;

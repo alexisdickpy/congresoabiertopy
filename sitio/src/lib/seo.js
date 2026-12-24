@@ -55,7 +55,7 @@ export function descripcionDeLegislador(f, sinDato) {
     nombre: f.nombre ?? sinDato,
     camara: b.camara ?? sinDato,
     periodo: b.periodo,
-    partido: b.partido ?? sinDato,
+    partido: b.partidoActual ?? sinDato,
     votos: b.votos.total,
     leyes: b.autoria.length,
   });
@@ -104,7 +104,7 @@ export function datosDeLey(ley) {
 
 export function datosDeLegislador(f, url) {
   const b = f.bloques[0];
-  const miembroDe = [b.camara, b.partido, b.bancada].filter(Boolean).map((name) => ({ "@type": "Organization", name }));
+  const miembroDe = [b.camara, b.partidoActual, b.bancada].filter(Boolean).map((name) => ({ "@type": "Organization", name }));
   return {
     "@context": "https://schema.org",
     "@type": "Person",

@@ -1,0 +1,281 @@
+---
+// En qué temas se concentra cada partido (lib/proyectosPorPartido.js, #178): una tarjeta por partido con sus
+// temas principales, como porcentaje de los proyectos que firmó, y una marca con el porcentaje de ese tema en
+// toda la cámara. Un botón pasa de una cámara a la otra; sin JavaScript se ven las dos. En pantallas angostas
+// las tarjetas se deslizan hacia el costado. El desplegable tiene todos los temas, en una tabla.
+import { proyectosPorPartido } from "../lib/proyectosPorPartido.js";
+import { legible } from "../lib/texto.js";
+import { textos, fill } from "../lib/contenido.js";
+const tx = textos.partidos.proyectos;
+
+interface Props {
+  periodo: string;
+}
+const { periodo } = Astro.props;
+const { maximo, camaras } = proyectosPorPartido(periodo);
+const numero = (n: number) => n.toLocaleString("es-PY");
+const porcentaje = (parte: number) => `${Math.round(parte * 100)}%`;
+const ancho = (parte: number) => `${((parte / maximo) * 100).toFixed(1)}%`;
+const cuantos = (n: number) => (n === 1 ? tx.unProyecto : fill(tx.variosProyectos, { cantidad: numero(n) }));
+const firmantes = (n: number) => (n === 1 ? tx.unFirmante : fill(tx.variosFirmantes, { cantidad: numero(n) }));
+// Con un solo firmante ya lo dice la tarjeta: el aviso va cuando hay más.
+const aviso = (x: any) => (x.concentrada && x.firmantes > 1 ? fill(tx.deUnaPersona, { cantidad: numero(x.deUnaPersona) }) : null);
+---
+
+<div class="proyectos-por-partido">
+  <div class="barra-superior">
+    <div class="selector" role="group" aria-label={tx.elegirCamara} data-selector-proyectos hidden>
+      {camaras.map((c: any, i: number) => <button type="button" data-ver={c.camara} aria-pressed={i === 0 ? "true" : "false"}>{c.nombre}</button>)}
+    </div>
+    <p class="referencia chico"><span class="marca-muestra" aria-hidden="true"></span> {tx.referencia}</p>
+  </div>
+  {
+    camaras.map((c: any) => (
+      <div data-proyectos-camara={c.camara}>
+        <h3 class="nombre-camara">{c.nombre}</h3>
+        <ul class="tarjetas" tabindex="0" aria-label={fill(tx.etiquetaTarjetas, { camara: c.nombre })}>
+          {c.partidos.map((p: any) => (
+            <li class={p.clase} data-concentracion={p.id}>
+              <h4>
+                <span class="pip"></span> <a href={p.url} title={legible(p.nombre)}>{p.sigla}</a>
+              </h4>
+              <p class="base texto-suave">
+                {cuantos(p.proyectos)} · {firmantes(p.firmantes)}
+              </p>
+              {p.principales.map((t: any) => (
+                <div class="tema-principal" data-principal={t.id}>
+                  <p class="rotulo">
+                    <span>{t.nombre}</span> <b>{porcentaje(t.parte)}</b>
+                  </p>
+                  <div class="pista" aria-hidden="true">
+                    <span class="relleno" style={`width:${ancho(t.parte)}`}></span>
+                    <span class="marca" style={`left:${ancho(t.habitual)}`}></span>
+                  </div>
+                  <p class="base texto-suave">
+                    {[cuantos(t.proyectos), aviso(t)].filter(Boolean).join(", ")}
+                    <span class="solo-lectores">. {fill(tx.habitual, { porcentaje: porcentaje(t.habitual) })}</span>
+                  </p>
+                </div>
+              ))}
+            </li>
+          ))}
+        </ul>
+        <details>
+          <summary>{fill(tx.verTodos, { temas: c.temas.length })}</summary>
+          <div class="desplazable" tabindex="0" role="region" aria-label={fill(tx.etiquetaTabla, { camara: c.nombre })}>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{tx.columnaTema}</th>
+                  <th scope="col">{tx.columnaCamara}</th>
+                  {c.partidos.map((p: any) => <th scope="col">{p.sigla}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {[{ id: "todos", nombre: tx.todosLosTemas, total: c.total, parte: null, celdas: c.partidos }, ...c.temas].map((t: any) => (
+                  <tr data-cifras-tema={t.id}>
+                    <th scope="row">{t.nombre}</th>
+                    <td>
+                      <b>{t.parte === null ? numero(t.total) : porcentaje(t.parte)}</b>
+                      {t.parte !== null && <span class="texto-suave">{cuantos(t.total)}</span>}
+                    </td>
+                    {t.celdas.map((x: any) => (
+                      <td>
+                        {x ? <b>{t.parte === null ? numero(x.proyectos) : porcentaje(x.parte)}</b> : 0}
+                        {x && t.parte !== null && <span class="texto-suave">{cuantos(x.proyectos)}</span>}
+                        {x && <span class="texto-suave">{firmantes(x.firmantes)}</span>}
+                        {x && aviso(x) && <span class="texto-suave">{aviso(x)}</span>}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  // Con JavaScript se ve una cámara por vez; al abrir, la primera.
+  const selector = document.querySelector<HTMLElement>("[data-selector-proyectos]");
+  if (selector) {
+    const botones = [...selector.querySelectorAll("button")];
+    const paneles = [...document.querySelectorAll<HTMLElement>("[data-proyectos-camara]")];
+    const elegir = (camara: string) => {
+      for (const b of botones) b.setAttribute("aria-pressed", String(b.dataset.ver === camara));
+      for (const p of paneles) p.hidden = p.dataset.proyectosCamara !== camara;
+    };
+    selector.hidden = false;
+    for (const p of paneles) p.classList.add("con-selector");
+    elegir(botones[0].dataset.ver!);
+    for (const b of botones) b.addEventListener("click", () => elegir(b.dataset.ver!));
+  }
+</script>
+
+<style>
+  .proyectos-por-partido {
+    margin: var(--espacio-4) 0 var(--espacio-3);
+  }
+  .barra-superior {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-2) var(--espacio-5);
+    margin-bottom: var(--espacio-3);
+  }
+  .selector {
+    display: flex;
+  }
+  .selector[hidden] {
+    display: none;
+  }
+  .selector button {
+    border-color: var(--color-borde-fuerte);
+    color: var(--color-texto);
+    border-radius: 0;
+  }
+  .selector button + button {
+    border-left: 0;
+  }
+  .selector button[aria-pressed="true"] {
+    background: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  .referencia {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    margin: 0;
+  }
+  .marca,
+  .marca-muestra {
+    width: var(--foco-ancho);
+    height: calc(var(--alto-barra-fina) + var(--espacio-2));
+    background: var(--color-texto);
+    box-shadow: 0 0 0 var(--borde-ancho) var(--color-fondo);
+  }
+  .marca-muestra {
+    flex: none;
+  }
+  .nombre-camara {
+    margin: 0 0 var(--espacio-2);
+    font-size: var(--tamano-titulo-3);
+  }
+  .con-selector .nombre-camara {
+    display: none;
+  }
+  .tarjetas {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--ancho-tarjeta-partido), 1fr));
+    gap: var(--espacio-3);
+    margin: 0;
+    padding: 0;
+  }
+  /* relative: contiene el texto para lectores de pantalla, que si no ensancha la página al deslizar. */
+  .tarjetas li {
+    position: relative;
+    padding: var(--espacio-3);
+    border: var(--borde-ancho) solid var(--color-borde);
+    border-radius: var(--radio);
+  }
+  h4 {
+    margin: 0;
+    font-size: var(--tamano-titulo-3);
+  }
+  p {
+    margin: 0;
+  }
+  .base {
+    font-size: var(--tamano-minimo);
+    line-height: 1.3;
+  }
+  .tema-principal {
+    margin-top: var(--espacio-3);
+  }
+  .rotulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--espacio-2);
+    font-size: var(--tamano-chico);
+    line-height: 1.25;
+  }
+  .rotulo b {
+    font-variant-numeric: tabular-nums;
+  }
+  .pista {
+    position: relative;
+    height: var(--alto-barra-fina);
+    margin: var(--espacio-2) 0;
+    background: var(--color-superficie);
+  }
+  .relleno {
+    display: block;
+    height: 100%;
+    background: var(--color-partido, var(--color-borde-fuerte));
+    box-shadow: inset 0 0 0 var(--borde-ancho) var(--borde-partido, transparent);
+  }
+  .marca {
+    position: absolute;
+    top: calc(-1 * var(--espacio-1));
+    transform: translateX(-50%);
+  }
+  /* Angosto: una fila que se desliza, para no alargar la página. La tarjeta siguiente asoma. */
+  @media (max-width: 40rem) {
+    .tarjetas {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(82%, var(--ancho-tarjeta-partido));
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      padding-bottom: var(--espacio-2);
+    }
+    .tarjetas li {
+      scroll-snap-align: start;
+    }
+  }
+  details {
+    margin-top: var(--espacio-3);
+  }
+  summary {
+    cursor: pointer;
+    color: var(--color-enlace);
+  }
+  .desplazable {
+    overflow-x: auto;
+    margin-top: var(--espacio-2);
+  }
+  table {
+    margin: 0;
+    border-collapse: collapse;
+    font-size: var(--tamano-minimo);
+  }
+  th,
+  td {
+    padding: var(--espacio-2);
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
+    text-align: left;
+    vertical-align: top;
+    font-variant-numeric: tabular-nums;
+  }
+  /* El tema queda a la vista al desplazar la tabla hacia el costado. */
+  th:first-child {
+    position: sticky;
+    left: 0;
+    min-width: 7rem;
+    background: var(--color-fondo);
+  }
+  td {
+    min-width: 6.5rem;
+    line-height: 1.3;
+  }
+  td span {
+    display: block;
+  }
+</style>

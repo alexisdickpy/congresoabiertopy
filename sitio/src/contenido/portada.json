@@ -33,7 +33,8 @@
     "composicionActual": "Composición actual",
     "elegirCamara": "Elegir cámara",
     "laListaOficialMarcaA": "La lista oficial marca a {total} como vigentes y la cámara tiene {bancas} bancas. Se muestra tal como se publica.",
-    "unPuntoPorBancaAgrupados": "Un punto por legislador en ejercicio, agrupados por partido, sin los senadores vitalicios."
+    "unPuntoPorBancaAgrupados": "Un punto por legislador en ejercicio, agrupados por partido, sin los senadores vitalicios.",
+    "conCambiosDePartido": "Incluye [cambios de partido]({url1}) que la API del Congreso todavía no registra."
   },
   "ultimaVotacion": {
     "ultimaVotacionNominal": "Última votación nominal ·",
@@ -57,7 +58,14 @@
     "verCifras": "Ver las cifras en una lista",
     "columnaTema": "Tema",
     "columnaLeyes": "Leyes sancionadas",
-    "columnaSinLey": "Proyectos votados sin ley"
+    "columnaSinLey": "Proyectos votados sin ley",
+    "proyectosPorTema": "Proyectos por tema",
+    "clasificacionProyectos": "Clasificación de Congreso Abierto, no del Congreso. Un proyecto puede tener más de un tema. Elige un tema para ver sus proyectos en la lista. [Ver cómo se clasifica]({url1})",
+    "proyectoDeLey": "proyecto de ley",
+    "proyectosDeLey": "proyectos de ley",
+    "areaProporcionalProyectos": "El tamaño de cada rectángulo es proporcional a la cantidad de proyectos del tema.",
+    "columnaProyectos": "Proyectos de ley",
+    "otrosTemas": "Con menos proyectos:"
   },
   "barrasCoincidencia": {
     "votacionesEnQueCadaPartido": "Votaciones en que cada partido tuvo la misma posición que {referencia}",

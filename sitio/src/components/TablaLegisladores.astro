@@ -29,7 +29,7 @@ const sinDato = txc.sinDato;
     </tr>
   </thead>
   <tbody data-paginar>
-    {filas.map((l) => <tr data-slug={l.slug}><th scope="row"><a href={l.url}>{l.nombre ?? sinDato}</a></th><td data-etiqueta="Cámara">{l.camara ?? sinDato}</td><td data-etiqueta="Tipo">{l.tipo ?? sinDato}</td><td data-etiqueta="Departamento">{l.departamento ?? sinDato}</td><td data-etiqueta="Partido">{l.partido ? <span class={`pip ${clasePartido(l.partido)}`}></span> : ""} {legible(l.partido) ?? sinDato}{l.partidoConocido && ` (${l.partidoConocido})`}</td><td data-etiqueta="Bancada">{legible(l.bancada) ?? sinDato}</td></tr>)}
+    {filas.map((l) => <tr data-slug={l.slug}><th scope="row"><a href={l.url}>{l.nombre ?? sinDato}</a></th><td data-etiqueta="Cámara">{l.camara ?? sinDato}</td><td data-etiqueta="Tipo">{l.tipo ?? sinDato}</td><td data-etiqueta="Departamento">{l.departamento ?? sinDato}</td><td data-etiqueta="Partido">{l.partidoActual ? <span class={`pip ${clasePartido(l.partidoActual)}`}></span> : ""} {legible(l.partidoActual) ?? sinDato}{l.partidoConocido && ` (${l.partidoConocido})`}</td><td data-etiqueta="Bancada">{legible(l.bancada) ?? sinDato}</td></tr>)}
   </tbody>
 </table>
 

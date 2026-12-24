@@ -41,6 +41,7 @@ const conSigla = partido.sigla && partido.sigla !== partido.nombre ? `${partido.
       <dd>{partido.textos.map((t: any) => `${legible(t.texto)} (${nombreCamara.get(t.camara) ?? t.camara})`).join(" · ")}</dd>
     </div>
   </dl>
+  {partido.cambios.map((c: any) => <p class="aviso chico lectura" set:html={md(tx.cambioDePartido, { nombre: c.nombre, url1: crudo(c.url), actual: legible(c.actual), oficial: legible(c.oficial) })} />)}
 
   <h2>{tx.votosPorTema}</h2>
   <div class="lectura">
@@ -59,7 +60,7 @@ const conSigla = partido.sigla && partido.sigla !== partido.nombre ? `${partido.
 
   <h2>{tx.masSobreEstePartido}</h2>
   <ul class="chico">
-    <li><a href={rutas.legisladoresDePartido(partido.id)}>{tx.susLegisladores}</a></li>
+    {partido.conMiembros && <li><a href={rutas.legisladoresDePartido(partido.id)}>{tx.susLegisladores}</a></li>}
     <li><a href={rutas.coincidencia(valorDePartido(partido.id))}>{tx.coincidenciaConOtros}</a></li>
     <li><a href={rutas.archivoCalculado(periodo, NOMBRE_VOTOS_POR_TEMA, "csv")} download>{txc.descargarLaTablaCsv}</a></li>
   </ul>

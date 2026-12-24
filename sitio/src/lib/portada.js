@@ -72,12 +72,12 @@ export function composicion(periodo) {
   return CAMARAS.map(({ camara, nombre, bancas }) => {
     const grupos = new Map();
     for (const f of enEjercicio.filter((x) => x.camara === camara && x.tipo !== VITALICIO)) {
-      const clave = f.partido ?? txc.sinPartidoRegistrado;
+      const clave = f.partidoActual ?? txc.sinPartidoRegistrado;
       if (!grupos.has(clave)) grupos.set(clave, []);
       grupos.get(clave).push(f);
     }
     const partidos = [...grupos.entries()]
-      .map(([texto, miembros]) => ({ id: miembros[0].partido ? partidoUnificado(texto).id : null, url: miembros[0].partido ? rutas.partidos(partidoUnificado(texto).id) : null, sigla: siglaDe(texto) ?? texto, nombre: legible(miembros[0].partidoConocido ? `${texto} (${miembros[0].partidoConocido})` : texto), clase: clasePartido(texto), cantidad: miembros.length, miembros }))
+      .map(([texto, miembros]) => ({ id: miembros[0].partidoActual ? partidoUnificado(texto).id : null, url: miembros[0].partidoActual ? rutas.partidos(partidoUnificado(texto).id) : null, sigla: siglaDe(texto) ?? texto, nombre: legible(miembros[0].partidoConocido ? `${texto} (${miembros[0].partidoConocido})` : texto), clase: clasePartido(texto), cantidad: miembros.length, miembros }))
       .sort((a, b) => b.cantidad - a.cantidad || a.sigla.localeCompare(b.sigla, "es"));
     return {
       camara,

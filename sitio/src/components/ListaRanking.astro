@@ -20,6 +20,8 @@ const txc = textos.general.comunes;
 const { filas, cifra } = Astro.props;
 /** Atributo con el slug de cada legislador, para reconocer la lista en las pruebas. */
 const atributo = { ausencias: "data-ausencias", presencias: "data-presencias", mayoriaPartido: "data-votos-distintos" }[cifra];
+// En los votos distintos, el partido con que se calculó la cifra; en los demás, el actual (#180).
+const partidoDe = (f: any) => (cifra === "mayoriaPartido" ? f.mayoriaPartido.grupo : f.partidoActual);
 const conAnillo = cifra !== "mayoriaPartido";
 /** Dónde termina cada parte del anillo, en porcentaje. */
 const anillo = (f: any) => {
@@ -38,7 +40,7 @@ const anillo = (f: any) => {
         <span class="persona">
           <a href={f.url}>{f.nombre}</a>
           {!f.vigente && <span class="chico texto-suave"> {tx.yaNoEjerce}</span>}
-          <span class="partido chico texto-suave"><span class={`pip ${clasePartido(f.mayoriaPartido.grupo)}`}></span> {legible(f.mayoriaPartido.grupo) ?? txc.sinPartidoRegistrado}</span>
+          <span class="partido chico texto-suave"><span class={`pip ${clasePartido(partidoDe(f))}`}></span> {legible(partidoDe(f)) ?? txc.sinPartidoRegistrado}</span>
         </span>
         <span class="cifra">
           <strong>{f[cifra].porcentajeTexto}</strong>

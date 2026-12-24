@@ -59,6 +59,7 @@ export const estado = () => leerJson("estado.json");
 export const diccionario = () => leerJson("diccionario.json");
 export const notas = () => leerJson("propios/notas.json").notas;
 export const partidosConocidos = () => leerJson("propios/partidos.json").partidos;
+export const afiliaciones = () => leerJson("propios/afiliaciones.json").afiliaciones;
 export const personas = () => leerJson("propios/personas.json").personas;
 
 /** Si existe un archivo en datos/ (por ejemplo, una foto guardada por el importador). */

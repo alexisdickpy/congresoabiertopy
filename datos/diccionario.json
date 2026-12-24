@@ -1348,6 +1348,68 @@
         }
       ]
     },
+    "afiliaciones": {
+      "descripcion": "Capa propia con los cambios de partido conocidos que la API todavía no registra. No cambia el texto oficial y no se aplica a los votos. Se edita a mano.",
+      "archivos": [
+        "propios/afiliaciones.json"
+      ],
+      "campos": [
+        {
+          "campo": "idLegislador",
+          "origen": "oficial",
+          "tipo": "entero",
+          "descripcion": "Identificador oficial del legislador en el período."
+        },
+        {
+          "campo": "periodoLegislativo",
+          "origen": "oficial",
+          "tipo": "texto",
+          "descripcion": "Período legislativo del registro."
+        },
+        {
+          "campo": "slug",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Identificador estable de la persona, como en `propios/personas.json`."
+        },
+        {
+          "campo": "partidoOficial",
+          "origen": "oficial",
+          "tipo": "texto",
+          "descripcion": "Texto oficial de `partidoPolitico` que el cambio corrige. Si la API publica otro, el cambio deja de aplicarse."
+        },
+        {
+          "campo": "partidoActual",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Partido actual, escrito como un `partidoPolitico` de `propios/partidos.json`."
+        },
+        {
+          "campo": "desde",
+          "origen": "propio",
+          "tipo": "fecha (aaaa-mm-dd)",
+          "descripcion": "Fecha en que se anunció o confirmó el cambio."
+        },
+        {
+          "campo": "detalle",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Qué pasó, en una frase."
+        },
+        {
+          "campo": "fuentes[].medio",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Medio que lo publicó."
+        },
+        {
+          "campo": "fuentes[].url",
+          "origen": "propio",
+          "tipo": "URL",
+          "descripcion": "Dirección de la nota."
+        }
+      ]
+    },
     "temas": {
       "descripcion": "Capa propia con la lista de temas con que este proyecto clasifica los proyectos de ley, la definición de cada uno y las palabras clave de sus reglas. Se edita a mano.",
       "archivos": [

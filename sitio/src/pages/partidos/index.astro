@@ -1,14 +1,14 @@
 ---
 // Partidos (#93): empieza con la composición actual de cada cámara (la misma de la portada), sigue con
 // los cuadros de coincidencia entre todos los pares de partidos de cada cámara (#108, los mismos de
-// /coincidencia-de-votos/), con la unidad de voto en cada partido
-// (lib/unidadDeVoto.js, #176) y con una tarjeta por partido que enlaza a su perfil temático
-// (lib/perfilPartidos.js). Termina con los votos de partidos por tema (lib/votosPorTema.js, #37): una
-// tarjeta por tema con la cantidad de votaciones nominales de cada cámara y el enlace a su página. Esa
-// sección era la página /votos-por-tema/, que ahora redirige aquí (#124). Ninguna cifra suma las dos cámaras.
+// /coincidencia-de-votos/), con la unidad de voto en cada partido (lib/unidadDeVoto.js, #176) y con los
+// temas en que se concentran los proyectos de cada partido (lib/proyectosPorPartido.js, #178). Termina con los enlaces a cómo votó cada
+// partido en cada tema: los perfiles (lib/perfilPartidos.js) y las páginas de tema (lib/votosPorTema.js, #37).
+// Esa sección era la página /votos-por-tema/, que ahora redirige aquí (#124). Ninguna cifra suma las dos cámaras.
 import Base from "../../layouts/Base.astro";
 import ComposicionCongreso from "../../components/ComposicionCongreso.astro";
 import CuadroCoincidencia from "../../components/CuadroCoincidencia.astro";
+import ProyectosPorPartido from "../../components/ProyectosPorPartido.astro";
 import UnidadDeVoto from "../../components/UnidadDeVoto.astro";
 import { NOMBRE_VOTOS_POR_TEMA } from "../../lib/calculados.js";
 import { coincidencia } from "../../lib/coincidencia.js";
@@ -26,9 +26,8 @@ const { cuadros, umbral } = coincidencia(periodo);
 const txc = textos.coincidencia.pagina;
 const txt = textos.temas.indice;
 const txu = textos.partidos.unidad;
+const txp = textos.partidos.proyectos;
 const temas = votosPorTema(periodo);
-const numero = (n: number) => n.toLocaleString("es-PY");
-const plural = (n: number, singular: string, varios: string) => `${numero(n)} ${n === 1 ? singular : varios}`;
 ---
 
 <Base titulo={tx.partidos} descripcion={fill(tx.descripcion, { periodo })}>
@@ -58,101 +57,75 @@ const plural = (n: number, singular: string, varios: string) => `${numero(n)} ${
     <p class="chico" set:html={md(txu.verPorLegislador, { url1: crudo(rutas.votacionesNominalesOrdenadas("partido")), url2: crudo(rutas.metodologia(rutas.anclasMetodologia.unidadDeVoto)) })} />
   </section>
 
-  <h2>{tx.perfilDeCadaPartido}</h2>
-  <p class="lectura" set:html={md(tx.cadaPerfilMuestra, { url1: crudo(rutas.votosPorTema()) })} />
-  <ul class="tarjetas-partidos">
-    {
-      perfiles.map((p: any) => (
-        <li class={`tarjeta-partido ${p.clase}`} data-partido={p.id}>
-          <h3>
-            <a href={p.url}>
-              <span class="pip"></span> {p.sigla && <b>{p.sigla} </b>}
-              <span class="nombre">{legible(p.nombre)}{p.nombreConocido && p.nombreConocido !== p.sigla && ` (${p.nombreConocido})`}</span>
-            </a>
-          </h3>
-          <p class="chico texto-suave">
-            {p.legisladores > 0
-              ? p.camaras.filter((c: any) => c.legisladores > 0).map((c: any) => `${c.nombre} ${c.legisladores}`).join(" · ")
-              : tx.sinLegisladoresEnEjercicio}
-          </p>
-        </li>
-      ))
-    }
-  </ul>
-  <p class="chico texto-suave">{tx.ordenDeLasTarjetas}</p>
+  <section class="proyectos" id={rutas.anclaProyectosPorPartido} aria-labelledby="titulo-proyectos-por-tema">
+    <h2 id="titulo-proyectos-por-tema">{txp.titulo}</h2>
+    <p class="lectura">{txp.intro}</p>
+    <ProyectosPorPartido periodo={periodo} />
+    <p class="chico texto-suave lectura">{txp.nota}</p>
+    <p class="chico" set:html={md(txp.enlaces, { url1: crudo(rutas.proyectos()), url2: crudo(rutas.metodologia(rutas.anclasMetodologia.proyectosPorPartido)) })} />
+  </section>
 
   <section class="votos-por-tema" id={rutas.anclaVotosPorTema} aria-labelledby="titulo-votos-por-tema">
-    <h2 id="titulo-votos-por-tema">{txt.votosDePartidosPorTema}</h2>
-    <p class="lectura">
-      {fill(txt.paraCadaTemaLosVotos, { periodo })}
-      <a href={rutas.metodologia(rutas.anclasMetodologia.votosPorTema)}>{txt.verComoSeCalcula}</a>
-      {" · "}
-      <a href={rutas.archivoCalculado(periodo, NOMBRE_VOTOS_POR_TEMA, "csv")} download>{textos.general.comunes.descargarLaTablaCsv}</a>
-    </p>
-    <ul class="temas-votos">
+    <h2 id="titulo-votos-por-tema">{tx.perfilDeCadaPartido}</h2>
+    <p class="lectura">{fill(tx.cadaPerfilMuestra, { periodo })}</p>
+    <h3 id="votos-de-un-partido">{tx.elegirPartido}</h3>
+    <ul class="opciones" aria-labelledby="votos-de-un-partido">
       {
-        temas.map((t: any) => (
-          <li class="tarjeta-tema" data-tema={t.id}>
-            <h3><a href={t.url}>{t.nombre}</a></h3>
-            <p class="chico">
-              {t.camaras.map((c: any) => `${c.camara} ${plural(c.votaciones.length, "votación", "votaciones")}`).join(" · ")}
-            </p>
+        perfiles.map((p: any) => (
+          <li class={p.clase} data-partido={p.id}>
+            <a href={p.url} title={legible(p.nombre)}><span class="pip"></span> {p.sigla ?? legible(p.nombre)}</a>
           </li>
         ))
       }
     </ul>
+    <h3 id="votos-de-un-tema">{tx.elegirTema}</h3>
+    <ul class="opciones" aria-labelledby="votos-de-un-tema">
+      {temas.map((t: any) => <li data-tema={t.id}><a href={t.url}>{t.nombre}</a></li>)}
+    </ul>
+    <p class="chico">
+      <a href={rutas.metodologia(rutas.anclasMetodologia.votosPorTema)}>{txt.verComoSeCalcula}</a>
+      {" · "}
+      <a href={rutas.archivoCalculado(periodo, NOMBRE_VOTOS_POR_TEMA, "csv")} download>{textos.general.comunes.descargarLaTablaCsv}</a>
+    </p>
   </section>
 </Base>
 
 <style>
-  .unidad {
+  .unidad,
+  .proyectos {
     margin-bottom: var(--espacio-6);
     scroll-margin-top: var(--espacio-4);
   }
   .coincidencia {
     margin-bottom: var(--espacio-6);
   }
-  .tarjetas-partidos {
-    list-style: none;
-    margin: 0 0 var(--espacio-3);
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-    gap: var(--espacio-3);
-  }
-  .tarjeta-partido {
-    padding: var(--espacio-3);
-    border: var(--borde-ancho) solid var(--color-borde);
-    border-top: var(--foco-ancho) solid var(--color-partido, var(--color-borde));
-    border-radius: var(--radio);
-  }
-  h3 {
-    margin: 0 0 var(--espacio-1);
-    font-size: var(--tamano-base);
-  }
-  .tarjeta-partido p {
-    margin: 0;
-  }
   .votos-por-tema {
-    margin-top: var(--espacio-6);
     scroll-margin-top: var(--espacio-4);
   }
-  .temas-votos {
+  .votos-por-tema h3 {
+    margin: var(--espacio-4) 0 var(--espacio-2);
+    font-size: var(--tamano-base);
+  }
+  .opciones {
     list-style: none;
-    margin: var(--espacio-4) 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2);
+    margin: 0 0 var(--espacio-4);
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-    gap: var(--espacio-3);
   }
-  .tarjeta-tema {
-    padding: var(--espacio-3);
+  .opciones a {
+    display: block;
+    padding: var(--espacio-1) var(--espacio-3);
     border: var(--borde-ancho) solid var(--color-borde);
-    border-top: var(--foco-ancho) solid var(--color-tema, var(--color-borde));
+    border-left: var(--foco-ancho) solid var(--color-tema, var(--color-borde));
     border-radius: var(--radio);
-    background: color-mix(in srgb, var(--color-tema, var(--color-borde)) var(--mezcla-fondo-tema), var(--color-fondo));
+    font-size: var(--tamano-chico);
+    color: var(--color-texto);
+    text-decoration: none;
   }
-  .tarjeta-tema p {
-    margin: 0;
+  .opciones a:hover {
+    text-decoration: underline;
+    background: var(--color-superficie);
   }
 </style>

@@ -26,6 +26,8 @@ import { MINIMO_VOTACIONES_AUSENCIAS, masAusentes, masPresentes } from "../../sr
 import { votosDistintosAlPartido } from "../../src/lib/votosDistintos.js";
 import { votosPorTema } from "../../src/lib/votosPorTema.js";
 import { perfilesDePartidos } from "../../src/lib/perfilPartidos.js";
+import { proyectosPorPartido } from "../../src/lib/proyectosPorPartido.js";
+import { proyectosPorTema } from "../../src/lib/resumenTemas.js";
 import { MINIMO_VOTANTES, unidadDeVoto } from "../../src/lib/unidadDeVoto.js";
 import { escalaDelCuadro, nivelDe } from "../../src/lib/coincidencia.js";
 import { compartirVotacion } from "../../src/lib/compartir.js";
@@ -123,7 +125,9 @@ test("datos/ servido en /datos/ con las mismas rutas", () => {
 test("una ficha por legislador, con su historial enlazado a las fichas de ley", () => {
   for (const persona of legisladores()) {
     const html = leer(persona.url);
-    assert.ok(html.includes(fijo(textos.legisladores.ficha.partidoYBancadaSonLos)), `Falta el aviso de afiliación en ${persona.url}`);
+    const cambio = persona.registros[0].cambioDePartido;
+    assert.ok(html.includes(fijo(textos.legisladores.ficha[cambio ? "partidoActualizado" : "partidoYBancadaSonLos"])), `Falta el aviso de afiliación en ${persona.url}`);
+    for (const f of cambio?.fuentes ?? []) assert.ok(html.includes(`href="${f.url}"`), `Falta la fuente en ${persona.url}`);
     for (const b of ficha(persona).bloques) {
       if (b.urlSilpy) assert.ok(html.includes(`href="${b.urlSilpy}"`));
       if (b.correo) assert.ok(html.includes(`href="mailto:${b.correo}"`), `Falta el correo en ${persona.url}`);
@@ -1008,7 +1012,7 @@ test("partidos: composición, perfiles con las cifras de los votos por tema, enl
   const indice = leer(rutas.partidos());
   const h1 = indice.indexOf("<h1");
   assert.ok(h1 > 0 && indice.indexOf('id="titulo-composicion"') > h1, "El índice no empieza con la composición");
-  assert.ok(indice.indexOf('id="titulo-composicion"') < indice.indexOf(`class="tarjetas-partidos"`), "La composición no va primero");
+  assert.ok(indice.indexOf('id="titulo-composicion"') < indice.indexOf(`id="${rutas.anclaProyectosPorPartido}"`), "La composición no va primero");
   assert.ok(indice.includes(`href="${rutas.coincidencia()}"`), "El índice no enlaza la coincidencia");
   for (const p of perfiles) assert.ok(indice.includes(`href="${p.url}"`), `El índice no enlaza ${p.url}`);
   for (const url of [rutas.partidos(), rutas.coincidencia(), ...perfiles.map((p) => p.url)]) {
@@ -1031,7 +1035,7 @@ test("partidos: composición, perfiles con las cifras de los votos por tema, enl
       }
     }
     assert.ok(!html.includes('class="votaciones-tema'), `${p.url} repite la lista de votaciones del tema`);
-    assert.ok(html.includes(`href="${rutas.legisladoresDePartido(p.id)}"`), `${p.url} no enlaza sus legisladores`);
+    assert.equal(html.includes(`href="${rutas.legisladoresDePartido(p.id)}"`), p.conMiembros, `${p.url}: enlace a sus legisladores`);
   }
   // Enlaces al perfil desde la portada, la coincidencia, cada tema y las fichas.
   const portada = leer(rutas.inicio());
@@ -1068,6 +1072,53 @@ test("partidos: unidad de voto, un cuadro por cámara con todos sus partidos, co
   }
   assert.ok(seccion.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.unidadDeVoto)}"`), "Falta el enlace a la metodología");
   assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.unidadDeVoto}"`), "Falta la sección en la metodología");
+});
+
+test("partidos: temas en que se concentra cada partido, con porcentajes, cantidades y referencia de la cámara (#178)", () => {
+  const periodo = periodos().find((p) => p.vigente).id;
+  const seccion = texto(rutas.partidos()).replace(/ data-astro-cid-\w+/g, "").split(`id="${rutas.anclaProyectosPorPartido}"`)[1].split("</section>")[0];
+  const numeros = (html) => (html.replace(/<[^>]+>/g, " ").match(/\d+/g) ?? []).map(Number);
+  const pct = (x) => Math.round(x * 100);
+  const unaPersona = (x) => (x.concentrada && x.firmantes > 1 ? [x.deUnaPersona] : []);
+  // "una sola persona" va sin cifra.
+  const firmas = (x) => (x.firmantes > 1 ? [x.firmantes] : []);
+  for (const c of proyectosPorPartido(periodo).camaras) {
+    const cuadro = seccion.split(`data-proyectos-camara="${c.camara}"`)[1].split("data-proyectos-camara=")[0];
+    const tarjetas = cuadro.split("</ul>")[0].split('data-concentracion="').slice(1);
+    assert.deepEqual(tarjetas.map((x) => x.split('"')[0]), c.partidos.map((p) => p.id), c.camara);
+    c.partidos.forEach((p, n) => {
+      assert.ok(tarjetas[n].includes(`href="${p.url}"`), p.id);
+      const [cabecera, ...filas] = tarjetas[n].split('data-principal="');
+      assert.deepEqual(numeros(cabecera.slice(cabecera.indexOf('class="base'))), [p.proyectos, ...firmas(p)], p.id);
+      assert.deepEqual(filas.map((f) => f.split('"')[0]), p.principales.map((x) => x.id), p.id);
+      p.principales.forEach((x, k) => assert.deepEqual(numeros(filas[k].slice(filas[k].indexOf("<"))), [pct(x.parte), x.proyectos, ...unaPersona(x), pct(x.habitual)], `${p.id} ${x.id}`));
+    });
+    // En la tabla, todos los temas.
+    for (const t of c.temas) {
+      const fila = cuadro.split(`data-cifras-tema="${t.id}"`)[1].split("</tr>")[0];
+      const celdas = [...fila.matchAll(/<td>([^]*?)<\/td>/g)].map((m) => numeros(m[1]));
+      const esperado = t.celdas.map((x) => (x ? [pct(x.parte), x.proyectos, ...firmas(x), ...unaPersona(x)] : [0]));
+      assert.deepEqual(celdas, [[pct(t.parte), t.total], ...esperado], `${c.camara} ${t.id}`);
+    }
+  }
+  assert.ok(seccion.includes(fijo(textos.partidos.proyectos.nota)), "Falta el aviso");
+  assert.ok(seccion.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.proyectosPorPartido)}"`), "Falta el enlace a la metodología");
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.proyectosPorPartido}"`), "Falta la sección en la metodología");
+});
+
+test("proyectos: cuadro de temas al inicio, con enlaces que filtran la lista (#178)", () => {
+  const periodo = periodos().find((p) => p.vigente).id;
+  const html = texto(rutas.proyectos());
+  const [antes, lista] = html.split(`id="${rutas.anclaListaProyectos}"`);
+  const cuadro = antes.split('class="cuadro-temas')[1];
+  assert.ok(cuadro, "El cuadro no va antes de la lista");
+  for (const t of proyectosPorTema(periodo)) {
+    assert.ok(cuadro.includes(`href="${t.url}"`), `No enlaza ${t.url}`);
+    assert.ok(lista.includes(`<option value="${t.id}"`), `El filtro no tiene ${t.id}`);
+    const conTema = [...lista.matchAll(/<li data-proyecto="[^"]*"[^>]* data-tema="([^"]*)"/g)].filter((m) => m[1].split(" ").includes(t.id));
+    assert.equal(conTema.length, t.cantidad, t.id);
+  }
+  assert.ok(leer(rutas.inicio()).includes(`href="${rutas.leyesPorTema("salud")}"`), "La portada sigue con las leyes");
 });
 
 test("metodología: glosario con sus términos y las siglas de los partidos (#92)", () => {
@@ -1237,11 +1288,11 @@ test("página de partidos: cuadros de coincidencia, nota de la composición, tí
   assert.ok(texto(rutas.inicio()).includes(fijo(textos.portada.composicion.unPuntoPorBancaAgrupados)), "La portada perdió su nota");
   const composicion = indice.indexOf('id="titulo-composicion"');
   const cuadros = indice.indexOf("data-coincidencia");
-  assert.ok(composicion > 0 && cuadros > composicion && cuadros < indice.indexOf('class="tarjetas-partidos"'), "Los cuadros no van después de la composición");
+  assert.ok(composicion > 0 && cuadros > composicion && cuadros < indice.indexOf(`id="${rutas.anclaProyectosPorPartido}"`), "Los cuadros no van después de la composición");
   for (const c of coincidencia(periodo).cuadros) {
     assert.ok(indice.includes(fijo(textos.coincidencia.pagina.coincidenciaEntreTodosLosPares.replace("{camara}", c.camara))), `Falta el cuadro de ${c.camara}`);
   }
-  assert.ok(indice.includes(fijo(tx.perfilDeCadaPartido)) && tx.perfilDeCadaPartido.includes("temático"));
+  assert.ok(indice.includes(fijo(tx.perfilDeCadaPartido)));
   assert.ok(!indice.includes("Es solo un orden"), "Queda la aclaración del orden");
   for (const p of perfilesDePartidos(periodo)) {
     assert.ok(texto(p.url).includes("vistas desde la perspectiva del partido"), `${p.url} no tiene la nueva redacción`);

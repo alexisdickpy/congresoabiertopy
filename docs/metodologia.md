@@ -56,6 +56,13 @@ Los votos distintos a la mayoría de su partido (#39) usan el texto oficial dent
 
 Partido y bancada siguen siendo un valor por período, sin fecha (ver las limitaciones).
 
+**Cambios de partido que la API no registra** (#180). Van a mano en [`datos/propios/afiliaciones.json`](../datos/propios/afiliaciones.json), con el texto oficial que corrigen, el partido actual, la fecha y las fuentes. Se aplican en `sitio/src/lib/afiliaciones.js`.
+
+- **Dónde se usa el partido actual.** Composición de las cámaras, listado y su filtro, ficha, mapa, estadísticas de autores, proyectos presentados por partido y la etiqueta de cada persona en las comparaciones. Siempre con el valor oficial a la vista en la ficha.
+- **Dónde no.** Todo lo que se calcula con votos por partido (mayorías, votos distintos, unidad de voto, coincidencia, votos por tema, test de afinidad) y las votaciones y fichas de ley. El cambio no describe los votos anteriores, y aplicarlo haría figurar a alguien votando distinto a un partido en el que no estaba.
+- **Cuándo deja de aplicarse.** Cuando la API publica un texto distinto del que la entrada corrige.
+- **Requisitos.** El hecho confirmado por la persona o por el partido y al menos dos fuentes públicas.
+
 **Textos nuevos.** Si la API publica un texto de partido que no está en la tabla, el sitio lo trata como un partido aparte, con el slug de su texto, para que la compilación no falle. La prueba `sitio/pruebas/unidad/partidos.test.js` falla hasta que se agregue a la tabla con su identificador y su fundamento.
 
 ## Votaciones tomadas de SILpy
@@ -381,9 +388,28 @@ La lista, las definiciones y las palabras clave están en `datos/propios/temas.j
 
 Comprobación. Las pruebas del importador revisan las reglas (tildes, comienzo de palabra, varios temas, exclusivos, excepciones, encabezado de mensaje y "presentado por"), que lo revisado no se recalcule y que cada proyecto del período tenga tema o figure como pendiente. La compilación del sitio falla si una ley o una votación sobre un proyecto de ley no figura en la clasificación.
 
+### En qué temas se concentra cada partido
+
+Decisión de alcance (#178). La sección "¿En qué temas se concentra cada partido?" de `/partidos/` muestra, por cámara, qué parte de los proyectos de ley que firmó cada partido trata de cada tema. Son proyectos presentados, no votos. El cálculo está en `sitio/src/lib/proyectosPorPartido.js`.
+
+> porcentaje = proyectos del tema con al menos un legislador del partido, en esa cámara, como autor ÷ todos los proyectos del partido en esa cámara × 100
+
+- **Por qué porcentajes.** Con cantidades, los partidos con más legisladores encabezan casi todos los temas y no se ve en qué se concentra cada uno.
+- **Referencia.** La línea de cada barra es la misma cuenta con todos los proyectos firmados por legisladores de la cámara, incluidos los del partido.
+- **Proyectos.** Los `PROYECTO DE LEY` de `expedientes.json` (#27), ingresados en el período. No entran los que no tienen un legislador como autor.
+- **Varios autores y varios temas.** Un proyecto cuenta una vez por partido y, si firman varios partidos, una vez en cada uno, porque la API no distingue autor principal. Con dos temas, cuenta en los dos: los porcentajes pueden sumar más de 100.
+- **Cámara.** La del legislador, no la de ingreso. Nunca se suman las dos.
+- **Quiénes hay detrás.** Cada tarjeta lleva la cantidad de proyectos y de firmantes, los legisladores distintos del partido, estén o no en ejercicio. Si más de la mitad de los proyectos de un tema la firmó una misma persona, sin otro legislador de su partido en esa cámara, se dice cuántos son.
+- **Sin mínimo.** Las cantidades van siempre a la vista y la página avisa que con pocos proyectos uno solo mueve mucho el porcentaje.
+- **Sin calificar.** Los partidos van de más a menos legisladores en ejercicio en la cámara, no por cantidad de proyectos (#27), y no se habla de preferencias ni de motivos.
+- **A la vista.** Los tres temas de mayor porcentaje, sin "Otros asuntos", con la misma escala en todas las tarjetas. El desplegable tiene todos.
+- **Partido y tema.** El partido es el actual, con los cambios conocidos (#180). El tema es la clasificación propia.
+
+Comprobación. Las pruebas recalculan todas las cifras desde `expedientes.json`, `legisladores.json` y `clasificacion-temas.json`.
+
 ## Votos de partidos y bancadas por tema
 
-Decisión de alcance (#37). La sección "Votos de partidos por tema", al final de la página `/partidos/` (antes la página `/votos-por-tema/`, que redirige ahí desde #124), tiene una tarjeta por tema con la cantidad de votaciones de cada cámara, y cada tema tiene su página (`/votos-por-tema/{identificador}/`) con el reparto de los votos de cada partido y de cada bancada.
+Decisión de alcance (#37). La sección "Cómo votó cada partido en cada tema", al final de la página `/partidos/` (antes la página `/votos-por-tema/`, que redirige ahí desde #124), tiene un enlace por partido y otro por tema (#178), y cada tema tiene su página (`/votos-por-tema/{identificador}/`) con el reparto de los votos de cada partido y de cada bancada.
 
 - **Votaciones de un tema.** Las nominales del período sobre un proyecto de ley (las mismas de `/votaciones/`) cuyo proyecto tiene ese tema en la clasificación propia ([Temas de las leyes](#temas-de-las-leyes)). Una votación con dos temas cuenta en los dos. Incluye los proyectos que no llegaron a ser ley.
 - **Reparto.** Los votos individuales de la lista oficial de cada votación (`votos.csv`), sumados por grupo en todas las votaciones del tema de esa cámara, en las categorías oficiales sin fusionar (`SI`, `NO`, `ABSTENCIÓN/BLANCO`, las mociones, `NO VOTA` y `AUSENTE`). Cada cantidad lleva su denominador, que es la cantidad de votos registrados del grupo en esas votaciones, incluidos `AUSENTE` y `NO VOTA`. Es un recuento propio; el Congreso no publica totales por partido.
@@ -405,7 +431,7 @@ Comprobación. Las pruebas recalculan a mano, con un recuento aparte de `votacio
 
 Decisión de alcance (#93). Las mismas cifras de los votos por tema, ordenadas por partido en lugar de por tema. Se calculan en `sitio/src/lib/perfilPartidos.js` tomando, para cada tema y cámara, la fila del partido en `votosPorTema`, sin otro cálculo.
 
-- **Índice `/partidos/`.** Empieza con la composición actual de cada cámara (la misma de la portada), sigue con un enlace destacado a la coincidencia de votos y con una tarjeta por partido (sigla, nombre y legisladores en ejercicio por cámara). Orden: de más a menos legisladores en ejercicio en el Congreso y, a igualdad, por nombre; es solo un orden.
+- **Índice `/partidos/`.** Empieza con la composición actual de cada cámara (la misma de la portada), sigue con la coincidencia de votos, la unidad de voto y los temas en que se concentra cada partido, y termina con un enlace al perfil de cada partido y a la página de cada tema (#178). Orden de los partidos: de más a menos legisladores en ejercicio en el Congreso y, a igualdad, por nombre; es solo un orden.
 - **Perfil `/partidos/{partidoUnificado}/`.** Uno por cada partido unificado con al menos un legislador registrado en el período (11 en 2023-2028). Muestra los legisladores en ejercicio por cámara (los de la composición, sin vitalicios), el texto oficial del partido en cada cámara y una tabla compacta por cámara (#99), con una fila por tema en el orden de `temas.json`: una mini barra con el reparto, el porcentaje y la cantidad de `SI`, `NO`, `ABSTENCIÓN/BLANCO`, `NO VOTA` (solo si el partido tiene alguno en esa cámara) y `AUSENTE` sobre todos sus votos registrados en el tema, los votos registrados y las votaciones, y el nombre del tema enlazado a `/votos-por-tema/{tema}/`. Las mociones y otras opciones van juntas en la columna "Otras opciones", cuya cifra es su suma; el detalle de la celda nombra cada una con su cifra. Un tema sin votos del partido en esa cámara queda con la fila sin cifras.
 - **Sin repetir la página del tema.** El perfil no lista las votaciones; la lista con la etapa de cada una está en la página del tema, que enlaza a cada perfil desde el nombre del partido.
 - **Reglas.** Las de los votos por tema: cámaras por separado, sin cifra única de apoyo, sin umbral y con la cantidad de votaciones a la vista, partido según el registro del período. Si el partido no tuvo votos en un tema en una cámara, esa cámara no aparece; si no tuvo en ninguna, el tema lo dice. "Pendiente de clasificación" va al final si tiene votaciones.
@@ -465,7 +491,9 @@ El bot de Telegram del proyecto avisa de la actividad del Congreso. Al empezar, 
 
 ## Listado de proyectos de ley
 
-`/proyectos/` (`lib/proyectos.js`) parte de `proyectos.json`, con todos los proyectos de ley ingresados en el período según el listado general de la API, de cualquier iniciativa y estado. Suma los ingresados antes que figuran en `expedientes.json`, `votaciones.json`, `leyes.json`, `proyectos-recientes.json` y `decisiones-plenario.json`. Los textos son los oficiales. Los que no tienen votación nominal no entran en los cálculos por partido.
+`/proyectos/` (`lib/proyectos.js`) parte de `proyectos.json`, con todos los proyectos de ley ingresados en el período según el listado general de la API, de cualquier iniciativa y estado. Suma los ingresados antes que figuran en `expedientes.json`, `votaciones.json`, `leyes.json`, `proyectos-recientes.json` y `decisiones-plenario.json`. Los textos son los oficiales. Los que no tienen votación nominal no entran en los cálculos de votos por partido.
+
+La página empieza con el cuadro de temas de la portada, que aquí cuenta los proyectos de la lista en lugar de las leyes (`proyectosPorTema` en `lib/resumenTemas.js`, #178). Cada tema filtra la lista (`/proyectos/?tema=…`).
 
 ### Búsqueda
 

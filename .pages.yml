@@ -409,6 +409,10 @@ content:
           - name: unPuntoPorBancaAgrupados
             label: "Un punto por banca, agrupados por partido, sin los senadores…"
             type: text
+          - name: conCambiosDePartido
+            label: "Incluye [cambios de partido]({url1}) que la API del Congreso toda…"
+            type: text
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
       - name: ultimaVotacion
         label: "Última votación"
         type: object
@@ -444,7 +448,7 @@ content:
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {registrados}, {leyenda}."
       - name: cuadroTemas
-        label: "Cuadro de leyes por tema"
+        label: "Cuadro de leyes por tema (y de proyectos, en su página)"
         type: object
         fields:
           - name: enTramite
@@ -481,6 +485,28 @@ content:
             type: string
           - name: columnaSinLey
             label: "Columna: Proyectos votados sin ley"
+            type: string
+          - name: proyectosPorTema
+            label: "(Página de proyectos) Proyectos por tema"
+            type: string
+          - name: clasificacionProyectos
+            label: "(Página de proyectos) Clasificación de Congreso Abierto, no del Congreso. Un proyecto p…"
+            type: text
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+          - name: proyectoDeLey
+            label: "(Página de proyectos) proyecto de ley"
+            type: string
+          - name: proyectosDeLey
+            label: "(Página de proyectos) proyectos de ley"
+            type: string
+          - name: areaProporcionalProyectos
+            label: "(Página de proyectos) El tamaño de cada rectángulo es proporcional a la cantidad de pro…"
+            type: text
+          - name: columnaProyectos
+            label: "(Página de proyectos) Proyectos de ley"
+            type: string
+          - name: otrosTemas
+            label: "(Página de proyectos) Con menos proyectos:"
             type: string
       - name: barrasCoincidencia
         label: "Gráfico de coincidencia"
@@ -810,6 +836,12 @@ content:
             label: "· {resultado} en el plenario, {fecha}"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {resultado}, {fecha}."
+          - name: listaDeProyectos
+            label: "Lista de proyectos"
+            type: string
+          - name: irALaLista
+            label: "Ir a la lista y los filtros"
+            type: string
   - name: legisladores
     label: "Legisladores"
     type: file
@@ -962,6 +994,13 @@ content:
             label: "Partido y bancada son los que la API registra en el período…"
             type: text
             description: "Partes automáticas, no las borres ni les cambies el nombre: {periodo}."
+          - name: partidoActualizado
+            label: "Es un dato de este sitio, del {fecha}: la API del Congreso todaví…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {fecha}, {oficial}."
+          - name: fuentes
+            label: "Fuentes:"
+            type: string
           - name: losSenadoresSeEligenEn
             label: "Los senadores se eligen en una circunscripción nacional, por eso…"
             type: text
@@ -1996,15 +2035,8 @@ content:
         label: "Índice de temas"
         type: object
         fields:
-          - name: votosDePartidosPorTema
-            label: "Votos de partidos por tema"
-            type: string
           - name: comoVotaronLosLegisladoresDe
             label: "Cómo votaron los legisladores de cada partido del Congreso…"
-            type: text
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {periodo}."
-          - name: paraCadaTemaLosVotos
-            label: "Para cada tema, los votos de los legisladores de cada partido en…"
             type: text
             description: "Partes automáticas, no las borres ni les cambies el nombre: {periodo}."
           - name: verComoSeCalcula
@@ -2397,13 +2429,6 @@ content:
           - name: notaComposicion
             label: "Nota bajo la composición: Un punto por banca, agrupados por partido."
             type: text
-          - name: perfilDeCadaPartido
-            label: "Perfil temático de cada partido"
-            type: string
-          - name: cadaPerfilMuestra
-            label: "Cada perfil muestra cómo votaron los legisladores del partido en c…"
-            type: text
-            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
           - name: coincidenciaTitulo
             label: "Coincidencia de votos entre partidos (título)"
             type: string
@@ -2419,12 +2444,19 @@ content:
             label: "[Quiénes votan parecido, legislador por legislador]({url1})"
             type: string
             description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
-          - name: sinLegisladoresEnEjercicio
-            label: "Sin legisladores en ejercicio"
+          - name: perfilDeCadaPartido
+            label: "Cómo votó cada partido en cada tema"
             type: string
-          - name: ordenDeLasTarjetas
-            label: "Los partidos van de más a menos legisladores en ejercicio."
+          - name: cadaPerfilMuestra
+            label: "Lo anterior son proyectos presentados; esto son votos. Elige un p…"
             type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {periodo}."
+          - name: elegirPartido
+            label: "Por partido"
+            type: string
+          - name: elegirTema
+            label: "Por tema"
+            type: string
       - name: unidad
         label: "Unidad de voto en cada partido"
         type: object
@@ -2459,6 +2491,72 @@ content:
             label: "[Las cifras de cada legislador]({url1}) · [Cómo se calcula]({url2…"
             type: text
             description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+      - name: proyectos
+        label: "En qué temas se concentra cada partido"
+        type: object
+        fields:
+          - name: titulo
+            label: "¿En qué temas se concentra cada partido?"
+            type: string
+          - name: intro
+            label: "De todos los proyectos de ley que firmaron sus legisladores en es…"
+            type: text
+          - name: elegirCamara
+            label: "Elegir cámara"
+            type: string
+          - name: referencia
+            label: "La línea marca lo habitual en toda la cámara. Si la barra la pasa…"
+            type: text
+          - name: habitual
+            label: "En toda la cámara, {porcentaje}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {porcentaje}."
+          - name: etiquetaTarjetas
+            label: "{camara}: temas principales de cada partido"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {camara}."
+          - name: etiquetaTabla
+            label: "{camara}: todos los temas, por partido"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {camara}."
+          - name: unProyecto
+            label: "1 proyecto"
+            type: string
+          - name: variosProyectos
+            label: "{cantidad} proyectos"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: unFirmante
+            label: "una sola persona"
+            type: string
+          - name: variosFirmantes
+            label: "{cantidad} firmantes"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: deUnaPersona
+            label: "{cantidad} de una sola persona"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: verTodos
+            label: "Ver los {temas} temas"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {temas}."
+          - name: columnaTema
+            label: "Tema"
+            type: string
+          - name: columnaCamara
+            label: "Toda la cámara"
+            type: string
+          - name: todosLosTemas
+            label: "Proyectos firmados"
+            type: string
+          - name: nota
+            label: "Cuando casi todo lo firmó una sola persona, la cifra la describe …"
+            type: text
+          - name: enlaces
+            label: "[Ver todos los proyectos]({url1}) · [Cómo se calcula]({url2})"
+            type: string
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
       - name: perfil
         label: "Perfil de cada partido"
         type: object
@@ -2481,6 +2579,10 @@ content:
           - name: textoOficial
             label: "Texto oficial del partido"
             type: string
+          - name: cambioDePartido
+            label: "[{nombre}]({url1}) figura hoy en {actual}, según un dato de este …"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {nombre}, {actual}, {oficial}. Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
           - name: votosPorTema
             label: "Votos por tema"
             type: string
@@ -3187,8 +3289,8 @@ content:
         label: Secciones
         type: object
         list:
-          min: 35
-          max: 35
+          min: 36
+          max: 36
           collapsible:
             collapsed: true
             summary: "{titulo}"
