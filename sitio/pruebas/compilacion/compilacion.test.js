@@ -922,7 +922,11 @@ test("cada página tiene título y descripción únicos, URL canónica e imagen 
     descripciones.set(descripcion, url);
     // Las páginas fuera de los buscadores (el test de afinidad preliminar) no llevan canónica ni og:url.
     const indexable = !html.includes('<meta name="robots" content="noindex">');
-    assert.ok(indexable || (esPreliminar() && url === rutas.testAfinidad()), `${url} no se indexa`);
+    // Tampoco las del Laboratorio (#193), que además llevan su aviso de versión de prueba.
+    const deLaboratorio = url.startsWith(rutas.laboratorio());
+    assert.equal(deLaboratorio, html.includes("data-laboratorio"), `Aviso del Laboratorio en ${url}`);
+    assert.ok(!deLaboratorio || !indexable, `${url} no se debe indexar`);
+    assert.ok(indexable || deLaboratorio || (esPreliminar() && url === rutas.testAfinidad()), `${url} no se indexa`);
     if (indexable) {
       assert.equal(etiqueta(html, /<link rel="canonical" href="([^"]*)"/), rutas.absoluta(url));
       assert.equal(metaPropiedad(html, "og:url"), rutas.absoluta(url));
@@ -956,7 +960,7 @@ test("sitemap.xml con todas las páginas indexables y robots.txt que lo anuncia"
   const enSitemap = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   // El buscador y, mientras sus preguntas sean preliminares, el test de afinidad no se indexan.
   const fuera = [rutas.buscar(), ...(esPreliminar() ? [rutas.testAfinidad()] : [])];
-  const paginas = todasLasPaginas().filter((u) => !fuera.includes(u)).map(rutas.absoluta);
+  const paginas = todasLasPaginas().filter((u) => !fuera.includes(u) && !u.startsWith(rutas.laboratorio())).map(rutas.absoluta);
   assert.deepEqual([...enSitemap].sort(), [...paginas].sort());
   const robots = readFileSync(join(dist, "robots.txt"), "utf-8");
   assert.ok(robots.includes(`Sitemap: ${rutas.absoluta(rutas.sitemap())}`));

@@ -1,0 +1,93 @@
+{
+  "aviso": "**Versión de prueba.** Esta página es un experimento y no forma parte del sitio publicado. Puede tener errores o cambiar sin aviso.",
+  "portada": {
+    "titulo": "Laboratorio",
+    "descripcion": "Pruebas de Congreso Abierto con nuevas fuentes públicas del Congreso Nacional.",
+    "intro": "Acá probamos análisis con fuentes públicas que el sitio todavía no usa. Lo que funcione bien podrá pasar después a [Congreso Abierto]({inicio}).",
+    "verPrueba": "Ver la prueba",
+    "verIssue": "Detalle y avance",
+    "listas": "Para ver ahora",
+    "pendientes": "Próximas pruebas",
+    "pruebas": [
+      { "clave": "palabras", "titulo": "Palabras de los debates", "texto": "Qué palabras se repiten en los debates de Diputados, en general, por partido, por diputado y a lo largo del tiempo.", "issue": 194 },
+      { "titulo": "Más votaciones de Diputados", "texto": "Votaciones nominales que la cámara publica por sesión y que no están en los datos abiertos del Congreso.", "issue": 195 },
+      { "titulo": "Oradores y audios", "texto": "Quiénes hablaron en cada sesión de Diputados, con enlace al audio oficial.", "issue": 196 },
+      { "titulo": "Videos del Senado", "texto": "La grabación oficial de cada sesión.", "issue": 197 },
+      { "titulo": "Buscador de debates", "texto": "Buscar una frase y ver en qué sesión se dijo y quién la dijo.", "issue": 198 },
+      { "titulo": "Viajes oficiales", "texto": "Misiones de los legisladores, con enlace al informe.", "issue": 199 },
+      { "titulo": "Remuneración mensual", "texto": "Cuánto figura en la nómina oficial para cada legislador.", "issue": 52 }
+    ]
+  },
+  "palabras": {
+    "titulo": "Palabras de los debates",
+    "descripcion": "Qué palabras se repiten en los debates de la Cámara de Diputados de Paraguay.",
+    "intro": "Contamos las palabras que dijeron los diputados en {sesiones} sesiones, del {desde} al {hasta}: {palabras} palabras en total.",
+    "lectura": "Repetir una palabra no dice si se habló a favor o en contra. El Senado todavía no está incluido.",
+    "buscador": {
+      "titulo": "Buscar una palabra",
+      "boton": "Buscar",
+      "etiqueta": "Palabra o frase corta",
+      "ejemplos": "Por ejemplo:",
+      "sugerencias": ["Itaipú", "salud", "corrupción", "caja fiscal", "Hambre Cero", "transporte público"],
+      "sinJavascript": "El buscador necesita JavaScript. El resto de la página funciona sin él.",
+      "cargando": "Cargando…",
+      "error": "No se pudieron cargar los datos. Probá de nuevo en un momento.",
+      "sinResultados": "No está entre los términos contados. Puede que se haya dicho menos de {minimo} veces o que sea una palabra de enlace.",
+      "parecidos": "Otros términos parecidos:",
+      "usos": "Se dijo {usos} veces.",
+      "porPartido": "Por partido",
+      "porTrimestre": "A lo largo del tiempo",
+      "porDiputado": "Quiénes la usan más",
+      "sinDiputados": "Nadie la usó lo suficiente para comparar.",
+      "unidad": "Usos cada 10.000 palabras dichas",
+      "columnaTrimestre": "Trimestre",
+      "columnaUsos": "Usos",
+      "columnaTasa": "Cada 10.000",
+      "verTabla": "Ver los números"
+    },
+    "masUsadas": {
+      "titulo": "Lo que más se repite",
+      "intro": "Sin contar palabras de enlace, saludos ni términos del trámite, como “proyecto” o “dictamen”.",
+      "palabras": "Palabras",
+      "frases": "Frases"
+    },
+    "partidos": {
+      "titulo": "Palabras distintivas de cada partido",
+      "intro": "Las que cada partido usa bastante más que los demás, no las que más usa. “×3” quiere decir que las usa tres veces más que el resto, en proporción a lo que habla.",
+      "tamano": "{diputados} · {palabras} palabras",
+      "unDiputado": "1 diputado habló",
+      "variosDiputados": "{cantidad} diputados hablaron",
+      "sinMinimo": "Habló menos de {minimo} palabras: no alcanza para comparar.",
+      "nota": "Se usa el partido actual de cada diputado para todo el período. En los partidos con un solo diputado, son las palabras de esa persona."
+    },
+    "tiempo": {
+      "titulo": "De qué se habló en cada trimestre",
+      "intro": "Palabras que se usaron bastante más en ese trimestre que en el resto del período. Los trimestres con receso tienen menos sesiones.",
+      "trimestre": "{orden} trimestre",
+      "ordenes": ["1.er", "2.º", "3.er", "4.º"],
+      "palabras": "{palabras} palabras"
+    },
+    "diputados": {
+      "titulo": "Palabras distintivas de cada diputado",
+      "intro": "Con el mismo cálculo, las palabras que cada uno usa más que el resto en al menos {sesiones} sesiones.",
+      "filtro": "Filtrar por nombre o partido",
+      "nombre": "Diputado",
+      "palabras": "Palabras dichas",
+      "distintivas": "Palabras distintivas",
+      "sinMinimo": "Menos de {minimo} palabras: no alcanza para comparar.",
+      "ninguno": "Nadie coincide con ese nombre."
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "**Fuente:** el [Diario de Sesiones]({fuente}), la transcripción oficial de la Cámara de Diputados. Prevalece siempre el documento oficial.",
+        "**Qué se cuenta:** solo lo que dijeron los diputados. No entran la conducción de la sesión, la lectura de Secretaría ni los invitados. Si un diputado lee un texto, cuenta como dicho por él.",
+        "**Quién habla:** se toma del encabezado de cada intervención. Se pudo unir a un diputado el {atribuido} del texto que no es de la conducción ni de Secretaría.",
+        "**Sesiones cubiertas:** las que ya tienen diario publicado, que suele salir semanas después. No todas las sesiones lo tienen.",
+        "**Palabras distintivas:** se comparan los usos de cada grupo con los del resto y se descartan las diferencias que pueden ser casualidad. Un término necesita al menos {usos} usos.",
+        "**Guaraní:** se cuenta igual, pero se escribe de varias formas en la transcripción, así que sus palabras pueden aparecer repartidas. Las que llevan puso no entran en las listas, pero se pueden buscar."
+      ],
+      "descargar": "Descargar los conteos (JSON)"
+    }
+  }
+}

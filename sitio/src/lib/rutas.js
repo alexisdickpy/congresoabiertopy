@@ -101,6 +101,15 @@ export const anclasMetodologia = {
   glosario: "glosario",
 };
 
+/** Laboratorio (#193): versión de prueba, solo en la rama `laboratorio`. Sin enlaces desde el sitio ni sitemap. */
+export const laboratorio = () => "/laboratorio/";
+/** Palabras de los debates de Diputados (#194), y los conteos que descarga su buscador. */
+export const palabras = () => `${laboratorio()}palabras/`;
+export const palabrasDatos = () => `${palabras()}datos.json`;
+/** Palabra elegida en el buscador (?palabra=…). */
+export const parametroPalabra = "palabra";
+export const issue = (numero) => `${repositorio}/issues/${numero}`;
+
 /** Repositorio público del proyecto: código, datos y licencias. */
 const repositorio = "https://github.com/alexisdickpy/congresoabiertopy";
 export const codigoFuente = () => repositorio;
