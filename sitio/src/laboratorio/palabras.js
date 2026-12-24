@@ -12,9 +12,10 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { partidoActual } from "../lib/afiliaciones.js";
-import { fuente, personas } from "../lib/datos.js";
+import { existeEnDatos, fuente, personas } from "../lib/datos.js";
 import { clasePartido, partidoUnificado, siglaDe } from "../lib/partidos.js";
 import * as rutas from "../lib/rutas.js";
+import { nombreCorto } from "../lib/parecidos.js";
 import { legible } from "../lib/texto.js";
 
 /** Mínimos de palabras dichas para comparar a un partido o a un diputado. */
@@ -25,6 +26,8 @@ export const MINIMO_USOS = 10;
 export const MINIMO_SESIONES = 3;
 /** Un término distintivo se usa al menos este número de veces más que en el resto. */
 export const MINIMO_RAZON = 1.5;
+/** Cuántos términos se eligen para cada nube. */
+export const EN_NUBE = { palabras: 90, frases: 50, partido: 24, trimestre: 32, diputado: 16 };
 /** Peso del prior, en palabras. */
 const PESO = 2000;
 
@@ -43,12 +46,31 @@ const MULETILLAS = new Set(
   saludarles saludar agradecerle agradecer agradecerles solicitarle ojala distinguidos distinguidas estimados estimadas estimado diferente importante importantes
   tiempo personas persona situacion millones adelante atras viendo queda quedar parecer imagino poquito etcetera deseo apreciados apreciadas expuesto visto afuera expresar`.split(/\s+/),
 );
+// Nombres de pila sueltos: a veces son de personas privadas, incluso víctimas. Con el apellido sí entran.
+const NOMBRES = new Set(
+  `fernanda maria diego guido angel rodrigo aldo walter yamil orlando javier marina kattya mario roberto juan agustin camilo benjamin
+  avelino pedro lalo eusebio santiago hernan raul miguel jose carlos`.split(/\s+/),
+);
+// Más relleno que aparece al alargar las listas, y partículas frecuentes del guaraní.
+const RELLENO = new Set(
+  `objeto significa efectos entero termina obstante sabiamos comenzar comienza vuelvo reiterar reitero repito insisto dejen lugares pese sucedio
+  importa resolver apuro gustaria comentar veintiun insta mencion pregunto ocurriendo imaginense imaginese triste destacar siento manifestar
+  aprecio circunstancia pedirle estuvimos demasiado capaz establece establecia acompaño analizado acerca habiamos solicitado varias conforme
+  considerando manifestado señala entender tengamos recordar planteo empiezo aspecto aspectos hecha detrimento mostrar torno extenderme
+  permitirme sumarme hacerlo presentes felicitarle felicitar cabo muchisimas necesitan largos suficiente venir refiere apenas cordial
+  antecedio precedio enviar pienso adentro termino terminos instancia enorme data considero emitido recomendando recomendamos recomienda
+  aprovecho concreta mencionando poquitito insto realizando vayan recibiendo dicha pasando monto contempla total permitira preve permite
+  dirigirme existio existir oponerme modo pase pide secundar respecta esperando solucionar conjunto resulta vengo plantear debatido gusta
+  demostrado aclare traer espero interesante intencion quiera ende tenes carajo joder mierda falta pasado interes ruego fruto base
+  kuera peeme ikatuhaguaicha ikatu oiva ñane mita ojejapo tapicha rupive piko ojapo pora upei karai mboriahu aime`.split(/\s+/),
+);
 const ENLACE = new Set(["de", "del", "la", "las", "los", "el", "y", "a", "al", "en"]);
 /** Si un término entra en las listas. Todos se pueden buscar igual. */
 export function vaEnListas(clave, texto = clave) {
   const partes = clave.split(" ").filter((p) => !ENLACE.has(p));
   // Con puso (ko'ápe, he'i) son casi siempre partículas del guaraní.
-  if (partes.some((p) => p.includes("'") || TRAMITE.has(p) || MULETILLAS.has(p) || p.endsWith("mente"))) return false;
+  if (partes.some((p) => p.includes("'") || TRAMITE.has(p) || MULETILLAS.has(p) || RELLENO.has(p) || p.endsWith("mente"))) return false;
+  if (partes.length === 1 && NOMBRES.has(partes[0])) return false;
   // Una palabra suelta muy corta solo si es una sigla (IPS).
   return partes.length > 1 || clave.length > 3 || texto === texto.toUpperCase();
 }
@@ -71,12 +93,15 @@ export function distintivos({ usos, total, usosTodos, totalTodos, sirve = () => 
   return salida.sort((x, y) => y.z - x.z);
 }
 
-/** Quita los términos que repiten a otro ya elegido ("caja" y "caja fiscal"). */
+/** Raíz aproximada, para no mostrar "público", "pública" y "públicas" en la misma lista. */
+const raiz = (palabra) => (palabra.length > 4 ? palabra.replace(/(es|[ao]s?|s)$/, "") : palabra);
+
+/** Quita los términos que repiten a otro ya elegido ("caja" y "caja fiscal", "recorte" y "recortes"). */
 export function sinRepetir(lista, claveDe, cantidad) {
   const elegidos = [];
   for (const x of lista) {
-    const partes = claveDe(x).split(" ").filter((p) => p.length > 3);
-    if (elegidos.some((e) => partes.some((p) => claveDe(e).split(" ").includes(p)))) continue;
+    const partes = claveDe(x).split(" ").filter((p) => p.length > 3).map(raiz);
+    if (elegidos.some((e) => claveDe(e).split(" ").map(raiz).some((p) => partes.includes(p)))) continue;
     elegidos.push(x);
     if (elegidos.length === cantidad) break;
   }
@@ -101,7 +126,7 @@ export function palabras() {
   const todos = Object.entries(d.diputados).map(([id, v]) => {
     const l = registros.get(id);
     const partido = partidoActual(l);
-    return { id, nombre: legible(`${l.nombres} ${l.apellidos}`), url: rutas.legislador(slugs.get(id)), oficial: partido, partido: partidoUnificado(partido), ...v, c: deTres(v.c) };
+    return { id, nombre: legible(`${l.nombres} ${l.apellidos}`), corto: nombreCorto(legible(`${l.nombres} ${l.apellidos}`), l.apellidos), foto: existeEnDatos(`fotos/${d.periodo}/${id}.jpg`) ? rutas.fotoChica(d.periodo, id) : null, url: rutas.legislador(slugs.get(id)), oficial: partido, partido: partidoUnificado(partido), ...v, c: deTres(v.c) };
   });
   const totalTodos = todos.reduce((s, x) => s + x.palabras, 0);
   // "Elisa" pasa a "Villa Elisa" si casi siempre se dice así.
@@ -127,7 +152,7 @@ export function palabras() {
     g.compara = g.palabras >= MINIMO_PARTIDO;
     // Con varios diputados, el término no puede ser de uno solo.
     const sirve = (i) => visible(i) && g.quienes.get(i) >= Math.min(2, g.diputados);
-    g.distintivas = g.compara ? mostrar(distintivos({ usos: g.usos, total: g.palabras, usosTodos, totalTodos, sirve }), 10) : [];
+    g.distintivas = g.compara ? mostrar(distintivos({ usos: g.usos, total: g.palabras, usosTodos, totalTodos, sirve }), EN_NUBE.partido) : [];
   }
 
   const diputados = todos
@@ -138,13 +163,15 @@ export function palabras() {
       return {
         id: x.id,
         nombre: x.nombre,
+        corto: x.corto,
+        foto: x.foto,
         url: x.url,
         sigla: siglaDe(x.oficial),
         clase: clasePartido(x.oficial),
         palabras: x.palabras,
         sesiones: x.sesiones,
         compara,
-        distintivas: compara ? mostrar(distintivos({ usos: x.c, total: x.palabras, usosTodos, totalTodos, sirve }), 6) : [],
+        distintivas: compara ? mostrar(distintivos({ usos: x.c, total: x.palabras, usosTodos, totalTodos, sirve }), EN_NUBE.diputado) : [],
       };
     })
     .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
@@ -158,22 +185,21 @@ export function palabras() {
     for (let k = 0; k < v.c.length; k += 2) t.usos.set(v.c[k], (t.usos.get(v.c[k]) ?? 0) + v.c[k + 1]);
   }
   for (const t of trimestres) {
-    t.distintivas = t.palabras >= MINIMO_PARTIDO ? mostrar(distintivos({ usos: t.usos, total: t.palabras, usosTodos, totalTodos, sirve: visible }), 6) : [];
+    t.distintivas = t.palabras >= MINIMO_PARTIDO ? mostrar(distintivos({ usos: t.usos, total: t.palabras, usosTodos, totalTodos, sirve: visible }), EN_NUBE.trimestre) : [];
   }
 
-  const lista = (frase, cantidad) =>
+  const lista = (frase) =>
     terminos
       .map(([clave, texto, usos], i) => ({ i, clave, texto, usos }))
-      .filter((t) => t.clave.includes(" ") === frase && visible(t.i))
-      .slice(0, cantidad);
+      .filter((t) => t.clave.includes(" ") === frase && visible(t.i));
 
   guardado = {
     datos: d,
     totalTodos,
     atribuido: d.reparto.diputados / (d.reparto.diputados + d.reparto.otros),
     sesiones: d.sesiones,
-    masUsadas: lista(false, 25),
-    frases: lista(true, 25),
+    masUsadas: sinRepetir(lista(false), (t) => t.clave, EN_NUBE.palabras),
+    frases: lista(true).slice(0, EN_NUBE.frases),
     partidos,
     diputados,
     trimestres,
@@ -192,7 +218,7 @@ function paraBuscador({ terminos, todos, partidos, trimestres }) {
   return {
     partidos: partidos.filter((p) => p.compara).map((p) => ({ sigla: p.sigla, clase: p.clase, palabras: p.palabras })),
     trimestres: trimestres.map((t) => ({ id: t.id, palabras: t.palabras })),
-    diputados: todos.map((x) => ({ nombre: x.nombre, sigla: siglaDe(x.oficial), clase: clasePartido(x.oficial), url: x.url, palabras: x.palabras })),
+    diputados: todos.map((x) => ({ nombre: x.nombre, corto: x.corto, foto: x.foto, sigla: siglaDe(x.oficial), clase: clasePartido(x.oficial), url: x.url, palabras: x.palabras })),
     terminos: terminos.map(([clave, texto, usos], i) => [
       clave,
       texto,

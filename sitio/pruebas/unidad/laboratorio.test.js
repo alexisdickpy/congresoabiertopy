@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { buscarTermino, cadaDiezMil, claveDe } from "../../src/laboratorio/buscador.js";
+import { anchoDe, armarNube } from "../../src/laboratorio/nube.js";
 import { distintivos, MINIMO_DIPUTADO, palabras, sinRepetir, vaEnListas } from "../../src/laboratorio/palabras.js";
 import { direccionesDelSitemap } from "../../src/lib/seo.js";
 import { menuPrincipal } from "../../src/lib/navegacion.js";
@@ -49,4 +50,17 @@ test("los conteos cuadran entre sí", () => {
 test("el Laboratorio no aparece en el menú ni en el sitemap", () => {
   assert.ok(!direccionesDelSitemap().some((u) => u.includes(rutas.laboratorio())));
   assert.ok(!menuPrincipal().some((e) => e.url.startsWith(rutas.laboratorio())));
+});
+
+test("en la nube ninguna palabra se toca ni tapa el centro, y a más usos, más grande", () => {
+  const lista = palabras().partidos[0].distintivas;
+  const n = armarNube(lista, { ancho: 460, alto: 330, minimo: 15, maximo: 40, centro: 44 });
+  assert.ok(n.palabras.length >= lista.length * 0.8);
+  assert.deepEqual(n, armarNube(lista, { ancho: 460, alto: 330, minimo: 15, maximo: 40, centro: 44 }));
+  const cajas = n.palabras.map((p) => ({ x: p.x, y: p.y - p.letra * 0.34, w: anchoDe(p.texto) * p.letra, h: p.letra * 0.98 }));
+  cajas.forEach((a, i) => {
+    for (const b of cajas.slice(i + 1)) assert.ok(Math.abs(a.x - b.x) > (a.w + b.w) / 2 || Math.abs(a.y - b.y) > (a.h + b.h) / 2);
+    assert.ok(Math.hypot(Math.max(0, Math.abs(a.x) - a.w / 2), Math.max(0, Math.abs(a.y) - a.h / 2)) > 44);
+  });
+  assert.equal(n.palabras[0].letra, Math.max(...n.palabras.map((p) => p.letra)));
 });

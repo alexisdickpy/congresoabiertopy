@@ -55,18 +55,18 @@ const tx = textos.palabras.buscador;
 
   const enlace = (t: any) => el("a", { href: `?${parametro}=${encodeURIComponent(t[0])}`, "data-palabra": t[0], texto: t[1] });
 
-  function barras(titulo: string, filas: { nombre: Node; clase: string; tasa: number; usos: number }[]) {
+  /** Círculos cuya área crece con la tasa: un partido o la foto de un diputado. */
+  function circulos(titulo: string, filas: { nombre: Node; clase: string; tasa: number; usos: number; foto?: string | null }[], mayor: number) {
     const maximo = Math.max(...filas.map((f) => f.tasa), 0.0001);
-    const lista = el("ul", { clase: "barras" });
+    const lista = el("ul", { clase: "circulos" });
     for (const f of filas) {
-      const relleno = el("span", { clase: "relleno" });
-      relleno.style.width = `${(f.tasa / maximo) * 100}%`;
-      lista.append(
-        el("li", { clase: f.clase, title: `${tx.columnaUsos}: ${numero(f.usos)}` },
-          el("span", { clase: "nombre" }, el("span", { clase: "pip" }), f.nombre),
-          el("span", { "aria-hidden": "true" }, relleno),
-          el("span", { clase: "cifra", texto: numero(f.tasa, 1) })),
-      );
+      const disco = el("span", { clase: "disco" });
+      const lado = Math.sqrt(f.tasa / maximo) * mayor;
+      disco.style.width = `${lado.toFixed(2)}rem`;
+      if (f.foto) disco.append(el("img", { src: f.foto, alt: "" }));
+      const hueco = el("span", { clase: "hueco", "aria-hidden": "true" }, disco);
+      hueco.style.height = `${mayor}rem`;
+      lista.append(el("li", { clase: f.clase, title: `${tx.columnaUsos}: ${numero(f.usos)}` }, hueco, el("span", { clase: "nombre" }, f.nombre), el("strong", { texto: numero(f.tasa, 1) })));
     }
     return el("div", {}, el("h4", { texto: titulo }), lista);
   }
@@ -114,7 +114,7 @@ const tx = textos.palabras.buscador;
       const personas = [];
       for (let k = 0; k < quienes.length; k += 2) {
         const d = datos.diputados[quienes[k]];
-        personas.push({ nombre: el("a", { href: d.url, texto: d.nombre }), clase: d.clase, tasa: cadaDiezMil(quienes[k + 1], d.palabras), usos: quienes[k + 1] });
+        personas.push({ nombre: el("a", { href: d.url, texto: d.corto }), clase: d.clase, foto: d.foto, tasa: cadaDiezMil(quienes[k + 1], d.palabras), usos: quienes[k + 1] });
       }
       const partidos = datos.partidos
         .map((x: any, i: number) => ({ nombre: document.createTextNode(x.sigla), clase: x.clase, tasa: cadaDiezMil(porPartido[i], x.palabras), usos: porPartido[i] }))
@@ -124,14 +124,19 @@ const tx = textos.palabras.buscador;
         el("p", { texto: `${fill(tx.usos, { usos: numero(usos) })} ${tx.unidad}:` }),
         el("div", { clase: "resultado" },
           trimestres(datos, porTrimestre),
-          barras(tx.porPartido, partidos),
-          personas.length ? barras(tx.porDiputado, personas) : el("div", {}, el("h4", { texto: tx.porDiputado }), el("p", { clase: "chico", texto: tx.sinDiputados }))),
+          circulos(tx.porPartido, partidos, 5),
+          personas.length ? circulos(tx.porDiputado, personas, 6) : el("div", {}, el("h4", { texto: tx.porDiputado }), el("p", { clase: "chico", texto: tx.sinDiputados }))),
       );
     } else partes.push(el("p", { texto: fill(tx.sinResultados, { minimo: caja.dataset.minimo }) }));
     if (parecidos.length) {
-      const p = el("p", { clase: "chico", texto: `${tx.parecidos} ` });
-      parecidos.forEach((t: any, i: number) => p.append(...(i ? [document.createTextNode(" · ")] : []), enlace(t)));
-      partes.push(p);
+      const nube = el("p", { clase: "parecidos" });
+      const mayor = Math.max(...parecidos.map((t: any) => t[2]));
+      for (const t of parecidos) {
+        const a = enlace(t);
+        a.style.fontSize = `${(0.9 + 1.1 * Math.sqrt(t[2] / mayor)).toFixed(2)}rem`;
+        nube.append(a, " ");
+      }
+      partes.push(el("h4", { texto: tx.parecidos }), nube);
     }
     salida.replaceChildren(...partes);
     if (historial) history.pushState(null, "", `?${parametro}=${encodeURIComponent(texto)}`);
@@ -184,34 +189,51 @@ const tx = textos.palabras.buscador;
   .buscador h4 {
     margin: 0 0 var(--espacio-2);
   }
-  .buscador .barras {
+  .buscador .circulos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-3);
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .buscador .barras li {
-    display: grid;
-    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 3rem;
+  .buscador .circulos li {
+    flex: 0 0 5.5rem;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: var(--espacio-3);
-    padding: var(--espacio-1) 0;
     font-size: var(--tamano-chico);
+    line-height: 1.25;
+    text-align: center;
   }
-  .buscador .nombre {
-    overflow-wrap: anywhere;
+  .buscador .hueco {
+    display: grid;
+    place-items: end center;
+    margin-bottom: var(--espacio-2);
   }
-  .buscador .nombre .pip {
-    margin-right: var(--espacio-2);
-  }
-  .buscador .relleno {
+  .buscador .disco {
     display: block;
-    height: var(--alto-barra-fina);
-    border-radius: 0 4px 4px 0;
-    background: var(--color-acento);
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-partido);
+    box-shadow: 0 0 0 var(--borde-grueso) var(--borde-partido, var(--color-partido));
   }
-  .buscador .cifra {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
+  .buscador .disco img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .buscador .parecidos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--espacio-1) var(--espacio-4);
+  }
+  .buscador .parecidos a {
+    font-weight: var(--peso-fuerte);
+    text-decoration: none;
   }
   .columnas-tiempo {
     display: flex;

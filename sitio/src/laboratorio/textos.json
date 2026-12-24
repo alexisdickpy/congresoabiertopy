@@ -9,13 +9,42 @@
     "listas": "Para ver ahora",
     "pendientes": "Próximas pruebas",
     "pruebas": [
-      { "clave": "palabras", "titulo": "Palabras de los debates", "texto": "Qué palabras se repiten en los debates de Diputados, en general, por partido, por diputado y a lo largo del tiempo.", "issue": 194 },
-      { "titulo": "Más votaciones de Diputados", "texto": "Votaciones nominales que la cámara publica por sesión y que no están en los datos abiertos del Congreso.", "issue": 195 },
-      { "titulo": "Oradores y audios", "texto": "Quiénes hablaron en cada sesión de Diputados, con enlace al audio oficial.", "issue": 196 },
-      { "titulo": "Videos del Senado", "texto": "La grabación oficial de cada sesión.", "issue": 197 },
-      { "titulo": "Buscador de debates", "texto": "Buscar una frase y ver en qué sesión se dijo y quién la dijo.", "issue": 198 },
-      { "titulo": "Viajes oficiales", "texto": "Misiones de los legisladores, con enlace al informe.", "issue": 199 },
-      { "titulo": "Remuneración mensual", "texto": "Cuánto figura en la nómina oficial para cada legislador.", "issue": 52 }
+      {
+        "clave": "palabras",
+        "titulo": "Palabras de los debates",
+        "texto": "Qué palabras se repiten en los debates de Diputados, en general, por partido, por diputado y a lo largo del tiempo.",
+        "issue": 194
+      },
+      {
+        "titulo": "Más votaciones de Diputados",
+        "texto": "Votaciones nominales que la cámara publica por sesión y que no están en los datos abiertos del Congreso.",
+        "issue": 195
+      },
+      {
+        "titulo": "Oradores y audios",
+        "texto": "Quiénes hablaron en cada sesión de Diputados, con enlace al audio oficial.",
+        "issue": 196
+      },
+      {
+        "titulo": "Videos del Senado",
+        "texto": "La grabación oficial de cada sesión.",
+        "issue": 197
+      },
+      {
+        "titulo": "Buscador de debates",
+        "texto": "Buscar una frase y ver en qué sesión se dijo y quién la dijo.",
+        "issue": 198
+      },
+      {
+        "titulo": "Viajes oficiales",
+        "texto": "Misiones de los legisladores, con enlace al informe.",
+        "issue": 199
+      },
+      {
+        "titulo": "Remuneración mensual",
+        "texto": "Cuánto figura en la nómina oficial para cada legislador.",
+        "issue": 52
+      }
     ]
   },
   "palabras": {
@@ -28,12 +57,19 @@
       "boton": "Buscar",
       "etiqueta": "Palabra o frase corta",
       "ejemplos": "Por ejemplo:",
-      "sugerencias": ["Itaipú", "salud", "corrupción", "caja fiscal", "Hambre Cero", "transporte público"],
+      "sugerencias": [
+        "Itaipú",
+        "salud",
+        "corrupción",
+        "caja fiscal",
+        "Hambre Cero",
+        "transporte público"
+      ],
       "sinJavascript": "El buscador necesita JavaScript. El resto de la página funciona sin él.",
       "cargando": "Cargando…",
       "error": "No se pudieron cargar los datos. Probá de nuevo en un momento.",
       "sinResultados": "No está entre los términos contados. Puede que se haya dicho menos de {minimo} veces o que sea una palabra de enlace.",
-      "parecidos": "Otros términos parecidos:",
+      "parecidos": "También se dijo",
       "usos": "Se dijo {usos} veces.",
       "porPartido": "Por partido",
       "porTrimestre": "A lo largo del tiempo",
@@ -49,11 +85,13 @@
       "titulo": "Lo que más se repite",
       "intro": "Sin contar palabras de enlace, saludos ni términos del trámite, como “proyecto” o “dictamen”.",
       "palabras": "Palabras",
-      "frases": "Frases"
+      "frases": "Frases",
+      "ver": "Mostrar",
+      "numeros": "Ver los números"
     },
     "partidos": {
-      "titulo": "Palabras distintivas de cada partido",
-      "intro": "Las que cada partido usa bastante más que los demás, no las que más usa. “×3” quiere decir que las usa tres veces más que el resto, en proporción a lo que habla.",
+      "titulo": "Las palabras de cada partido",
+      "intro": "En cada nube están las palabras que ese partido usa bastante más que los demás. El tamaño muestra cuántas veces las dijo.",
       "tamano": "{diputados} · {palabras} palabras",
       "unDiputado": "1 diputado habló",
       "variosDiputados": "{cantidad} diputados hablaron",
@@ -61,21 +99,28 @@
       "nota": "Se usa el partido actual de cada diputado para todo el período. En los partidos con un solo diputado, son las palabras de esa persona."
     },
     "tiempo": {
-      "titulo": "De qué se habló en cada trimestre",
-      "intro": "Palabras que se usaron bastante más en ese trimestre que en el resto del período. Los trimestres con receso tienen menos sesiones.",
+      "titulo": "De qué se habló en cada momento",
+      "intro": "Las palabras que se destacaron en cada trimestre frente al resto del período. La altura de cada barra muestra cuánto se habló.",
       "trimestre": "{orden} trimestre",
-      "ordenes": ["1.er", "2.º", "3.er", "4.º"],
-      "palabras": "{palabras} palabras"
+      "ordenes": [
+        "1.er",
+        "2.º",
+        "3.er",
+        "4.º"
+      ],
+      "palabras": "{palabras} palabras",
+      "elegir": "Elegir un trimestre",
+      "reproducir": "Ver pasar el tiempo",
+      "pausar": "Pausar",
+      "nombre": "{orden} trimestre de {anio}"
     },
     "diputados": {
-      "titulo": "Palabras distintivas de cada diputado",
-      "intro": "Con el mismo cálculo, las palabras que cada uno usa más que el resto en al menos {sesiones} sesiones.",
-      "filtro": "Filtrar por nombre o partido",
-      "nombre": "Diputado",
-      "palabras": "Palabras dichas",
-      "distintivas": "Palabras distintivas",
+      "titulo": "Las palabras de cada diputado",
+      "intro": "Elegí una cara y mirá qué palabras usa más que el resto, en al menos {sesiones} sesiones.",
+      "filtro": "Buscar por nombre o partido",
       "sinMinimo": "Menos de {minimo} palabras: no alcanza para comparar.",
-      "ninguno": "Nadie coincide con ese nombre."
+      "ninguno": "Nadie coincide con ese nombre.",
+      "perfil": "Ver su ficha"
     },
     "metodo": {
       "titulo": "Cómo se hizo",
@@ -85,9 +130,16 @@
         "**Quién habla:** se toma del encabezado de cada intervención. Se pudo unir a un diputado el {atribuido} del texto que no es de la conducción ni de Secretaría.",
         "**Sesiones cubiertas:** las que ya tienen diario publicado, que suele salir semanas después. No todas las sesiones lo tienen.",
         "**Palabras distintivas:** se comparan los usos de cada grupo con los del resto y se descartan las diferencias que pueden ser casualidad. Un término necesita al menos {usos} usos.",
+        "**Listas:** de las variantes de una palabra, como “público” y “pública”, se muestra solo una, con sus propios usos. Tampoco aparecen los nombres de pila sueltos. Todo eso se puede buscar.",
         "**Guaraní:** se cuenta igual, pero se escribe de varias formas en la transcripción, así que sus palabras pueden aparecer repartidas. Las que llevan puso no entran en las listas, pero se pueden buscar."
       ],
       "descargar": "Descargar los conteos (JSON)"
-    }
+    },
+    "nube": {
+      "usos": "{usos} usos",
+      "razon": ", ×{veces} que el resto",
+      "casiSolo": ", casi nadie más la usa"
+    },
+    "ayuda": "Más grande, más repetida. Tocá cualquier palabra para ver quién la usa y cuándo."
   }
 }
