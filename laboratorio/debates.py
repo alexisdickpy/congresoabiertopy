@@ -2,24 +2,34 @@
 
 Uso, desde la raíz del repositorio:
 
-    python -m laboratorio.debates CARPETA_DE_PDF
+    python -m laboratorio.debates CARPETA_DE_PDF [--recientes]
 
-Usa la misma carpeta y las mismas reglas que laboratorio/palabras.py y escribe un archivo por diario en
-laboratorio/datos/debates/. El texto queda como lo da el PDF, sin corregir.
+Descarga en esa carpeta (fuera del repositorio) los diarios que falten y escribe un archivo por diario en
+laboratorio/datos/debates/, con las reglas de laboratorio/palabras.py. El texto queda como lo da el PDF, sin corregir.
+Con --recientes se leen los diarios nuevos y los de las últimas semanas (laboratorio/renovacion.py). Necesita el
+pdftotext de Xpdf, no el de Poppler. Después hay que correr laboratorio.palabras.
+
+laboratorio/datos/debates-lectura.json guarda el día de la última lectura y los diarios que no se usan, con el motivo.
 """
 
 import bisect
 import collections
 import json
 import re
+import subprocess
 import sys
 import urllib.parse
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, timedelta
 from pathlib import Path
 
 from laboratorio import palabras
+from laboratorio.renovacion import DIAS_ATRAS, MINIMO, ejecutar, exigir_completo, hoy
 
-SALIDA = palabras.RAIZ / "laboratorio" / "datos" / "debates"
+DESDE = "2023-07-01"
+SIN_FECHA = "sin fecha legible"
+SALIDA = palabras.DEBATES
+LECTURA = palabras.LECTURA
 #: Decisiones que anota el diario ("-APROBADO-"): no las dice el orador. Se marca el corte.
 ANOTACION = re.compile(r"-[A-ZÁÉÍÓÚÑ ,.]{4,}-")
 
@@ -69,34 +79,136 @@ def nombre_de(url):
     return re.sub(r"[^a-z0-9]+", "-", palabras.sin_tildes(urllib.parse.unquote(url.rsplit("/", 1)[1])).removesuffix(".pdf")).strip("-")
 
 
-def principal(carpeta):
-    usados, publicados = palabras.diarios(carpeta)
+def _curl(url, destino=None):
+    orden = ["curl", "-sSLf", "--retry", "2", "-m", "120"]
+    if sys.platform == "win32":
+        orden.append("--ssl-no-revoke")
+    if destino:
+        orden += ["-o", str(destino)]
+    return subprocess.run([*orden, url], capture_output=True, check=True).stdout
+
+
+def direcciones():
+    """Direcciones de todos los diarios, de la más nueva a la más antigua."""
+    def pagina(n):
+        html = _curl(f"{palabras.LISTADO}?page={n}").decode("utf-8")
+        diarios = re.findall(r'https://[^"]*?/storage/diarios/[^"]+\.pdf', html)
+        if not diarios:
+            raise ValueError(f"la página {n} del listado no trae diarios")
+        return diarios, [int(x) for x in re.findall(r"\?page=(\d+)", html)]
+
+    primera, otras = pagina(1)
+    with ThreadPoolExecutor(4) as e:
+        resto = list(e.map(lambda n: pagina(n)[0], range(2, max(otras, default=1) + 1)))
+    return list(dict.fromkeys(u for lista in [primera, *resto] for u in lista))
+
+
+def leer(url, carpeta):
+    pdf = carpeta / urllib.parse.unquote(url.rsplit("/", 1)[1])
+    if not pdf.exists():
+        parcial = pdf.with_suffix(".parcial")
+        _curl(url.replace(" ", "%20"), parcial)
+        parcial.replace(pdf)
+    # El texto queda junto al PDF: convertirlo es lo más lento y los diarios publicados no cambian.
+    txt = pdf.with_suffix(".txt")
+    if not txt.exists():
+        parcial = pdf.with_suffix(".txt.parcial")
+        # -raw respeta el orden interno: sin eso, en las páginas de dos columnas se mezclan los oradores.
+        subprocess.run(["pdftotext", "-raw", "-enc", "UTF-8", str(pdf), str(parcial)], capture_output=True, check=True)
+        parcial.replace(txt)
+    texto = palabras.limpiar(txt.read_text("utf-8", "replace"))
+    titulo = texto[:300].upper()
+    tipo = next((t for t in ("EXTRAORDINARIA", "ESPECIAL", "PREPARATORIA", "ORDINARIA") if t in titulo), None)
+    return {"url": url, "fecha": palabras.fecha_de(texto), "tipo": tipo, "texto": texto, "txt": str(txt)}
+
+
+def exigir_xpdf():
+    """El pdftotext de Poppler, el de casi todos los Linux, pega palabras en estos PDF ("FRANCOALFARO")."""
+    r = subprocess.run(["pdftotext", "-v"], capture_output=True, text=True)
+    version = r.stdout + r.stderr  # según el sistema, sale por uno o por otro
+    if "xpdfreader" not in version:
+        raise RuntimeError(f"hace falta el pdftotext de Xpdf (xpdfreader.com) y este es: {version.splitlines()[0] if version else 'otro'}")
+
+
+def armar(url, carpeta, personas):
+    """(contenido del archivo de un diario, None) o (None, motivo por el que no se usa)."""
+    d = leer(url, carpeta)
+    if not d["fecha"]:
+        return None, SIN_FECHA
+    if d["fecha"] < DESDE:
+        return None, "es anterior al período"
+    dichas = [{"encabezado": e, "idLegislador": personas.buscar(e), "paginas": p} for e, p in _separar(d["txt"])]
+    return {"url": url, "fecha": d["fecha"], "tipo": d["tipo"], "intervenciones": dichas}, None
+
+
+def renovar(carpeta, previo, recientes):
+    """Actualiza debates/ y devuelve el contenido nuevo de LECTURA."""
+    exigir_xpdf()
+    carpeta.mkdir(parents=True, exist_ok=True)
     personas = palabras.diputados()
+    antes = {d["url"]: d for a in sorted(SALIDA.glob("*.json")) for d in [json.loads(a.read_text("utf-8"))]}
+    listado = direcciones()
+    descartados, desde = {}, ""
+    if recientes and previo.get("leido"):
+        descartados = {u: m for u, m in previo["descartados"].items() if u in listado}
+        desde = (date.fromisoformat(previo["leido"]) - timedelta(days=DIAS_ATRAS)).isoformat()
+    por_leer = [u for u in listado if u not in descartados and (u not in antes or antes[u]["fecha"] >= desde)]
+    with ThreadPoolExecutor(4) as e:
+        leidos = dict(zip(por_leer, e.map(lambda u: armar(u, carpeta, personas), por_leer)))
+    # Primero los que ya estaban: si el mismo diario se publica otra vez con otra dirección, queda el primero.
+    ahora, vistos = {}, set()
+    for u in sorted(listado, key=lambda u: u not in antes):
+        if u in descartados:
+            continue
+        d, motivo = leidos[u] if u in leidos else (antes[u], None)
+        if d:
+            for i in d["intervenciones"]:
+                i["idLegislador"] = personas.buscar(i["encabezado"])
+            huella = json.dumps([d["fecha"], d["intervenciones"]])
+            motivo = "repite otro diario" if d["intervenciones"] and huella in vistos else None
+            vistos.add(huella)
+        if motivo:
+            descartados[u] = motivo
+        else:
+            ahora[u] = d
+    retirados = [u for u in antes if u not in listado]
+    de = lambda diarios: [u for u, d in diarios.items() if u not in retirados for _ in d["intervenciones"]]
+    exigir_completo(list(antes), list({**dict.fromkeys(retirados), **ahora}), "diarios")
+    exigir_completo(de(antes), de(ahora), "intervenciones")
+    if len(ahora) < len(antes) * MINIMO:
+        raise ValueError(f"trae {len(ahora)} diarios y había {len(antes)}")
+    archivos = {nombre_de(u): d for u, d in ahora.items()}
+    if len(archivos) < len(ahora):
+        raise ValueError("dos diarios con el mismo nombre de archivo")
+
     SALIDA.mkdir(parents=True, exist_ok=True)
-    nombres = [nombre_de(d["url"]) for d in usados]
-    assert len(set(nombres)) == len(nombres), "Dos diarios con el mismo nombre de archivo"
-    cuenta, sin_unir = collections.Counter(), collections.Counter()
-    with ProcessPoolExecutor(4) as e:
-        for d, nombre, partes in zip(usados, nombres, e.map(_separar, [d["txt"] for d in usados])):
-            dichas = []
-            for encabezado, paginas in partes:
-                id_ = personas.buscar(encabezado)
-                largo = sum(len(t.split()) for _, t in paginas)
-                cuenta["unidas" if id_ else "sin unir"] += largo
-                if not id_:
-                    sin_unir[encabezado] += largo
-                dichas.append({"encabezado": encabezado, "idLegislador": id_, "paginas": paginas})
-            datos = {"url": d["url"], "fecha": d["fecha"], "tipo": d["tipo"], "intervenciones": dichas}
-            cuenta["intervenciones"] += len(dichas)
-            # Una intervención por línea, para que los cambios se puedan leer.
-            cuerpo = json.dumps(datos, ensure_ascii=False, separators=(",", ":")).replace('{"encabezado"', '\n{"encabezado"')
-            (SALIDA / f"{nombre}.json").write_text(cuerpo + "\n", "utf-8", newline="\n")
     for viejo in SALIDA.glob("*.json"):
-        if viejo.stem not in nombres:
-            print("Ya no está publicado:", viejo.name)
-    print(f"{len(usados)} diarios de {publicados}; palabras e intervenciones: {dict(cuenta)}")
-    print("Más texto sin unir a un diputado:", sin_unir.most_common(25))
+        if viejo.stem not in archivos:
+            viejo.unlink()
+    for nombre, d in archivos.items():
+        # Una intervención por línea, para que los cambios se puedan leer.
+        cuerpo = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace('{"encabezado"', '\n{"encabezado"')
+        (SALIDA / f"{nombre}.json").write_text(cuerpo + "\n", "utf-8", newline="\n")
+
+    largo = collections.Counter()
+    for d in ahora.values():
+        for i in d["intervenciones"]:
+            largo["unidas" if i["idLegislador"] else "sin unir"] += sum(len(t.split()) for _, t in i["paginas"])
+    print(f"Debates: {len(listado)} diarios publicados, {len(por_leer)} leídos ahora; {len(ahora)} en uso, hasta el "
+          f"{max(d['fecha'] for d in ahora.values())}; palabras {dict(largo)}")
+    for u in retirados:
+        print("REVISAR, diario que ya no está en el listado:", u)
+    for u, motivo in descartados.items():
+        if motivo == SIN_FECHA and u not in previo.get("descartados", {}):
+            print("REVISAR, diario sin fecha legible, no se usa:", u)
+    conocidos = {i["encabezado"] for d in antes.values() for i in d["intervenciones"] if not i["idLegislador"]}
+    for u, d in ahora.items():
+        if u not in antes and not d["intervenciones"]:
+            print("REVISAR, diario sin intervenciones legibles:", u)
+        for e in sorted({i["encabezado"] for i in d["intervenciones"] if not i["idLegislador"] and "DIPUTAD" in i["encabezado"]} - conocidos):
+            print(f"REVISAR, orador sin identificar el {d['fecha']}: {e}")
+    return json.dumps({"fuente": palabras.LISTADO, "leido": hoy(), "descartados": dict(sorted(descartados.items()))}, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":
-    principal(sys.argv[1])
+    sys.exit(ejecutar("debates", LECTURA, renovar))

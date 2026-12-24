@@ -162,7 +162,8 @@
         "**Sesiones cubiertas:** las que ya tienen diario publicado, que suele salir semanas después. No todas las sesiones lo tienen.",
         "**Palabras distintivas:** se comparan los usos de cada grupo con los del resto y se descartan las diferencias que pueden ser casualidad. Un término necesita al menos {usos} usos.",
         "**Listas:** de las variantes de una palabra, como “público” y “pública”, se muestra solo una, con sus propios usos. Tampoco aparecen los nombres de pila sueltos. Todo eso se puede buscar.",
-        "**Guaraní:** se cuenta igual, pero se escribe de varias formas en la transcripción, así que sus palabras pueden aparecer repartidas. Las que llevan puso no entran en las listas, pero se pueden buscar."
+        "**Guaraní:** se cuenta igual, pero se escribe de varias formas en la transcripción, así que sus palabras pueden aparecer repartidas. Las que llevan puso no entran en las listas, pero se pueden buscar.",
+        "**Última lectura:** {leido}."
       ],
       "descargar": "Descargar los conteos (JSON)"
     },
@@ -321,7 +322,8 @@
         "**Sesiones cubiertas:** las que ya tienen diario publicado, que suele salir semanas después. No todas lo tienen. El Senado no está incluido.",
         "**Si no aparece,** puede ser que se haya transcripto de otra forma. No prueba que no se haya dicho.",
         "**Partido:** el actual de cada diputado.",
-        "**Reutilización:** la Ley 1328/98 de derecho de autor excluye de su protección los textos oficiales de carácter legislativo, con la obligación de respetar el texto y citar la fuente."
+        "**Reutilización:** la Ley 1328/98 de derecho de autor excluye de su protección los textos oficiales de carácter legislativo, con la obligación de respetar el texto y citar la fuente.",
+        "**Última lectura:** {leido}."
       ]
     }
   },

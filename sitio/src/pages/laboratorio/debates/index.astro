@@ -10,7 +10,7 @@ import { crudo, fill, md } from "../../../lib/contenido.js";
 import * as rutas from "../../../lib/rutas.js";
 const tx = textos.debates;
 const d = debates();
-const fuente = palabras().datos.fuente;
+const { fuente, leido } = palabras().datos;
 const numero = (n: number) => n.toLocaleString("es-PY");
 const fecha = (iso: string) => iso.split("-").reverse().join("/");
 ---
@@ -28,7 +28,7 @@ const fecha = (iso: string) => iso.split("-").reverse().join("/");
   <section aria-labelledby="como-se-hizo">
     <h2 id="como-se-hizo">{tx.metodo.titulo}</h2>
     <ul class="lectura chico metodo">
-      {tx.metodo.puntos.map((x) => <li set:html={md(x, { fuente: crudo(fuente) })} />)}
+      {tx.metodo.puntos.map((x) => <li set:html={md(x, { fuente: crudo(fuente), leido: fecha(leido) })} />)}
     </ul>
   </section>
 </Base>

@@ -9,25 +9,28 @@ Versión de prueba con nuevas fuentes públicas ([#193](https://github.com/alexi
 ## Palabras de los debates (#194)
 
 ```bash
-python -m laboratorio.palabras CARPETA   # CARPETA fuera del repositorio: guarda ahí unos 250 MB de PDF
+python -m laboratorio.palabras   # después de laboratorio.debates: cuenta lo que ese programa dejó
 python -m unittest discover -s laboratorio/pruebas -t .
 ```
 
-Necesita `curl` y `pdftotext`. Descarga solo los diarios que falten y escribe `datos/palabras-diputados.json` con los conteos, sin el texto de los debates. Al terminar informa cuánto texto no pudo unir a un diputado.
+Escribe `datos/palabras-diputados.json` con los conteos, sin el texto de los debates. No descarga nada: parte de `datos/debates/`. Al terminar informa cuánto texto no pudo unir a un diputado.
 
 - **Fuente:** [Diario de Sesiones](https://diputados.gov.py/sesiones/diario-sesiones) de la Cámara de Diputados.
 - **Reutilización:** la Ley 1328/98 de derecho de autor excluye de su protección los textos oficiales de carácter legislativo, con la obligación de respetar el texto y citar la fuente. Conviene confirmarlo con la cámara antes de pasar esta prueba al sitio.
-- **`pdftotext -raw`** es necesario: sin esa opción, en las páginas de dos columnas se mezclan los oradores.
 
 ## Buscador en los debates (#198)
 
 ```bash
-python -m laboratorio.debates CARPETA   # la misma CARPETA que las palabras: reutiliza los PDF ya descargados
+python -m laboratorio.debates CARPETA   # CARPETA fuera del repositorio: guarda ahí unos 250 MB de PDF
+python -m laboratorio.debates CARPETA --recientes   # solo los diarios nuevos y los de las últimas semanas
 ```
 
-Escribe un archivo por diario en `datos/debates/`, con cada intervención, su encabezado, el diputado al que se unió (o `null`) y el texto por página del PDF. Los diarios que no cambian dan el mismo archivo. Conviene correrlo junto con `laboratorio.palabras`: una prueba exige que los dos cubran las mismas sesiones.
+Necesita `curl` y el `pdftotext` de [Xpdf](https://www.xpdfreader.com/download.html), que viene con Git para Windows. Escribe un archivo por diario en `datos/debates/`, con cada intervención, su encabezado, el diputado al que se unió (o `null`) y el texto por página del PDF. Los diarios que no cambian dan el mismo archivo. `datos/debates-lectura.json` guarda el día de la última lectura y los diarios que no se usan. Después hay que correr `laboratorio.palabras`: una prueba exige que los dos cubran las mismas sesiones.
 
-- **Mismas reglas** que las palabras para separar oradores y unirlos a un diputado. No entran la conducción ni la lectura de Secretaría.
+- **No sirve el `pdftotext` de Poppler**, el de casi todos los Linux: en estos PDF pega palabras y nombres. El programa se niega a usarlo.
+- **`pdftotext -raw`** es necesario: sin esa opción, en las páginas de dos columnas se mezclan los oradores.
+
+- **Reglas** compartidas con las palabras para separar oradores y unirlos a un diputado. No entran la conducción ni la lectura de Secretaría.
 - **Texto:** el del PDF, sin corregir. Solo se quitan los encabezados de página, y las decisiones intercaladas ("-APROBADO-") se reemplazan por […].
 - **Índice:** se arma al compilar (`sitio/src/laboratorio/debates.js`), sin servidor ni servicios externos. Son unos 2.150 archivos chicos y el navegador descarga solo los que necesita: unos 55 KB la primera vez, unos 40 KB por palabra (hasta 130 KB) y 5 KB por fragmento, ya comprimidos.
 - **Reutilización:** el artículo 8 de la [Ley 1328/98](https://www.bacn.gov.py/leyes-paraguayas/908/ley-n-1328-de-derecho-de-autor-y-derechos-conexos) deja fuera de protección "los textos oficiales de carácter legislativo", con "la obligación de respetar los textos y citar la fuente". Por eso los fragmentos son literales y cada uno enlaza a su página.
@@ -37,12 +40,12 @@ Escribe un archivo por diario en `datos/debates/`, con cada intervención, su en
 
 | Prueba | Quién la renueva | Cuándo |
 |---|---|---|
-| Votaciones y audios de Diputados | `.github/workflows/laboratorio-diputados.yml` | Lunes |
+| Debates, palabras, votaciones y audios de Diputados | `.github/workflows/laboratorio-diputados.yml` | Lunes |
 | Viajes de Diputados | `.github/workflows/viajes.yml` | Lunes |
 | Viajes del Senado | `laboratorio.tarea_senado`, desde una computadora | Domingos |
-| Palabras, buscador y videos | A mano, por ahora | |
+| Videos del Senado | A mano, por ahora | |
 
-Votaciones y audios comparten `laboratorio/renovacion.py`. Con `--recientes` se leen las sesiones de los 60 días anteriores a la última lectura; un cambio en una más vieja no se ve hasta la próxima lectura completa (a mano en GitHub, con la opción "completa"). Si la Cámara no contesta, si una sesión que tenía material aparece vacía o si falta más del 5 %, el programa termina con error y queda la última copia. Las líneas `REVISAR` señalan una sola vez cada nombre sin unir, planilla que dejó de servir o audio que no contesta.
+Debates, votaciones y audios comparten `laboratorio/renovacion.py`. Con `--recientes` se lee lo nuevo y las sesiones de los 60 días anteriores a la última lectura; un cambio en una más vieja no se ve hasta la próxima lectura completa (a mano en GitHub, con la opción "completa"). Si la Cámara no contesta, si una sesión que tenía material aparece vacía o si falta más del 5 %, el programa termina con error y queda la última copia. Las líneas `REVISAR` señalan una sola vez cada nombre sin unir, planilla que dejó de servir, audio que no contesta o diario ilegible o retirado.
 
 ## Más votaciones de Diputados (#195)
 
@@ -68,7 +71,7 @@ python -m laboratorio.audios CARPETA   # la misma CARPETA que las votaciones: re
 python -m laboratorio.audios CARPETA --recientes
 ```
 
-Escribe `datos/audios-diputados.json`. No descarga los audios: pide los primeros 8 KB de cada uno para saber si el enlace funciona y cuánto dura. Conviene correrlo después de `laboratorio.palabras`, de donde toma la lista de transcripciones.
+Escribe `datos/audios-diputados.json`. No descarga los audios: pide los primeros 8 KB de cada uno para saber si el enlace funciona y cuánto dura. Conviene correrlo después de `laboratorio.debates` y `laboratorio.palabras`, de donde toma la lista de transcripciones.
 
 - **Fuente:** las páginas de [Sesión Digital](https://diputados.gov.py/sesiones/sesion-digital), desde enero de 2025, con un MP3 por orador y otro por tema.
 - **Alcance:** los oradores con audio propio son casi siempre los del espacio de oradores. Quien habla en el debate de un proyecto está dentro del audio del tema. No sirve para medir cuánto habló o trabajó alguien.

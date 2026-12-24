@@ -27,6 +27,7 @@ const anios = [...new Set(p.trimestres.map((t: any) => t.id.slice(0, 4)))] as st
 const primero = p.diputados.find((d: any) => d.compara).id;
 const valores = {
   fuente: crudo(p.datos.fuente),
+  leido: fecha(p.datos.leido),
   atribuido: `${(p.atribuido * 100).toLocaleString("es-PY", { maximumFractionDigits: 1 })}%`,
   usos: MINIMO_USOS,
 };

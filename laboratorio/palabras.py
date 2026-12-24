@@ -2,28 +2,26 @@
 
 Uso, desde la raíz del repositorio:
 
-    python -m laboratorio.palabras CARPETA_DE_PDF
+    python -m laboratorio.palabras
 
-Descarga en esa carpeta (fuera del repositorio) los diarios que falten, separa las intervenciones por
-orador y escribe laboratorio/datos/palabras-diputados.json. Guarda solo conteos, no el texto. Necesita
-el programa pdftotext.
+Cuenta lo que dejó laboratorio/debates.py en laboratorio/datos/debates/ y escribe
+laboratorio/datos/palabras-diputados.json. Guarda solo conteos, no el texto. No descarga nada. Acá están también las
+reglas para separar las intervenciones y unirlas a un diputado, que usa laboratorio/debates.py.
 """
 
 import collections
 import json
 import re
-import subprocess
-import sys
 import unicodedata
-import urllib.parse
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 PERIODO = "2023-2028"
-DESDE = "2023-07-01"
 LISTADO = "https://diputados.gov.py/sesiones/diario-sesiones"
 SALIDA = RAIZ / "laboratorio" / "datos" / "palabras-diputados.json"
+DEBATES = RAIZ / "laboratorio" / "datos" / "debates"
+LECTURA = DEBATES.with_name("debates-lectura.json")
 #: Usos mínimos, entre todos los diputados, para que un término entre en el archivo.
 MINIMO_PALABRA = 40
 MINIMO_FRASE = 40
@@ -97,13 +95,6 @@ def limpiar(texto):
             continue
         lineas.append(linea)
     return re.sub(r"\s+", " ", " ".join(lineas))
-
-
-def separar(texto):
-    """[(encabezado, texto de la intervención)], en orden. `texto` ya limpio."""
-    partes = ENCABEZADO.split(texto)
-    # Las decisiones ("-APROBADO-") las anota el diario, no las dice el orador.
-    return [(e.strip(), re.sub(r"-[A-ZÁÉÍÓÚÑ ,.]{4,}-", " ", t)) for e, t in zip(partes[1::2], partes[2::2])]
 
 
 def fecha_de(texto):
@@ -182,11 +173,6 @@ def partes_de_otra(general, candidatos):
     return sobran
 
 
-def analizar(texto):
-    """Intervenciones de un diario ya contadas: [(encabezado, palabras, términos, formas)]."""
-    return [(encabezado, *terminos(dicho)) for encabezado, dicho in separar(texto)]
-
-
 def contar(documentos, personas):
     """Resume los documentos [{fecha, tipo, url, intervenciones}] en el archivo que usa el sitio."""
     formas = collections.defaultdict(collections.Counter)
@@ -199,9 +185,6 @@ def contar(documentos, personas):
         propias = 0
         en_sesion = collections.defaultdict(collections.Counter)
         for encabezado, total, cuenta, escritas in doc["intervenciones"]:
-            if CONDUCCION.search(encabezado):
-                reparto["conduccion"] += total
-                continue
             id_ = personas.buscar(encabezado)
             if id_ is None:
                 reparto["otros"] += total
@@ -266,87 +249,35 @@ def _forma(cuenta):
     minuscula = collections.Counter()
     for f, n in cuenta.items():
         minuscula[f.lower()] += n
-    mejor = minuscula.most_common(1)[0][0]
+    mejor = max((n, f) for f, n in minuscula.items())[1]  # con igual cantidad, siempre la misma
     en_minuscula = cuenta.get(mejor, 0)
     if en_minuscula * 5 >= sum(cuenta.values()):
         return mejor
     return max((n, f) for f, n in cuenta.items() if f.lower() == mejor)[1]
 
 
-def _curl(url, destino=None):
-    orden = ["curl", "-sSLf", "--retry", "2", "-m", "120"]
-    if sys.platform == "win32":
-        orden.append("--ssl-no-revoke")
-    if destino:
-        orden += ["-o", str(destino)]
-    return subprocess.run([*orden, url], capture_output=True, check=True).stdout
-
-
-def direcciones():
-    """Direcciones de todos los diarios, de la más nueva a la más antigua."""
-    def pagina(n):
-        html = _curl(f"{LISTADO}?page={n}").decode("utf-8")
-        return re.findall(r'https://[^"]*?/storage/diarios/[^"]+\.pdf', html), [int(x) for x in re.findall(r"\?page=(\d+)", html)]
-
-    primera, otras = pagina(1)
-    with ThreadPoolExecutor(4) as e:
-        resto = list(e.map(lambda n: pagina(n)[0], range(2, max(otras, default=1) + 1)))
-    return list(dict.fromkeys(u for lista in [primera, *resto] for u in lista))
-
-
-def leer(url, carpeta):
-    pdf = carpeta / urllib.parse.unquote(url.rsplit("/", 1)[1])
-    if not pdf.exists():
-        parcial = pdf.with_suffix(".parcial")
-        _curl(url.replace(" ", "%20"), parcial)
-        parcial.replace(pdf)
-    # El texto queda junto al PDF: convertirlo es lo más lento y los diarios publicados no cambian.
-    txt = pdf.with_suffix(".txt")
-    if not txt.exists():
-        parcial = pdf.with_suffix(".txt.parcial")
-        # -raw respeta el orden interno: sin eso, en las páginas de dos columnas se mezclan los oradores.
-        subprocess.run(["pdftotext", "-raw", "-enc", "UTF-8", str(pdf), str(parcial)], capture_output=True, check=True)
-        parcial.replace(txt)
-    texto = limpiar(txt.read_text("utf-8", "replace"))
-    titulo = texto[:300].upper()
-    tipo = next((t for t in ("EXTRAORDINARIA", "ESPECIAL", "PREPARATORIA", "ORDINARIA") if t in titulo), None)
-    return {"url": url, "fecha": fecha_de(texto), "tipo": tipo, "texto": texto, "txt": str(txt)}
-
-
 def diputados():
     return Personas(json.loads((RAIZ / "datos" / "fuente" / PERIODO / "legisladores.json").read_text("utf-8")))
 
 
-def diarios(carpeta):
-    """(diarios del período que se usan, cantidad publicada). Descarga los que falten."""
-    carpeta = Path(carpeta)
-    carpeta.mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(6) as e:
-        documentos = list(e.map(lambda u: leer(u, carpeta), direcciones()))
-    sin_fecha = [d["url"] for d in documentos if not d["fecha"]]
-    if sin_fecha:
-        print("Sin fecha legible (no se usan):", *sin_fecha, sep="\n  ")
-    usados, vistos = [], set()
-    for d in documentos:
-        huella = d["texto"]
-        if d["fecha"] and d["fecha"] >= DESDE and huella not in vistos:
-            vistos.add(huella)
-            usados.append(d)
-    return usados, len(documentos)
+def leer_debate(archivo):
+    """Un archivo de debates/, con sus intervenciones ya contadas."""
+    d = json.loads(Path(archivo).read_text("utf-8"))
+    # […] marca una decisión que anota el diario: no es una pausa del orador.
+    dicho = lambda i: " ".join(t for _, t in i["paginas"]).replace(" […] ", " ")
+    return {"fecha": d["fecha"], "tipo": d["tipo"], "url": d["url"], "intervenciones": [(i["encabezado"], *terminos(dicho(i))) for i in d["intervenciones"]]}
 
 
-def principal(carpeta):
-    usados, publicados = diarios(carpeta)
+def principal():
+    archivos = sorted(map(str, DEBATES.glob("*.json")))
     with ProcessPoolExecutor(4) as e:
-        for d, intervenciones in zip(usados, e.map(analizar, [d["texto"] for d in usados])):
-            d["intervenciones"] = intervenciones
-    datos, sin_unir = contar(usados, diputados())
-    SALIDA.parent.mkdir(exist_ok=True)
+        documentos = list(e.map(leer_debate, archivos, chunksize=8))
+    datos, sin_unir = contar(documentos, diputados())
+    datos = {"leido": json.loads(LECTURA.read_text("utf-8"))["leido"], **datos}
     SALIDA.write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8", newline="\n")
-    r = datos["reparto"]
-    print(f"{len(usados)} diarios de {publicados}; {len(datos['terminos'])} términos; reparto {r}")
-    print("Más texto sin unir a un diputado:", sin_unir.most_common(25))
+    print(f"Palabras: {len(documentos)} diarios; {len(datos['terminos'])} términos; reparto {datos['reparto']}")
+    print("Más texto sin unir a un diputado:", sin_unir.most_common(10))
 
 
 if __name__ == "__main__":
-    principal(sys.argv[1])
+    principal()

@@ -1,4 +1,4 @@
-"""Lo común a las pruebas que salen de Sesión Digital y se actualizan solas (#217): votaciones y audios.
+"""Lo común a las pruebas de Diputados que se actualizan solas (#217): debates, votaciones y audios.
 
 - Con --recientes se leen las sesiones desde DIAS_ATRAS días antes de la última lectura, porque la Cámara completa sus
   páginas con demora. Las anteriores quedan como estaban. Si la tarea estuvo parada, el plazo se estira solo.

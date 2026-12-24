@@ -1,5 +1,9 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
+from laboratorio import debates
 from laboratorio import palabras as p
 
 DIARIO = """HONORABLE CÁMARA DE DIPUTADOS
@@ -33,14 +37,14 @@ GENTE = p.Personas([
 
 class Separar(unittest.TestCase):
     def test_une_encabezados_partidos_y_quita_los_de_pagina(self):
-        partes = p.separar(p.limpiar(DIARIO))
+        partes = [(e, " ".join(t for _, t in paginas)) for e, paginas in debates.intervenciones(DIARIO)]
         self.assertEqual(
             [e for e, _ in partes],
-            ["SEÑOR PRESIDENTE", "SEÑORA DIPUTADA ANA MARÍA PÉREZ GÓMEZ", "SEÑOR DIPUTADO RUIZ DÍAZ", "SEÑOR MINISTRO DE SALUD JUAN SOSA", "SECRETARIO (Administrativo)"],
+            ["SEÑORA DIPUTADA ANA MARÍA PÉREZ GÓMEZ", "SEÑOR DIPUTADO RUIZ DÍAZ", "SEÑOR MINISTRO DE SALUD JUAN SOSA"],
         )
-        self.assertIn("agua para todos", partes[1][1])
-        self.assertNotIn("HONORABLE", partes[1][1])
-        self.assertNotIn("APROBADO", partes[1][1])
+        self.assertIn("agua para todos", partes[0][1])
+        self.assertNotIn("HONORABLE", partes[0][1])
+        self.assertNotIn("APROBADO", partes[0][1])
 
     def test_fecha(self):
         self.assertEqual(p.fecha_de("SESIÓN ORDINARIA 13 DE MAYO DEL 2025"), "2025-05-13")
@@ -75,8 +79,11 @@ class Contar(unittest.TestCase):
         self.assertEqual(p.partes_de_otra(general, list(general)), {"prevision social", "instituto de prevision"})
 
     def test_reparto_y_minimos(self):
-        texto = p.limpiar(DIARIO)
-        docs = [{"fecha": "2025-05-13", "tipo": "ORDINARIA", "url": "u", "intervenciones": p.analizar(texto)}] * 14
+        with tempfile.TemporaryDirectory() as t:
+            archivo = Path(t, "a.json")
+            dichas = [{"encabezado": e, "idLegislador": None, "paginas": paginas} for e, paginas in debates.intervenciones(DIARIO)]
+            archivo.write_text(json.dumps({"fecha": "2025-05-13", "tipo": "ORDINARIA", "url": "u", "intervenciones": dichas}), "utf-8")
+            docs = [p.leer_debate(archivo)] * 14
         datos, sin_unir = p.contar(docs, GENTE)
         # Agua: tres veces Ana Pérez y una Ruiz Díaz, por documento. No cuentan ni el ministro ni la secretaría.
         agua = next(t for t in datos["terminos"] if t[0] == "agua")
