@@ -1114,7 +1114,11 @@ test("partidos: todas las bancadas de cada cámara, con un punto por legislador 
   assert.ok(html.indexOf('id="titulo-composicion"') < html.indexOf(`id="${rutas.anclaBancadas}"`), "No va después de la composición");
   for (const c of composicionPorBancada(periodo)) {
     const panel = seccion.split(`data-bancadas-camara="${c.camara}"`)[1].split("data-bancadas-camara=")[0];
-    const filas = panel.split("<details").slice(1);
+    // En el gráfico, un círculo por fila y un punto por legislador.
+    const grafico = panel.split("<svg")[1].split("</svg>")[0];
+    assert.equal(grafico.match(/data-ver-bancada=/g).length, c.grupos.flatMap((g) => g.filas).length, c.camara);
+    assert.equal(grafico.match(/class="punto-bancada /g).length, c.total, c.camara);
+    const filas = panel.split("<details data-bancada").slice(1);
     const esperadas = c.grupos.flatMap((g) => g.filas);
     assert.equal(filas.length, esperadas.length, c.camara);
     esperadas.forEach((x, n) => {

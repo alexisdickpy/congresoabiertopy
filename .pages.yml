@@ -2465,11 +2465,39 @@ content:
             label: "¿Cómo se divide cada cámara en bancadas?"
             type: string
           - name: intro
-            label: "Una bancada es el grupo que forman los legisladores dentro de su …"
+            label: "Cada punto es una persona y cada círculo, una bancada, que es el …"
             type: text
           - name: elegirCamara
             label: "Elegir cámara"
             type: string
+          - name: etiquetaGrafico
+            label: "{camara}: un círculo por bancada, con un punto por legislador"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {camara}."
+          - name: ayuda
+            label: "Toca un círculo para ver qué bancada es y quiénes la integran."
+            type: string
+          - name: unLegislador
+            label: "1 legislador"
+            type: string
+          - name: variosLegisladores
+            label: "{cantidad} legisladores"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: unaBancada
+            label: "1 bancada"
+            type: string
+          - name: variasBancadas
+            label: "{cantidad} bancadas"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: volver
+            label: "Ver todos los partidos"
+            type: string
+          - name: verLista
+            label: "Ver las {bancadas} bancadas en una lista"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {bancadas}."
           - name: resumen
             label: "{legisladores} legisladores y {bancadas} bancadas, {deUnaPersona}…"
             type: string

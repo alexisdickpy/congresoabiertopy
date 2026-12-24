@@ -56,7 +56,7 @@ Los votos distintos a la mayoría de su partido (#39) usan el texto oficial dent
 
 Partido y bancada siguen siendo un valor por período, sin fecha (ver las limitaciones).
 
-**Composición por bancada** (#183). La sección "¿Cómo se divide cada cámara en bancadas?" de `/partidos/` muestra un punto por legislador, agrupados por bancada. El cálculo está en `sitio/src/lib/bancadas.js`.
+**Composición por bancada** (#183). La sección "¿Cómo se divide cada cámara en bancadas?" de `/partidos/` muestra un círculo por bancada con un punto por legislador adentro, y la misma información en una lista. El cálculo está en `sitio/src/lib/bancadas.js` y la geometría, en `sitio/src/lib/burbujas.js`: la posición de los círculos no tiene significado, solo reúne a los de un mismo partido.
 
 - **Legisladores.** Los mismos de la composición por partido: en ejercicio (`_propio.vigente`), sin los senadores vitalicios. Cada cámara por separado.
 - **Bancadas.** Cada texto oficial distinto de `bancada` es una bancada, sin unir nombres parecidos. Quien la tiene vacía figura como "Sin bancada registrada", en una fila que no cuenta como bancada.

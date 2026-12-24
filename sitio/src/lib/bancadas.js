@@ -92,3 +92,24 @@ export function composicionPorBancada(periodo) {
     };
   });
 }
+
+/**
+ * Los partidos del gráfico de una cámara (lib/burbujas.js), de más a menos legisladores: sus siglas, su
+ * cantidad y sus filas, cada una con su posición `n` en la lista completa. Las bancadas con integrantes de
+ * varios partidos van solas, con las siglas de todos.
+ */
+export function partidosDelGrafico({ grupos }) {
+  let n = 0;
+  const sueltos = grupos.flatMap((g) => {
+    const filas = g.filas.map((x) => ({ ...x, n: n++ }));
+    if (g.url) return [{ id: g.id, filas }];
+    return g.id === VARIOS ? filas.map((x) => ({ id: `${VARIOS}-${x.n}`, filas: [x] })) : agrupar(filas, (x) => x.partidos[0].id).map((f) => ({ id: f[0].partidos[0].id, filas: f }));
+  });
+  return sueltos
+    .map((p) => {
+      const cantidad = p.filas.reduce((s, x) => s + x.cantidad, 0);
+      const siglas = p.filas[0].partidos.map((x) => x.sigla ?? "").filter(Boolean).join(" y ");
+      return { ...p, cantidad, clase: p.filas[0].integrantes[0].clase, sigla: siglas || null };
+    })
+    .sort((a, b) => b.cantidad - a.cantidad || (a.sigla ?? "").localeCompare(b.sigla ?? "", "es"));
+}

@@ -1,8 +1,10 @@
 ---
-// Cómo se divide cada cámara en bancadas (lib/bancadas.js, #183): una fila por bancada con su nombre
-// oficial y un punto por legislador con el color de su partido actual; al abrirla, sus integrantes. Las
-// bancadas van agrupadas por partido. Un botón pasa de una cámara a la otra; sin JavaScript se ven las dos.
-import { OTROS, VARIOS, composicionPorBancada } from "../lib/bancadas.js";
+// Cómo se divide cada cámara en bancadas (lib/bancadas.js, #183): un gráfico con un círculo por bancada y un
+// punto por legislador adentro, con el color de su partido actual y las bancadas de cada partido juntas
+// (lib/burbujas.js). Al elegir un círculo, al lado se ven su nombre oficial y sus integrantes. Un botón pasa
+// de una cámara a la otra. La lista desplegable tiene lo mismo y funciona sin JavaScript.
+import { OTROS, VARIOS, composicionPorBancada, partidosDelGrafico } from "../lib/bancadas.js";
+import { LETRA_DETALLE, LETRA_ROTULO, RADIO_PUNTO, burbujas } from "../lib/burbujas.js";
 import { legible } from "../lib/texto.js";
 import { textos, fill } from "../lib/contenido.js";
 const tx = textos.partidos.bancadas;
@@ -12,11 +14,17 @@ interface Props {
   periodo: string;
 }
 const { periodo } = Astro.props;
-const camaras = composicionPorBancada(periodo);
+const personas = (n: number) => (n === 1 ? tx.unLegislador : fill(tx.variosLegisladores, { cantidad: n }));
+const sigla = (texto: string | null) => texto ?? txc.sinPartidoRegistrado;
+const camaras = composicionPorBancada(periodo).map((c: any) => {
+  const partidos = partidosDelGrafico(c);
+  const dibujo = burbujas(partidos.map((p: any) => ({ rotulo: [sigla(p.sigla), personas(p.cantidad)], cantidades: p.filas.map((x: any) => x.cantidad) })));
+  return { ...c, partidos, dibujo };
+});
+const nombreDe = (x: any) => (x.nombre ? legible(x.nombre) : tx.sinBancada);
 const TITULOS: Record<string, string> = { [VARIOS]: tx.variosPartidos, [OTROS]: tx.otros };
 const sinBancada = (n: number) => (n === 0 ? "" : n === 1 ? tx.unoSinBancada : fill(tx.variosSinBancada, { cantidad: n }));
 const detalle = (g: any) => fill(g.bancadas === 1 ? tx.detallePartidoUnaBancada : tx.detallePartido, { legisladores: g.cantidad, bancadas: g.bancadas });
-const sigla = (texto: string | null) => texto ?? txc.sinPartidoRegistrado;
 // Con un solo partido alcanza la sigla; con varios, la cantidad de cada uno.
 const partidosDe = (x: any) => x.partidos.map((p: any) => (x.partidos.length > 1 ? `${sigla(p.sigla)} ${p.cantidad}` : sigla(p.sigla))).join(" · ");
 ---
@@ -32,44 +40,94 @@ const partidosDe = (x: any) => x.partidos.map((p: any) => (x.partidos.length > 1
         <p class="resumen">
           {fill(tx.resumen, { legisladores: c.total, bancadas: c.bancadas, deUnaPersona: c.deUnaPersona })} {sinBancada(c.sinBancada)}
         </p>
-        {c.grupos.map((g: any) => (
-          <div class="grupo" data-grupo={g.id}>
-            <h4>
-              {g.url ? (
-                <Fragment>
-                  <span class={`pip ${g.clase}`}></span> <a href={g.url}>{g.sigla}</a> <span class="detalle texto-suave">{detalle(g)}</span>
-                </Fragment>
-              ) : (
-                TITULOS[g.id]
-              )}
-            </h4>
-            <ul class="filas">
-              {g.filas.map((x: any) => (
-                <li>
-                  <details data-bancada={x.nombre ?? ""}>
-                    <summary>
-                      <span class="nombre">
-                        {x.nombre ? legible(x.nombre) : tx.sinBancada}
-                        {!g.url && <span class="texto-suave"> · {partidosDe(x)}</span>}
-                      </span>
-                      <b class="cantidad">{x.cantidad}</b>
-                      <span class="puntos" aria-hidden="true">
-                        {x.integrantes.map((l: any) => <span class={`pip ${l.clase}`} title={`${l.nombre} · ${sigla(l.sigla)}`}></span>)}
-                      </span>
-                    </summary>
-                    <ul class="integrantes">
-                      {x.integrantes.map((l: any) => (
-                        <li>
-                          <a href={l.url}>{l.nombre}</a> <span class="texto-suave">{sigla(l.sigla)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                </li>
+        <div class="columnas">
+          <div>
+            <svg class="grafico" viewBox={`0 0 ${c.dibujo.ancho} ${c.dibujo.alto}`} role="group" aria-label={fill(tx.etiquetaGrafico, { camara: c.nombre })}>
+              {c.partidos.map((p: any, i: number) => (
+                <g class={p.clase}>
+                  <text class="rotulo" x={c.dibujo.grupos[i].rotulo.x} y={c.dibujo.grupos[i].rotulo.y} font-size={LETRA_ROTULO} text-anchor="middle">
+                    {sigla(p.sigla)}
+                    <tspan class="detalle-rotulo" x={c.dibujo.grupos[i].rotulo.x} dy={LETRA_DETALLE + 2} font-size={LETRA_DETALLE}>{personas(p.cantidad)}</tspan>
+                  </text>
+                  {p.filas.map((x: any, k: number) => {
+                    const b = c.dibujo.grupos[i].circulos[k];
+                    return (
+                      <g class:list={["bancada", { "sin-bancada": !x.nombre }]} data-ver-bancada={x.n} aria-label={`${nombreDe(x)}: ${personas(x.cantidad)}`}>
+                        <title>{`${nombreDe(x)} · ${personas(x.cantidad)}`}</title>
+                        <circle class="fondo" cx={b.x} cy={b.y} r={b.r} />
+                        {b.puntos.map((q: any, m: number) => <circle class={`punto-bancada ${x.integrantes[m].clase}`} cx={q.x} cy={q.y} r={RADIO_PUNTO} />)}
+                      </g>
+                    );
+                  })}
+                </g>
               ))}
-            </ul>
+            </svg>
           </div>
-        ))}
+          <div class="panel" aria-live="polite">
+            <div data-inicio>
+              <p class="ayuda" data-ayuda hidden>{tx.ayuda}</p>
+              <ul class="leyenda">
+                {c.partidos.map((p: any) => {
+                  const bancadas = p.filas.filter((x: any) => x.nombre).length;
+                  return (
+                    <li>
+                      <span class={`pip ${p.clase}`}></span>
+                      <b>{sigla(p.sigla)}</b>
+                      <span class="texto-suave">{bancadas === 1 ? tx.unaBancada : fill(tx.variasBancadas, { cantidad: bancadas })}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <div data-elegida hidden>
+              <h4 data-titulo></h4>
+              <p class="total texto-suave" data-total></p>
+              <div class="miembros" data-miembros></div>
+              <button type="button" data-volver>{tx.volver}</button>
+            </div>
+          </div>
+        </div>
+        <details class="lista">
+          <summary>{fill(tx.verLista, { bancadas: c.bancadas })}</summary>
+            {c.grupos.map((g: any) => (
+              <div class="grupo" data-grupo={g.id}>
+                <h4>
+                  {g.url ? (
+                    <Fragment>
+                      <span class={`pip ${g.clase}`}></span> <a href={g.url}>{g.sigla}</a> <span class="detalle texto-suave">{detalle(g)}</span>
+                    </Fragment>
+                  ) : (
+                    TITULOS[g.id]
+                  )}
+                </h4>
+                <ul class="filas">
+                  {g.filas.map((x: any) => (
+                    <li>
+                      <details data-bancada={x.nombre ?? ""} data-fila>
+                        <summary>
+                          <span class="nombre">
+                            <span data-nombre>{nombreDe(x)}</span>
+                            {!g.url && <span class="texto-suave"> · {partidosDe(x)}</span>}
+                          </span>
+                          <b class="cantidad">{personas(x.cantidad)}</b>
+                          <span class="puntos" aria-hidden="true">
+                            {x.integrantes.map((l: any) => <span class={`pip ${l.clase}`} title={`${l.nombre} · ${sigla(l.sigla)}`}></span>)}
+                          </span>
+                        </summary>
+                        <ul class="integrantes">
+                          {x.integrantes.map((l: any) => (
+                            <li>
+                              <a href={l.url}>{l.nombre}</a> {x.partidos.length > 1 && <span class="texto-suave">{sigla(l.sigla)}</span>}
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+        </details>
       </div>
     ))
   }
@@ -89,6 +147,41 @@ const partidosDe = (x: any) => x.partidos.map((p: any) => (x.partidos.length > 1
     for (const p of paneles) p.classList.add("con-selector");
     elegir(botones[0].dataset.ver!);
     for (const b of botones) b.addEventListener("click", () => elegir(b.dataset.ver!));
+  }
+  // Al elegir un círculo, el panel muestra el nombre y los integrantes de esa fila de la lista.
+  for (const panel of document.querySelectorAll<HTMLElement>("[data-bancadas-camara]")) {
+    const uno = (q: string) => panel.querySelector<HTMLElement>(q)!;
+    const filas = [...panel.querySelectorAll<HTMLElement>("[data-fila]")];
+    const circulos = [...panel.querySelectorAll<SVGGElement>("[data-ver-bancada]")];
+    const elegir = (elegido: SVGGElement | null) => {
+      for (const c of circulos) c.setAttribute("aria-pressed", String(c === elegido));
+      uno(".grafico").classList.toggle("con-elegida", Boolean(elegido));
+      uno("[data-inicio]").hidden = Boolean(elegido);
+      uno("[data-elegida]").hidden = !elegido;
+      if (!elegido) return;
+      const fila = filas[Number(elegido.dataset.verBancada)];
+      uno("[data-titulo]").textContent = fila.querySelector("[data-nombre]")!.textContent;
+      uno("[data-total]").textContent = fila.querySelector(".cantidad")!.textContent;
+      uno("[data-miembros]").replaceChildren(fila.querySelector(".integrantes")!.cloneNode(true));
+    };
+    uno("[data-ayuda]").hidden = false;
+    for (const c of circulos) {
+      c.setAttribute("role", "button");
+      c.setAttribute("tabindex", "0");
+      c.setAttribute("aria-pressed", "false");
+      const alternar = () => elegir(c.getAttribute("aria-pressed") === "true" ? null : c);
+      c.addEventListener("click", alternar);
+      c.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        alternar();
+      });
+    }
+    uno("[data-volver]").addEventListener("click", () => {
+      const previo = circulos.find((c) => c.getAttribute("aria-pressed") === "true");
+      elegir(null);
+      previo?.focus({ preventScroll: true });
+    });
   }
 </script>
 
@@ -128,6 +221,104 @@ const partidosDe = (x: any) => x.partidos.map((p: any) => (x.partidos.length > 1
     margin: 0;
     font-weight: var(--peso-fuerte);
   }
+  .columnas {
+    display: grid;
+    gap: var(--espacio-4) var(--espacio-6);
+    margin: var(--espacio-3) 0;
+  }
+  .grafico {
+    display: block;
+    width: 100%;
+    max-height: 85vh;
+  }
+  .rotulo {
+    fill: var(--color-texto);
+    font-family: var(--fuente-texto);
+    font-weight: var(--peso-fuerte);
+  }
+  .bancada {
+    cursor: pointer;
+    outline: none;
+    transition: opacity 0.15s;
+  }
+  .fondo {
+    fill: color-mix(in srgb, var(--color-partido) 20%, var(--color-fondo));
+    stroke: color-mix(in srgb, var(--borde-partido, var(--color-partido)) 55%, var(--color-fondo));
+    stroke-width: 1.5;
+  }
+  .sin-bancada .fondo {
+    fill: none;
+    stroke-dasharray: 4 3;
+  }
+  .punto-bancada {
+    fill: var(--color-partido);
+    stroke: var(--borde-partido, transparent);
+  }
+  .con-elegida .bancada[aria-pressed="false"] {
+    opacity: 0.35;
+  }
+  .con-elegida .bancada[aria-pressed="false"]:hover {
+    opacity: 0.8;
+  }
+  .bancada:hover .fondo,
+  .bancada:focus-visible .fondo,
+  .bancada[aria-pressed="true"] .fondo {
+    stroke: var(--color-texto);
+    stroke-width: 2.5;
+  }
+  .ayuda {
+    margin: 0 0 var(--espacio-3);
+  }
+  .leyenda li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: var(--espacio-2);
+    padding: var(--espacio-1) 0;
+    font-size: var(--tamano-chico);
+  }
+  .detalle-rotulo {
+    fill: var(--color-texto-suave);
+    font-weight: normal;
+  }
+  .panel h4 {
+    margin-bottom: 0;
+  }
+  .total {
+    margin: 0 0 var(--espacio-2);
+  }
+  .miembros {
+    margin-bottom: var(--espacio-3);
+    font-size: var(--tamano-chico);
+  }
+  .miembros :global(ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2 11rem;
+  }
+  .miembros :global(li) {
+    padding: var(--espacio-1) 0;
+    break-inside: avoid;
+    line-height: 1.3;
+  }
+  .lista > summary {
+    cursor: pointer;
+    color: var(--color-enlace);
+  }
+  @media (min-width: 60rem) {
+    .columnas {
+      grid-template-columns: 7fr 5fr;
+      align-items: center;
+    }
+    /* El dibujo es más grande que en un celular: la letra no necesita crecer tanto. */
+    .rotulo {
+      font-size: 0.95rem;
+    }
+    .detalle-rotulo {
+      font-size: 0.8rem;
+    }
+  }
   .grupo {
     margin-top: var(--espacio-4);
   }
@@ -153,7 +344,7 @@ const partidosDe = (x: any) => x.partidos.map((p: any) => (x.partidos.length > 1
   .filas > li {
     border-top: var(--borde-ancho) solid var(--color-borde);
   }
-  summary {
+  .filas summary {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: var(--espacio-1) var(--espacio-3);
@@ -162,10 +353,10 @@ const partidosDe = (x: any) => x.partidos.map((p: any) => (x.partidos.length > 1
     font-size: var(--tamano-chico);
     line-height: 1.3;
   }
-  summary::-webkit-details-marker {
+  .filas summary::-webkit-details-marker {
     display: none;
   }
-  summary:hover .nombre {
+  .filas summary:hover .nombre {
     text-decoration: underline;
   }
   .cantidad {
