@@ -159,6 +159,18 @@ export const archivoDatos = (ruta) => `/datos/${ruta}`;
 /** Archivo calculado por este proyecto en la compilación (lib/calculados.js), no guardado en datos/. */
 export const archivoCalculado = (periodo, nombre, extension) => `/datos/calculados/${periodo}/${nombre}.${extension}`;
 
+/** Documentación de la API pública (#205). Los archivos están en /api/v1/ (lib/api.js, docs/api.md). */
+export const documentacionApi = () => "/datos/api/";
+export const documentacionTecnicaApi = () => `${repositorio}/blob/main/docs/api.md`;
+/** Cómo conectar un asistente de IA (#206), y la dirección del servidor: el Worker de mcp/ (mcp/wrangler.toml), en el mismo dominio. */
+export const documentacionMcp = () => "/datos/mcp/";
+export const documentacionTecnicaMcp = () => `${repositorio}/blob/main/mcp/README.md`;
+export const servidorMcp = () => "/mcp";
+/** Carpeta de la versión 1 de la API. Las direcciones publicadas no cambian; un cambio incompatible va en otra versión. */
+export const carpetaApi = () => "/api/v1/";
+/** Archivo de la API, con su ruta dentro de la versión ("leyes/7158.json"). */
+export const archivoApi = (ruta) => `${carpetaApi()}${ruta}`;
+
 /** Vista comparativa de votaciones nominales por legislador (ausencias, NO VOTA, abstenciones y votos distintos a la mayoría). */
 export const votacionesNominales = () => "/legisladores/votaciones-nominales/";
 /** Parámetro de la dirección de la vista comparativa (?orden=…). */

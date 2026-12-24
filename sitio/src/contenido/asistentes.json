@@ -1,0 +1,98 @@
+{
+  "pagina": {
+    "titulo": "MCP: conecta tu asistente de IA",
+    "descripcion": "Servidor MCP gratuito y sin clave para consultar los datos del Congreso Nacional del Paraguay desde Claude, ChatGPT, Gemini, Grok, Perplexity y otros asistentes de IA.",
+    "bajada": "Pregúntale a tu asistente de IA por leyes, proyectos, legisladores y votaciones, y que responda con los datos de Congreso Abierto. Es gratis, de solo lectura y no pide clave.",
+    "queEsTitulo": "Qué es MCP",
+    "queEs": "MCP (*Model Context Protocol*) es un estándar abierto que permite conectar un asistente de IA con una fuente de datos. Funciona como un enchufe común: una misma dirección sirve para muchos asistentes.\n\nSin esa conexión, un asistente responde con lo que recuerda de su entrenamiento o con lo que encuentra en internet, y puede estar desactualizado. Con ella, busca en los datos de Congreso Abierto en el momento y trae el enlace, la fecha y la fuente.",
+    "direccionTitulo": "La dirección",
+    "direccion": "Es lo único que hay que copiar. Se pega en la configuración del asistente:",
+    "copiar": "Copiar",
+    "copiado": "Copiado.",
+    "noSePudoCopiar": "No se pudo copiar. Selecciona el texto y cópialo a mano.",
+    "pasosTitulo": "Cómo conectarlo",
+    "pasos": "Elige tu asistente. La conexión se hace una sola vez.",
+    "chatTitulo": "Asistentes para conversar",
+    "programasTitulo": "Herramientas para programar",
+    "otrosTitulo": "Otros asistentes",
+    "otros": "Sirve cualquier programa que acepte servidores MCP remotos (*Streamable HTTP*), como Windsurf, Zed, Cline, LM Studio o Goose. Para conversar con modelos como DeepSeek, Qwen o Kimi se puede usar Cherry Studio, un programa para la computadora: se agrega en la sección MCP de su configuración. Muchos usan esta configuración:",
+    "cambios": "Los nombres de los menús cambian seguido. Si no coinciden, busca \"MCP\" o \"conectores\" en la ayuda del asistente. Pasos revisados el 24 de diciembre de 2026.",
+    "ejemplosTitulo": "Qué puedes preguntar",
+    "ejemplos": "- ¿Qué leyes sobre educación se sancionaron este año?\n- ¿Cómo votó un senador o una diputada en una ley?\n- ¿En qué estado está un proyecto sobre el tabaco?\n- ¿Quiénes son los diputados de Itapúa?\n- ¿Cuáles fueron las últimas votaciones nominales del Senado?",
+    "cuidadoTitulo": "Antes de usar una respuesta",
+    "cuidado": "**Un asistente de IA puede equivocarse**, aunque lea datos correctos. Cada consulta le entrega el enlace a la ficha o a la fuente oficial, la fecha de los datos y la cita. Pídele esos enlaces y compruébalos antes de publicar algo.",
+    "privacidadTitulo": "Privacidad",
+    "privacidad": "Congreso Abierto no guarda las consultas ni quién las hace. Lo que escribes en el asistente lo trata la empresa que lo ofrece, según su propia política. Más detalles en [Privacidad]({urlPrivacidad}).",
+    "tecnicoTitulo": "Para programar",
+    "tecnico": "El servidor lee la [API pública]({urlApi}), que también se puede usar directamente. Hay más información en la [documentación técnica]({urlTecnica})."
+  },
+  "chat": [
+    {
+      "nombre": "Claude",
+      "requisitos": "Todas las cuentas. La gratuita permite un solo conector propio.",
+      "pasos": "1. Entra a [Conectores](https://claude.ai/customize/connectors) con tu cuenta.\n2. Elige **Add** y luego **Add custom connector**.\n3. Pega la dirección y continúa.\n4. Si pregunta cómo iniciar sesión, elige **No sign-in**. Después, **Add**.\n5. En una conversación, abre el botón **+**, entra a **Connectors** y activa Congreso Abierto."
+    },
+    {
+      "nombre": "ChatGPT",
+      "requisitos": "Desde la web. La ayuda de OpenAI lo ofrece para cuentas Business, Enterprise y Edu.",
+      "pasos": "1. Entra a [Plugins](https://chatgpt.com/plugins).\n2. Elige el botón **+** y luego **Add custom MCP server**.\n3. Escribe un nombre, pega la dirección y elige que no use autenticación.\n4. Acepta el aviso y crea el plugin.\n5. En una conversación nueva, escribe **@** y elige Congreso Abierto."
+    },
+    {
+      "nombre": "Gemini",
+      "requisitos": "Google lo ofrece por ahora solo en Estados Unidos, en inglés, para mayores de 18 años y con una cuenta personal.",
+      "pasos": "1. Entra a [Gemini](https://gemini.google.com/) y abre **Settings**.\n2. Elige **Connected Apps**. En **Custom apps**, toca **Add a custom app**.\n3. Pega la dirección, elige **Next** y sigue las indicaciones.\n4. En una conversación, escribe **@** y elige Congreso Abierto."
+    },
+    {
+      "nombre": "Grok",
+      "requisitos": "Todas las cuentas. En las de empresa lo habilita quien administra.",
+      "pasos": "1. Entra a [Connectors](https://grok.com/connectors).\n2. Elige **New Connector** y luego **Custom**.\n3. Pega la dirección. No requiere iniciar sesión."
+    },
+    {
+      "nombre": "Perplexity",
+      "requisitos": "En las cuentas Enterprise lo habilita quien administra.",
+      "pasos": "1. Entra a [Perplexity](https://www.perplexity.ai/) y abre **Plugins** en el menú lateral.\n2. Elige **Add custom**, **Add MCP connector** y luego **Remote**.\n3. Escribe un nombre y pega la dirección.\n4. En **Advanced**, elige **None** en la autenticación y **Streamable HTTP** en el transporte.\n5. Acepta el aviso y toca **Add as plugin**."
+    },
+    {
+      "nombre": "Mistral (Le Chat, ahora Vibe)",
+      "requisitos": "Lo agrega quien administra la cuenta. En una cuenta personal, su titular.",
+      "pasos": "1. Entra a [Mistral](https://chat.mistral.ai/) y abre **Connectors**.\n2. Elige **Add Connector** y luego **Custom MCP Connector**.\n3. Escribe un nombre sin espacios, como `congreso-abierto`, y pega la dirección.\n4. Toca **Connect**."
+    }
+  ],
+  "programas": [
+    {
+      "id": "claude-code",
+      "nombre": "Claude Code",
+      "pasos": "En la terminal:"
+    },
+    {
+      "id": "codex",
+      "nombre": "Codex",
+      "pasos": "En el archivo `~/.codex/config.toml`:"
+    },
+    {
+      "id": "vscode",
+      "nombre": "VS Code (GitHub Copilot)",
+      "pasos": "Abre la paleta de comandos, elige **MCP: Add Server** y luego **HTTP**, y pega la dirección. También se puede escribir en el archivo `.vscode/mcp.json`:"
+    },
+    {
+      "id": "cursor",
+      "nombre": "Cursor",
+      "pasos": "En el archivo `~/.cursor/mcp.json`:"
+    },
+    {
+      "id": "gemini-cli",
+      "nombre": "Gemini CLI",
+      "pasos": "En la terminal:"
+    },
+    {
+      "id": "qwen-code",
+      "nombre": "Qwen Code",
+      "pasos": "En la terminal:"
+    },
+    {
+      "id": "kimi-code",
+      "nombre": "Kimi Code",
+      "pasos": "En el archivo `~/.kimi-code/mcp.json`:"
+    }
+  ]
+}

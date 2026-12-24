@@ -4,6 +4,8 @@
     "todosLosDatosQueUsa": "Todos los datos que usa este sitio se pueden descargar y reutilizar libremente bajo la licencia {licencia}, citando **\"{cita}\"** y la fecha de actualización ({fecha}).",
     "losArchivosDeValoresOficiales": "Los archivos de *valores oficiales* contienen los datos exactamente como los publica el Congreso; lo que agrega este proyecto está en columnas cuyo nombre empieza con `_propio`. El [diccionario de datos]({url1}) describe cada campo.",
     "lasFotosDeLosLegisladores": "Las fotos de los legisladores son una copia de las que publica el Congreso (campo `fotoURL`) y están en `{rutaFotos}`.",
+    "enlaceApi": "¿Necesitas leer los datos desde un programa u otro sitio? La [API pública]({urlApi}) permite pedir solo un legislador, una ley, un proyecto o una votación, gratis y sin clave.",
+    "enlaceAsistentes": "¿Usas un asistente de IA? Puedes [conectarlo a estos datos con MCP]({urlAsistentes}) y hacerle preguntas sobre leyes, proyectos, legisladores y votaciones.",
     "archivo": "Archivo",
     "contenido": "Contenido",
     "descargas": "Descargas"

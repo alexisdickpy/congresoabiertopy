@@ -1,0 +1,201 @@
+---
+// Documentación de la API pública (#205): qué direcciones hay, cómo es cada respuesta, ejemplos y cómo citar.
+// La tabla sale de lib/api.js, así que un conjunto nuevo aparece solo. Textos en contenido/api.json.
+import Base from "../../layouts/Base.astro";
+import { conjuntos, INDICE } from "../../lib/api.js";
+import { actualizacion, cita } from "../../lib/catalogo.js";
+import * as rutas from "../../lib/rutas.js";
+import { crudo, fill, md, textos } from "../../lib/contenido.js";
+const tx = textos.api.pagina;
+const { avisos, fuentes } = textos.api;
+
+const fuente = cita();
+const fecha = actualizacion();
+const lista = conjuntos();
+const numero = (n: number) => n.toLocaleString("es-PY");
+const indice = rutas.archivoApi(INDICE);
+const direccion = (patron: string) => rutas.absoluta(rutas.carpetaApi()) + patron;
+/** Dirección separada en sus partes fijas y variables ({slug}), para destacar las que se reemplazan. */
+const partes = (patron: string) =>
+  rutas.archivoApi(patron).split(/(\{\w+\})/).filter(Boolean).map((texto) => ({ texto, variable: texto.startsWith("{") }));
+const unaLey = lista.find((c: any) => c.id === "leyes").archivos[1];
+/** Un registro real para los ejemplos. */
+const ejemplo = (id: string) => direccion(lista.find((c: any) => c.id === id).archivos[1].entradas[0].ruta);
+
+const enNavegador = `const respuesta = await fetch("${ejemplo("votaciones")}");
+const { meta, datos } = await respuesta.json();
+
+for (const voto of datos.votos) {
+  console.log(voto.nombres, voto.apellidos, voto.sentidoVotacion);
+}
+console.log(meta.cita, meta.actualizado);`;
+const enPython = `import json
+from urllib.request import Request, urlopen
+
+pedido = Request("${direccion("leyes.json")}", headers={"User-Agent": "mi-programa"})
+respuesta = json.load(urlopen(pedido))
+
+for ley in respuesta["datos"][:10]:
+    print(ley["numeroLey"], ley["fechaSancion"], ley["_propio"]["tituloCorto"])`;
+---
+
+<Base titulo={tx.titulo} descripcion={tx.descripcion}>
+  <h1>{tx.titulo}</h1>
+  <div class="lectura">
+    <p>{tx.bajada}</p>
+    <p set:html={md(tx.comoFunciona, { fecha: crudo(`<time datetime="${fecha.iso}">${fecha.texto}</time>`) })} />
+
+    <h2>{tx.empezarTitulo}</h2>
+    <pre tabindex="0"><code><a href={indice}>{rutas.absoluta(indice)}</a></code></pre>
+    <p set:html={md(tx.empezar, { urlIndice: crudo(indice) })} />
+  </div>
+
+  <h2>{tx.direccionesTitulo}</h2>
+  <div class="lectura">
+    <p>{tx.comoLeer}</p>
+    <p class="muestra-direccion">
+      <code>{partes(unaLey.patron).map((p) => (p.variable ? <b>{p.texto}</b> : p.texto))}</code>
+      <span aria-hidden="true">→</span>
+      <code><a href={rutas.archivoApi(unaLey.entradas[0].ruta)}>{rutas.carpetaApi()}leyes/<b>{unaLey.entradas[0].parametros.numero}</b>.json</a></code>
+    </p>
+  </div>
+  <nav class="saltos" aria-label={tx.irA}>
+    {lista.map((c: any) => <a href={`#${c.id}`}>{c.nombre}</a>)}
+  </nav>
+  {
+    lista.map((c: any) => (
+      <section class="conjunto" id={c.id} aria-labelledby={`titulo-${c.id}`}>
+        <header>
+          <h3 id={`titulo-${c.id}`}>{c.nombre}</h3>
+          <p class="texto-suave">{c.descripcion}</p>
+        </header>
+        <ul>
+          {c.archivos.map((a: any) => (
+            <li>
+              <div class="encabezado-direccion">
+                <h4>{a.titulo}</h4>
+                {a.entradas.length > 1 && <span class="chico texto-suave">{fill(tx.disponibles, { cantidad: numero(a.entradas.length) })}</span>}
+              </div>
+              <p>{a.descripcion}</p>
+              <div class="fila-direccion">
+                <code>{partes(a.patron).map((p) => (p.variable ? <b>{p.texto}</b> : p.texto))}</code>
+                <a class="boton secundario chico" href={rutas.archivoApi(a.entradas[0].ruta)} aria-label={`${a.patron.includes("{") ? tx.verEjemplo : tx.abrir}: ${a.titulo}`}>{a.patron.includes("{") ? tx.verEjemplo : tx.abrir}</a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <div class="lectura">
+    <h2>{tx.respuestaTitulo}</h2>
+    <p set:html={md(tx.respuesta)} />
+    <p set:html={md(tx.oficialYPropio, { urlDiccionario: crudo(rutas.archivoDatos("diccionario.md")), urlTecnica: crudo(rutas.documentacionTecnicaApi()) })} />
+
+    <h2>{tx.ejemplosTitulo}</h2>
+    <p>{tx.ejemploNavegador}</p>
+    <pre tabindex="0"><code>{enNavegador}</code></pre>
+    <p>{tx.ejemploPython}</p>
+    <pre tabindex="0"><code>{enPython}</code></pre>
+    <p set:html={md(tx.ejemploPlanilla, { urlDatos: crudo(rutas.datosAbiertos()) })} />
+
+    <h2>{tx.avisosTitulo}</h2>
+    <ul>
+      {[avisos.ausente, avisos.partidoActual, avisos.camaras, avisos.temas, avisos.independiente].map((a) => <li>{a}</li>)}
+    </ul>
+
+    <h2>{tx.citaTitulo}</h2>
+    <p set:html={md(tx.cita, { licencia: fuente.licencia, cita: fuente.cita, citaSesiones: fuentes.sesionDigitalCita, urlLicencia: crudo(rutas.licenciaDatos()) })} />
+
+    <h2>{tx.limitesTitulo}</h2>
+    <p set:html={md(tx.limites, { urlDatos: crudo(rutas.datosAbiertos()) })} />
+    <p>{tx.estabilidad}</p>
+  </div>
+</Base>
+
+<style>
+  pre {
+    overflow-x: auto;
+    padding: var(--espacio-3);
+    border: var(--borde-ancho) solid var(--color-borde);
+  }
+  code b {
+    color: var(--color-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  .muestra-direccion,
+  .saltos,
+  .fila-direccion,
+  .encabezado-direccion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--espacio-2) var(--espacio-3);
+  }
+  .saltos {
+    margin: var(--espacio-5) 0;
+    font-size: var(--tamano-chico);
+  }
+  .saltos a {
+    padding: var(--espacio-1) var(--espacio-3);
+    border: var(--borde-ancho) solid var(--color-borde);
+    border-radius: var(--radio);
+    color: var(--color-texto);
+    text-decoration: none;
+  }
+  .saltos a:hover {
+    border-color: var(--color-borde-fuerte);
+  }
+  .conjunto {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--espacio-3) var(--espacio-6);
+    padding: var(--espacio-5) 0 var(--espacio-6);
+    border-top: var(--borde-grueso) solid var(--color-borde-fuerte);
+  }
+  .conjunto h3 {
+    margin: 0;
+    font-size: var(--tamano-titulo-2);
+  }
+  .conjunto header p {
+    margin: var(--espacio-2) 0 0;
+  }
+  .conjunto ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .conjunto li + li {
+    margin-top: var(--espacio-5);
+    padding-top: var(--espacio-5);
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  .conjunto h4 {
+    margin: 0;
+    font-family: var(--fuente-texto);
+    font-size: var(--tamano-titulo-3);
+    font-weight: var(--peso-fuerte);
+  }
+  .conjunto li p {
+    margin: var(--espacio-1) 0 var(--espacio-3);
+  }
+  .fila-direccion {
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--espacio-2) var(--espacio-3);
+    background: var(--color-superficie);
+    border-radius: var(--radio);
+  }
+  .fila-direccion code {
+    flex: 1 1 14rem;
+    overflow-wrap: anywhere;
+  }
+  /* 48rem = --punto-quiebre-movil */
+  @media (max-width: 48rem) {
+    .conjunto {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--espacio-5);
+    }
+  }
+</style>

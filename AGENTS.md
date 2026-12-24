@@ -23,7 +23,7 @@ Sin `gh`, lo mismo se ve en las pestañas Issues y Pull requests de GitHub. **Lo
 3. **Una rama por Issue**, desde `main` (`issue-12-descripcion`). Nunca commitear directo en `main`.
 4. **Probar** antes de dar algo por terminado (ver [Comandos](#comandos)). En cambios visibles, revisar también en celular y en computadora.
 5. **Integrar solo por PR**, con `Closes #N`. Cada PR tiene su vista previa: el enlace está en la comprobación "Cloudflare Pages".
-6. **No integrar en `main` sin autorización de Alexis Dick, responsable del proyecto.** Integrar publica el sitio y, si cambian `bot/` o `contacto/`, también esos servicios.
+6. **No integrar en `main` sin autorización de Alexis Dick, responsable del proyecto.** Integrar publica el sitio y, si cambian `bot/`, `contacto/` o `mcp/`, también esos servicios.
 7. **Traspaso.** Al terminar o interrumpir, subir la rama y comentar en el Issue: qué se hizo, qué falta, cómo probarlo, decisiones y siguiente paso. Lo que no está subido no existe para los demás.
 
 Alexis no programa: explicarle en español simple y decirle exactamente qué hacer cuando algo dependa de él. El tablero "Development Roadmap" de GitHub muestra lo mismo; quien tenga acceso mueve ahí su Issue al empezar y al terminar. Un Issue que se posterga lleva la etiqueta `aparcado`.
@@ -49,7 +49,8 @@ Alexis no programa: explicarle en español simple y decirle exactamente qué hac
 | `datos/` | Copia propia de los datos. La genera el importador, no se edita a mano, salvo lo indicado en su guía | [datos/README.md](datos/README.md) |
 | `bot/` | Bot de Telegram (Cloudflare Workers) | [bot/README.md](bot/README.md) |
 | `contacto/` | Formulario de contacto (Cloudflare Workers) | [contacto/README.md](contacto/README.md) |
-| `docs/` | [Arquitectura y decisiones](docs/decisiones/0001-arquitectura.md), [metodología](docs/metodologia.md), [edición de textos](docs/edicion-de-textos.md), [SEO](docs/seo.md) | |
+| `mcp/` | Servidor MCP para asistentes de IA (Cloudflare Workers) | [mcp/README.md](mcp/README.md) |
+| `docs/` | [Arquitectura y decisiones](docs/decisiones/0001-arquitectura.md), [metodología](docs/metodologia.md), [API pública](docs/api.md), [edición de textos](docs/edicion-de-textos.md), [SEO](docs/seo.md) | |
 
 En el sitio:
 
@@ -70,6 +71,7 @@ npm run test:compilacion --prefix sitio   # revisar lo compilado (después de co
 npm run preview --prefix sitio            # ver el sitio compilado
 npm test --prefix bot
 npm test --prefix contacto
+npm test --prefix mcp
 python3 -m unittest discover -s importador/pruebas -t .   # en Windows: python
 ```
 

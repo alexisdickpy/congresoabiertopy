@@ -135,6 +135,12 @@ content:
           - name: privacidadYAvisoLegal
             label: "Privacidad y aviso legal"
             type: string
+          - name: apiPublica
+            label: "API pública"
+            type: string
+          - name: asistentesDeIa
+            label: "Asistentes de IA (MCP)"
+            type: string
           - name: avisosPorTelegram
             label: "Avisos por Telegram"
             type: string
@@ -240,6 +246,12 @@ content:
             type: string
           - name: contacto
             label: "Contacto"
+            type: string
+          - name: api
+            label: "API (menú, solo en computadora)"
+            type: string
+          - name: mcp
+            label: "MCP (menú, solo en computadora)"
             type: string
           - name: buscarLeyes
             label: "Buscar (menú)"
@@ -385,10 +397,6 @@ content:
           - name: verTodasLasVotacionesY
             label: "Ver todas las votaciones y las más ajustadas"
             type: string
-          - name: ver2
-            label: "Ver {titulo}"
-            type: string
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {titulo}."
           - name: laCoincidenciaCompleta
             label: "Enlace bajo la coincidencia: la coincidencia completa, también entre bancadas"
             type: string
@@ -520,6 +528,38 @@ content:
             label: "{fraccion}, sin %"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {fraccion}."
+      - name: usarDatos
+        label: "MCP y API: usa estos datos donde quieras"
+        type: object
+        fields:
+          - name: titulo
+            label: "Usa estos datos donde quieras"
+            type: string
+          - name: mcpTitulo
+            label: "Título del panel MCP"
+            type: string
+          - name: mcpTexto
+            label: "Conecta Claude, ChatGPT, Gemini u otro asistente de IA y pregú…"
+            type: text
+          - name: pregunta
+            label: "¿Cuál es la última ley?"
+            type: string
+          - name: respuesta
+            label: "La **Ley N° {numero}**, sancionada el {fecha}."
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {numero}, {fecha}."
+          - name: mcpBoton
+            label: "Conectar mi asistente"
+            type: string
+          - name: apiTitulo
+            label: "Título del panel API"
+            type: string
+          - name: apiTexto
+            label: "Lee los datos desde una aplicación, un sitio web o una planill…"
+            type: text
+          - name: apiBoton
+            label: "Ver la documentación"
+            type: string
       - name: colaborar
         label: "Cuadro para colaborar (al final)"
         type: object
@@ -3326,6 +3366,14 @@ content:
             label: "Las fotos de los legisladores son una copia de las que publica el…"
             type: text
             description: "Partes automáticas, no las borres ni les cambies el nombre: {rutaFotos}."
+          - name: enlaceApi
+            label: "Enlace a la documentación de la API"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlApi}. Los enlaces van como [texto](dirección)."
+          - name: enlaceAsistentes
+            label: "Enlace a la página para conectar un asistente de IA"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlAsistentes}. Los enlaces van como [texto](dirección)."
           - name: archivo
             label: "Archivo"
             type: string
@@ -3424,6 +3472,269 @@ content:
           - name: otrosArchivos
             label: "Otros archivos"
             type: string
+  - name: api
+    label: "API pública"
+    type: file
+    path: sitio/src/contenido/api.json
+    format: json
+    operations: { create: false, delete: false }
+    fields:
+      - name: pagina
+        label: "Página"
+        type: object
+        fields:
+          - name: titulo
+            label: "API pública"
+            type: string
+          - name: descripcion
+            label: "API gratuita y sin clave con los legisladores, leyes, proyectos…"
+            type: text
+          - name: bajada
+            label: "Una API permite que otro sitio, una aplicación o una planilla le…"
+            type: text
+          - name: comoFunciona
+            label: "Cada dirección es un archivo JSON. Se puede abrir en el navegado…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {fecha}."
+          - name: empezarTitulo
+            label: "Para empezar"
+            type: string
+          - name: empezar
+            label: "El [índice]({urlIndice}) tiene todas las direcciones disponibles…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlIndice}. Los enlaces van como [texto](dirección)."
+          - name: direccionesTitulo
+            label: "Direcciones disponibles"
+            type: string
+          - name: comoLeer
+            label: "Cómo leer las direcciones (antes del ejemplo)"
+            type: text
+          - name: disponibles
+            label: "{cantidad} disponibles"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: irA
+            label: "Ir a un conjunto de datos (para lectores de pantalla)"
+            type: string
+          - name: verEjemplo
+            label: "Ver un ejemplo"
+            type: string
+          - name: abrir
+            label: "Abrir (botón de las listas completas)"
+            type: string
+          - name: respuestaTitulo
+            label: "Cómo es cada respuesta"
+            type: string
+          - name: respuesta
+            label: "Todas tienen dos partes: `meta`, con la cita, la licencia, el pe…"
+            type: text
+          - name: oficialYPropio
+            label: "Los campos oficiales conservan el nombre y el valor que publica…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlDiccionario}, {urlTecnica}. Los enlaces van como [texto](dirección)."
+          - name: ejemplosTitulo
+            label: "Ejemplos"
+            type: string
+          - name: ejemploNavegador
+            label: "En una página web, con JavaScript:"
+            type: string
+          - name: ejemploPython
+            label: "Con Python, sin instalar nada:"
+            type: string
+          - name: ejemploPlanilla
+            label: "En Excel: Datos → Obtener datos → Desde la web, y pega la direcc…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlDatos}. Los enlaces van como [texto](dirección)."
+          - name: avisosTitulo
+            label: "Para leer bien los datos"
+            type: string
+          - name: citaTitulo
+            label: "Cómo citar"
+            type: string
+          - name: cita
+            label: "Los datos se pueden reutilizar bajo la licencia {licencia}, cita…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {citaSesiones}, {cita}, {licencia}, {urlLicencia}. Los enlaces van como [texto](dirección)."
+          - name: limitesTitulo
+            label: "Límites"
+            type: string
+          - name: limites
+            label: "La API no permite filtrar por varios campos a la vez: para eso c…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlDatos}. Los enlaces van como [texto](dirección)."
+          - name: estabilidad
+            label: "Las direcciones de la versión 1 no van a cambiar. Se pueden suma…"
+            type: text
+      - name: avisos
+        label: "Avisos para leer bien los datos (van también en los archivos)"
+        type: object
+        fields:
+          - name: independiente
+            label: "Congreso Abierto es un proyecto independiente, sin vínculo con e…"
+            type: text
+          - name: propio
+            label: "Los campos oficiales se publican sin cambios. Lo que agrega este…"
+            type: text
+          - name: ausente
+            label: "AUSENTE significa que el legislador no registró su voto en esa v…"
+            type: text
+          - name: partidoActual
+            label: "El partido y la bancada son los que el Congreso registra hoy, si…"
+            type: text
+          - name: camaras
+            label: "Las cifras de Senadores y de Diputados van por separado y no deb…"
+            type: string
+          - name: sesiones
+            label: "Las sesiones de Diputados vienen de otra fuente, que no indica u…"
+            type: string
+          - name: quorum
+            label: "Los estados de quórum son una lectura propia de los textos ofici…"
+            type: text
+          - name: temas
+            label: "Los temas son una clasificación propia, no oficial."
+            type: string
+      - name: fuentes
+        label: "Fuentes y citas"
+        type: object
+        fields:
+          - name: publicadoPor
+            label: "Congreso Abierto, proyecto independiente sin aval del Congreso N…"
+            type: string
+          - name: sesionDigitalNombre
+            label: "Cámara de Diputados, Sesión Digital"
+            type: string
+          - name: sesionDigitalCita
+            label: "Origen de los datos: Cámara de Diputados, Sesión Digital"
+            type: string
+          - name: sesionDigitalLicencia
+            label: "La fuente no indica una licencia"
+            type: string
+      - name: conjuntos
+        label: "Conjuntos de datos"
+        type: object
+        list:
+          min: 10
+          max: 10
+          collapsible:
+            collapsed: true
+            summary: "{nombre}"
+        fields:
+          - { name: id, label: "Identificador (no se edita)", type: string, readonly: true }
+          - { name: nombre, label: Nombre, type: string }
+          - { name: descripcion, label: "Descripción", type: text }
+          - name: archivos
+            label: "Título y descripción de cada dirección (no cambiar la cantidad ni el orden)"
+            type: object
+            list: true
+            fields:
+              - { name: titulo, label: "Título", type: string }
+              - { name: descripcion, label: "Descripción", type: string }
+  - name: asistentes
+    label: "MCP: conecta tu asistente de IA"
+    type: file
+    path: sitio/src/contenido/asistentes.json
+    format: json
+    operations: { create: false, delete: false }
+    fields:
+      - name: pagina
+        label: "Página"
+        type: object
+        fields:
+          - name: titulo
+            label: "MCP: conecta tu asistente de IA"
+            type: string
+          - name: descripcion
+            label: "Servidor MCP gratuito y sin clave para consultar los datos del …"
+            type: text
+          - name: bajada
+            label: "Pregúntale a tu asistente de IA por leyes, proyectos, legislado…"
+            type: text
+          - name: queEsTitulo
+            label: "Qué es MCP"
+            type: string
+          - name: queEs
+            label: "MCP (*Model Context Protocol*) es un estándar abierto que permi…"
+            type: text
+          - name: direccionTitulo
+            label: "La dirección"
+            type: string
+          - name: direccion
+            label: "Es lo único que hay que copiar. Se pega en la configuración del…"
+            type: text
+          - name: copiar
+            label: "Copiar"
+            type: string
+          - name: copiado
+            label: "Copiado."
+            type: string
+          - name: noSePudoCopiar
+            label: "No se pudo copiar. Selecciona el texto y cópialo a mano."
+            type: string
+          - name: pasosTitulo
+            label: "Cómo conectarlo"
+            type: string
+          - name: pasos
+            label: "Elige tu asistente. La conexión se hace una sola vez."
+            type: string
+          - name: chatTitulo
+            label: "Asistentes para conversar"
+            type: string
+          - name: programasTitulo
+            label: "Herramientas para programar"
+            type: string
+          - name: otrosTitulo
+            label: "Otros asistentes"
+            type: string
+          - name: otros
+            label: "Sirve cualquier programa que acepte servidores MCP remotos (*St…"
+            type: text
+          - name: cambios
+            label: "Los nombres de los menús cambian seguido. Si no coinciden, busc…"
+            type: text
+          - name: ejemplosTitulo
+            label: "Qué puedes preguntar"
+            type: string
+          - name: ejemplos
+            label: "- ¿Qué leyes sobre educación se sancionaron este año? - ¿Cómo v…"
+            type: text
+          - name: cuidadoTitulo
+            label: "Antes de usar una respuesta"
+            type: string
+          - name: cuidado
+            label: "**Un asistente de IA puede equivocarse**, aunque lea datos corr…"
+            type: text
+          - name: privacidadTitulo
+            label: "Privacidad"
+            type: string
+          - name: privacidad
+            label: "Congreso Abierto no guarda las consultas ni quién las hace. Lo …"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlPrivacidad}. Los enlaces van como [texto](dirección)."
+          - name: tecnicoTitulo
+            label: "Para programar"
+            type: string
+          - name: tecnico
+            label: "El servidor lee la [API pública]({urlApi}), que también se pued…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlApi}, {urlTecnica}. Los enlaces van como [texto](dirección)."
+      - name: chat
+        label: "Asistentes para conversar"
+        type: object
+        list: true
+        fields:
+          - { name: nombre, label: "Nombre", type: string }
+          - { name: requisitos, label: "Quién puede usarlo", type: text }
+          - { name: pasos, label: "Pasos (uno por línea, numerados)", type: text }
+      - name: programas
+        label: "Herramientas para programar"
+        type: object
+        list:
+          min: 7
+          max: 7
+        fields:
+          - { name: id, label: "Identificador (no cambiar)", type: string }
+          - { name: nombre, label: "Nombre", type: string }
+          - { name: pasos, label: "Pasos (la configuración va aparte)", type: text }
   - name: metodologia
     label: "Metodología"
     type: file

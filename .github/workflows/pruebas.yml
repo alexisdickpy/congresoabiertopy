@@ -37,6 +37,14 @@ jobs:
         working-directory: contacto
         run: npm test
 
+  mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pruebas del servidor MCP
+        working-directory: mcp
+        run: npm test
+
   sitio:
     runs-on: ubuntu-latest
     timeout-minutes: 15

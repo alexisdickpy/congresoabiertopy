@@ -1,0 +1,117 @@
+---
+// Las dos formas de usar los datos fuera del sitio (#218), en dos paneles bajos: el MCP, con una pregunta de
+// ejemplo, y la API, con una respuesta recortada. Los ejemplos salen de la última ley publicada, con los mismos
+// valores que da la API (lib/ejemploPortada.js). Textos en contenido/portada.json (usarDatos).
+import { ejemploDeUso } from "../lib/ejemploPortada.js";
+import * as rutas from "../lib/rutas.js";
+import { md, textos } from "../lib/contenido.js";
+const tx = textos.portada.usarDatos;
+const ley = ejemploDeUso();
+---
+
+<section class="usar-datos" aria-labelledby="titulo-usar-datos">
+  <h2 id="titulo-usar-datos">{tx.titulo}</h2>
+  <div class="paneles">
+    <article class="panel" data-uso="mcp">
+      <div class="texto">
+        <h3>{tx.mcpTitulo}</h3>
+        <p>{tx.mcpTexto}</p>
+        <a class="boton chico" href={rutas.documentacionMcp()}>{tx.mcpBoton}</a>
+      </div>
+      <div class="muestra">
+        <p class="pregunta">{tx.pregunta}</p>
+        <p class="respuesta" set:html={md(tx.respuesta, { numero: ley.numero, fecha: ley.fecha })} />
+      </div>
+    </article>
+    <article class="panel" data-uso="api">
+      <div class="texto">
+        <h3>{tx.apiTitulo}</h3>
+        <p>{tx.apiTexto}</p>
+        <a class="boton chico" href={rutas.documentacionApi()}>{tx.apiBoton}</a>
+      </div>
+      <div class="muestra codigo">
+        <p><b>GET</b> {ley.api}</p>
+        {ley.campos.map(([campo, valor]: [string, string]) => <p><span class="campo">"{campo}"</span>: "{valor}"</p>)}
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .usar-datos {
+    margin-top: var(--espacio-4); /* la línea de arriba es la del test y Telegram */
+  }
+  .usar-datos h2 {
+    margin-top: 0;
+  }
+  .paneles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: var(--espacio-4);
+  }
+  /* Texto a la izquierda y ejemplo a la derecha; en el celular, el ejemplo queda debajo. */
+  .panel {
+    --color-panel: var(--color-acento);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    min-width: 0;
+    border: var(--borde-ancho) solid var(--color-borde);
+    border-radius: var(--radio);
+    background: var(--color-superficie);
+    font-size: var(--tamano-chico);
+  }
+  .panel[data-uso="api"] {
+    --color-panel: var(--color-enlace);
+  }
+  .panel p,
+  .panel h3 {
+    margin: 0;
+  }
+  .texto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espacio-2);
+    padding: var(--espacio-4);
+  }
+  .texto p {
+    flex: 1;
+  }
+  .muestra {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--espacio-2);
+    min-width: 0;
+    padding: var(--espacio-4);
+    background: color-mix(in srgb, var(--color-panel) 16%, var(--color-fondo));
+    font-size: var(--tamano-minimo);
+  }
+  .panel .pregunta,
+  .panel .respuesta {
+    max-width: 90%;
+    padding: var(--espacio-2) var(--espacio-3);
+    border-radius: var(--espacio-3);
+  }
+  .pregunta {
+    align-self: flex-end;
+    border-bottom-right-radius: 0;
+    background: var(--color-panel);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  .respuesta {
+    align-self: flex-start;
+    border-bottom-left-radius: 0;
+    background: var(--color-fondo);
+  }
+  .codigo {
+    gap: var(--espacio-1);
+    font-family: var(--fuente-mono);
+    overflow-wrap: anywhere;
+  }
+  .codigo b,
+  .campo {
+    color: var(--color-panel);
+  }
+</style>

@@ -1,0 +1,21 @@
+# Configuración del Worker del servidor MCP (#206). La despliega .github/workflows/mcp.yml. No usa secretos ni guarda datos.
+name = "congreso-abierto-mcp"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+# Solo en el dominio del sitio (sitio/src/lib/rutas.js, servidorMcp). El * acepta la barra final y los parámetros.
+workers_dev = false
+routes = [{ pattern = "congresoabiertopy.com/mcp*", zone_name = "congresoabiertopy.com" }]
+
+[vars]
+SITIO = "https://congresoabiertopy.com"
+
+# Sin registros: no queda constancia de quién consulta ni de qué pregunta.
+[observability]
+enabled = false
+
+# Copia temporal para medir el procesamiento en Cloudflare (mcp/medicion/).
+[env.medicion]
+name = "congreso-abierto-mcp-medicion"
+workers_dev = true
+routes = []
+vars = { SITIO = "https://congresoabiertopy.com" }

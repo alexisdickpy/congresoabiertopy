@@ -10,7 +10,6 @@ import { barrasDeReferencia, paresConPorcentaje, vistaPrevia } from "../../src/l
 import * as rutas from "../../src/lib/rutas.js";
 import { CANTIDAD_ULTIMAS_PORTADA, votacionesDelPeriodo } from "../../src/lib/votaciones.js";
 import { CANTIDAD_PORTADA, votosDistintosAlPartido } from "../../src/lib/votosDistintos.js";
-import { votosPorTema } from "../../src/lib/votosPorTema.js";
 import { resumenPorTema } from "../../src/lib/resumenTemas.js";
 import { siglasDePartidos } from "../../src/lib/partidos.js";
 import { PENDIENTE } from "../../src/lib/temas.js";
@@ -26,19 +25,19 @@ test("el menú tiene una entrada por cada vista de análisis, con direcciones de
   assert.ok(!urls.includes(rutas.votosPorTema()) && !urls.includes(rutas.datosAbiertos()));
   assert.deepEqual(
     menuPrincipal().map((e) => e.texto),
-    ["Leyes", "Proyectos", "Legisladores", "Votaciones", "Partidos", "Rankings", "Estadísticas", "Test de afinidad", "Bot de Telegram", "Contacto", textos.general.menu.buscarLeyes],
+    ["Leyes", "Proyectos", "Legisladores", "Votaciones", "Partidos", "Rankings", "Estadísticas", "Test de afinidad", "Bot de Telegram", "API", "MCP", "Contacto", textos.general.menu.buscarLeyes],
   );
   // "Partidos" lleva al índice de partidos (#93); la coincidencia la sigue marcando (siguiente prueba).
   assert.ok(urls.includes(rutas.partidos()) && !urls.includes(rutas.coincidencia()) && urls.includes(rutas.rankings()));
   // La tabla de votaciones nominales ya no tiene entrada propia; marca "Rankings" (siguiente prueba).
   assert.ok(!urls.includes(rutas.votacionesNominales()));
   assert.equal(new Set(urls).size, urls.length, "Direcciones repetidas en el menú");
-  // Todas las vistas de análisis tienen bloque en la portada, salvo la de apoyo al Ejecutivo (#163), que lleva solo un enlace.
+  // Todas las vistas de análisis tienen bloque en la portada, salvo la de apoyo al Ejecutivo (#163), que lleva solo un enlace, y la de votos por tema (#218).
   assert.deepEqual(
     vistasDeAnalisis()
       .filter((v) => v.portada === false)
       .map((v) => v.clave),
-    ["apoyo"],
+    ["apoyo", "temas"],
   );
 });
 
@@ -169,18 +168,17 @@ test("vista previa de votaciones: las más recientes de las dos cámaras, al fin
     vistasDeAnalisis()
       .filter((v) => v.portadaAlFinal)
       .map((v) => v.clave),
-    ["votaciones", "temas"],
+    ["votaciones"],
   );
   assert.equal(CANTIDAD_ULTIMAS_PORTADA, 3, "La portada muestra las 3 más recientes (#92)");
-  // Los temas van a lo ancho, con una etiqueta por tema que lleva a su página (#37), sin "Pendiente" (#92).
-  assert.deepEqual(previa.temas.map((t) => t.url), votosPorTema(PERIODO).filter((t) => t.id !== PENDIENTE).map((t) => t.url));
+  // Los votos por tema salieron de la portada (#218); siguen en la página de partidos.
+  assert.equal(vistasDeAnalisis().find((v) => v.clave === "temas").portada, false);
 });
 
 test('la portada nunca muestra "Pendiente de clasificación"; el catálogo, solo si tiene alguno (#92)', () => {
   const portada = resumenPorTema(PERIODO, { conPendiente: false });
   const catalogo = resumenPorTema(PERIODO);
   assert.ok(!portada.some((t) => t.id === PENDIENTE));
-  assert.ok(!vistaPrevia(PERIODO).temas.some((t) => t.id === PENDIENTE));
   // Fuera de "Pendiente", los dos cuadros son iguales.
   assert.deepEqual(portada, catalogo.filter((t) => t.id !== PENDIENTE));
   const pendiente = catalogo.find((t) => t.id === PENDIENTE);
