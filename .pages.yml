@@ -908,6 +908,12 @@ content:
           - name: vistaVotacionesDescripcion
             label: "Tarjeta de votaciones nominales por legislador: descripción"
             type: text
+          - name: vistaProyectosTitulo
+            label: "Tarjeta de proyectos de cada legislador: título"
+            type: string
+          - name: vistaProyectosDescripcion
+            label: "Tarjeta de proyectos de cada legislador: descripción"
+            type: text
           - name: vistaMapaTitulo
             label: "Tarjeta del mapa de diputados: título"
             type: string
@@ -1094,7 +1100,77 @@ content:
         label: "Tabla comparativa, página"
         type: object
         fields:
-          - name: votacionesNominalesPorLegislador
+          - name: proyectosPorLegislador
+        label: "Proyectos de cada legislador, página"
+        type: object
+        fields:
+          - name: titulo
+            label: "Proyectos de ley de cada legislador"
+            type: string
+          - name: descripcion
+            label: "Cuántos proyectos de ley presentó cada senador y diputado del Par…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {periodo}."
+          - name: volver
+            label: "[← Todos los legisladores]({url1})"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {url1}."
+          - name: intro
+            label: "Cuántos proyectos de ley presentó cada legislador en el período {…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {periodo}."
+          - name: aviso
+            label: "Presentar más proyectos no significa trabajar más ni mejor. Un pr…"
+            type: text
+          - name: elegirCamara
+            label: "Elegir cámara"
+            type: string
+          - name: buscar
+            label: "Buscar por nombre"
+            type: string
+          - name: ordenarPor
+            label: "Ordenar por"
+            type: string
+          - name: legislador
+            label: "Legislador"
+            type: string
+          - name: presentados
+            label: "Presentados"
+            type: string
+          - name: ley
+            label: "Ya son ley"
+            type: string
+          - name: tramite
+            label: "En trámite"
+            type: string
+          - name: archivados
+            label: "Archivados o retirados"
+            type: string
+          - name: otros
+            label: "Otros estados"
+            type: string
+          - name: yaNoEjerce
+            label: "ya no ejerce"
+            type: string
+          - name: conjunto
+            label: "Entre todos presentaron {total} proyectos: {ley} ya son ley, {tra…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {total}, {ley}, {tramite}, {archivados}."
+          - name: tituloTabla
+            label: "{camara}: proyectos de ley presentados por cada legislador"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {camara}."
+          - name: sinResultados
+            label: "Ningún legislador coincide con la búsqueda."
+            type: string
+          - name: nota
+            label: "El total de cada cámara cuenta cada proyecto una sola vez, así qu…"
+            type: text
+          - name: enlaces
+            label: "[Ver todos los proyectos]({url1}) · [Cómo se calcula]({url2})"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {url1}, {url2}."
+      - name: votacionesNominalesPorLegislador
             label: "Votaciones nominales por legislador"
             type: string
           - name: cuantasVecesFiguraCadaSenador
@@ -2922,6 +2998,9 @@ content:
             label: "Los {cantidad} primeros. Muchas leyes tienen varios autores. Más…"
             type: text
             description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: verProyectosPresentados
+            label: "Ver los proyectos de cada legislador"
+            type: string
           - name: votacionesNominalesSobreProyectosDe
             label: "Votaciones nominales sobre proyectos de ley"
             type: string
@@ -3365,8 +3444,8 @@ content:
         label: Secciones
         type: object
         list:
-          min: 37
-          max: 37
+          min: 38
+          max: 38
           collapsible:
             collapsed: true
             summary: "{titulo}"
@@ -3691,7 +3770,26 @@ content:
         label: "Orden de la tabla comparativa"
         type: object
         fields:
-          - name: nombrePorApellido
+          - name: ordenProyectos
+        label: "Orden de la tabla de proyectos de cada legislador"
+        type: object
+        fields:
+          - name: apellido
+            label: "Apellido"
+            type: string
+          - name: presentados
+            label: "Más presentados primero"
+            type: string
+          - name: ley
+            label: "Más leyes primero"
+            type: string
+          - name: tramite
+            label: "Más en trámite primero"
+            type: string
+          - name: archivados
+            label: "Más archivados o retirados primero"
+            type: string
+      - name: nombrePorApellido
             label: "Nombre (por apellido)"
             type: string
           - name: ausenciasEnVotacionesNominalesDe

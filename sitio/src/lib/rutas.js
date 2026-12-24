@@ -22,6 +22,8 @@ export const mapaDiputados = () => "/legisladores/mapa/";
 export const legislador = (slug) => `/legisladores/${encodeURIComponent(slug)}/`;
 /** Proyectos de ley presentados por un legislador (#27). */
 export const expedientesLegislador = (slug) => `${legislador(slug)}expedientes/`;
+/** La misma lista, filtrada por un estado oficial (en slug). */
+export const expedientesPorEstado = (slug, estado) => `${expedientesLegislador(slug)}?${parametroEstadoVotos}=${encodeURIComponent(estado)}`;
 export const buscar = () => "/buscar/";
 export const datosAbiertos = () => "/datos/";
 export const privacidad = () => "/privacidad/";
@@ -93,6 +95,7 @@ export const anclasMetodologia = {
   testAfinidad: "test-de-afinidad",
   mapa: "mapa-de-diputados-por-departamento",
   expedientes: "expedientes-presentados",
+  proyectosPorLegislador: "proyectos-por-legislador",
   comisiones: "comisiones",
   avisos: "avisos-del-bot-de-telegram",
   glosario: "glosario",
@@ -119,6 +122,11 @@ export const votacionesNominales = () => "/legisladores/votaciones-nominales/";
 export const parametroOrdenComparativa = "orden";
 /** Vista comparativa ordenada por una cifra (lib/ordenComparativa.js, ORDENES). */
 export const votacionesNominalesOrdenadas = (orden) => `${votacionesNominales()}?${parametroOrdenComparativa}=${encodeURIComponent(orden)}`;
+
+/** Proyectos de ley presentados por cada legislador, en una tabla ordenable (#184). */
+export const proyectosPresentados = () => "/legisladores/proyectos-presentados/";
+/** Parámetro de la dirección de esa tabla (?orden=…, lib/ordenProyectos.js). */
+export const parametroOrdenProyectos = "orden";
 
 /** Rankings de más "rebeldes", más "presentes" y más "ausentes" (#57, #160); con sección, el ancla de esa lista (anclasRankings). */
 export const rankings = (seccion) => (seccion ? `/rankings/#${seccion}` : "/rankings/");

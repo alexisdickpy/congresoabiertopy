@@ -30,13 +30,14 @@ const conNombreConocido = todos.some((l) => l.partidoConocido);
       {conNombreConocido && tx.elNombreEntreParentesisEs}
     </p>
   </div>
-  <div class="cinco-tarjetas">
+  <div class="seis-tarjetas">
   <TarjetasEnlace
     etiqueta={tx.otrasVistas}
     tarjetas={[
       { url: rutas.parecidos(), titulo: tx.vistaParecidosTitulo, descripcion: tx.vistaParecidosDescripcion },
       { url: rutas.apoyo(), titulo: tx.vistaApoyoTitulo, descripcion: tx.vistaApoyoDescripcion },
       { url: rutas.coincidencia(), titulo: tx.vistaCoincidenciaTitulo, descripcion: tx.vistaCoincidenciaDescripcion },
+      { url: rutas.proyectosPresentados(), titulo: tx.vistaProyectosTitulo, descripcion: tx.vistaProyectosDescripcion },
       { url: rutas.votacionesNominales(), titulo: tx.vistaVotacionesTitulo, descripcion: tx.vistaVotacionesDescripcion },
       { url: rutas.mapaDiputados(), titulo: tx.vistaMapaTitulo, descripcion: tx.vistaMapaDescripcion },
     ]}
@@ -61,25 +62,15 @@ const conNombreConocido = todos.some((l) => l.partidoConocido);
 </Base>
 
 <style>
-  /* Cinco tarjetas sin huecos: tres y dos en pantallas anchas; de a dos, con la última a lo ancho, en
-     las medianas; una debajo de la otra en el celular. */
+  /* Seis tarjetas sin huecos: de a tres en pantallas anchas, de a dos en las medianas y una debajo de la otra en el celular. */
   @media (min-width: 40rem) {
-    .cinco-tarjetas :global(.tarjetas-enlace) {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-    .cinco-tarjetas :global(li) {
-      grid-column: span 3;
-    }
-    .cinco-tarjetas :global(li:last-child) {
-      grid-column: 1 / -1;
+    .seis-tarjetas :global(.tarjetas-enlace) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (min-width: 60rem) {
-    .cinco-tarjetas :global(li:nth-child(-n + 3)) {
-      grid-column: span 2;
-    }
-    .cinco-tarjetas :global(li:last-child) {
-      grid-column: span 3;
+    .seis-tarjetas :global(.tarjetas-enlace) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>

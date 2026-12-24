@@ -11,6 +11,7 @@
     "unaLeyCuentaUnaVez": "Si una ley tiene autores de varios partidos, cuenta para cada uno de ellos; por eso la suma de todos los partidos es mayor que el total de leyes.",
     "legisladoresConMasLeyesDe": "Legisladores con más leyes de su autoría",
     "losPrimerosMuchasLeyesTienen": "Los {cantidad} primeros. Muchas leyes tienen varios autores. Más leyes no significa necesariamente mejor ni peor trabajo.",
+    "verProyectosPresentados": "Ver los proyectos de cada legislador",
     "votacionesNominalesSobreProyectosDe": "Votaciones nominales sobre proyectos de ley",
     "porAnoYCamara": "Por año y cámara",
     "votacionesNominalesPorAnoY": "Votaciones nominales por año y cámara",

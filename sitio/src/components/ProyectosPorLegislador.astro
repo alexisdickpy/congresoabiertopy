@@ -1,0 +1,354 @@
+---
+// Tabla de proyectos de ley por legislador (lib/proyectosPorLegislador.js, #184): una fila por persona con su
+// foto, una barra por estado y las cifras, que llevan a la lista de sus proyectos. Se ordena por cualquier
+// columna (lib/ordenProyectos.js), se busca por nombre y un botón pasa de una cámara a la otra. Sin JavaScript
+// se ven las dos cámaras, por apellido.
+import FotoLegislador from "./FotoLegislador.astro";
+import { ORDENES } from "../lib/ordenProyectos.js";
+import { PARTES, proyectosPorLegislador } from "../lib/proyectosPorLegislador.js";
+import { parametroOrdenProyectos } from "../lib/rutas.js";
+import { textos, fill } from "../lib/contenido.js";
+const tx = textos.legisladores.proyectosPorLegislador;
+const txc = textos.general.comunes;
+
+interface Props {
+  periodo: string;
+}
+const { periodo } = Astro.props;
+const camaras = proyectosPorLegislador(periodo);
+const numero = (n: number) => n.toLocaleString("es-PY");
+const nombres: Record<string, string> = { ley: tx.ley, tramite: tx.tramite, archivados: tx.archivados, otros: tx.otros };
+const ancho = (n: number, sobre: number) => `width:${((n / sobre) * 100).toFixed(2)}%`;
+const partesDe = (c: any) => PARTES.filter((p) => p !== "otros" || c.total.otros > 0);
+const columnas = [
+  { orden: "presentados", campo: "total", titulo: tx.presentados },
+  { orden: "ley", campo: "ley", titulo: tx.ley },
+  { orden: "tramite", campo: "tramite", titulo: tx.tramite },
+  { orden: "archivados", campo: "archivados", titulo: tx.archivados },
+];
+---
+
+<div class="proyectos-legislador" data-proyectos-legislador>
+  <form class="controles" hidden>
+    <div class="selector" role="group" aria-label={tx.elegirCamara}>
+      {camaras.map((c: any, i: number) => <button type="button" data-ver={c.camara} aria-pressed={i === 0 ? "true" : "false"}>{c.nombre}</button>)}
+    </div>
+    <div class="campo">
+      <label for="buscar-legislador">{tx.buscar}</label>
+      <input type="search" id="buscar-legislador" autocomplete="off" />
+    </div>
+    <div class="campo">
+      <label for="orden-proyectos">{tx.ordenarPor}</label>
+      <select id="orden-proyectos" name={parametroOrdenProyectos}>
+        {ORDENES.map((o) => <option value={o.valor}>{o.etiqueta}</option>)}
+      </select>
+    </div>
+  </form>
+  {
+    camaras.map((c: any) => (
+      <section data-camara={c.camara}>
+        <h2>{c.nombre}</h2>
+        <p class="conjunto">{fill(tx.conjunto, { total: numero(c.total.total), ley: numero(c.total.ley), tramite: numero(c.total.tramite), archivados: numero(c.total.archivados) })}</p>
+        <div class="barra grande" aria-hidden="true">
+          {partesDe(c).map((p) => <span class={p} style={ancho(c.total[p], c.total.total)}></span>)}
+        </div>
+        <ul class="leyenda chico" aria-hidden="true">
+          {partesDe(c).map((p) => <li><span class={`muestra ${p}`}></span> {nombres[p]}</li>)}
+        </ul>
+        <div>
+          <table>
+            <caption class="solo-lectores">{fill(tx.tituloTabla, { camara: c.nombre })}</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="persona"><button type="button" data-orden="">{tx.legislador}</button></th>
+                <td class="celda-barra"></td>
+                {columnas.map((k) => <th scope="col"><button type="button" data-orden={k.orden}>{k.titulo}</button></th>)}
+              </tr>
+            </thead>
+            <tbody data-paginar>
+              {c.filas.map((f: any, n: number) => (
+                <tr data-legislador={f.slug} data-nombre={f.textoBusqueda} data-posicion={n} data-total={f.total} data-ley={f.ley} data-tramite={f.tramite} data-archivados={f.archivados}>
+                  <th scope="row" class="persona">
+                    <div class="quien">
+                      <FotoLegislador persona={{ corto: f.nombre, clase: f.clase, foto: f.foto, fotoChica: f.foto }} />
+                      <span>
+                        <a href={f.url}>{f.nombre}</a>
+                        <span class="chico texto-suave">{f.sigla ?? txc.sinPartidoRegistrado}{!f.vigente && ` · ${tx.yaNoEjerce}`}</span>
+                      </span>
+                    </div>
+                  </th>
+                  <td class="celda-barra" aria-hidden="true">
+                    <div class="barra">{PARTES.filter((p) => f[p] > 0).map((p) => <span class={p} style={ancho(f[p], c.maximo)}></span>)}</div>
+                  </td>
+                  {columnas.map((k) => <td class={`cifra ${k.campo}`} data-etiqueta={k.titulo}>{f.enlaces[k.campo] ? <a href={f.enlaces[k.campo]}>{f[k.campo]}</a> : f[k.campo]}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="sin-resultados" data-vacio hidden>{tx.sinResultados}</p>
+      </section>
+    ))
+  }
+</div>
+
+<script>
+  import { coincide, leerOrden, ordenar } from "../lib/ordenProyectos.js";
+  import { parametroOrdenProyectos as nombre } from "../lib/rutas.js";
+
+  const raiz = document.querySelector<HTMLElement>("[data-proyectos-legislador]")!;
+  const form = raiz.querySelector("form")!;
+  const orden = form.querySelector("select")!;
+  const buscar = form.querySelector("input")!;
+  const botones = [...form.querySelectorAll<HTMLButtonElement>("[data-ver]")];
+  const secciones = [...raiz.querySelectorAll<HTMLElement>("[data-camara]")];
+
+  const verCamara = (camara: string) => {
+    for (const b of botones) b.setAttribute("aria-pressed", String(b.dataset.ver === camara));
+    for (const s of secciones) s.hidden = s.dataset.camara !== camara;
+  };
+  const aplicarOrden = (valor: string, actualizarDireccion: boolean) => {
+    orden.value = valor;
+    for (const s of secciones) {
+      const cuerpo = s.querySelector("tbody")!;
+      const entradas = [...cuerpo.rows].map((fila) => ({ fila, posicion: Number(fila.dataset.posicion), total: Number(fila.dataset.total), ley: Number(fila.dataset.ley), tramite: Number(fila.dataset.tramite), archivados: Number(fila.dataset.archivados) }));
+      cuerpo.append(...ordenar(entradas, valor).map((e: any) => e.fila));
+      for (const b of s.querySelectorAll<HTMLElement>("[data-orden]")) {
+        if (b.dataset.orden === valor) b.closest("th")!.setAttribute("aria-sort", valor ? "descending" : "ascending");
+        else b.closest("th")!.removeAttribute("aria-sort");
+      }
+    }
+    if (!actualizarDireccion) return;
+    const p = new URLSearchParams(location.search);
+    if (valor) p.set(nombre, valor);
+    else p.delete(nombre);
+    history.replaceState(null, "", p.size ? `?${p}` : location.pathname);
+  };
+  // La búsqueda mira las dos cámaras: si solo hay resultados en la otra, pasa a esa.
+  const filtrar = () => {
+    const cantidades = secciones.map((s) => {
+      let visibles = 0;
+      for (const fila of s.querySelector("tbody")!.rows) {
+        fila.hidden = !coincide(fila.dataset.nombre!, buscar.value);
+        if (!fila.hidden) visibles++;
+      }
+      s.querySelector<HTMLElement>("[data-vacio]")!.hidden = visibles > 0;
+      s.querySelector("table")!.hidden = visibles === 0;
+      return visibles;
+    });
+    const actual = secciones.findIndex((s) => !s.hidden);
+    const otra = cantidades.findIndex((n) => n > 0);
+    if (cantidades[actual] === 0 && otra >= 0) verCamara(secciones[otra].dataset.camara!);
+  };
+
+  form.hidden = false;
+  raiz.classList.add("con-selector");
+  verCamara(botones[0].dataset.ver!);
+  aplicarOrden(leerOrden(new URLSearchParams(location.search).get(nombre) ?? ""), false);
+  filtrar();
+  for (const b of botones) b.addEventListener("click", () => verCamara(b.dataset.ver!));
+  for (const b of raiz.querySelectorAll<HTMLElement>("[data-orden]")) b.addEventListener("click", () => aplicarOrden(b.dataset.orden!, true));
+  orden.addEventListener("change", () => aplicarOrden(orden.value, true));
+  buscar.addEventListener("input", filtrar);
+  form.addEventListener("submit", (e) => e.preventDefault());
+</script>
+
+<style>
+  .proyectos-legislador {
+    margin-top: var(--espacio-5);
+  }
+  [hidden] {
+    display: none !important;
+  }
+  .controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--espacio-3) var(--espacio-4);
+    margin-bottom: var(--espacio-5);
+  }
+  .campo {
+    flex: 1 1 var(--ancho-campo-filtro);
+    max-width: 20rem;
+  }
+  .campo input,
+  .campo select {
+    height: 2.75rem;
+  }
+  .selector {
+    display: flex;
+  }
+  .selector button {
+    border-color: var(--color-borde-fuerte);
+    color: var(--color-texto);
+    border-radius: 0;
+  }
+  .selector button + button {
+    border-left: 0;
+  }
+  .selector button[aria-pressed="true"] {
+    background: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  .con-selector h2 {
+    display: none;
+  }
+  .conjunto {
+    margin: 0 0 var(--espacio-2);
+    font-weight: var(--peso-fuerte);
+  }
+  .barra {
+    display: flex;
+    height: var(--alto-barra-votos);
+    border-radius: var(--radio);
+    overflow: hidden;
+  }
+  .barra.grande {
+    height: var(--espacio-5);
+  }
+  .barra span {
+    flex: none;
+  }
+  .barra .ley,
+  .muestra.ley {
+    background: var(--color-proyecto-ley);
+  }
+  .barra .tramite,
+  .muestra.tramite {
+    background: var(--color-proyecto-tramite);
+  }
+  .barra .archivados,
+  .muestra.archivados {
+    background: var(--color-proyecto-archivado);
+  }
+  .barra .otros,
+  .muestra.otros {
+    background: var(--color-borde);
+  }
+  .leyenda {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-1) var(--espacio-4);
+    margin: var(--espacio-2) 0 var(--espacio-4);
+    padding: 0;
+  }
+  .muestra {
+    display: inline-block;
+    width: var(--tamano-pip);
+    height: var(--tamano-pip);
+    border-radius: var(--radio);
+    vertical-align: -0.05em;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    padding: var(--espacio-2);
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
+    text-align: right;
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+  }
+  thead th {
+    font-size: var(--tamano-chico);
+    vertical-align: bottom;
+  }
+  thead button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-enlace);
+    text-align: inherit;
+    font-weight: inherit;
+  }
+  [aria-sort] button {
+    color: var(--color-texto);
+  }
+  [aria-sort="descending"] button::after {
+    content: "\00a0↓";
+  }
+  [aria-sort="ascending"] button::after {
+    content: "\00a0↑";
+  }
+  .persona {
+    padding-left: 0;
+    text-align: left;
+    font-weight: var(--peso-normal);
+  }
+  .quien {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-3);
+  }
+  .persona .chico {
+    display: block;
+  }
+  .celda-barra {
+    width: 38%;
+  }
+  .cifra a {
+    color: inherit;
+    text-decoration-color: var(--color-borde-fuerte);
+  }
+  .cifra.total {
+    font-weight: var(--peso-fuerte);
+    font-size: var(--tamano-cifra-lista);
+  }
+
+  /* Pantallas medianas: más lugar para el nombre. */
+  @media (max-width: 64rem) {
+    .celda-barra {
+      width: 28%;
+    }
+  }
+
+  /* Celular: cada legislador como una tarjeta, con la barra a lo ancho y las cifras debajo. 48rem = --punto-quiebre-movil. */
+  @media (max-width: 48rem) {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    table,
+    tbody {
+      display: block;
+    }
+    tbody tr {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--espacio-2);
+      padding: var(--espacio-3) 0;
+      border-bottom: var(--borde-ancho) solid var(--color-borde);
+    }
+    tbody th,
+    tbody td {
+      padding: 0;
+      border: 0;
+    }
+    tbody .persona,
+    .celda-barra {
+      grid-column: 1 / -1;
+      width: auto;
+    }
+    .cifra {
+      text-align: left;
+      font-weight: var(--peso-fuerte);
+      font-size: var(--tamano-cifra-lista);
+      line-height: 1.2;
+    }
+    .cifra::after {
+      content: attr(data-etiqueta);
+      display: block;
+      font-size: var(--tamano-minimo);
+      font-weight: var(--peso-normal);
+      color: var(--color-texto-suave);
+    }
+  }
+</style>

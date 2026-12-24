@@ -43,6 +43,11 @@
   --color-anillo-no-vota: color-mix(in srgb, var(--color-acento) 40%, var(--color-fondo));
   --color-anillo-ausente: var(--color-borde);
 
+  /* Estado de los proyectos presentados (#184): ya es ley, en trámite y archivado o retirado */
+  --color-proyecto-ley: var(--color-acento);
+  --color-proyecto-tramite: color-mix(in srgb, var(--color-enlace) 55%, var(--color-fondo));
+  --color-proyecto-archivado: var(--color-borde-fuerte);
+
   /* Color de cada partido */
   --color-partido-anr: #ef4444;
   --color-partido-plra: #3b82f6;

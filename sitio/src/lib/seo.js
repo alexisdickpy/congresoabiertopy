@@ -170,6 +170,7 @@ export function direccionesDelSitemap() {
     rutas.legisladores(),
     rutas.mapaDiputados(),
     rutas.votacionesNominales(),
+    rutas.proyectosPresentados(),
     rutas.partidos(),
     ...perfilesDePartidos(periodos().find((p) => p.vigente).id).map((p) => p.url),
     rutas.coincidencia(),

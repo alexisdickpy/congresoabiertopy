@@ -139,9 +139,20 @@ Tienen ficha todos los legisladores del período, también los que ya no ejercen
 
 La ficha de cada legislador cuenta los expedientes del período en que figura entre los autores (`expedientes.json`, de la consulta `legislador/{id}/expedientes`), por tipo oficial (`tipoProyecto`), sin fusionar tipos y en orden alfabético. Se incluyen los que ingresaron desde el inicio del período (`_propio.fechaIngreso`). De los proyectos de ley (`PROYECTO DE LEY`) muestra además cuántos hay en cada estado oficial (`estadoProyecto`), cada uno con su porcentaje sobre el total de sus proyectos de ley. La lista de esos proyectos, con fecha de ingreso, título, estado y enlace al expediente en SILpy, va en una página aparte de cada legislador. Los demás tipos se cuentan, pero no se listan.
 
-La cantidad de expedientes no mide la calidad ni el esfuerzo de un legislador. Los pedidos de informe son control al Poder Ejecutivo, no producción de leyes. Un expediente con varios autores cuenta para cada uno, porque la API no distingue al autor principal. El estado es el de la última actualización, y muchos proyectos siguen en trámite. Por eso el sitio no calcula una cifra única de proyectos aprobados ni ordena a los legisladores por cantidad de expedientes.
+La cantidad de expedientes no mide la calidad ni el esfuerzo de un legislador. Los pedidos de informe son control al Poder Ejecutivo, no producción de leyes. Un expediente con varios autores cuenta para cada uno, porque la API no distingue al autor principal. El estado es el de la última actualización, y muchos proyectos siguen en trámite. Por eso el sitio no hace un ranking de legisladores por cantidad de expedientes.
 
 Los expedientes se descargan una vez por semana, los martes, con una consulta por legislador. Los demás días se usa la copia guardada.
+
+### Proyectos de ley de cada legislador
+
+Decisión de alcance (#184). La página `/legisladores/proyectos-presentados/` reúne en una tabla por cámara las cifras de proyectos de ley de las fichas. El cálculo está en `sitio/src/lib/proyectosPorLegislador.js`.
+
+- **Cifras.** Presentados, ya son ley (`PUBLICADO`), en trámite (`EN TRAMITE`) y archivados o retirados (`ARCHIVADO` y `RETIRADO`). Un estado nuevo de la API iría en "Otros estados", para que nada quede sin contar.
+- **Legisladores.** Todos los del período, en ejercicio o no, incluidos los que no presentaron ninguno. Sin los senadores vitalicios.
+- **Totales.** Un proyecto con varios autores cuenta para cada uno. El total de la cámara cuenta cada proyecto una sola vez, así que no es la suma de las filas. Las dos cámaras no se suman.
+- **Orden.** Empieza por apellido y se puede ordenar por cualquier columna (`?orden=`). No es un ranking: no numera a nadie ni destaca a los primeros. La página avisa que la cantidad no mide productividad ni calidad y que no todos ejercieron todo el período.
+
+Comprobación. Las pruebas comparan cada fila con la ficha y con un recuento directo de `expedientes.json`.
 
 ## Comisiones
 

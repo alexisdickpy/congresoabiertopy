@@ -8,7 +8,8 @@
 //   oficial (estadoProyecto, el de la última actualización) sobre el total de sus proyectos de ley, y la
 //   lista de esos proyectos, del más reciente al más antiguo, con enlace al expediente en SILpy.
 // - Un expediente con varios autores cuenta para cada uno: la API no distingue autor principal.
-// - Ninguna lista ordena a los legisladores por cantidad de expedientes.
+// - Ninguna lista los presenta como un ranking por cantidad. La tabla de #184 (lib/proyectosPorLegislador.js)
+//   empieza por apellido y se puede reordenar.
 
 import { fuente } from "./datos.js";
 import { proporcion, valor } from "./ficha.js";

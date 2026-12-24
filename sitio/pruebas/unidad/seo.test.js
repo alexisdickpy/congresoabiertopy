@@ -97,7 +97,7 @@ test("el sitemap tiene cada ley y cada legislador una vez, sin la búsqueda", ()
   const temas = votosPorTema("2023-2028");
   const conLista = conProyectosDeLey();
   const partidos = perfilesDePartidos("2023-2028");
-  assert.equal(urls.length, leyes().length + legisladores().length + conLista.length + 20 + anios.length + temas.length + partidos.length + votaciones.length);
+  assert.equal(urls.length, leyes().length + legisladores().length + conLista.length + 21 + anios.length + temas.length + partidos.length + votaciones.length);
   for (const p of partidos) assert.ok(urls.includes(rutas.absoluta(p.url)), p.id);
   for (const p of conLista) assert.ok(urls.includes(rutas.absoluta(rutas.expedientesLegislador(p.slug))), p.slug);
   for (const v of votaciones) assert.ok(urls.includes(rutas.absoluta(rutas.votacion(v.id))), v.id);
@@ -107,6 +107,7 @@ test("el sitemap tiene cada ley y cada legislador una vez, sin la búsqueda", ()
   assert.ok(urls.includes(rutas.absoluta(rutas.votaciones())));
   for (const a of anios) assert.ok(urls.includes(rutas.absoluta(a.url)), a.url);
   assert.ok(urls.includes(rutas.absoluta(rutas.votacionesNominales())));
+  assert.ok(urls.includes(rutas.absoluta(rutas.proyectosPresentados())));
   assert.ok(urls.includes(rutas.absoluta(rutas.rankings())));
   assert.ok(urls.includes(rutas.absoluta(rutas.mapaDiputados())));
   assert.ok(urls.includes(rutas.absoluta(rutas.coincidencia())));
