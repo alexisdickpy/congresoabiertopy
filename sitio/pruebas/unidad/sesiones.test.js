@@ -34,9 +34,9 @@ test("el estado concuerda con el texto oficial guardado", () => {
 test("las cifras revisadas a mano hasta el 24/12/2026 no cambian", () => {
   const hasta = datos.filter((d) => d._propio.fecha <= "2026-12-24");
   const cifras = (tipo, anio) => ESTADOS.map((e) => hasta.filter((d) => d._propio.tipo === tipo && d._propio.fecha.startsWith(anio) && d._propio.estado === e.valor).length);
-  assert.deepEqual(cifras("ORDINARIA", "2025"), [4, 22, 4]);
+  assert.deepEqual(cifras("ORDINARIA", "2025"), [4, 29, 7]);
   assert.deepEqual(cifras("ORDINARIA", "2026"), [16, 19, 4]);
-  assert.deepEqual(cifras("EXTRAORDINARIA", "2025"), [4, 4, 7]);
+  assert.deepEqual(cifras("EXTRAORDINARIA", "2025"), [6, 6, 9]);
   assert.deepEqual(cifras("EXTRAORDINARIA", "2026"), [3, 21, 17]);
 });
 

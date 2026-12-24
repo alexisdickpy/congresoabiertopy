@@ -317,7 +317,10 @@ test("sesiones sin quórum: un cuadro y una fila por sesión, con su enlace, y p
   assert.equal(calificativo, null, calificativo?.[0]);
   assert.ok(html.includes(`href="${rutas.sesionDigital()}"`) && html.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.sesiones)}"`));
   assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.sesiones}"`), "Falta la sección en la metodología");
-  assert.ok(leer(rutas.estadisticas()).includes(`href="${url}"`), "Estadísticas no enlaza la página");
+  // En Estadísticas tiene su propia sección, con los mismos cuadros, no solo un enlace.
+  const resumen = leer(rutas.estadisticas()).split(`id="${rutas.anclaSesionesEnEstadisticas}"`)[1] ?? "";
+  assert.equal([...resumen.matchAll(/<a class="cuadro \w+"/g)].length, s.sesiones.length);
+  assert.ok(resumen.includes(`href="${url}"`), "Estadísticas no enlaza la página");
 });
 
 test("coincidencia de votos: un bloque por grupo, cifras con su denominador, fórmula y títulos neutrales", () => {
@@ -1358,6 +1361,7 @@ test("ajustes de páginas (#98): tarjetas de enlace, 5 votaciones ajustadas por 
     rutas.metodologia(rutas.anclasMetodologia.posicionPartidos),
     rutas.coincidencia(),
     rutas.decisionesSinNominal(),
+    rutas.sesionesSinQuorum(),
     ...anios.map((a) => a.url),
   ]);
   assert.ok(vot.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.masAjustadas)}"`), '"Cómo se eligen" sigue como enlace');

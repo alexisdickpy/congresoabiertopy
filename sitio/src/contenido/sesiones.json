@@ -14,16 +14,15 @@
     "levantada": "Levantada después por falta de quórum",
     "ninguna": "No registra ninguno de los dos casos",
     "sesionesDelAnio": "{anio}: {total} sesiones",
-    "anioDesde": "{anio}, desde el {desde}: {total} sesiones",
     "coberturaTitulo": "¿Por qué solo Diputados y desde esa fecha?",
     "coberturaDiputadosTitulo": "Por qué Diputados",
     "coberturaDiputados": "Los datos abiertos del Congreso no dicen si una sesión tuvo quórum. La Cámara de Diputados sí lo publica en su sitio, en [Sesión Digital]({url}), con una página por sesión que registra el control de quórum.",
     "coberturaFechaTitulo": "Por qué desde el {desde}",
-    "coberturaFecha": "Es la sesión más antigua que Diputados enlaza allí. El período {periodo} comenzó el {inicio}, así que faltan las sesiones anteriores. Que no estén no quiere decir que tuvieran quórum ni que les faltara.",
+    "coberturaFecha": "Es la sesión más antigua que Diputados enlaza allí: solo están las de 2025 y 2026. El período {periodo} comenzó el {inicio}, así que faltan las de 2023 y 2024. Que no estén no quiere decir que tuvieran quórum ni que les faltara.",
     "coberturaSenadoTitulo": "Por qué no está el Senado",
     "coberturaSenado": "En el sitio del Senado no encontramos un registro del control de quórum sesión por sesión como el de Diputados. Enlaza las actas y los resultados de cada sesión, y falta revisar si sirven para este recuento. Que no esté no quiere decir que el Senado siempre tenga quórum.",
     "coberturaPersonasTitulo": "Por qué no dice quiénes faltaron",
-    "coberturaPersonas": "Diputados publica planillas de asistencia de muchas sesiones, pero no de todas, y varias dicen \"registro preliminar\". La fuente tampoco indica por qué faltó el quórum.",
+    "coberturaPersonas": "Diputados publica planillas de asistencia de muchas sesiones, pero no de todas, y muchas dicen \"registro preliminar\". La fuente tampoco indica por qué faltó el quórum.",
     "listaTitulo": "Todas las sesiones",
     "mostrar": "Mostrar",
     "todas": "Todas",
@@ -41,6 +40,7 @@
     "fuente": "**Fuente de esta página:** Cámara de Diputados, [Sesión Digital]({url}). La clasificación en tres grupos es de Congreso Abierto, a partir del texto oficial de cada sesión.",
     "enlaces": "[Cómo se calcula]({metodologia}) · [Descargar los datos]({datos})",
     "enEstadisticasTitulo": "Sesiones sin quórum en Diputados",
-    "enEstadisticas": "Desde el {desde}, {cantidad} de {total} sesiones ordinarias de Diputados no tuvieron quórum al inicio. [Ver qué pasó en cada sesión]({url})"
+    "enEstadisticas": "Qué pasó con el quórum en cada sesión de la Cámara de Diputados, desde el {desde} hasta el {hasta}.",
+    "enEstadisticasEnlace": "Ver qué pasó en cada sesión y por qué solo está Diputados"
   }
 }

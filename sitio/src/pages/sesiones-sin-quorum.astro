@@ -3,6 +3,7 @@
 // para verlas todas juntas, por qué cubre solo Diputados y desde esa fecha, y la lista con el texto oficial.
 // Ordinarias y extraordinarias van aparte. No nombra a personas ni partidos y no atribuye motivos.
 import Base from "../layouts/Base.astro";
+import CuadrosSesiones from "../components/CuadrosSesiones.astro";
 import { periodos } from "../lib/datos.js";
 import { ESTADOS, fechaCorta, sesionesDiputados } from "../lib/sesiones.js";
 import * as rutas from "../lib/rutas.js";
@@ -11,8 +12,6 @@ const tx = textos.sesiones.pagina as Record<string, string>;
 
 const vigente = periodos().find((p) => p.vigente);
 const s = sesionesDiputados(vigente.id);
-const ordinarias = s.tipos[0];
-const deTotal = (cantidad: number, total: number) => fill(tx.de, { cantidad, total });
 const oficial = (x: any) => fill(tx.verOficial, { tipo: tx[`tipo${x.tipo}`].toLowerCase(), fecha: x.fecha });
 const cobertura = [
   { titulo: tx.coberturaDiputadosTitulo, texto: md(tx.coberturaDiputados, { url: crudo(rutas.sesionDigital()) }) },
@@ -26,35 +25,7 @@ const cobertura = [
   <h1>{tx.titulo}</h1>
   <p class="lectura">{fill(tx.bajada, { desde: s.desde, hasta: s.hasta })} <a href={`#${rutas.anclaCoberturaSesiones}`}>{tx.coberturaTitulo}</a></p>
 
-  <div class="titulares">
-    <p class="inicio"><strong>{deTotal(ordinarias.inicio, ordinarias.total)}</strong> {tx.titularInicio}</p>
-    <p class="levantada"><strong>{deTotal(ordinarias.levantada, ordinarias.total)}</strong> {tx.titularLevantadas}</p>
-  </div>
-  <p class="lectura aviso" set:html={md(tx.mismoDia, { con: s.conExtraordinaria, total: s.ordinariasSinInicio })} />
-
-  <p class="chico texto-suave">{tx.cadaCuadro}</p>
-  <div class="tipos">
-    {
-      s.tipos.map((t: any) => (
-        <section data-tipo={t.tipo}>
-          <h2>{tx[t.tipo]}</h2>
-          <ul class="leyenda chico">
-            {ESTADOS.map((e) => <li><span class={`cuadro ${e.clave}`} aria-hidden="true" /> <strong>{t[e.clave]}</strong> {tx[e.clave]}</li>)}
-          </ul>
-          {t.anios.map((a: any) => (
-            <>
-              <h3 class="chico">{a.anio === s.sesiones[0].anio ? fill(tx.anioDesde, { anio: a.anio, desde: s.desde, total: a.total }) : fill(tx.sesionesDelAnio, { anio: a.anio, total: a.total })}</h3>
-              <ul class="cuadros">
-                {a.sesiones.map((x: any) => (
-                  <li><a class={`cuadro ${x.estado}`} href={x.url} title={`${x.fecha} · ${tx[x.estado]}`}><span class="solo-lectores">{oficial(x)}: {tx[x.estado]}</span></a></li>
-                ))}
-              </ul>
-            </>
-          ))}
-        </section>
-      ))
-    }
-  </div>
+  <CuadrosSesiones periodo={vigente.id} />
 
   <section id={rutas.anclaCoberturaSesiones} aria-labelledby="titulo-cobertura">
     <h2 id="titulo-cobertura">{tx.coberturaTitulo}</h2>
@@ -109,22 +80,6 @@ const cobertura = [
 </script>
 
 <style>
-  .titulares {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    gap: var(--espacio-4) var(--espacio-6);
-    margin: var(--espacio-5) 0;
-  }
-  .titulares p {
-    margin: 0;
-    padding-left: var(--espacio-4);
-    border-left: var(--espacio-1) solid var(--color-sesion);
-  }
-  .titulares strong {
-    display: block;
-    font-size: var(--tamano-titulo-1);
-    line-height: 1.2;
-  }
   .inicio {
     --color-sesion: var(--color-sesion-inicio);
   }
@@ -134,11 +89,6 @@ const cobertura = [
   .ninguna {
     --color-sesion: var(--color-sesion-ninguna);
   }
-  .aviso {
-    padding: var(--espacio-3) var(--espacio-4);
-    background: var(--color-superficie);
-  }
-  .tipos,
   .cobertura {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
@@ -148,46 +98,17 @@ const cobertura = [
     min-width: 0;
     margin-bottom: var(--espacio-6);
   }
-  .tipos section {
-    margin-bottom: var(--espacio-4);
-  }
-  .tipos h2,
   .cobertura h3 {
     margin-top: 0;
   }
   .cobertura p {
     margin-bottom: 0;
   }
-  .leyenda,
-  .cuadros {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .leyenda li {
-    margin-bottom: var(--espacio-1);
-  }
-  .cuadros {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacio-1);
-  }
   .cuadro {
     display: inline-block;
     width: var(--tamano-pip);
     height: var(--tamano-pip);
     background: var(--color-sesion);
-  }
-  .cuadros li {
-    line-height: 0;
-  }
-  .cuadros .cuadro {
-    width: var(--tamano-cuadro-sesion);
-    height: var(--tamano-cuadro-sesion);
-  }
-  .cuadros .cuadro:hover,
-  .cuadros .cuadro:focus-visible {
-    outline: var(--espacio-1) solid var(--color-foco);
   }
   .filtro {
     margin-bottom: var(--espacio-3);

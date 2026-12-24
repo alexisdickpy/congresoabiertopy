@@ -444,13 +444,13 @@ Se publica en `fuente/{período}/leyes-silpy.json`.
 
 ## sesiones-diputados
 
-Sesiones ordinarias y extraordinarias de la Cámara de Diputados con el resultado de su control de quórum. No sale de la API de datos abiertos: sale de Sesión Digital, en el sitio de la Cámara de Diputados, que enlaza sesiones desde el 20/05/2025. No hay un registro equivalente del Senado en estos datos.
+Sesiones ordinarias y extraordinarias de la Cámara de Diputados con el resultado de su control de quórum. No sale de la API de datos abiertos: sale de Sesión Digital, en el sitio de la Cámara de Diputados, que enlaza sesiones desde el 22/01/2025. No hay un registro equivalente del Senado en estos datos.
 
-Se publica en `fuente/{período}/sesiones-diputados.json` y `fuente/{período}/sesiones-diputados.csv`, con 125 registros en total.
+Se publica en `fuente/{período}/sesiones-diputados.json` y `fuente/{período}/sesiones-diputados.csv`, con 141 registros en total.
 
 | Campo | Origen | Tipo | Descripción |
 |---|---|---|---|
-| `idSesion` | oficial | texto | Código de la sesión en la dirección de su página, con la fecha (aammdd) y el tipo: SO, ordinaria; SE, extraordinaria. Un número al final distingue varias extraordinarias del mismo día. |
+| `idSesion` | oficial | texto | Código de la sesión en la dirección de su página, con la fecha (aammdd) y el tipo: SO, ordinaria; SE, extraordinaria. Hasta mayo de 2025 lleva un guion entre los dos. Un número al final distingue varias extraordinarias del mismo día. |
 | `url` | oficial | texto | Página oficial de la sesión, con su cronología. |
 | `titulo` | oficial | texto | Título de la sesión, tal como figura en su página. Puede tener errores en la fecha. |
 | `horaInicio` | oficial | texto | Primera hora de la cronología. |

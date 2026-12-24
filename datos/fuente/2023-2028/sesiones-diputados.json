@@ -1,6 +1,231 @@
 [
   {
     "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-01-22",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": null,
+    "horaInicio": "10:35",
+    "idSesion": "250122-SE",
+    "titulo": "Sesión Extraordinaria, 22 de enero de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250122-SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2025-02-05",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "horaFin": null,
+    "horaInicio": "09:35",
+    "idSesion": "250205-SE",
+    "titulo": "Sesión Extraordinaria, 5 de febrero de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250205-SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-02-18",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": null,
+    "horaInicio": "10:30",
+    "idSesion": "250218-SE",
+    "titulo": "Sesión Extraordinaria, 18 de febrero de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250218-SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-03-04",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "13:18",
+    "horaInicio": "09:38",
+    "idSesion": "250304-SO",
+    "titulo": "Sesión Ordinaria, 4 de marzo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250304-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-03-11",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "17:05",
+    "horaInicio": "09:34",
+    "idSesion": "250311-SO",
+    "titulo": "Sesión Ordinaria, 11 de marzo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250311-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-03-18",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": "Se registra el quorum requerido.",
+    "horaFin": "14:25",
+    "horaInicio": "09:35",
+    "idSesion": "250318-SO",
+    "titulo": "Sesión Ordinaria, 18 de marzo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250318-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-03-25",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "15:33",
+    "horaInicio": "09:54",
+    "idSesion": "250325-SO",
+    "titulo": "Sesión Ordinaria, 25 de marzo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250325-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-04-01",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "14:20",
+    "horaInicio": "09:45",
+    "idSesion": "250401-SO",
+    "titulo": "Sesión Ordinaria, 1 de abril de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250401-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-04-08",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "14:20",
+    "horaInicio": "09:57",
+    "idSesion": "250408-SO",
+    "titulo": "Sesión Ordinaria, 8 de abril de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250408-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-04-10",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No reúne el quorum necesario. Se levanta la sesión.",
+    "controlInicial": "Se registra el quórum requerido.",
+    "horaFin": "10:40",
+    "horaInicio": "09:36",
+    "idSesion": "250410-SE",
+    "titulo": "Sesión Extraordinaria, 10 de abril de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250410-SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2025-04-22",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "horaFin": "16:22",
+    "horaInicio": "16:21",
+    "idSesion": "250422-SE",
+    "titulo": "Sesión Extraordinaria, 22 de abril de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250422-SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-04-22",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "16:20",
+    "horaInicio": "10:50",
+    "idSesion": "250422-SO",
+    "titulo": "Sesión Ordinaria, 22 de abril de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250422-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-04-29",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "Se registra el quórum requerido.",
+    "horaFin": "17:33",
+    "horaInicio": "10:07",
+    "idSesion": "250429-SO",
+    "titulo": "Sesión Ordinaria, 29 de abril de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250429-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-05-06",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "16:33",
+    "horaInicio": "10:02",
+    "idSesion": "250506-SO",
+    "titulo": "Sesión Ordinaria, 6 de mayo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250506-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-05-13",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "16:48",
+    "horaInicio": "09:47",
+    "idSesion": "250513-SO",
+    "titulo": "Sesión Ordinaria, 13 de mayo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250513-SO/index.htm"
+  },
+  {
+    "_propio": {
       "estado": "sin quórum al inicio",
       "fecha": "2025-05-20",
       "fuente": "Cámara de Diputados, Sesión Digital",
@@ -283,6 +508,21 @@
     "idSesion": "250819SE",
     "titulo": "Sesión Extraordinaria, 19 de agosto de 2025",
     "url": "https://diario-sesiones.diputados.gov.py/250819SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-08-19",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum necesario. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "15:00",
+    "horaInicio": "14:57",
+    "idSesion": "250819SE-2",
+    "titulo": "Sesión Extraordinaria – Segunda Sesión, 19 de agosto de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250819SE-2/index.htm"
   },
   {
     "_propio": {

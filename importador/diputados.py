@@ -31,10 +31,12 @@ SIN_QUORUM_AL_INICIO = "sin quórum al inicio"
 LEVANTADA = "levantada por falta de quórum"
 NINGUNA = "ninguna de las dos"
 
-RE_ENLACE = re.compile(r"diario-sesiones\.diputados\.gov\.py/((\d{2})(\d{2})(\d{2})(S[A-Z])\d*)/index\.htm")
+# "261202SE2", "250819SE-2" o "250122-SE": la fuente cambió la forma del código en mayo de 2025.
+RE_CODIGO = re.compile(r"(\d{2})(\d{2})(\d{2})-?(S[A-Z])-?\d*")
+RE_ENLACE = re.compile(r"diario-sesiones\.diputados\.gov\.py/([^/\"']+)/index\.html?")
 QUORUM = r"qu[oó]rum"
 SIN_QUORUM = rf"No\s+(?:se\s+)?(?:re[uú]ne|registra)\s+(?:el\s+)?{QUORUM}(?:\s+(?:requerido|necesario))?"
-CONTROL = "§"  # reemplaza a "Control de quorum", que es el rótulo y no el resultado
+CONTROL = "§"  # reemplaza a "Control de quorum" o "Verificación de quorum", que es el rótulo y no el resultado
 ROTULO = r"A consideraci[oó]n"  # rótulo de la columna de la moción, que a veces corta el resultado en dos
 ENTRE = rf"(?:[\s.,{CONTROL}]|{ROTULO})*(?:Art\.\s*\d+\s+del\s+Reglamento\s+Interno\.\s*)?"
 CONSECUENCIA = r"Se\s+(?:levanta\s+la\s+sesi[oó]n|(?:convoca|llama)\s+(?:a\s+)?sesi[oó]n\s+extraordinaria)"
@@ -70,12 +72,16 @@ def direccion(codigo):
 
 
 def leer_listado(pagina):
-    """{código: (fecha, tipo)} de las sesiones ordinarias y extraordinarias que enlaza un listado."""
-    sesiones = {}
-    for codigo, aa, mm, dd, tipo in RE_ENLACE.findall(pagina.decode("utf-8", errors="replace")):
-        if tipo in TIPOS:
-            sesiones[codigo] = (date(2000 + int(aa), int(mm), int(dd)), TIPOS[tipo])
-    return sesiones
+    """({código: (fecha, tipo)} de las sesiones ordinarias y extraordinarias que enlaza un listado, códigos que no
+    se reconocen)."""
+    sesiones, desconocidos = {}, []
+    for codigo in RE_ENLACE.findall(pagina.decode("utf-8", errors="replace")):
+        partes = RE_CODIGO.fullmatch(codigo)
+        if not partes:
+            desconocidos.append(codigo)
+        elif partes[4] in TIPOS:
+            sesiones[codigo] = (date(2000 + int(partes[1]), int(partes[2]), int(partes[3])), TIPOS[partes[4]])
+    return sesiones, desconocidos
 
 
 def _texto(pagina):
@@ -97,7 +103,7 @@ def leer_sesion(codigo, fecha, tipo, pagina):
     if corte < 0:
         raise ErrorDiputados(f"La página de la sesión {codigo} no tiene la cronología esperada")
     titulo = re.search(r"Sesi[oó]n\s+(?:Extrao|O)rdinaria[^:]*?\d{4}", texto[:corte], re.I)
-    cronologia = re.sub(rf"Control de {QUORUM}", CONTROL, texto[corte + len("Formato abierto"):], flags=re.I)
+    cronologia = re.sub(rf"(?:Control|Verificaci[oó]n) de {QUORUM}", CONTROL, texto[corte + len("Formato abierto"):], flags=re.I)
     hora_inicio = re.match(r"\s*(\d{1,2}:\d{2})", cronologia)
     hora_fin = re.search(r"Hora de finalizaci[oó]n:\s*(\d{1,2}:\d{2})", cronologia)
     sin_inicio = RE_INICIO.match(cronologia)
@@ -130,7 +136,9 @@ def sesiones(guardadas, inicio, fin, hoy, pedir=descargar, progreso=print):
     avisos, enlazadas = [], {}
     for listado in LISTADOS:
         try:
-            enlazadas.update(leer_listado(pedir(listado)))
+            nuevas, desconocidos = leer_listado(pedir(listado))
+            enlazadas.update(nuevas)
+            avisos += [f"Sesiones de Diputados: enlace con un código que no se reconoce, {c}" for c in desconocidos]
         except ErrorDiputados as e:
             avisos.append(f"Sesiones de Diputados: {e}")
     if not enlazadas and not avisos:

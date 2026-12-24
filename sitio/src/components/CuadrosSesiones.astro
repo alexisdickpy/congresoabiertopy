@@ -1,0 +1,132 @@
+---
+// Cifras de las ordinarias y un cuadro por sesión de Diputados según qué pasó con el quórum (#185, lib/sesiones.js), con enlace a su página
+// oficial. Está en la página de sesiones y en Estadísticas. `nivel` es el nivel del título de cada tipo.
+import { ESTADOS, sesionesDiputados } from "../lib/sesiones.js";
+import { textos, fill, md } from "../lib/contenido.js";
+const tx = textos.sesiones.pagina as Record<string, string>;
+
+interface Props {
+  periodo: string;
+  nivel?: 2 | 3;
+}
+const { periodo, nivel = 2 } = Astro.props;
+const Titulo = `h${nivel}` as "h2" | "h3";
+const s = sesionesDiputados(periodo);
+const ordinarias = s.tipos[0];
+const deTotal = (cantidad: number, total: number) => fill(tx.de, { cantidad, total });
+const oficial = (x: any) => fill(tx.verOficial, { tipo: tx[`tipo${x.tipo}`].toLowerCase(), fecha: x.fecha });
+---
+
+<div class="titulares">
+  <p class="inicio"><strong>{deTotal(ordinarias.inicio, ordinarias.total)}</strong> {tx.titularInicio}</p>
+  <p class="levantada"><strong>{deTotal(ordinarias.levantada, ordinarias.total)}</strong> {tx.titularLevantadas}</p>
+</div>
+<p class="lectura aviso" set:html={md(tx.mismoDia, { con: s.conExtraordinaria, total: s.ordinariasSinInicio })} />
+
+<p class="chico texto-suave">{tx.cadaCuadro}</p>
+<div class="tipos">
+  {
+    s.tipos.map((t: any) => (
+      <section data-tipo={t.tipo}>
+        <Titulo>{tx[t.tipo]}</Titulo>
+        <ul class="leyenda chico">
+          {ESTADOS.map((e) => <li><span class={`cuadro ${e.clave}`} aria-hidden="true" /> <strong>{t[e.clave]}</strong> {tx[e.clave]}</li>)}
+        </ul>
+        {t.anios.map((a: any) => (
+          <>
+            <p class="anio chico"><strong>{fill(tx.sesionesDelAnio, { anio: a.anio, total: a.total })}</strong></p>
+            <ul class="cuadros">
+              {a.sesiones.map((x: any) => (
+                <li><a class={`cuadro ${x.estado}`} href={x.url} title={`${x.fecha} · ${tx[x.estado]}`}><span class="solo-lectores">{oficial(x)}: {tx[x.estado]}</span></a></li>
+              ))}
+            </ul>
+          </>
+        ))}
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .titulares {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--espacio-4) var(--espacio-6);
+    margin: var(--espacio-5) 0;
+  }
+  .titulares p {
+    margin: 0;
+    padding-left: var(--espacio-4);
+    border-left: var(--espacio-1) solid var(--color-borde);
+  }
+  .titulares strong {
+    display: block;
+    font-size: var(--tamano-titulo-1);
+    line-height: 1.2;
+  }
+  .aviso {
+    padding: var(--espacio-3) var(--espacio-4);
+    background: var(--color-superficie);
+  }
+  .titulares .inicio {
+    border-color: var(--color-sesion-inicio);
+  }
+  .titulares .levantada {
+    border-color: var(--color-sesion-levantada);
+  }
+  .tipos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--espacio-4) var(--espacio-6);
+    margin-bottom: var(--espacio-6);
+  }
+  section {
+    min-width: 0;
+  }
+  h2,
+  h3 {
+    margin-top: 0;
+  }
+  .leyenda,
+  .cuadros {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .leyenda li {
+    margin-bottom: var(--espacio-1);
+  }
+  .anio {
+    margin: var(--espacio-3) 0 var(--espacio-2);
+  }
+  .cuadros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-1);
+  }
+  .cuadros li {
+    line-height: 0;
+  }
+  .cuadro {
+    display: inline-block;
+    width: var(--tamano-pip);
+    height: var(--tamano-pip);
+  }
+  .cuadros .cuadro {
+    width: var(--tamano-cuadro-sesion);
+    height: var(--tamano-cuadro-sesion);
+  }
+  .cuadro.inicio {
+    background: var(--color-sesion-inicio);
+  }
+  .cuadro.levantada {
+    background: var(--color-sesion-levantada);
+  }
+  .cuadro.ninguna {
+    background: var(--color-sesion-ninguna);
+  }
+  .cuadros .cuadro:hover,
+  .cuadros .cuadro:focus-visible {
+    outline: var(--espacio-1) solid var(--color-foco);
+  }
+</style>

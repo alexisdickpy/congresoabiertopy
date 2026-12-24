@@ -80,8 +80,18 @@ class PaginaDeUnaSesion(unittest.TestCase):
 
 class Listados(unittest.TestCase):
     def test_solo_ordinarias_y_extraordinarias(self):
-        self.assertEqual(leer_listado(listado("261202SE2", "261215SO", "260303SP")), {
-            "261202SE2": (date(2026, 12, 2), "EXTRAORDINARIA"), "261215SO": (date(2026, 12, 15), "ORDINARIA")})
+        self.assertEqual(leer_listado(listado("261202SE2", "261215SO", "260303SP", "250304-SP")), ({
+            "261202SE2": (date(2026, 12, 2), "EXTRAORDINARIA"), "261215SO": (date(2026, 12, 15), "ORDINARIA")}, []))
+
+    def test_codigos_con_guion(self):
+        self.assertEqual(leer_listado(listado("250122-SE", "250819SE-2", "250513-SO")), ({
+            "250122-SE": (date(2025, 1, 22), "EXTRAORDINARIA"), "250819SE-2": (date(2025, 8, 19), "EXTRAORDINARIA"),
+            "250513-SO": (date(2025, 5, 13), "ORDINARIA")}, []))
+
+    def test_un_codigo_que_no_se_reconoce_se_avisa(self):
+        registros, avisos, _ = self.correr({LISTADOS[0]: listado("2027_01_05_SO"), LISTADOS[1]: b""})
+        self.assertEqual((registros, len(avisos)), ([], 1))
+        self.assertIn("2027_01_05_SO", avisos[0])
 
     def correr(self, paginas, guardadas=()):
         pedidos = []

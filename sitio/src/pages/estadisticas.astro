@@ -4,6 +4,7 @@
 import Base from "../layouts/Base.astro";
 import AutoresConLeyes from "../components/AutoresConLeyes.astro";
 import BarrasCifras from "../components/BarrasCifras.astro";
+import CuadrosSesiones from "../components/CuadrosSesiones.astro";
 import Hemiciclo from "../components/Hemiciclo.astro";
 import ResumenProyectos from "../components/ResumenProyectos.astro";
 import { periodos } from "../lib/datos.js";
@@ -45,6 +46,11 @@ const numero = (n: number) => n.toLocaleString("es-PY");
   </div>
 
   <ResumenProyectos periodo={periodo} />
+
+  <h2 id={rutas.anclaSesionesEnEstadisticas}>{txs.enEstadisticasTitulo}</h2>
+  <p class="lectura">{fill(txs.enEstadisticas, { desde: sesiones.desde, hasta: sesiones.hasta })}</p>
+  <CuadrosSesiones periodo={periodo} nivel={3} />
+  <p><a href={rutas.sesionesSinQuorum()}>{txs.enEstadisticasEnlace}</a></p>
 
   <h2>{txc.leyesSancionadas}</h2>
   <div class="columnas">
@@ -89,8 +95,6 @@ const numero = (n: number) => n.toLocaleString("es-PY");
   </div>
   <h2>{txc.decisionesSinVotacionNominal}</h2>
   <p class="lectura" set:html={md(tx.ademasDecisionesDelPlenarioSobre, { url1: crudo(rutas.decisionesSinNominal()), decisiones: numero(e.decisiones.length) })} />
-  <h2>{txs.enEstadisticasTitulo}</h2>
-  <p class="lectura" set:html={md(txs.enEstadisticas, { desde: sesiones.desde, cantidad: sesiones.ordinariasSinInicio, total: sesiones.tipos[0].total, url: crudo(rutas.sesionesSinQuorum()) })} />
   <p class="chico texto-suave" set:html={md(tx.metodologiaDatosAbiertos, { url1: crudo(rutas.metodologia()), url2: crudo(rutas.datosAbiertos()) })} />
 </Base>
 

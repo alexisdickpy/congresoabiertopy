@@ -30,6 +30,7 @@ export const privacidad = () => "/privacidad/";
 export const estadisticas = () => "/estadisticas/";
 /** Sesiones de Diputados sin quórum o levantadas por falta de quórum (#185), y el ancla (id) de qué cubre. */
 export const sesionesSinQuorum = () => "/sesiones-sin-quorum/";
+export const anclaSesionesEnEstadisticas = "sesiones-sin-quorum";
 export const anclaCoberturaSesiones = "que-cubre";
 /** Listado oficial de sesiones de la Cámara de Diputados, fuente de esa página. */
 export const sesionDigital = () => "https://diputados.gov.py/sesiones/sesion-digital";

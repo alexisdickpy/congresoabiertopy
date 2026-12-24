@@ -1705,7 +1705,7 @@
       ]
     },
     "sesiones-diputados": {
-      "descripcion": "Sesiones ordinarias y extraordinarias de la Cámara de Diputados con el resultado de su control de quórum. No sale de la API de datos abiertos: sale de Sesión Digital, en el sitio de la Cámara de Diputados, que enlaza sesiones desde el 20/05/2025. No hay un registro equivalente del Senado en estos datos.",
+      "descripcion": "Sesiones ordinarias y extraordinarias de la Cámara de Diputados con el resultado de su control de quórum. No sale de la API de datos abiertos: sale de Sesión Digital, en el sitio de la Cámara de Diputados, que enlaza sesiones desde el 22/01/2025. No hay un registro equivalente del Senado en estos datos.",
       "archivos": [
         "fuente/{período}/sesiones-diputados.json",
         "fuente/{período}/sesiones-diputados.csv"
@@ -1715,7 +1715,7 @@
           "campo": "idSesion",
           "origen": "oficial",
           "tipo": "texto",
-          "descripcion": "Código de la sesión en la dirección de su página, con la fecha (aammdd) y el tipo: SO, ordinaria; SE, extraordinaria. Un número al final distingue varias extraordinarias del mismo día."
+          "descripcion": "Código de la sesión en la dirección de su página, con la fecha (aammdd) y el tipo: SO, ordinaria; SE, extraordinaria. Hasta mayo de 2025 lleva un guion entre los dos. Un número al final distingue varias extraordinarias del mismo día."
         },
         {
           "campo": "url",

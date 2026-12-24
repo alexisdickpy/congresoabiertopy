@@ -21,6 +21,8 @@
     "tarjetaPosicionDescripcion": "La regla completa, con los empates y los votos que no cuentan.",
     "tarjetaCoincidenciaTitulo": "Coincidencia de votos entre partidos",
     "tarjetaCoincidenciaDescripcion": "Qué tan seguido dos partidos o dos bancadas votaron lo mismo.",
+    "tarjetaSesionesTitulo": "Sesiones sin quórum en Diputados",
+    "tarjetaSesionesDescripcion": "Qué sesiones no tuvieron quórum o se levantaron por falta de quórum.",
     "tarjetaDecisionesTitulo": "{decisiones} decisiones sin votación nominal",
     "tarjetaDecisionesDescripcion": "Con su resultado oficial. Van aparte porque no tienen votos individuales.",
     "votacionesPorAno": "Votaciones por año",

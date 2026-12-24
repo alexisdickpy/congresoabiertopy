@@ -1626,6 +1626,12 @@ content:
           - name: tarjetaCoincidenciaDescripcion
             label: "Tarjeta de coincidencia de votos: descripción"
             type: text
+          - name: tarjetaSesionesTitulo
+            label: "Sesiones sin quórum en Diputados"
+            type: string
+          - name: tarjetaSesionesDescripcion
+            label: "Qué sesiones no tuvieron quórum o se levantaron por falta de quór…"
+            type: text
           - name: tarjetaDecisionesTitulo
             label: "Tarjeta de decisiones sin votación nominal: título"
             type: string
@@ -2412,10 +2418,6 @@ content:
             label: "{anio}: {total} sesiones"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {anio}, {total}."
-          - name: anioDesde
-            label: "{anio}, desde el {desde}: {total} sesiones"
-            type: string
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {anio}, {desde}, {total}."
           - name: coberturaTitulo
             label: "¿Por qué solo Diputados y desde esa fecha?"
             type: string
@@ -2431,7 +2433,7 @@ content:
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}."
           - name: coberturaFecha
-            label: "Es la sesión más antigua que Diputados enlaza allí. El período {p…"
+            label: "Es la sesión más antigua que Diputados enlaza allí: solo están la…"
             type: text
             description: "Partes automáticas, no las borres ni les cambies el nombre: {periodo}, {inicio}."
           - name: coberturaSenadoTitulo
@@ -2503,9 +2505,12 @@ content:
             label: "Sesiones sin quórum en Diputados"
             type: string
           - name: enEstadisticas
-            label: "Desde el {desde}, {cantidad} de {total} sesiones ordinarias de Di…"
+            label: "Qué pasó con el quórum en cada sesión de la Cámara de Diputados, …"
             type: text
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}, {cantidad}, {total}, {url}."
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}, {hasta}."
+          - name: enEstadisticasEnlace
+            label: "Ver qué pasó en cada sesión y por qué solo está Diputados"
+            type: string
   - name: paginaParecidos
     label: "Quiénes votan parecido"
     type: file
@@ -3389,7 +3394,7 @@ content:
             label: "Proyectos de ley de cualquier iniciativa ingresados en los…"
             type: text
           - name: sesionesDeDiputados
-            label: "Sesiones de la Cámara de Diputados desde el 20/05/2025, con el re…"
+            label: "Sesiones de la Cámara de Diputados desde el 22/01/2025, con el re…"
             type: text
           - name: problemasQueEsteProyectoDetecto
             label: "Problemas que este proyecto detectó en los datos oficiales (fechas…"
