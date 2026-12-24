@@ -28,7 +28,7 @@ import json
 import re
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from difflib import get_close_matches
 from pathlib import Path
 from urllib.parse import quote, urlsplit
@@ -44,6 +44,7 @@ DESDE = "2023-07"
 MESES_RECIENTES = 4
 # Menos viajes que esta parte de los que había es señal de una página incompleta.
 MINIMO = 0.95
+DIAS_SIN_LEER = 15  # más que esto sin leer una cámara es señal de que su tarea semanal no está corriendo
 PAUSA = 2  # segundos entre páginas del Senado
 # Erratas de las listas: el nombre publicado y el que corresponde. Cada una, con una sola persona posible en su cámara.
 ERRATAS = {
@@ -285,6 +286,11 @@ def renovar(datos, camaras, carpeta, legisladores, recientes=False):
     return salida, errores
 
 
+def atrasadas(datos, hoy):
+    """[(cámara, último día leído)] de las que llevan demasiado sin leerse."""
+    return [(c, d["leido"]) for c, d in datos.items() if (hoy - date.fromisoformat(d["leido"])).days > DIAS_SIN_LEER]
+
+
 def principal(argumentos=None):
     p = argparse.ArgumentParser(prog="python -m laboratorio.viajes")
     p.add_argument("carpeta", type=Path)
@@ -299,6 +305,8 @@ def principal(argumentos=None):
         SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
     for camara, error in errores.items():
         print(f"ERROR en {camara}, se conserva la última copia. {error}")
+    for camara, dia in atrasadas(salida, date.today()):
+        print(f"REVISAR, {camara} sin leer desde el {dia}: su tarea semanal puede no estar corriendo")
     return 1 if errores else 0
 
 

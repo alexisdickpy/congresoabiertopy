@@ -1,5 +1,6 @@
 import json
 import tempfile
+from datetime import date
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -124,6 +125,11 @@ class Actualizar(unittest.TestCase):
         una = fila("01/12/26", "Dip. Rodrigo Gamarra", "Foro", "Lima")
         datos, errores = self.renovar({"senado": {"viajes": [1]}}, {"parlamentarios": "<tbody>" + una}, ("diputados", "senado"))
         self.assertEqual((len(datos["diputados"]["viajes"]), datos["senado"], set(errores)), (1, {"viajes": [1]}, {"senado"}))
+
+    def test_atrasadas(self, _):
+        datos = {"diputados": {"leido": "2026-12-21"}, "senado": {"leido": "2026-12-06"}}
+        self.assertEqual(v.atrasadas(datos, date(2026, 12, 21)), [])
+        self.assertEqual(v.atrasadas(datos, date(2026, 12, 22)), [("senado", "2026-12-06")])
 
     def test_parecidos(self, _):
         self.assertEqual(v.parecidos(["Rodrigo Gamarrra", "Ana Pérez", "Rodrigo Díaz"], Personas(PERSONAS, "")), ["Rodrigo Gamarrra"])

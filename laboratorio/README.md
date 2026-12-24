@@ -85,7 +85,7 @@ python -m laboratorio.viajes CARPETA --camara senado --recientes   # con una car
 
 Escribe `datos/viajes.json`. El sitio del Senado falla a ratos: si se detiene, volver a correrlo sigue donde quedó.
 
-- **Actualización (#215):** `.github/workflows/viajes.yml` lee Diputados cada lunes y confirma en esta rama. El Senado rechaza los pedidos de GitHub (403, comprobado el 24/12/2026) y no se intenta evitarlo: se lee aparte. Con `--recientes`, un cambio en un mes más viejo no se ve hasta la próxima lectura completa.
+- **Actualización (#215):** `.github/workflows/viajes.yml` lee Diputados cada lunes y confirma en esta rama. El Senado rechaza los pedidos de GitHub (403, comprobado el 24/12/2026) y no se intenta evitarlo: lo lee cada domingo `laboratorio.tarea_senado`, desde una computadora, con su propia copia del repositorio. Si una cámara lleva más de 15 días sin leerse, la tarea del lunes falla y GitHub avisa por correo. Con `--recientes`, un cambio en un mes más viejo no se ve hasta la próxima lectura completa.
 - **Si una cámara falla** o trae menos del 95 % de los viajes que había, se conserva su última copia y el programa termina con error.
 
 - **Fuentes:** las listas de transparencia de [Diputados](https://diputados.gov.py/transparencia/viajes-parlamentarios) y del [Senado](https://www.senado.gov.py/index.php/enlaces-adicionales/menu-transparencia-activa/sub-menu-detalles-de-viajes-nacionales-e-internacionales.html), esta desde julio de 2023. Van por separado: no se suman ni se comparan.
