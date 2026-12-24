@@ -234,6 +234,22 @@ class Importar(unittest.TestCase):
     def ids_silpy(self):
         return [l["idLey"] for l in self.leer("fuente/2023-2028/leyes-silpy.json")]
 
+    def test_sesiones_de_diputados(self):
+        from importador.diputados import ErrorDiputados, LISTADOS, direccion
+        from .test_diputados import inicio, listado, pagina
+        paginas = {LISTADOS[0]: listado("261215SO"), LISTADOS[1]: b"<html></html>",
+                   direccion("261215SO"): pagina(inicio("No registra el quorum requerido."))}
+        importar(ApiSimulada(), self.salida, ahora="2026-12-21T12:00:00Z", progreso=silencio, pedir_diputados=paginas.get)
+        ruta = "fuente/2023-2028/sesiones-diputados.json"
+        self.assertEqual([s["_propio"]["estado"] for s in self.leer(ruta)], ["sin quórum al inicio"])
+
+        def caida(url):
+            raise ErrorDiputados(url)
+        resultado = importar(ApiSimulada(), self.salida, ahora="2026-12-22T12:00:00Z", progreso=silencio, pedir_diputados=caida)
+        self.assertEqual(len(self.leer(ruta)), 1)
+        self.assertTrue(any(a.startswith("Sesiones de Diputados") for a in resultado["avisos"]))
+        self.assertTrue((self.salida / "fuente/2023-2028/sesiones-diputados.csv").exists())
+
     def test_decisiones_del_plenario(self):
         self.correr()
         documento = self.leer("fuente/2023-2028/decisiones-plenario.json")

@@ -147,6 +147,12 @@
       "texto": "La página de [rankings](/rankings/#mas-ausentes) muestra, por cámara, los {cantidadRanking} legisladores con mayor porcentaje de ausencias en votaciones nominales, con la misma cifra de cada ficha y de la vista comparativa, sin recalcularla. Solo entran quienes figuran en al menos {minimoAusencias} votaciones nominales, para que no encabecen la lista suplentes o reemplazos con pocas votaciones. A igual porcentaje va primero quien figura en más votaciones y, después, por apellido. Incluye a quienes ya no ejercen, señalados como tales, y se informa cuántos figuran en menos votaciones que el mínimo.\n\nLa lista de más veces \"presente\" usa la misma cifra, el mismo mínimo y el mismo orden, pero al revés: muestra a los {cantidadRanking} de cada cámara que menos figuran como AUSENTE, con el porcentaje de votaciones en que no figuran así. Quien figura como NO VOTA estaba en la lista de la votación y no emitió voto, así que no cuenta como ausencia. El anillo alrededor de cada foto muestra qué parte de sus votaciones nominales votó, en cuáles figura como NO VOTA y en cuáles como AUSENTE. No mide la presencia en toda la sesión.\n\nLa fuente no dice el motivo de cada ausencia. Una licencia, una representación oficial o haber salido del recinto en el momento de votar cuentan igual, y figurar como AUSENTE en una votación no necesariamente es lo mismo que no ir a la sesión."
     },
     {
+      "ancla": "sesiones-y-quorum",
+      "nivel": 2,
+      "titulo": "Sesiones sin quórum en Diputados",
+      "texto": "La página [Sesiones sin quórum en Diputados](/sesiones-sin-quorum/) usa una fuente distinta de la API: [Sesión Digital](https://diputados.gov.py/sesiones/sesion-digital), en el sitio de la Cámara de Diputados. Cada sesión tiene allí una página con su cronología, que incluye el control de quórum. El sitio guarda ese texto oficial y clasifica cada sesión en uno de tres grupos.\n\n- **Sin quórum al inicio.** La página dice que no hubo quórum en el control con que comienza la sesión.\n- **Levantada después por falta de quórum.** La sesión comenzó y su página dice más adelante que no hubo quórum y que se levanta la sesión.\n- **No registra ninguno de los dos casos.** Incluye algunas sesiones en que un control intermedio no reunió quórum, pero la sesión siguió.\n\nLas sesiones ordinarias y extraordinarias se cuentan por separado. De cada ordinaria sin quórum al inicio se indica si ese mismo día hubo una extraordinaria que sí comenzó.\n\n**Qué cubre.** Las sesiones ordinarias y extraordinarias que enlaza Sesión Digital, desde el 22/01/2025. Las anteriores del período {periodo}, de 2023 y 2024, no están enlazadas. No incluye la sesión preparatoria ni las de la Comisión Permanente. Tampoco incluye al Senado, porque en su sitio no encontramos un registro equivalente sesión por sesión.\n\n**Qué no dice.** No indica qué diputados no estaban ni por qué. Diputados publica planillas de asistencia, pero no de todas las sesiones, y muchas dicen \"registro preliminar\". Además miden otra cosa: indican quién figura como presente en la sesión y no quién votó. Un diputado puede figurar presente en la planilla y AUSENTE en una votación del mismo día."
+    },
+    {
       "ancla": "no-vota-y-abstenciones",
       "nivel": 2,
       "titulo": "NO VOTA y abstenciones en votaciones nominales",
@@ -349,6 +355,10 @@
         {
           "termino": "Período parlamentario",
           "definicion": "Cada año de trabajo del Congreso dentro del período legislativo, de julio a junio. Las comisiones se integran por período parlamentario."
+        },
+        {
+          "termino": "Quórum",
+          "definicion": "Cantidad mínima de legisladores que tiene que haber para que una cámara pueda sesionar ([Sesiones sin quórum en Diputados](#sesiones-y-quorum))."
         },
         {
           "termino": "Votación nominal",

@@ -10,6 +10,10 @@ Los datos se obtienen de la API de Datos Abiertos Legislativos del Congreso Naci
 
 **Origen de los datos: Datos Abiertos Poder Legislativo.**
 
+Excepción: `sesiones-diputados` (sesiones y control de quórum) proviene de
+[Sesión Digital](https://diputados.gov.py/sesiones/sesion-digital), en el sitio de la Cámara de Diputados, que no
+indica una licencia. Al reutilizarlo, cite como origen a la Cámara de Diputados, Sesión Digital.
+
 Cada archivo publicado indica la fecha de su última actualización. Los datos se reproducen tal como
 los publica la fuente oficial, con sus posibles errores: el proyecto no corrige los valores oficiales.
 Ante una duda, compárelos con la fuente oficial.

@@ -44,6 +44,9 @@
   --color-anillo-ausente: var(--color-borde);
 
   /* Estado de los proyectos presentados (#184): ya es ley, en trámite y archivado o retirado */
+  --color-sesion-inicio: var(--color-acento);
+  --color-sesion-levantada: var(--color-enlace);
+  --color-sesion-ninguna: color-mix(in srgb, var(--color-borde-fuerte) 55%, var(--color-fondo));
   --color-proyecto-ley: var(--color-acento);
   --color-proyecto-tramite: var(--color-enlace);
   --color-proyecto-archivado: color-mix(in srgb, var(--color-borde-fuerte) 55%, var(--color-fondo));
@@ -150,6 +153,7 @@
   --alto-barra-votos: 0.875rem;
   --alto-barra-fina: 0.5rem;
   --tamano-pip: 0.75rem;
+  --tamano-cuadro-sesion: 1.5rem; /* un cuadro por sesión de Diputados (#185): 24 px, mínimo para tocar */
   --tamano-cuadro-voto: 0.75rem;
   --tamano-foto-legislador: 10rem;
   --tamano-foto-lista: 3rem;

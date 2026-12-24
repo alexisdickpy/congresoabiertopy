@@ -48,6 +48,7 @@ const porCamaraTexto = (lista: any[]) => lista.map((c) => `${c.camara} ${numero(
       { url: rutas.metodologia(rutas.anclasMetodologia.posicionPartidos), titulo: tx.tarjetaPosicionTitulo, descripcion: tx.tarjetaPosicionDescripcion },
       { url: rutas.coincidencia(), titulo: tx.tarjetaCoincidenciaTitulo, descripcion: tx.tarjetaCoincidenciaDescripcion },
       { url: rutas.decisionesSinNominal(), titulo: fill(tx.tarjetaDecisionesTitulo, { decisiones: numero(decisiones.length) }), descripcion: tx.tarjetaDecisionesDescripcion },
+      { url: rutas.sesionesSinQuorum(), titulo: tx.tarjetaSesionesTitulo, descripcion: tx.tarjetaSesionesDescripcion },
     ]}
   />
 

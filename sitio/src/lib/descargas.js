@@ -31,6 +31,7 @@ const TABLAS = {
   notas: tx.problemasQueEsteProyectoDetecto,
   expedientes: tx.unRegistroPorCadaExpediente,
   "proyectos-recientes": tx.proyectosDeLeyDeCualquier,
+  "sesiones-diputados": tx.sesionesDeDiputados,
 };
 
 const sinMarcas = (texto) => texto.replaceAll("`", "");
