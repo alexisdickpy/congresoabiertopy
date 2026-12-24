@@ -1,6 +1,6 @@
 // Herramientas del servidor MCP: qué se puede consultar y cómo se arma cada respuesta.
 // Un conjunto nuevo de la API ya se puede leer con ver_conjuntos y leer_datos, sin tocar este archivo.
-import { buscarEnIndice, comparador, ErrorDeConsulta, leer, leerTexto, metaDe, registrosDeLista, terminos, tramoDeLista } from "./datos.js";
+import { buscarEnIndice, comparador, ErrorDeConsulta, leer, leerTexto, metaDe, normalizar, registrosDeLista, terminos, tramoDeLista } from "./datos.js";
 
 /** Tope de caracteres por respuesta, para no llenar la conversación. */
 export const MAXIMO_RESPUESTA = 60000;
@@ -76,13 +76,22 @@ const BUSQUEDAS = {
   proyectos: { direccion: (id) => `/api/v1/proyectos/${id}.json`, pagina: (r) => (r._propio.ley ? PAGINAS.ley(r._propio.ley) : OFICIAL.proyecto(r.idProyecto)) },
 };
 
+/** "leyes" o "últimos proyectos" no buscan nada en particular: piden el listado. */
+const PIDE_EL_LISTADO = /^(?:(?:las?|los?|el|de|ley|leyes|proyectos?|ultim[oa]s?|recientes?|mas)(?: |$))+$/;
+
 const buscar = (conjunto) => async (ctx, { texto: consulta, desde, limite }) => {
+  const { direccion, pagina } = BUSQUEDAS[conjunto];
+  const conEnlace = (registros) => registros.map((r) => ({ ...r, enlace: web(ctx, pagina(r)) }));
+  if (consulta === undefined || (conjunto !== "legisladores" && PIDE_EL_LISTADO.test(normalizar(consulta)))) {
+    const lista = await leerTexto(ctx, `${conjunto}.json`);
+    const { total, elementos } = tramoDeLista(lista, desde, limite);
+    return respuesta(ctx, metaDe(lista), PAGINAS[conjunto], { total, desde, resultados: conEnlace(elementos) });
+  }
   const palabras = terminos(consulta);
   if (!palabras.length) throw new ErrorDeConsulta("La búsqueda necesita al menos una palabra o un número.");
   const [indice, lista] = await Promise.all([leerTexto(ctx, `busqueda/${conjunto}.json`), leerTexto(ctx, `${conjunto}.json`)]);
   const { ids, parcial } = buscarEnIndice(indice, palabras);
-  const { direccion, pagina } = BUSQUEDAS[conjunto];
-  const resultados = registrosDeLista(lista, ids.slice(desde, desde + limite).map(direccion)).map((r) => ({ ...r, enlace: web(ctx, pagina(r)) }));
+  const resultados = conEnlace(registrosDeLista(lista, ids.slice(desde, desde + limite).map(direccion)));
   return respuesta(
     ctx,
     metaDe(lista),
@@ -98,7 +107,6 @@ const buscador = (conjunto, titulo, descripcion, ejemplo) => ({
   description: descripcion,
   inputSchema: objeto(
     { texto: texto(ejemplo), desde: entero("Cuántos resultados saltar, para ver los siguientes.", 0, 100000, 0), limite: entero("Cuántos resultados mostrar.", 1, 25, 10) },
-    ["texto"],
   ),
   ejecutar: buscar(conjunto),
 });
@@ -145,9 +153,9 @@ async function votosDeLegislador(ctx, { legislador, sentido, texto: consulta, fe
 const FECHA = { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$" };
 
 export const HERRAMIENTAS = [
-  buscador("legisladores", "Buscar legisladores", "Busca senadores y diputados del Congreso Nacional de Paraguay, período 2023-2028, por nombre, partido, bancada, cámara o departamento. Devuelve el identificador (_propio.slug) que piden ver_ficha y votos_de_legislador.", "Por ejemplo: un apellido, PLRA o Itapúa."),
-  buscador("leyes", "Buscar leyes", "Busca leyes sancionadas en Paraguay desde el 1 de julio de 2023, por número o palabras del título. De la más reciente a la más antigua.", "Por ejemplo: 7158 o emergencia nacional."),
-  buscador("proyectos", "Buscar proyectos de ley", "Busca proyectos de ley de Paraguay del período 2023-2028, por número de expediente o palabras del título. Incluye los que ya son ley, los que están en trámite y los archivados.", "Por ejemplo: S-2604363 o impuesto al tabaco."),
+  buscador("legisladores", "Buscar legisladores", "Busca senadores y diputados del Congreso Nacional de Paraguay, período 2023-2028, por nombre, partido, bancada, cámara o departamento. Devuelve el identificador (_propio.slug) que piden ver_ficha y votos_de_legislador. Sin texto, devuelve el listado completo por tramos.", "Por ejemplo: un apellido, PLRA o Itapúa. Es opcional."),
+  buscador("leyes", "Buscar leyes", "Busca leyes sancionadas en Paraguay desde el 1 de julio de 2023, por número o palabras del título, de la más reciente a la más antigua. Para ver las últimas leyes, no enviar texto.", "Por ejemplo: 7158 o emergencia nacional. Sin texto, devuelve las últimas."),
+  buscador("proyectos", "Buscar proyectos de ley", "Busca proyectos de ley de Paraguay del período 2023-2028, por número de expediente o palabras del título. Incluye los que ya son ley, los que están en trámite y los archivados, del más reciente al más antiguo según su fecha de ingreso. Para ver los últimos proyectos, no enviar texto.", "Por ejemplo: S-2604363 o impuesto al tabaco. Sin texto, devuelve los últimos."),
   {
     name: "ver_ficha",
     title: "Ver una ficha",

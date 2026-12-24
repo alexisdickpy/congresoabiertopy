@@ -3,6 +3,8 @@ export const CONSULTAS = [
   ["buscar_proyectos", { texto: "presupuesto general nacion ejercicio fiscal", limite: 25 }],
   ["buscar_proyectos", { texto: "que modifica articulos regimen palabra inexistente", desde: 1000, limite: 25 }],
   ["buscar_leyes", { texto: "presupuesto", limite: 25 }],
+  ["buscar_leyes", { limite: 25 }],
+  ["buscar_proyectos", { desde: 1800, limite: 25 }],
   ["buscar_legisladores", { texto: "camara de diputados central", limite: 25 }],
   ["ver_ficha", { tipo: "ley", id: "7322", limite: 50 }],
   ["ver_ficha", { tipo: "partido", id: "asociacion-nacional-republicana-anr", limite: 50 }],
