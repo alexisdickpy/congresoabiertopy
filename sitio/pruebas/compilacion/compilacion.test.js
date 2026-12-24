@@ -265,7 +265,8 @@ test("vista comparativa: una fila por legislador con sus cinco cifras, fórmulas
 
 test("proyectos de cada legislador: una fila por persona con sus cifras, enlaces que existen y sin ranking (#184)", () => {
   const periodo = periodos().find((p) => p.vigente).id;
-  const html = texto(rutas.proyectosPresentados());
+  const html = texto(rutas.legisladores());
+  assert.ok(html.includes(`id="${rutas.anclaProyectosPresentados}"`));
   for (const c of proyectosPorLegislador(periodo)) {
     const panel = html.split(`data-camara="${c.camara}"`)[1].split("data-camara=")[0];
     const filas = panel.split('<tr data-legislador="').slice(1);
@@ -282,8 +283,8 @@ test("proyectos de cada legislador: una fila por persona con sus cifras, enlaces
   assert.ok(html.includes(fijo(textos.legisladores.proyectosPorLegislador.aviso)), "Falta el aviso");
   assert.ok(html.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.proyectosPorLegislador)}"`));
   assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.proyectosPorLegislador}"`), "Falta la sección en la metodología");
-  // El resumen por cámara, en Estadísticas y al final de Legisladores.
-  for (const url of [rutas.estadisticas(), rutas.legisladores()]) {
+  // El resumen por cámara, en Estadísticas, y sus diez legisladores con más proyectos convertidos en ley.
+  for (const url of [rutas.estadisticas()]) {
     const resumen = texto(url).split('class="resumen-proyectos"')[1] ?? "";
     assert.ok(resumen.includes(`href="${rutas.proyectosPresentados()}"`), url);
     for (const c of proyectosPorLegislador(periodo)) {

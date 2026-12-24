@@ -1,7 +1,8 @@
 ---
 // Barra de proyectos de ley por estado (#184): ya son ley, en trámite y archivados o retirados. `cifras` sale
 // de lib/proyectosPorLegislador.js. `sobre` es el total que ocupa todo el ancho. Con `leyenda`, la barra es
-// más alta y lleva debajo cada color con su nombre y su cifra; sin ella, la cifra la da quien la usa.
+// más alta y lleva debajo cada color con su nombre y su cifra; sin ella, la cifra la da quien la usa. Con
+// `compacta`, la barra con leyenda queda fina, para las listas.
 import { PARTES } from "../lib/proyectosPorLegislador.js";
 import { textos } from "../lib/contenido.js";
 const tx = textos.legisladores.proyectosPorLegislador;
@@ -10,14 +11,15 @@ interface Props {
   cifras: any;
   sobre: number;
   leyenda?: boolean;
+  compacta?: boolean;
 }
-const { cifras, sobre, leyenda = false } = Astro.props;
+const { cifras, sobre, leyenda = false, compacta = false } = Astro.props;
 const partes = PARTES.filter((p) => cifras[p] > 0);
 const nombres: Record<string, string> = { ley: tx.ley, tramite: tx.tramite, archivados: tx.archivados, otros: tx.otros };
 ---
 
-<div class:list={["barra-proyectos", { grande: leyenda }]} aria-hidden="true">{partes.map((p) => <span class={p} style={`width:${((cifras[p] / sobre) * 100).toFixed(2)}%`}></span>)}</div>
-{leyenda && <ul class="leyenda-proyectos">{partes.map((p) => <li><span class={`muestra ${p}`}></span> <strong>{cifras[p].toLocaleString("es-PY")}</strong> {nombres[p]}</li>)}</ul>}
+<div class:list={["barra-proyectos", { grande: leyenda && !compacta }]} aria-hidden="true">{partes.map((p) => <span class={p} style={`width:${((cifras[p] / sobre) * 100).toFixed(2)}%`}></span>)}</div>
+{leyenda && <ul class:list={["leyenda-proyectos", { compacta }]}>{partes.map((p) => <li><span class={`muestra ${p}`}></span> <strong>{cifras[p].toLocaleString("es-PY")}</strong> {nombres[p]}</li>)}</ul>}
 
 <style>
   .barra-proyectos {
@@ -52,6 +54,9 @@ const nombres: Record<string, string> = { ley: tx.ley, tramite: tx.tramite, arch
     margin: var(--espacio-2) 0 var(--espacio-4);
     padding: 0;
     font-size: var(--tamano-chico);
+  }
+  .leyenda-proyectos.compacta {
+    margin: var(--espacio-1) 0 0;
   }
   .muestra {
     display: inline-block;

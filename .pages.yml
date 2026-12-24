@@ -1101,20 +1101,12 @@ content:
         type: object
         fields:
           - name: proyectosPorLegislador
-        label: "Proyectos de cada legislador, página"
+        label: "Proyectos de cada legislador, sección de Legisladores"
         type: object
         fields:
           - name: titulo
             label: "Proyectos de ley de cada legislador"
             type: string
-          - name: descripcion
-            label: "Cuántos proyectos de ley presentó cada senador y diputado del Par…"
-            type: text
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {periodo}."
-          - name: volver
-            label: "[← Todos los legisladores]({url1})"
-            type: string
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {url1}."
           - name: intro
             label: "Cuántos proyectos de ley presentó cada legislador en el período {…"
             type: text
@@ -3012,6 +3004,10 @@ content:
           - name: losPrimerosMuchasLeyesTienen
             label: "Los {cantidad} primeros. Muchas leyes tienen varios autores. Más…"
             type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: presentados
+            label: "{cantidad} presentados"
+            type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
           - name: votacionesNominalesSobreProyectosDe
             label: "Votaciones nominales sobre proyectos de ley"

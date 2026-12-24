@@ -123,8 +123,9 @@ export const parametroOrdenComparativa = "orden";
 /** Vista comparativa ordenada por una cifra (lib/ordenComparativa.js, ORDENES). */
 export const votacionesNominalesOrdenadas = (orden) => `${votacionesNominales()}?${parametroOrdenComparativa}=${encodeURIComponent(orden)}`;
 
-/** Proyectos de ley presentados por cada legislador, en una tabla ordenable (#184). */
-export const proyectosPresentados = () => "/legisladores/proyectos-presentados/";
+/** Proyectos de ley presentados por cada legislador: sección de la página de legisladores (#184). */
+export const anclaProyectosPresentados = "proyectos-presentados";
+export const proyectosPresentados = () => `${legisladores()}#${anclaProyectosPresentados}`;
 /** Parámetro de la dirección de esa tabla (?orden=…, lib/ordenProyectos.js). */
 export const parametroOrdenProyectos = "orden";
 

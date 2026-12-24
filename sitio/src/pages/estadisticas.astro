@@ -2,6 +2,7 @@
 // Estadísticas generales del período vigente (lib/estadisticas.js, #80), con recuentos propios sobre los
 // datos abiertos. Cada cámara por separado.
 import Base from "../layouts/Base.astro";
+import AutoresConLeyes from "../components/AutoresConLeyes.astro";
 import BarrasCifras from "../components/BarrasCifras.astro";
 import Hemiciclo from "../components/Hemiciclo.astro";
 import ResumenProyectos from "../components/ResumenProyectos.astro";
@@ -61,7 +62,7 @@ const numero = (n: number) => n.toLocaleString("es-PY");
     <section>
       <h3>{tx.legisladoresConMasLeyesDe}</h3>
       <p class="chico texto-suave">{fill(tx.losPrimerosMuchasLeyesTienen, { cantidad: CANTIDAD_AUTORES })}</p>
-      <BarrasCifras filas={e.autores} />
+      <AutoresConLeyes filas={e.autores} />
     </section>
   </div>
 

@@ -99,8 +99,6 @@
   },
   "proyectosPorLegislador": {
     "titulo": "Proyectos de ley de cada legislador",
-    "descripcion": "Cuántos proyectos de ley presentó cada senador y diputado del Paraguay en el período legislativo {periodo}, cuántos ya son ley y cuántos siguen en trámite.",
-    "volver": "[← Todos los legisladores]({url1})",
     "intro": "Cuántos proyectos de ley presentó cada legislador en el período {periodo}, y qué pasó con ellos. Elige una cifra para ver la lista de esos proyectos.",
     "aviso": "Presentar más proyectos no significa trabajar más ni mejor. Un proyecto firmado por varios legisladores cuenta para cada uno, y hay quienes no ejercieron durante todo el período.",
     "elegirCamara": "Elegir cámara",

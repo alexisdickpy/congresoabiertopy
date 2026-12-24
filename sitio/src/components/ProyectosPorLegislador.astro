@@ -2,13 +2,14 @@
 // Tabla de proyectos de ley por legislador (lib/proyectosPorLegislador.js, #184): una fila por persona con su
 // foto, una barra por estado y las cifras, que llevan a la lista de sus proyectos. Se ordena por cualquier
 // columna (lib/ordenProyectos.js), se busca por nombre y un botón pasa de una cámara a la otra. Sin JavaScript
-// se ven las dos cámaras, por apellido.
+// se ven las dos cámaras, por apellido. Es una sección de la página de legisladores: no es un ranking, empieza
+// por apellido y no numera a nadie.
 import BarraProyectos from "./BarraProyectos.astro";
 import FotoLegislador from "./FotoLegislador.astro";
 import { ORDENES } from "../lib/ordenProyectos.js";
 import { proyectosPorLegislador } from "../lib/proyectosPorLegislador.js";
-import { parametroOrdenProyectos } from "../lib/rutas.js";
-import { textos, fill } from "../lib/contenido.js";
+import * as rutas from "../lib/rutas.js";
+import { textos, fill, md, crudo } from "../lib/contenido.js";
 const tx = textos.legisladores.proyectosPorLegislador;
 const txc = textos.general.comunes;
 
@@ -26,7 +27,10 @@ const columnas = [
 ];
 ---
 
-<div class="proyectos-legislador" data-proyectos-legislador>
+<section class="proyectos-legislador" id={rutas.anclaProyectosPresentados} aria-labelledby="titulo-proyectos-legislador" data-proyectos-legislador>
+  <h2 id="titulo-proyectos-legislador">{tx.titulo}</h2>
+  <p class="lectura">{fill(tx.intro, { periodo })}</p>
+  <p class="lectura aviso">{tx.aviso}</p>
   <form class="controles" hidden>
     <div class="selector" role="group" aria-label={tx.elegirCamara}>
       {camaras.map((c: any, i: number) => <button type="button" data-ver={c.camara} aria-pressed={i === 0 ? "true" : "false"}>{c.nombre}</button>)}
@@ -37,7 +41,7 @@ const columnas = [
     </div>
     <div class="campo">
       <label for="orden-proyectos">{tx.ordenarPor}</label>
-      <select id="orden-proyectos" name={parametroOrdenProyectos}>
+      <select id="orden-proyectos" name={rutas.parametroOrdenProyectos}>
         {ORDENES.map((o) => <option value={o.valor}>{o.etiqueta}</option>)}
       </select>
     </div>
@@ -45,7 +49,7 @@ const columnas = [
   {
     camaras.map((c: any) => (
       <section data-camara={c.camara}>
-        <h2>{c.nombre}</h2>
+        <h3>{c.nombre}</h3>
         <p class="conjunto">{fill(tx.conjunto, { total: numero(c.total.total), ley: numero(c.total.ley), tramite: numero(c.total.tramite), archivados: numero(c.total.archivados) })}</p>
         <BarraProyectos cifras={c.total} sobre={c.total.total} leyenda />
         <div>
@@ -58,7 +62,7 @@ const columnas = [
                 {columnas.map((k) => <th scope="col"><button type="button" data-orden={k.orden}>{k.titulo}</button></th>)}
               </tr>
             </thead>
-            <tbody data-paginar>
+            <tbody data-paginar="10">
               {c.filas.map((f: any, n: number) => (
                 <tr data-legislador={f.slug} data-nombre={f.textoBusqueda} data-posicion={n} data-total={f.total} data-ley={f.ley} data-tramite={f.tramite} data-archivados={f.archivados}>
                   <th scope="row" class="persona">
@@ -83,7 +87,9 @@ const columnas = [
       </section>
     ))
   }
-</div>
+  <p class="chico texto-suave lectura">{tx.nota}</p>
+  <p class="chico" set:html={md(tx.enlaces, { url1: crudo(rutas.proyectos()), url2: crudo(rutas.metodologia(rutas.anclasMetodologia.proyectosPorLegislador)) })} />
+</section>
 
 <script>
   import { coincide, leerOrden, ordenar } from "../lib/ordenProyectos.js";
@@ -115,7 +121,7 @@ const columnas = [
     const p = new URLSearchParams(location.search);
     if (valor) p.set(nombre, valor);
     else p.delete(nombre);
-    history.replaceState(null, "", p.size ? `?${p}` : location.pathname);
+    history.replaceState(null, "", (p.size ? `?${p}` : location.pathname) + location.hash);
   };
   // La búsqueda mira las dos cámaras: si solo hay resultados en la otra, pasa a esa.
   const filtrar = () => {
@@ -148,7 +154,14 @@ const columnas = [
 
 <style>
   .proyectos-legislador {
-    margin-top: var(--espacio-5);
+    margin-top: var(--espacio-6);
+    padding-top: var(--espacio-4);
+    border-top: var(--borde-ancho) solid var(--color-borde-fuerte);
+  }
+  .aviso {
+    padding: var(--espacio-3) var(--espacio-4);
+    background: var(--color-superficie);
+    border-left: var(--foco-ancho) solid var(--color-acento);
   }
   [hidden] {
     display: none !important;
@@ -185,7 +198,7 @@ const columnas = [
     color: var(--color-sobre-acento);
     font-weight: var(--peso-fuerte);
   }
-  .con-selector h2 {
+  .con-selector h3 {
     display: none;
   }
   .conjunto {
