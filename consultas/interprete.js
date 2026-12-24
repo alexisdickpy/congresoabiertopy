@@ -2,7 +2,7 @@
 // El modelo nunca redacta la respuesta ni aporta cifras.
 import { SIN_RESPUESTA, TIPOS } from "./tipos.js";
 import { normalizar } from "../mcp/datos.js";
-import { corregirEscritura, distancia, extraer, persona as buscarPersona, tema } from "./extraer.js";
+import { autor, corregirEscritura, distancia, extraer, persona as buscarPersona, tema } from "./extraer.js";
 
 export const NOMBRES = Object.keys(TIPOS);
 /** Por debajo de esta probabilidad del tipo elegido, se pide una aclaración. Solo en los modelos de decisión. */
@@ -110,11 +110,14 @@ function corregir(tipo, d, pregunta) {
   // Los datos empiezan en 2023 (la ley con su número se busca igual, y si no está, se avisa).
   if (!d.ley && /\b(1[89]\d\d|20[01]\d|202[0-2])\b/.test(n)) return "sin_datos";
   if (d.personaAmbigua && tipo !== "lista_de_legisladores") return "aclarar";
-  const habla = /\b[vb]ot(o|os|aron|acion|aciones)\b/.test(n);
+  const habla = /\b[vb]ot(o|os|a|an|ar|aron|acion|aciones)\b/.test(n);
   if (d.personaAmbigua && habla) return "aclarar";
   if (tipo === "resultado_de_votacion" && d.persona) return "votos_de_legislador";
+  // Pregunta por sus votos, no por quién es ni por una cifra.
+  if (tipo === "ficha_de_legislador" && d.persona && habla && !/\b([ck]uant[oa]s|partido|bancada|comision|comisiones|proyectos?|quien es)\b/.test(n)) return "votos_de_legislador";
   if (tipo === "ficha_de_partido" && d.camara && !habla) return "lista_de_legisladores";
   if (tipo === "buscar_proyectos" && d.persona && !d.expediente) return "ficha_de_legislador";
+  if (tipo === "buscar_leyes" && d.persona && !d.texto) return "ficha_de_legislador";
   if (tipo === "buscar_leyes" && d.ley) tipo = "ficha_de_ley";
   if (["ficha_de_ley", "buscar_leyes"].includes(tipo) && habla) return "resultado_de_votacion";
   // Un listado sin ningún dato solo tiene sentido si pide lo último.
@@ -143,6 +146,10 @@ export function interpretar(pregunta, elegido, legisladores, hoy, { minimo = MIN
     else if (!d.personaFirme) d.persona = d.personaAmbigua = undefined;
     d.metrica ??= elegido.metrica || undefined;
     d.texto = temaDelModelo(elegido.texto ?? "", pregunta, d.persona);
+  }
+  if (["buscar_leyes", "buscar_proyectos"].includes(tipo) && d.texto && !d.persona && !d.personaAmbigua) {
+    const quien = autor(d.texto, pregunta, legisladores, d.camara);
+    [d.persona, d.personaAmbigua] = [quien.slug, quien.ambigua];
   }
   if (vocabulario && d.texto) d.texto = corregirEscritura(d.texto, vocabulario);
   if (elegido.hayDatos !== undefined && elegido.hayDatos < minimoHayDatos && tipo !== "aclarar") tipo = "sin_datos";

@@ -59,7 +59,7 @@ function preparar(legisladores) {
  * `legisladores`: registros de /api/v1/legisladores.json. `todas`: el texto es solo un nombre, así que cada palabra
  * tiene que ser de esa persona ("Santiago Peña" no es otra persona de apellido Peña).
  */
-export function persona(texto, legisladores, camara, { todas = false } = {}) {
+export function persona(texto, legisladores, camara, { todas = false, exacta = false } = {}) {
   let t = normalizar(texto);
   for (const [apodo, nombre] of Object.entries(APODOS)) t = t.replace(normalizar(apodo), nombre);
   const palabras = t.split(" ").filter((p) => p.length > 2 && !/\d/.test(p) && !RELLENO.has(p)).map(conSonido).filter((p) => !PARTICULAS.has(p.p));
@@ -86,7 +86,7 @@ export function persona(texto, legisladores, camara, { todas = false } = {}) {
       if (ap) deApellido = true;
       if (!COMUNES.has(p.p)) raras++;
     }
-    if (!raras || (todas && coinciden < palabras.length)) continue;
+    if (!raras || (todas && coinciden < palabras.length) || (exacta && puntos < 2 * palabras.length)) continue;
     if (!deApellido && puntos < 2) continue;
     if (!deApellido) puntos -= 0.4;
     if (puntos > mejor + 0.01) [mejor, lista, firme] = [puntos, [l], coinciden > 1];
@@ -116,8 +116,22 @@ const PARTIDOS = [
 const DEPARTAMENTOS = ["ALTO PARANÁ", "AMAMBAY", "ALTO PARAGUAY", "GUAIRÁ", "ÑEEMBUCÚ", "CORDILLERA", "CENTRAL", "MISIONES", "PARAGUARÍ", "SAN PEDRO", "ITAPÚA", "CAAGUAZÚ", "CANINDEYÚ", "PTE. HAYES", "CAPITAL", "CAAZAPÁ", "CONCEPCION", "BOQUERÓN"];
 const ALIAS_DEPARTAMENTO = { "PTE. HAYES": /\bpresidente hayes\b|\bpte hayes\b/, CAPITAL: /\bcapital\b|\basuncion\b/ };
 
+/** Si el tema es, en realidad, el apellido de quien presentó: "proyectos de Rolón". Tiene que estar bien escrito. */
+export function autor(texto, pregunta, legisladores, cam) {
+  const quien = persona(texto, legisladores, cam, { todas: true, exacta: true });
+  return (quien.slug || quien.ambigua) && new RegExp(`\\b(de|del|por)( (el|la))?( (senador|diputado)a?)? ${normalizar(texto)}\\b`).test(normalizar(pregunta)) ? quien : {};
+}
+
 export const partido = (t) => PARTIDOS.find(([, r]) => r.test(normalizar(t)))?.[0];
-export const departamento = (t) => DEPARTAMENTOS.find((d) => (ALIAS_DEPARTAMENTO[d] ?? new RegExp(`\\b${normalizar(d)}\\b`)).test(normalizar(t)));
+const PARTES_DEPARTAMENTO = DEPARTAMENTOS.map((d) => [d, normalizar(d).split(" ").map(conSonido)]);
+export function departamento(t) {
+  const n = normalizar(t);
+  const exacto = DEPARTAMENTOS.find((d) => (ALIAS_DEPARTAMENTO[d] ?? new RegExp(`\\b${normalizar(d)}\\b`)).test(n));
+  if (exacto) return exacto;
+  // Con errores de escritura: "ñembucu", "caguazu".
+  const palabras = n.split(" ").map(conSonido);
+  return PARTES_DEPARTAMENTO.find(([d, partes]) => !ALIAS_DEPARTAMENTO[d] && partes.every((x) => palabras.some((p) => parecido(p, x))))?.[0];
+}
 const DE_SENADORES = ["senado", "senador", "senadora", "senadores", "senadoras"].map(conSonido);
 const DE_DIPUTADOS = ["diputado", "diputada", "diputados", "diputadas"].map(conSonido);
 export function camara(t) {

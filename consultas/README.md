@@ -38,7 +38,8 @@ Un acierto exige que coincidan el tipo de consulta y todos los datos. Cloudflare
 - Las preguntas las escribió un asistente de IA, no son de usuarios reales, y el mismo autor escribió el intérprete.
 - Con 122 preguntas, el resultado real estaría entre el 90 % y el 98 %, aproximadamente.
 - Mide la interpretación, no la respuesta final. Las herramientas de búsqueda todavía no filtran leyes ni proyectos por fecha, y algunas preguntas lo piden.
-- Los 6 errores de la segunda medición quedan sin corregir. Para que un error grave se note, la respuesta tiene que decir qué se entendió ("Votos de… en 2025").
+- Los 4 errores graves de la segunda medición se corrigieron después, en el programa. Al recalificar las mismas salidas, los aciertos pasan a 120 de 122, pero **ese número no es una medición**: la cifra válida sigue siendo 116 (95 %) hasta medir con preguntas nuevas.
+- Para que un error grave se note, la respuesta tiene que decir qué se entendió ("Votos de… en 2025").
 
 ## Repetirla
 
