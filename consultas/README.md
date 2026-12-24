@@ -61,7 +61,7 @@ npm test --prefix consultas
 
 ### Pedido
 
-`POST https://congresoabiertopy.com/api/consultas`, con `Content-Type: application/json`. Solo se atiende desde el sitio y desde la versión de prueba del Laboratorio (`ORIGENES` en `wrangler.toml`).
+`POST https://congresoabiertopy.com/api/consultas`, con `Content-Type: application/json`. Por ahora solo se atiende desde la versión de prueba del Laboratorio (`ORIGENES` en `wrangler.toml`), no desde el sitio público.
 
 - `pregunta`: texto, hasta 300 caracteres.
 - `persona` (opcional): identificador de un legislador, tomado de una opción de la respuesta anterior.
@@ -83,7 +83,7 @@ Siempre es JSON con los mismos campos. Los que no corresponden van en `null` o c
 | `fuente` | `{ cita, actualizado, licencia }`. Mostrar la cita con la fecha |
 | `avisos` | Aclaraciones que se muestran con los datos |
 
-Estados HTTP: 200 en los cuatro primeros; 400, 403 y 405 (`error`) si el pedido está mal formado, viene de otro sitio o no es POST; 429 (`limite`); 503 (`cuota`); 502 (`error`).
+Estados HTTP: 200 en los cuatro primeros; 400, 403 y 405 (`error`) si el pedido está mal formado, viene de una página no autorizada o no es POST; 429 (`limite`); 503 (`cuota`); 502 (`error`).
 
 ### Privacidad y límite por visitante
 

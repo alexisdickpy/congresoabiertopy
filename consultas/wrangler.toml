@@ -7,7 +7,8 @@ routes = [{ pattern = "congresoabiertopy.com/api/consultas", zone_name = "congre
 
 [vars]
 SITIO = "https://congresoabiertopy.com"
-# Otras páginas que pueden preguntar, separadas por espacios: la versión de prueba del Laboratorio (#193).
+# Páginas que pueden preguntar, separadas por espacios. Por ahora, solo la versión de prueba del Laboratorio (#193):
+# el sitio público se agrega recién si se decide incorporar la sección.
 ORIGENES = "https://laboratorio.observatorio-legislativo-py.pages.dev"
 
 [ai]

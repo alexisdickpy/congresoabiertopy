@@ -87,15 +87,15 @@ export function claveDeVisitante(ip) {
 /** Atiende un pedido HTTP. `env`: { SITIO, ORIGENES, AI, LIMITE }. */
 export async function atender(pedido, env, { pedir, vocabulario: palabras, hoy = hoyEnParaguay() }) {
   const origen = pedido.headers.get("Origin");
-  const permitidos = [env.SITIO, ...(env.ORIGENES ?? "").split(" ").filter(Boolean)];
+  const permitidos = (env.ORIGENES ?? "").split(" ").filter(Boolean);
   const cabeceras = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex", Vary: "Origin", ...(permitidos.includes(origen) ? { "Access-Control-Allow-Origin": origen } : {}) };
   const responderCon = (status, c, mas = {}) => new Response(JSON.stringify(c), { status, headers: { ...cabeceras, ...mas } });
   const falla = (status, estado, mensaje, mas) => responderCon(status, cuerpo(estado, { mensaje, enlaces: enlacesDeBusqueda(env.SITIO) }), mas);
 
   if (pedido.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cabeceras, "Access-Control-Allow-Methods": "POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" } });
   if (pedido.method !== "POST") return falla(405, "error", "Esta dirección solo recibe preguntas con POST.", { Allow: "POST, OPTIONS" });
-  // Solo desde las páginas del sitio: la cuota es poca y compartida.
-  if (!permitidos.includes(origen)) return falla(403, "error", "Las preguntas se hacen desde el sitio.");
+  // Solo desde las páginas autorizadas: la cuota es poca y compartida.
+  if (!permitidos.includes(origen)) return falla(403, "error", "Las preguntas no se pueden hacer desde esta página.");
 
   let pregunta;
   let persona;

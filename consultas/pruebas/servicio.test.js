@@ -5,9 +5,10 @@ import { contexto } from "../../mcp/pruebas/apoyo.js";
 import { entorno } from "../local.mjs";
 import { atender, claveDeVisitante } from "../servicio.js";
 
-const ORIGEN = "https://congresoabiertopy.com";
+const SITIO = "https://congresoabiertopy.com";
+const ORIGEN = "https://laboratorio.observatorio-legislativo-py.pages.dev";
 async function preguntar(cuerpo, { simular, origen = ORIGEN, metodo = "POST" } = {}) {
-  const pedido = new Request(`${ORIGEN}/api/consultas`, { method: metodo, headers: { Origin: origen }, body: metodo === "POST" ? JSON.stringify(cuerpo) : undefined });
+  const pedido = new Request(`${SITIO}/api/consultas`, { method: metodo, headers: { Origin: origen }, body: metodo === "POST" ? JSON.stringify(cuerpo) : undefined });
   const r = await atender(pedido, ...entorno({ simular, pedir: contexto().pedir }));
   return { status: r.status, cabeceras: r.headers, ...(r.status === 204 ? {} : await r.json()) };
 }
@@ -17,7 +18,7 @@ test("responde con datos, enlace, fuente y lo que se entendió", async () => {
   assert.equal(r.status, 200);
   assert.equal(r.estado, "respuesta");
   assert.equal(r.entendido.tipo, "buscar_leyes");
-  assert.equal(r.listas[0].elementos[0].enlace, `${ORIGEN}/leyes/7100/`);
+  assert.equal(r.listas[0].elementos[0].enlace, `${SITIO}/leyes/7100/`);
   assert.equal(r.fuente.cita, "Origen de los datos: Datos Abiertos Poder Legislativo");
   assert.ok(r.fuente.actualizado);
 });
@@ -38,7 +39,7 @@ test("pregunta no entendida, límite, cuota y error tienen su propio estado", as
 
 test("rechaza pedidos mal formados y de otros sitios", async () => {
   for (const c of [{}, { pregunta: " " }, { pregunta: 5 }, { pregunta: "a".repeat(301) }, { pregunta: "hola", persona: "../x" }, null]) assert.equal((await preguntar(c)).status, 400);
-  assert.equal((await preguntar({ pregunta: "hola" }, { origen: "https://otro.example" })).status, 403);
+  for (const origen of ["https://otro.example", SITIO]) assert.equal((await preguntar({ pregunta: "hola" }, { origen })).status, 403);
   assert.equal((await preguntar(null, { metodo: "GET" })).status, 405);
   assert.equal((await preguntar(null, { metodo: "OPTIONS" })).cabeceras.get("Access-Control-Allow-Origin"), ORIGEN);
 });

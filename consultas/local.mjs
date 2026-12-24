@@ -23,7 +23,7 @@ function sinModelo(pregunta) {
 export function entorno({ simular, sitio = "https://congresoabiertopy.com", pedir = fetch } = {}) {
   const env = {
     SITIO: sitio,
-    ORIGENES: "http://localhost:4321 http://localhost:4322 http://127.0.0.1:4321",
+    ORIGENES: "https://laboratorio.observatorio-legislativo-py.pages.dev http://localhost:4321 http://localhost:4322 http://127.0.0.1:4321",
     LIMITE: { limit: async () => ({ success: simular !== "limite" }) },
     AI: {
       run: async (_, entrada) => {
