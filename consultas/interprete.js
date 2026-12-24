@@ -8,7 +8,7 @@ export const NOMBRES = Object.keys(TIPOS);
 /** Por debajo de esta probabilidad del tipo elegido, se pide una aclaración. Solo en los modelos de decisión. */
 export const MINIMO = 0.3;
 /** Por debajo de esta probabilidad de que haya datos para responder, se dice que no los hay. */
-export const MINIMO_HAY_DATOS = 0.5;
+export const MINIMO_HAY_DATOS = 0.3;
 
 /** Lo reconocido, en palabras, para que el modelo no tenga que saber quién es quién. */
 function reconocido(d) {
@@ -96,9 +96,14 @@ function corregir(tipo, d, pregunta) {
   if (SIN_RESPUESTA.includes(tipo)) return tipo;
   // Los datos empiezan en 2023 (la ley con su número se busca igual, y si no está, se avisa).
   if (!d.ley && /\b(1[89]\d\d|20[01]\d|202[0-2])\b/.test(n)) return "sin_datos";
+  if (d.personaAmbigua && tipo !== "lista_de_legisladores") return "aclarar";
+  const habla = /\b[vb]ot(o|os|aron|acion|aciones)\b/.test(n);
+  if (d.personaAmbigua && habla) return "aclarar";
+  if (tipo === "resultado_de_votacion" && d.persona) return "votos_de_legislador";
+  if (tipo === "ficha_de_partido" && d.camara && !habla) return "lista_de_legisladores";
   if (tipo === "buscar_proyectos" && d.persona && !d.expediente) return "ficha_de_legislador";
   if (tipo === "buscar_leyes" && d.ley) tipo = "ficha_de_ley";
-  if (["ficha_de_ley", "buscar_leyes"].includes(tipo) && /\b[vb]ot(o|aron|acion|aciones)\b/.test(n)) return "resultado_de_votacion";
+  if (["ficha_de_ley", "buscar_leyes"].includes(tipo) && habla) return "resultado_de_votacion";
   // Un listado sin ningún dato solo tiene sentido si pide lo último.
   const pideLoUltimo = /\b(ultim|recient|nuev)/.test(n);
   if (["buscar_leyes", "buscar_proyectos", "resultado_de_votacion"].includes(tipo) && !pideLoUltimo && !TIPOS[tipo].usa.some((k) => d[k])) return /\b[ck]uant[oa]s\b/.test(n) ? "estadisticas" : "aclarar";
@@ -106,9 +111,9 @@ function corregir(tipo, d, pregunta) {
 }
 
 /** El tema que propone el modelo, solo con palabras que están en la pregunta (puede corregir su escritura). */
-function temaDelModelo(propuesto, pregunta) {
+function temaDelModelo(propuesto, pregunta, nombre) {
   const palabras = normalizar(pregunta).split(" ");
-  return tema(propuesto).split(" ").filter((p) => palabras.some((q) => q.startsWith(p.slice(0, 5)) || distancia(p, q) <= Math.floor(p.length / 3))).join(" ") || undefined;
+  return tema(propuesto, [nombre ?? ""]).split(" ").filter((p) => palabras.some((q) => q.startsWith(p.slice(0, 5)) || distancia(p, q) <= Math.floor(p.length / 3))).join(" ") || undefined;
 }
 
 /** Consulta final: tipo y solo los datos que ese tipo usa. Si falta uno indispensable, pide aclarar. */
@@ -120,7 +125,7 @@ export function interpretar(pregunta, elegido, legisladores, hoy, { minimo = MIN
   if (conModelo) {
     // Los modelos que generan texto también proponen la persona, la ley y el tema; el programa los comprueba.
     d.persona ??= elegido.persona && buscarPersona(elegido.persona, legisladores, d.camara).slug;
-    d.texto = temaDelModelo(elegido.texto ?? "", pregunta);
+    d.texto = temaDelModelo(elegido.texto ?? "", pregunta, d.persona);
   }
   if (elegido.hayDatos !== undefined && elegido.hayDatos < minimoHayDatos && tipo !== "aclarar") tipo = "sin_datos";
   tipo = corregir(tipo, d, pregunta);

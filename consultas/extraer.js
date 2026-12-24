@@ -148,7 +148,7 @@ const RELLENO = new Set(
 const esRelleno = (p) => RELLENO.has(p) || (p.length >= 5 && [...RELLENO].some((r) => r.length >= 5 && parecido(p, r)));
 /** Lo que queda de la pregunta al quitar lo ya reconocido: el tema para el buscador. */
 export function tema(texto, quitar = []) {
-  const fuera = quitar.flatMap((x) => normalizar(x).split(" "));
+  const fuera = quitar.flatMap((x) => normalizar(x).split(" ")).filter(Boolean);
   return normalizar(texto)
     .split(" ")
     .filter((p) => p.length > 1 && !/\d/.test(p) && !esRelleno(p) && !MESES.includes(p) && !fuera.some((x) => parecido(p, x)))
