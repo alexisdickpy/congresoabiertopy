@@ -135,6 +135,9 @@ content:
           - name: privacidadYAvisoLegal
             label: "Privacidad y aviso legal"
             type: string
+          - name: apiPublica
+            label: "API pública"
+            type: string
           - name: asistentesDeIa
             label: "Asistentes de IA (MCP)"
             type: string
@@ -388,10 +391,6 @@ content:
           - name: verTodasLasVotacionesY
             label: "Ver todas las votaciones y las más ajustadas"
             type: string
-          - name: ver2
-            label: "Ver {titulo}"
-            type: string
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {titulo}."
           - name: laCoincidenciaCompleta
             label: "Enlace bajo la coincidencia: la coincidencia completa, también entre bancadas"
             type: string
@@ -523,6 +522,51 @@ content:
             label: "{fraccion}, sin %"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {fraccion}."
+      - name: usarDatos
+        label: "MCP y API: usa estos datos donde quieras"
+        type: object
+        fields:
+          - name: titulo
+            label: "Usa estos datos donde quieras"
+            type: string
+          - name: bajada
+            label: "Lo que muestra este sitio también se puede consultar desde un…"
+            type: text
+          - name: ejemplo
+            label: "Ejemplo con la última ley publicada"
+            type: string
+          - name: mcpEtiqueta
+            label: "MCP · Para conversar"
+            type: string
+          - name: mcpTitulo
+            label: "Pregúntale a tu asistente de IA"
+            type: string
+          - name: mcpTexto
+            label: "Conecta {asistentes} u otro asistente y pregúntale por leyes,…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {asistentes}."
+          - name: pregunta
+            label: "¿Cuál es la última ley sancionada?"
+            type: string
+          - name: respuesta
+            label: "La **Ley N° {numero}**, sancionada el {fecha}: {titulo} [Ver l…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {numero}, {fecha}, {titulo}, {url}. Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+          - name: mcpBoton
+            label: "Conectar mi asistente"
+            type: string
+          - name: apiEtiqueta
+            label: "API · Para programar"
+            type: string
+          - name: apiTitulo
+            label: "Crea algo con los datos"
+            type: string
+          - name: apiTexto
+            label: "Una dirección para cada conjunto de datos, lista para leer des…"
+            type: text
+          - name: apiBoton
+            label: "Ver la API"
+            type: string
       - name: colaborar
         label: "Cuadro para colaborar (al final)"
         type: object

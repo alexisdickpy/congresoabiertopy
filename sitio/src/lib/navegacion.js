@@ -54,13 +54,13 @@ export const vistasDeAnalisis = () => [
     descripcion: textos.apoyo.pagina.bajada,
   },
   {
-    // Desde #124 es una sección de la página de partidos: sin entrada propia en el menú.
+    // Desde #124 es una sección de la página de partidos: sin entrada propia en el menú ni, desde #218, en la portada.
     clave: "temas",
     url: rutas.votosPorTema(),
     enMenu: false,
+    portada: false,
     titulo: tx.votosDePartidosPorTema,
     descripcion: tx.comoVotaronLosLegisladoresDe,
-    portadaAlFinal: true,
   },
   {
     // En la portada, solo la lista de más "rebeldes" (#57); la de más "ausentes" está en la página.

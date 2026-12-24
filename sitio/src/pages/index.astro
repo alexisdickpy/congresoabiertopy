@@ -5,6 +5,7 @@ import ColaborarPortada from "../components/ColaborarPortada.astro";
 import ComposicionCongreso from "../components/ComposicionCongreso.astro";
 import CuadroTemas from "../components/CuadroTemas.astro";
 import MapaDepartamentos from "../components/MapaDepartamentos.astro";
+import UsarDatosPortada from "../components/UsarDatosPortada.astro";
 import UltimaVotacion from "../components/UltimaVotacion.astro";
 import { leyes } from "../lib/catalogo.js";
 import { periodos } from "../lib/datos.js";
@@ -61,12 +62,12 @@ const mapa = mapaDeDiputados(vigente.id);
     </section>
   </div>
   <CuadroTemas periodo={vigente.id} portada />
-  <AnalisisPortada periodo={vigente.id} parte="temas" />
   <section aria-labelledby="mapa-portada">
     <h2 id="mapa-portada">{tx.diputadosPorDepartamento}</h2>
     <p class="lectura" set:html={md(tx.diputadosEnEjercicioElegiUn, { total: mapa.total, url1: crudo(rutas.mapaDiputados()) })} />
     <MapaDepartamentos mapa={mapa} sinLista />
   </section>
+  <UsarDatosPortada />
   <AnalisisPortada periodo={vigente.id} parte="votaciones" />
   <ColaborarPortada />
 </Base>

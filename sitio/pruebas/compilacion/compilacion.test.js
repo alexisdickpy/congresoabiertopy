@@ -20,6 +20,7 @@ import { apoyo } from "../../src/lib/apoyo.js";
 import { parecidos } from "../../src/lib/parecidos.js";
 import { sesionesDiputados } from "../../src/lib/sesiones.js";
 import { composicionPorBancada } from "../../src/lib/bancadas.js";
+import { ejemploDeUso } from "../../src/lib/ejemploPortada.js";
 import { composicion, vistaPrevia } from "../../src/lib/portada.js";
 import { siglasDePartidos } from "../../src/lib/partidos.js";
 import { legible } from "../../src/lib/texto.js";
@@ -559,8 +560,8 @@ test("mapa de diputados: una zona por departamento, la lista con cada diputado, 
   assert.equal((portada.match(/class="zona"/g) ?? []).length, m.zonas.length);
   assert.ok(portada.includes(`href="${rutas.mapaDiputados()}#${m.zonas[0].ancla}"`));
   assert.ok(portada.includes('class="mapa-lista" hidden') && portada.includes('id="mapa-detalle"'), "En la portada, la lista oculta alimenta el detalle");
-  // Orden de la portada (#92): más "rebeldes", coincidencia, test, leyes por tema, votos por tema, mapa y votaciones.
-  const orden = ['data-analisis="rankings"', 'data-analisis="coincidencia"', 'id="test-portada"', 'id="titulo-cuadro-temas"', 'data-analisis="temas"', 'id="mapa-portada"', 'data-analisis="votaciones"'].map((m) => portada.indexOf(m));
+  // Orden de la portada (#92): más "rebeldes", coincidencia, test, leyes por tema, mapa, MCP y API (#218) y votaciones.
+  const orden = ['data-analisis="rankings"', 'data-analisis="coincidencia"', 'id="test-portada"', 'id="titulo-cuadro-temas"', 'id="mapa-portada"', 'class="usar-datos"', 'data-analisis="votaciones"'].map((m) => portada.indexOf(m));
   assert.ok(orden.every((n, i) => n >= 0 && (i === 0 || n > orden[i - 1])), `Orden de la portada ${orden}`);
   assert.ok(texto(rutas.mapaDiputados()).includes(fijo(textos.legisladores.mapa.diputadosEnEjercicioEnEl)));
   assert.ok(html.includes("Natural Earth"));
@@ -753,6 +754,21 @@ test("página para conectar un asistente de IA: dirección completa y enlaces (#
   assert.ok(!html.includes("undefined"));
   assert.ok(html.includes(`href="${rutas.privacidad()}"`) && html.includes(`href="${rutas.documentacionApi()}"`));
   assert.ok(!existsSync(join(dist, rutas.servidorMcp())), "/mcp es del Worker");
+});
+
+test("la portada presenta el MCP y la API con la última ley, y el pie los enlaza (#218)", () => {
+  const portada = leer(rutas.inicio());
+  const seccion = portada.split('class="usar-datos"')[1].split("</section>")[0];
+  for (const url of [rutas.documentacionMcp(), rutas.documentacionApi()]) assert.ok(seccion.includes(`href="${url}"`), `Falta ${url}`);
+  const ejemplo = ejemploDeUso();
+  const [ultima] = JSON.parse(readFileSync(join(dist, ejemplo.api), "utf-8")).datos;
+  for (const [campo, valor] of ejemplo.campos) assert.equal(valor, ultima[campo]);
+  assert.ok(seccion.includes(`href="${ejemplo.url}"`) && seccion.includes(ejemplo.fecha) && seccion.includes(textos.general.sitio.cita));
+  assert.ok(!/undefined|\{\w+\}/.test(seccion));
+  for (const url of [rutas.inicio(), rutas.leyes()]) {
+    const pie = leer(url).split("<footer")[1];
+    for (const destino of [rutas.documentacionMcp(), rutas.documentacionApi()]) assert.ok(pie.includes(`href="${destino}"`), `El pie de ${url} no enlaza ${destino}`);
+  }
 });
 
 // Cloudflare Pages gratuito: 20.000 archivos y 25 MiB por archivo. La prueba falla antes, para tener tiempo de
@@ -1277,8 +1293,6 @@ test("votos por tema: índice, una página por tema con el reparto de cada grupo
   for (const t of lista) assert.ok(texto(t.url).includes(`href="${rutas.votosPorTema()}"`), `${t.url} no vuelve a la sección de partidos`);
   for (const t of lista) assert.ok(indice.includes(`href="${t.url}"`), `El índice no enlaza ${t.url}`);
   assert.ok(indice.includes(`href="${rutas.archivoCalculado(periodo, "votos-por-tema", "csv")}"`), "Falta la descarga en el índice");
-  const portada = leer(rutas.inicio());
-  for (const t of lista) assert.ok(portada.includes(`href="${t.url}"`), `La portada no enlaza ${t.url}`);
   for (const t of lista) {
     const html = texto(t.url);
     assert.ok(html.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.votosPorTema)}"`), t.url);

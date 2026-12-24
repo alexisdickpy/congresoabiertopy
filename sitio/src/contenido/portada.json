@@ -26,7 +26,6 @@
     "entreTodosLosParesMas": "Entre todos los pares, más coincidencia entre {valor} y {valor2} ({porcentajeTexto}) y menos entre {valor3} y {valor4} ({porcentajeTexto2}).",
     "ver": "[Ver {titulo}]({url1})",
     "verTodasLasVotacionesY": "Ver todas las votaciones y las más ajustadas",
-    "ver2": "Ver {titulo}",
     "laCoincidenciaCompleta": "la coincidencia completa, también entre bancadas"
   },
   "composicion": {
@@ -70,6 +69,21 @@
   "barrasCoincidencia": {
     "votacionesEnQueCadaPartido": "Votaciones en que cada partido tuvo la misma posición que {referencia}",
     "sin": "{fraccion}, sin %"
+  },
+  "usarDatos": {
+    "titulo": "Usa estos datos donde quieras",
+    "bajada": "Lo que muestra este sitio también se puede consultar desde un asistente de IA o desde un programa. Las dos formas son gratuitas y no piden registro ni clave.",
+    "ejemplo": "Ejemplo con la última ley publicada",
+    "mcpEtiqueta": "MCP · Para conversar",
+    "mcpTitulo": "Pregúntale a tu asistente de IA",
+    "mcpTexto": "Conecta {asistentes} u otro asistente y pregúntale por leyes, proyectos, legisladores y votaciones con tus palabras.",
+    "pregunta": "¿Cuál es la última ley sancionada?",
+    "respuesta": "La **Ley N° {numero}**, sancionada el {fecha}: {titulo} [Ver la ley]({url})",
+    "mcpBoton": "Conectar mi asistente",
+    "apiEtiqueta": "API · Para programar",
+    "apiTitulo": "Crea algo con los datos",
+    "apiTexto": "Una dirección para cada conjunto de datos, lista para leer desde una aplicación, un sitio web o una planilla.",
+    "apiBoton": "Ver la API"
   },
   "colaborar": {
     "titulo": "¿Cómo te gustaría colaborar?",
