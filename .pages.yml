@@ -135,6 +135,9 @@ content:
           - name: privacidadYAvisoLegal
             label: "Privacidad y aviso legal"
             type: string
+          - name: apiPublica
+            label: "API pública"
+            type: string
           - name: asistentesDeIa
             label: "Asistentes de IA (MCP)"
             type: string
@@ -243,6 +246,12 @@ content:
             type: string
           - name: contacto
             label: "Contacto"
+            type: string
+          - name: api
+            label: "API (menú, solo en computadora)"
+            type: string
+          - name: mcp
+            label: "MCP (menú, solo en computadora)"
             type: string
           - name: buscarLeyes
             label: "Buscar (menú)"
@@ -388,10 +397,6 @@ content:
           - name: verTodasLasVotacionesY
             label: "Ver todas las votaciones y las más ajustadas"
             type: string
-          - name: ver2
-            label: "Ver {titulo}"
-            type: string
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {titulo}."
           - name: laCoincidenciaCompleta
             label: "Enlace bajo la coincidencia: la coincidencia completa, también entre bancadas"
             type: string
@@ -523,6 +528,38 @@ content:
             label: "{fraccion}, sin %"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {fraccion}."
+      - name: usarDatos
+        label: "MCP y API: usa estos datos donde quieras"
+        type: object
+        fields:
+          - name: titulo
+            label: "Usa estos datos donde quieras"
+            type: string
+          - name: mcpTitulo
+            label: "Título del panel MCP"
+            type: string
+          - name: mcpTexto
+            label: "Conecta Claude, ChatGPT, Gemini u otro asistente de IA y pregú…"
+            type: text
+          - name: pregunta
+            label: "¿Cuál es la última ley?"
+            type: string
+          - name: respuesta
+            label: "La **Ley N° {numero}**, sancionada el {fecha}."
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {numero}, {fecha}."
+          - name: mcpBoton
+            label: "Conectar mi asistente"
+            type: string
+          - name: apiTitulo
+            label: "Título del panel API"
+            type: string
+          - name: apiTexto
+            label: "Lee los datos desde una aplicación, un sitio web o una planill…"
+            type: text
+          - name: apiBoton
+            label: "Ver la documentación"
+            type: string
       - name: colaborar
         label: "Cuadro para colaborar (al final)"
         type: object

@@ -26,7 +26,6 @@
     "entreTodosLosParesMas": "Entre todos los pares, más coincidencia entre {valor} y {valor2} ({porcentajeTexto}) y menos entre {valor3} y {valor4} ({porcentajeTexto2}).",
     "ver": "[Ver {titulo}]({url1})",
     "verTodasLasVotacionesY": "Ver todas las votaciones y las más ajustadas",
-    "ver2": "Ver {titulo}",
     "laCoincidenciaCompleta": "la coincidencia completa, también entre bancadas"
   },
   "composicion": {
@@ -70,6 +69,17 @@
   "barrasCoincidencia": {
     "votacionesEnQueCadaPartido": "Votaciones en que cada partido tuvo la misma posición que {referencia}",
     "sin": "{fraccion}, sin %"
+  },
+  "usarDatos": {
+    "titulo": "Usa estos datos donde quieras",
+    "mcpTitulo": "MCP",
+    "mcpTexto": "Conecta Claude, ChatGPT, Gemini u otro asistente de IA y pregúntale con tus palabras. Gratis y sin clave.",
+    "pregunta": "¿Cuál es la última ley?",
+    "respuesta": "La **Ley N° {numero}**, sancionada el {fecha}.",
+    "mcpBoton": "Conectar mi asistente",
+    "apiTitulo": "API",
+    "apiTexto": "Lee los datos desde una aplicación, un sitio web o una planilla. Gratis y sin clave.",
+    "apiBoton": "Ver la documentación"
   },
   "colaborar": {
     "titulo": "¿Cómo te gustaría colaborar?",

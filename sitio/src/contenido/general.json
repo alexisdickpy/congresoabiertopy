@@ -39,6 +39,7 @@
     "sobreElProyecto": "Sobre el proyecto",
     "metodologia": "Metodología",
     "privacidadYAvisoLegal": "Privacidad y aviso legal",
+    "apiPublica": "API pública",
     "asistentesDeIa": "Asistentes de IA (MCP)",
     "avisosPorTelegram": "Avisos por Telegram",
     "codigoFuente": "Código fuente",
@@ -75,6 +76,8 @@
     "legisladores": "Legisladores",
     "estadisticas": "Estadísticas",
     "botDeTelegram": "Bot de Telegram",
+    "api": "API",
+    "mcp": "MCP",
     "buscarLeyes": "Buscar",
     "contacto": "Contacto"
   },

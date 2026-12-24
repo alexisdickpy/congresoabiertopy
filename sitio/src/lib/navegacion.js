@@ -54,13 +54,13 @@ export const vistasDeAnalisis = () => [
     descripcion: textos.apoyo.pagina.bajada,
   },
   {
-    // Desde #124 es una sección de la página de partidos: sin entrada propia en el menú.
+    // Desde #124 es una sección de la página de partidos: sin entrada propia en el menú ni, desde #218, en la portada.
     clave: "temas",
     url: rutas.votosPorTema(),
     enMenu: false,
+    portada: false,
     titulo: tx.votosDePartidosPorTema,
     descripcion: tx.comoVotaronLosLegisladoresDe,
-    portadaAlFinal: true,
   },
   {
     // En la portada, solo la lista de más "rebeldes" (#57); la de más "ausentes" está en la página.
@@ -73,7 +73,7 @@ export const vistasDeAnalisis = () => [
   },
 ];
 
-/** Entradas del menú principal, en orden. */
+/** Entradas del menú principal, en orden. Con `soloEscritorio`, no se ve en pantallas angostas (#218): ahí queda en el pie. */
 export const menuPrincipal = () => [
   { url: rutas.leyes(), texto: tx.leyes },
   { url: rutas.proyectos(), texto: tx.proyectos },
@@ -84,6 +84,8 @@ export const menuPrincipal = () => [
   { url: rutas.estadisticas(), texto: tx.estadisticas, incluye: [rutas.sesionesSinQuorum()] },
   { url: rutas.testAfinidad(), texto: txc.testDeAfinidad },
   { url: rutas.botTelegram(), texto: tx.botDeTelegram },
+  { url: rutas.documentacionApi(), texto: tx.api, soloEscritorio: true },
+  { url: rutas.documentacionMcp(), texto: tx.mcp, soloEscritorio: true },
   { url: rutas.contacto(), texto: tx.contacto },
   { url: rutas.buscar(), texto: tx.buscarLeyes },
 ];

@@ -453,7 +453,7 @@ Decisión de alcance (#37). La sección "Cómo votó cada partido en cada tema",
 - **Pocas votaciones.** Sin umbral. El reparto se muestra siempre, con la cantidad de votaciones del tema en esa cámara a la vista (en 2023-2028, Deporte y Pensiones graciables tienen 3 votaciones en el Senado).
 - **Etapa.** Un `NO` puede ser a una modificación o a una objeción del Poder Ejecutivo y no a la ley. Por eso cada página lo avisa y lista, por cámara, las votaciones del tema con fecha, etapa (`descripcionEtapa`), resultado oficial y proyecto (enlace a la votación en la ficha de la ley o, sin ley, al expediente y a la votación en SILpy), de la más reciente a la más antigua.
 - **Orden.** Grupos de más a menos votos registrados y, a igualdad, por texto. Temas en el orden de `temas.json`. "Pendiente de clasificación" solo aparece si tiene votaciones.
-- **Menú y portada.** Entrada "Temas" en el menú. La portada la muestra a lo ancho, antes de las últimas votaciones, con un cuadrito del color de cada tema que enlaza a su página, sin "Pendiente de clasificación" (#92).
+- **Menú y portada.** Es una sección de la página de partidos, sin entrada propia en el menú (#124) ni vista previa en la portada (#218).
 
 **Descarga.** `/datos/calculados/{período}/votos-por-tema.csv` y `.json`, generados en cada compilación. Una fila por tema, cámara, grupo y categoría con votos, con las columnas `periodo`, `tema`, `camara`, `votaciones` (del tema en esa cámara), `tipoGrupo` (`partido` o `bancada`), `grupo` (partido unificado o texto oficial de la bancada), `textoOficial`, `votosRegistrados` (el denominador), `categoria` y `votos`. Es un cálculo propio, no un dato oficial.
 
