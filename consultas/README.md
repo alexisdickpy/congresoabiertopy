@@ -32,6 +32,7 @@ El modelo solo elige el tipo de consulta y, según el modelo, propone el tema. E
 - Las preguntas las escribió un asistente de IA, no son de usuarios reales. Las reservadas se registraron antes de programar el intérprete, pero son del mismo autor.
 - Con 118 preguntas, el 89 % tiene un margen de unos 6 puntos hacia cada lado.
 - Mide la interpretación, no la respuesta final. Las herramientas de búsqueda todavía no filtran leyes ni proyectos por fecha, y algunas preguntas lo piden.
+- Falta reducir el procesamiento: reconocer los datos de una pregunta tarda unos 9 ms (mediana en una computadora, no en Cloudflare) y el plan gratuito de Workers da 10 ms. Casi todo es comparar nombres, que se puede preparar de antemano o hacer en el navegador.
 
 ## Repetirla
 
