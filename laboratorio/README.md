@@ -61,3 +61,16 @@ Escribe `datos/audios-diputados.json`. No descarga los audios: pide los primeros
 - **Alcance:** los oradores con audio propio son casi siempre los del espacio de oradores. Quien habla en el debate de un proyecto está dentro del audio del tema. No sirve para medir cuánto habló o trabajó alguien.
 - **Nombres:** se unen a un diputado si hay una sola opción. Una errata se acepta solo si las iniciales del nombre del archivo la confirman. Si las iniciales contradicen al orador anunciado, el audio lleva `dudoso`, queda sin unir y la página lo avisa.
 - **Reproducción:** desde el servidor de la Cámara y solo cuando alguien toca un audio.
+
+## Videos del Senado (#197)
+
+```bash
+python -m laboratorio.videos CARPETA   # con la clave de la API de YouTube en la variable de entorno YOUTUBE_CLAVE
+```
+
+Escribe `datos/videos-senado.json`. La clave es gratuita, no se guarda en el repositorio y solo hace falta para leer la lista de videos.
+
+- **Fuentes:** el [canal del Diario de Sesiones de la Cámara de Senadores](https://www.youtube.com/channel/UC2jP0uAygswKIUPqxG6Rw3A) y, para saber qué sesiones existen, la [página de actas](https://www.senado.gov.py/index.php/menu-sesiones/sub-menu-actas.html) (las 50 más recientes) y las votaciones nominales de `datos/`.
+- **Unión:** fecha, tipo y número del título tienen que coincidir. Los demás videos se listan aparte, con su motivo.
+- **Alcance actual:** `completa: false` mientras solo estén los 15 videos más recientes. No se usa el aviso RSS para actualizar: el `robots.txt` de YouTube pide que los programas no lo lean.
+- **Renovación:** las [políticas de la API](https://developers.google.com/youtube/terms/developer-policies) piden renovar o borrar a los 30 días lo que se guarda de ella. Hay que resolver esa actualización antes de pasar la prueba al sitio.

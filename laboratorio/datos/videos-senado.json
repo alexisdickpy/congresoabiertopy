@@ -1,0 +1,150 @@
+{
+ "canal": "https://www.youtube.com/channel/UC2jP0uAygswKIUPqxG6Rw3A",
+ "actas": "https://www.senado.gov.py/index.php/menu-sesiones/sub-menu-actas.html",
+ "completa": false,
+ "ultima": 211,
+ "sesiones": [
+  {
+   "numero": 199,
+   "fecha": "2026-11-06",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "20:10",
+   "fin": "20:15",
+   "url": "https://silpy.congreso.gov.py/sesion/112832",
+   "videos": [
+    "sGPZwwe9gEY"
+   ]
+  },
+  {
+   "numero": 202,
+   "fecha": "2026-11-18",
+   "tipo": "ORDINARIA",
+   "inicio": "09:47",
+   "fin": "12:55",
+   "url": "https://silpy.congreso.gov.py/sesion/112882",
+   "videos": [
+    "iWfKzmEeQ2I"
+   ]
+  },
+  {
+   "numero": 204,
+   "fecha": "2026-11-25",
+   "tipo": "ORDINARIA",
+   "inicio": "09:50",
+   "fin": "12:06",
+   "url": "https://silpy.congreso.gov.py/sesion/112912",
+   "videos": [
+    "UAJs_Wh2_uQ"
+   ]
+  },
+  {
+   "numero": 205,
+   "fecha": "2026-11-26",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:53",
+   "fin": "19:43",
+   "url": "https://silpy.congreso.gov.py/sesion/112932",
+   "videos": [
+    "irA1eebOOSU"
+   ]
+  },
+  {
+   "numero": 206,
+   "fecha": "2026-12-01",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:12",
+   "fin": "14:41",
+   "url": "https://silpy.congreso.gov.py/sesion/112952",
+   "videos": [
+    "r9lUq3Ayies"
+   ]
+  },
+  {
+   "numero": 207,
+   "fecha": "2026-12-02",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:20",
+   "fin": "17:50",
+   "url": "https://silpy.congreso.gov.py/sesion/112962",
+   "videos": [
+    "uv66rvazRbE"
+   ]
+  },
+  {
+   "numero": 208,
+   "fecha": "2026-12-09",
+   "tipo": "ORDINARIA",
+   "inicio": "09:37",
+   "fin": "16:58",
+   "url": "https://silpy.congreso.gov.py/sesion/113012",
+   "videos": [
+    "qqqZx5eZPSw"
+   ]
+  },
+  {
+   "numero": 209,
+   "fecha": "2026-12-09",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "17:12",
+   "fin": "17:58",
+   "url": "https://silpy.congreso.gov.py/sesion/113022",
+   "videos": [
+    "2eNT4Inc4_M"
+   ]
+  },
+  {
+   "numero": 210,
+   "fecha": "2026-12-09",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "17:58",
+   "fin": "18:17",
+   "url": "https://silpy.congreso.gov.py/sesion/113023",
+   "videos": [
+    "fLyYKusljEY"
+   ]
+  },
+  {
+   "numero": 211,
+   "fecha": "2026-12-16",
+   "tipo": "ORDINARIA",
+   "inicio": "09:00",
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/113042",
+   "videos": [
+    "g6HL9eixCVE"
+   ]
+  }
+ ],
+ "sinUnir": [
+  {
+   "id": "VfKJwo1YR1o",
+   "titulo": "2026 11 18 SO203",
+   "fecha": "2026-11-18",
+   "motivo": "no coincide"
+  },
+  {
+   "id": "7WIoJb3vfDk",
+   "titulo": "2026 11 06 JURAMENTO DEL VICEPRESIDENTE DON ANTONIO BARRIOS",
+   "fecha": "2026-11-06",
+   "motivo": "formato"
+  },
+  {
+   "id": "qTcRyae4vP0",
+   "titulo": "2026 11 06 EELECCION DE VICEPRESIDENTE DE LA REPUBLICA DON ANTONIO BARRIOS",
+   "fecha": "2026-11-06",
+   "motivo": "formato"
+  },
+  {
+   "id": "8F4ePRRfmEw",
+   "titulo": "2026 11 06 JURAMENTO PRESIDENTE DE LA REPUBLICA DON PEDRO ALIANA",
+   "fecha": "2026-11-06",
+   "motivo": "formato"
+  },
+  {
+   "id": "AREpBXFO4Bk",
+   "titulo": "2026 11 05 SC RENUNCIA DEL PRESIDENTE DE LA REPUBLICA SANTIAGO PEÑA",
+   "fecha": "2026-11-05",
+   "motivo": "formato"
+  }
+ ]
+}

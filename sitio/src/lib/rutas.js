@@ -130,6 +130,9 @@ export const parametroQuien = "quien";
 export const audios = () => `${laboratorio()}audios/`;
 export const audiosDatos = () => `${audios()}datos.json`;
 export const parametroSesion = "sesion";
+/** Videos de las sesiones del Senado (#197). */
+export const videos = () => `${laboratorio()}videos/`;
+export const youtube = (idVideo) => `https://www.youtube.com/watch?v=${idVideo}`;
 export const issue = (numero) => `${repositorio}/issues/${numero}`;
 
 /** Repositorio público del proyecto: código, datos y licencias. */

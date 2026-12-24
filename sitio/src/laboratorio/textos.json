@@ -40,8 +40,9 @@
       },
       {
         "titulo": "Videos del Senado",
-        "texto": "La grabación oficial de cada sesión.",
-        "issue": 197
+        "texto": "La grabación oficial de cada sesión, junto a lo que se votó ese día.",
+        "issue": 197,
+        "clave": "videos"
       },
       {
         "titulo": "Viajes oficiales",
@@ -372,5 +373,43 @@
       ],
       "descargar": "Descargar la lista (JSON)"
     }
+  },
+  "videos": {
+    "titulo": "Videos del Senado",
+    "descripcion": "Grabaciones oficiales de las sesiones de la Cámara de Senadores de Paraguay, con lo que se votó en cada una.",
+    "intro": "La grabación oficial de cada sesión del Senado, junto a los proyectos que se votaron ese día.",
+    "alcance": "**Por ahora están las {cantidad} sesiones más recientes con video identificado,** del {desde} al {hasta}. Falta completar desde julio de 2023.",
+    "alcanceCompleto": "Hay {cantidad} sesiones con video, del {desde} al {hasta}.",
+    "sesion": "{tipo} N.º {numero}",
+    "tipos": {
+      "ORDINARIA": "Ordinaria",
+      "EXTRAORDINARIA": "Extraordinaria",
+      "PREPARATORIA": "Preparatoria"
+    },
+    "horario": "De {inicio} a {fin}",
+    "desdeHora": "Desde las {inicio}",
+    "ver": "Ver en YouTube",
+    "verParte": "Ver parte {n} en YouTube",
+    "oficial": "Sesión en SILpy",
+    "seVoto": "Qué se votó",
+    "verMas": "Ver {cantidad} más",
+    "sinNominal": "No figuran votaciones nominales en los datos abiertos. Eso no quiere decir que no se haya votado.",
+    "sinUnir": {
+      "titulo": "Otros videos del canal",
+      "intro": "Estos videos no se pudieron unir a una sesión por su título. Se muestran con el título original.",
+      "formato": "El título no indica tipo y número de sesión.",
+      "no coincide": "El título no coincide con la fecha, el tipo o el número que figuran en la lista oficial de sesiones.",
+      "sin sesión": "No encontramos esa sesión en las fuentes que consultamos."
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "**Fuente:** el [canal del Diario de Sesiones de la Cámara de Senadores]({canal}). Los videos se ven en YouTube: acá solo están los enlaces.",
+        "**A qué sesión corresponde:** cada video se une a una sesión solo si coinciden la fecha, el tipo y el número con la [lista de actas del Senado]({actas}) o con los datos abiertos del Congreso.",
+        "**Qué se votó:** solo las votaciones nominales, que son las que registran el voto de cada senador. El Senado también decide sin votación nominal, y eso no figura acá.",
+        "**Diputados:** sus videos no llevan la fecha en el título, así que no se pueden unir con seguridad. Sus sesiones se pueden [escuchar por orador]({audios})."
+      ]
+    },
+    "verVotacion": "Ver la votación"
   }
 }

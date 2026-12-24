@@ -1414,3 +1414,10 @@ test("la página de audios ofrece las mismas sesiones que sus datos (#196)", () 
     if (d.foto) assert.ok(existsSync(join(dist, d.foto)), d.foto);
   }
 });
+
+test("los videos del Senado se enlazan sin cargar nada de YouTube (#197)", () => {
+  const html = leer(rutas.videos());
+  assert.ok(html.includes("https://www.youtube.com/watch?v="));
+  assert.ok(!/<(iframe|script|img|link)[^>]*(youtube|ytimg)/i.test(html));
+  for (const [, url] of html.matchAll(/href="(\/votacion\/[^"]+)"/g)) assert.ok(existsSync(pagina(url)), url);
+});
