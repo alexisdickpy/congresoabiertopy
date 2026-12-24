@@ -16,6 +16,8 @@ const configuracion: Record<string, string> = {
   vscode: json({ servers: { [nombre]: { type: "http", url: direccion } } }),
   cursor: json({ mcpServers: { [nombre]: { url: direccion } } }),
   "gemini-cli": `gemini mcp add --transport http ${nombre} ${direccion}`,
+  "qwen-code": `qwen mcp add --transport http ${nombre} ${direccion}`,
+  "kimi-code": json({ mcpServers: { [nombre]: { url: direccion } } }),
 };
 const sinConfiguracion = programas.find((p: any) => !configuracion[p.id]);
 if (sinConfiguracion) throw new Error(`Falta la configuración de "${sinConfiguracion.id}" en datos/mcp.astro`);

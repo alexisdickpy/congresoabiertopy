@@ -15,7 +15,7 @@
     "chatTitulo": "Asistentes para conversar",
     "programasTitulo": "Herramientas para programar",
     "otrosTitulo": "Otros asistentes",
-    "otros": "Sirve cualquier programa que acepte servidores MCP remotos (*Streamable HTTP*), como Windsurf, Zed, Cline, LM Studio o Goose. Muchos usan esta configuración:",
+    "otros": "Sirve cualquier programa que acepte servidores MCP remotos (*Streamable HTTP*), como Windsurf, Zed, Cline, LM Studio o Goose. Para conversar con modelos como DeepSeek, Qwen o Kimi se puede usar Cherry Studio, un programa para la computadora: se agrega en la sección MCP de su configuración. Muchos usan esta configuración:",
     "cambios": "Los nombres de los menús cambian seguido. Si no coinciden, busca \"MCP\" o \"conectores\" en la ayuda del asistente. Pasos revisados el 24 de diciembre de 2026.",
     "ejemplosTitulo": "Qué puedes preguntar",
     "ejemplos": "- ¿Qué leyes sobre educación se sancionaron este año?\n- ¿Cómo votó un senador o una diputada en una ley?\n- ¿En qué estado está un proyecto sobre el tabaco?\n- ¿Quiénes son los diputados de Itapúa?\n- ¿Cuáles fueron las últimas votaciones nominales del Senado?",
@@ -83,6 +83,16 @@
       "id": "gemini-cli",
       "nombre": "Gemini CLI",
       "pasos": "En la terminal:"
+    },
+    {
+      "id": "qwen-code",
+      "nombre": "Qwen Code",
+      "pasos": "En la terminal:"
+    },
+    {
+      "id": "kimi-code",
+      "nombre": "Kimi Code",
+      "pasos": "En el archivo `~/.kimi-code/mcp.json`:"
     }
   ]
 }
