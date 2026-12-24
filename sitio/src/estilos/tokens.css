@@ -155,9 +155,7 @@
   --ancho-nombre-barra: 16rem;
   --ancho-celda-cuadro: 4.75rem;
   --tamano-punto: 0.625rem;
-  /* Círculos de proyectos por tema y partido (#178): el de la cifra más alta y el mínimo que se ve */
-  --diametro-circulo: 2.25rem;
-  --diametro-circulo-minimo: 0.4rem;
+  --ancho-tarjeta-partido: 16rem; /* en qué temas se concentra cada partido (#178) */
   --punto-quiebre-movil: 48rem; /* referencia: las media queries no aceptan variables */
 }
 

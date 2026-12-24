@@ -1,8 +1,8 @@
 ---
-// Proyectos por tema y partido (lib/proyectosPorPartido.js, #178): un cuadro por cámara, lado a lado, con los
-// temas en filas y los partidos en columnas. El área de cada círculo es la cantidad de proyectos, con la misma
-// escala en las dos cámaras; un círculo hueco avisa que más de la mitad la firmó una sola persona del partido.
-// A la vista, los TEMAS_A_LA_VISTA con más proyectos; el desplegable tiene todos, en una tabla con los firmantes.
+// En qué temas se concentra cada partido (lib/proyectosPorPartido.js, #178): una tarjeta por partido con sus
+// temas principales, como porcentaje de los proyectos que firmó, y una marca con el porcentaje de ese tema en
+// toda la cámara. Un botón pasa de una cámara a la otra; sin JavaScript se ven las dos. En pantallas angostas
+// las tarjetas se deslizan hacia el costado. El desplegable tiene todos los temas, en una tabla.
 import { proyectosPorPartido } from "../lib/proyectosPorPartido.js";
 import { legible } from "../lib/texto.js";
 import { textos, fill } from "../lib/contenido.js";
@@ -12,48 +12,54 @@ interface Props {
   periodo: string;
 }
 const { periodo } = Astro.props;
-const TEMAS_A_LA_VISTA = 6;
 const { maximo, camaras } = proyectosPorPartido(periodo);
 const numero = (n: number) => n.toLocaleString("es-PY");
+const porcentaje = (parte: number) => `${Math.round(parte * 100)}%`;
+const ancho = (parte: number) => `${((parte / maximo) * 100).toFixed(1)}%`;
 const cuantos = (n: number) => (n === 1 ? tx.unProyecto : fill(tx.variosProyectos, { cantidad: numero(n) }));
 const firmantes = (n: number) => (n === 1 ? tx.unFirmante : fill(tx.variosFirmantes, { cantidad: numero(n) }));
-// Con un solo firmante ya se entiende: el aviso va cuando hay más.
+// Con un solo firmante ya lo dice la tarjeta: el aviso va cuando hay más.
 const aviso = (x: any) => (x.concentrada && x.firmantes > 1 ? fill(tx.deUnaPersona, { cantidad: numero(x.deUnaPersona) }) : null);
-const detalle = (p: any, t: any, x: any) => `${p.sigla}, ${t.nombre}: ${[cuantos(x.proyectos), firmantes(x.firmantes), aviso(x)].filter(Boolean).join(", ")}`;
 ---
 
 <div class="proyectos-por-partido">
+  <div class="barra-superior">
+    <div class="selector" role="group" aria-label={tx.elegirCamara} data-selector-proyectos hidden>
+      {camaras.map((c: any, i: number) => <button type="button" data-ver={c.camara} aria-pressed={i === 0 ? "true" : "false"}>{c.nombre}</button>)}
+    </div>
+    <p class="referencia chico"><span class="marca-muestra" aria-hidden="true"></span> {tx.referencia}</p>
+  </div>
   {
     camaras.map((c: any) => (
-      <div class="cuadro" data-proyectos-camara={c.camara}>
-        <h3>{c.nombre}</h3>
-        <div class="grilla" role="table" aria-label={fill(tx.etiquetaGrafico, { camara: c.nombre })} style={`--partidos: ${c.partidos.length}`}>
-          <div class="fila cabecera" role="row">
-            <span class="tema-fila" role="columnheader"><span class="solo-lectores">{tx.columnaTema}</span></span>
-            {c.partidos.map((p: any) => (
-              <span class="partido" role="columnheader"><a href={p.url} title={legible(p.nombre)}>{p.sigla}</a></span>
-            ))}
-          </div>
-          {c.temas.slice(0, TEMAS_A_LA_VISTA).map((t: any) => (
-            <div class="fila" role="row" data-fila-tema={t.id}>
-              <span class="tema-fila" role="rowheader">{t.nombre}</span>
-              {t.celdas.map((x: any, n: number) =>
-                x ? (
-                  <span class={`celda ${c.partidos[n].clase}`} role="cell" title={detalle(c.partidos[n], t, x)}>
-                    <span class="lugar" aria-hidden="true">
-                      <span class:list={["circulo", { hueco: x.concentrada }]} style={`--parte: ${Math.sqrt(x.proyectos / maximo).toFixed(3)}`}></span>
-                    </span>
-                    {numero(x.proyectos)}
-                  </span>
-                ) : (
-                  <span class="celda texto-suave" role="cell">
-                    <span class="lugar" aria-hidden="true"></span>0
-                  </span>
-                ),
-              )}
-            </div>
+      <div data-proyectos-camara={c.camara}>
+        <h3 class="nombre-camara">{c.nombre}</h3>
+        <ul class="tarjetas" tabindex="0" aria-label={fill(tx.etiquetaTarjetas, { camara: c.nombre })}>
+          {c.partidos.map((p: any) => (
+            <li class={p.clase} data-concentracion={p.id}>
+              <h4>
+                <span class="pip"></span> <a href={p.url} title={legible(p.nombre)}>{p.sigla}</a>
+              </h4>
+              <p class="base texto-suave">
+                {cuantos(p.proyectos)} · {firmantes(p.firmantes)}
+              </p>
+              {p.principales.map((t: any) => (
+                <div class="tema-principal" data-principal={t.id}>
+                  <p class="rotulo">
+                    <span>{t.nombre}</span> <b>{porcentaje(t.parte)}</b>
+                  </p>
+                  <div class="pista" aria-hidden="true">
+                    <span class="relleno" style={`width:${ancho(t.parte)}`}></span>
+                    <span class="marca" style={`left:${ancho(t.habitual)}`}></span>
+                  </div>
+                  <p class="base texto-suave">
+                    {[cuantos(t.proyectos), aviso(t)].filter(Boolean).join(", ")}
+                    <span class="solo-lectores">. {fill(tx.habitual, { porcentaje: porcentaje(t.habitual) })}</span>
+                  </p>
+                </div>
+              ))}
+            </li>
           ))}
-        </div>
+        </ul>
         <details>
           <summary>{fill(tx.verTodos, { temas: c.temas.length })}</summary>
           <div class="desplazable" tabindex="0" role="region" aria-label={fill(tx.etiquetaTabla, { camara: c.nombre })}>
@@ -61,16 +67,22 @@ const detalle = (p: any, t: any, x: any) => `${p.sigla}, ${t.nombre}: ${[cuantos
               <thead>
                 <tr>
                   <th scope="col">{tx.columnaTema}</th>
+                  <th scope="col">{tx.columnaCamara}</th>
                   {c.partidos.map((p: any) => <th scope="col">{p.sigla}</th>)}
                 </tr>
               </thead>
               <tbody>
-                {[{ id: "todos", nombre: tx.todosLosTemas, celdas: c.partidos }, ...c.temas].map((t: any) => (
+                {[{ id: "todos", nombre: tx.todosLosTemas, total: c.total, parte: null, celdas: c.partidos }, ...c.temas].map((t: any) => (
                   <tr data-cifras-tema={t.id}>
                     <th scope="row">{t.nombre}</th>
+                    <td>
+                      <b>{t.parte === null ? numero(t.total) : porcentaje(t.parte)}</b>
+                      {t.parte !== null && <span class="texto-suave">{cuantos(t.total)}</span>}
+                    </td>
                     {t.celdas.map((x: any) => (
                       <td>
-                        {x ? <b>{numero(x.proyectos)}</b> : 0}
+                        {x ? <b>{t.parte === null ? numero(x.proyectos) : porcentaje(x.parte)}</b> : 0}
+                        {x && t.parte !== null && <span class="texto-suave">{cuantos(x.proyectos)}</span>}
                         {x && <span class="texto-suave">{firmantes(x.firmantes)}</span>}
                         {x && aviso(x) && <span class="texto-suave">{aviso(x)}</span>}
                       </td>
@@ -85,86 +97,147 @@ const detalle = (p: any, t: any, x: any) => `${p.sigla}, ${t.nombre}: ${[cuantos
     ))
   }
 </div>
-<ul class="referencias chico" aria-label={tx.referencias}>
-  <li><span class="circulo" aria-hidden="true"></span> {tx.circuloLleno}</li>
-  <li><span class="circulo hueco" aria-hidden="true"></span> {tx.circuloHueco}</li>
-</ul>
+
+<script>
+  // Con JavaScript se ve una cámara por vez; al abrir, la primera.
+  const selector = document.querySelector<HTMLElement>("[data-selector-proyectos]");
+  if (selector) {
+    const botones = [...selector.querySelectorAll("button")];
+    const paneles = [...document.querySelectorAll<HTMLElement>("[data-proyectos-camara]")];
+    const elegir = (camara: string) => {
+      for (const b of botones) b.setAttribute("aria-pressed", String(b.dataset.ver === camara));
+      for (const p of paneles) p.hidden = p.dataset.proyectosCamara !== camara;
+    };
+    selector.hidden = false;
+    for (const p of paneles) p.classList.add("con-selector");
+    elegir(botones[0].dataset.ver!);
+    for (const b of botones) b.addEventListener("click", () => elegir(b.dataset.ver!));
+  }
+</script>
 
 <style>
   .proyectos-por-partido {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
-    align-items: start;
-    gap: var(--espacio-4);
     margin: var(--espacio-4) 0 var(--espacio-3);
   }
-  .cuadro {
-    min-width: 0;
-    padding: var(--espacio-4);
-    border: var(--borde-ancho) solid var(--color-borde);
-    border-radius: var(--radio);
-    container-type: inline-size;
+  .barra-superior {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-2) var(--espacio-5);
+    margin-bottom: var(--espacio-3);
   }
-  h3 {
+  .selector {
+    display: flex;
+  }
+  .selector[hidden] {
+    display: none;
+  }
+  .selector button {
+    border-color: var(--color-borde-fuerte);
+    color: var(--color-texto);
+    border-radius: 0;
+  }
+  .selector button + button {
+    border-left: 0;
+  }
+  .selector button[aria-pressed="true"] {
+    background: var(--color-acento);
+    border-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  .referencia {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    margin: 0;
+  }
+  .marca,
+  .marca-muestra {
+    width: var(--foco-ancho);
+    height: calc(var(--alto-barra-fina) + var(--espacio-2));
+    background: var(--color-texto);
+    box-shadow: 0 0 0 var(--borde-ancho) var(--color-fondo);
+  }
+  .marca-muestra {
+    flex: none;
+  }
+  .nombre-camara {
     margin: 0 0 var(--espacio-2);
     font-size: var(--tamano-titulo-3);
   }
-  /* Angosto: el nombre del tema va arriba de sus círculos. */
-  .fila {
+  .con-selector .nombre-camara {
+    display: none;
+  }
+  .tarjetas {
+    list-style: none;
     display: grid;
-    grid-template-columns: repeat(var(--partidos), minmax(0, 1fr));
-    align-items: center;
-    padding: var(--espacio-2) 0;
-    border-top: var(--borde-ancho) solid var(--color-borde);
+    grid-template-columns: repeat(auto-fill, minmax(var(--ancho-tarjeta-partido), 1fr));
+    gap: var(--espacio-3);
+    margin: 0;
+    padding: 0;
   }
-  .cabecera {
-    align-items: end;
-    border-top: 0;
-    padding-top: 0;
+  /* relative: contiene el texto para lectores de pantalla, que si no ensancha la página al deslizar. */
+  .tarjetas li {
+    position: relative;
+    padding: var(--espacio-3);
+    border: var(--borde-ancho) solid var(--color-borde);
+    border-radius: var(--radio);
   }
-  .tema-fila {
-    grid-column: 1 / -1;
-    font-size: var(--tamano-chico);
-    line-height: 1.2;
+  h4 {
+    margin: 0;
+    font-size: var(--tamano-titulo-3);
   }
-  .partido,
-  .celda {
-    text-align: center;
+  p {
+    margin: 0;
+  }
+  .base {
     font-size: var(--tamano-minimo);
-    line-height: 1.1;
+    line-height: 1.3;
+  }
+  .tema-principal {
+    margin-top: var(--espacio-3);
+  }
+  .rotulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--espacio-2);
+    font-size: var(--tamano-chico);
+    line-height: 1.25;
+  }
+  .rotulo b {
     font-variant-numeric: tabular-nums;
   }
-  .partido {
-    font-weight: var(--peso-fuerte);
+  .pista {
+    position: relative;
+    height: var(--alto-barra-fina);
+    margin: var(--espacio-2) 0;
+    background: var(--color-superficie);
   }
-  .celda:not(.texto-suave) {
-    font-weight: var(--peso-fuerte);
+  .relleno {
+    display: block;
+    height: 100%;
+    background: var(--color-partido, var(--color-borde-fuerte));
+    box-shadow: inset 0 0 0 var(--borde-ancho) var(--borde-partido, transparent);
   }
-  .lugar {
-    display: grid;
-    place-items: center;
-    height: var(--diametro-circulo);
+  .marca {
+    position: absolute;
+    top: calc(-1 * var(--espacio-1));
+    transform: translateX(-50%);
   }
-  .circulo {
-    display: inline-block;
-    box-sizing: border-box;
-    width: max(var(--diametro-circulo-minimo), var(--diametro-circulo) * var(--parte));
-    aspect-ratio: 1;
-    border: var(--borde-grueso) solid var(--borde-partido, var(--color-partido));
-    border-radius: 50%;
-    background: var(--color-partido);
-  }
-  .circulo.hueco {
-    background: none;
-  }
-  @container (min-width: 27rem) {
-    .fila {
-      grid-template-columns: minmax(0, 2.6fr) repeat(var(--partidos), minmax(0, 1fr));
-      padding: var(--espacio-1) 0;
+  /* Angosto: una fila que se desliza, para no alargar la página. La tarjeta siguiente asoma. */
+  @media (max-width: 40rem) {
+    .tarjetas {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(82%, var(--ancho-tarjeta-partido));
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      padding-bottom: var(--espacio-2);
     }
-    .tema-fila {
-      grid-column: auto;
-      padding-right: var(--espacio-2);
+    .tarjetas li {
+      scroll-snap-align: start;
     }
   }
   details {
@@ -199,23 +272,10 @@ const detalle = (p: any, t: any, x: any) => `${p.sigla}, ${t.nombre}: ${[cuantos
     background: var(--color-fondo);
   }
   td {
-    min-width: 6rem;
+    min-width: 6.5rem;
     line-height: 1.3;
   }
   td span {
     display: block;
-  }
-  .referencias {
-    --color-partido: var(--color-texto-suave);
-    --parte: 0.4;
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacio-1) var(--espacio-5);
-    margin: 0 0 var(--espacio-3);
-    padding: 0;
-  }
-  .referencias .circulo {
-    vertical-align: -0.1em;
   }
 </style>

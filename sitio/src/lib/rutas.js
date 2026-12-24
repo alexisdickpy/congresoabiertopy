@@ -178,7 +178,7 @@ export const carpetaVotosPorTema = () => "/votos-por-tema/";
 export const anclaVotosPorTema = "votos-por-tema";
 /** Sección de /partidos/ con la unidad de voto en cada partido (#176). */
 export const anclaUnidadDeVoto = "unidad-de-voto";
-/** Sección de /partidos/ con los proyectos por tema y partido (#178). */
+/** Sección de /partidos/ con los temas en que se concentran los proyectos de cada partido (#178). */
 export const anclaProyectosPorPartido = "proyectos-por-tema";
 
 /** Partidos (#93): índice con la composición actual; con identificador (partido unificado, #42), el perfil temático de ese partido. */

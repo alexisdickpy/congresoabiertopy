@@ -1072,30 +1072,32 @@ test("partidos: unidad de voto, un cuadro por cámara con todos sus partidos, co
   assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.unidadDeVoto}"`), "Falta la sección en la metodología");
 });
 
-test("partidos: proyectos por tema y partido, un cuadro por cámara con todas las cifras y sus firmantes (#178)", () => {
+test("partidos: temas en que se concentra cada partido, con porcentajes, cantidades y referencia de la cámara (#178)", () => {
   const periodo = periodos().find((p) => p.vigente).id;
   const seccion = texto(rutas.partidos()).replace(/ data-astro-cid-\w+/g, "").split(`id="${rutas.anclaProyectosPorPartido}"`)[1].split("</section>")[0];
-  const { camaras } = proyectosPorPartido(periodo);
-  const planos = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-  for (const c of camaras) {
-    const cuadro = seccion.split(`data-proyectos-camara="${c.camara}"`)[1].split(/data-proyectos-camara=|class="referencias/)[0];
-    for (const p of c.partidos) assert.ok(cuadro.includes(`href="${p.url}"`), `${c.camara}: falta ${p.id}`);
-    // A la vista, los temas con más proyectos; en la tabla, todos.
-    const aLaVista = [...cuadro.matchAll(/data-fila-tema="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(aLaVista, c.temas.slice(0, aLaVista.length).map((t) => t.id));
-    assert.ok(aLaVista.length >= 5, c.camara);
+  const numeros = (html) => (html.replace(/<[^>]+>/g, " ").match(/\d+/g) ?? []).map(Number);
+  const pct = (x) => Math.round(x * 100);
+  const unaPersona = (x) => (x.concentrada && x.firmantes > 1 ? [x.deUnaPersona] : []);
+  // "una sola persona" va sin cifra.
+  const firmas = (x) => (x.firmantes > 1 ? [x.firmantes] : []);
+  for (const c of proyectosPorPartido(periodo).camaras) {
+    const cuadro = seccion.split(`data-proyectos-camara="${c.camara}"`)[1].split("data-proyectos-camara=")[0];
+    const tarjetas = cuadro.split("</ul>")[0].split('data-concentracion="').slice(1);
+    assert.deepEqual(tarjetas.map((x) => x.split('"')[0]), c.partidos.map((p) => p.id), c.camara);
+    c.partidos.forEach((p, n) => {
+      assert.ok(tarjetas[n].includes(`href="${p.url}"`), p.id);
+      const [cabecera, ...filas] = tarjetas[n].split('data-principal="');
+      assert.deepEqual(numeros(cabecera.slice(cabecera.indexOf('class="base'))), [p.proyectos, ...firmas(p)], p.id);
+      assert.deepEqual(filas.map((f) => f.split('"')[0]), p.principales.map((x) => x.id), p.id);
+      p.principales.forEach((x, k) => assert.deepEqual(numeros(filas[k].slice(filas[k].indexOf("<"))), [pct(x.parte), x.proyectos, ...unaPersona(x), pct(x.habitual)], `${p.id} ${x.id}`));
+    });
+    // En la tabla, todos los temas.
     for (const t of c.temas) {
       const fila = cuadro.split(`data-cifras-tema="${t.id}"`)[1].split("</tr>")[0];
-      const celdas = [...fila.matchAll(/<td>([^]*?)<\/td>/g)].map((m) => planos(m[1]));
-      assert.equal(celdas.length, c.partidos.length);
-      t.celdas.forEach((x, n) => {
-        const donde = `${c.camara} ${t.id} ${c.partidos[n].id}`;
-        const numeros = (celdas[n].match(/\d+/g) ?? []).map(Number);
-        assert.deepEqual(numeros, x ? [x.proyectos, x.firmantes, ...(x.concentrada && x.firmantes > 1 ? [x.deUnaPersona] : [])] : [0], donde);
-      });
+      const celdas = [...fila.matchAll(/<td>([^]*?)<\/td>/g)].map((m) => numeros(m[1]));
+      const esperado = t.celdas.map((x) => (x ? [pct(x.parte), x.proyectos, ...firmas(x), ...unaPersona(x)] : [0]));
+      assert.deepEqual(celdas, [[pct(t.parte), t.total], ...esperado], `${c.camara} ${t.id}`);
     }
-    const huecos = c.temas.slice(0, aLaVista.length).flatMap((t) => t.celdas).filter((x) => x?.concentrada).length;
-    assert.equal(cuadro.split('class="circulo hueco"').length - 1, huecos, c.camara);
   }
   assert.ok(seccion.includes(fijo(textos.partidos.proyectos.nota)), "Falta el aviso");
   assert.ok(seccion.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.proyectosPorPartido)}"`), "Falta el enlace a la metodología");

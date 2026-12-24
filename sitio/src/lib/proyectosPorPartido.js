@@ -1,4 +1,4 @@
-// Proyectos de ley por tema y partido de quienes los firmaron, por cámara (#178). Sin HTML.
+// En qué temas se concentran los proyectos de ley que firmó cada partido, por cámara (#178). Sin HTML.
 //
 // Criterios (docs/metodologia.md):
 // - Proyectos: los de ley de expedientes.json (#27), ingresados en el período y con al menos un legislador
@@ -6,6 +6,9 @@
 // - Un proyecto cuenta una vez por partido, lo firmen uno o varios de sus legisladores. Si firman
 //   legisladores de varios partidos, cuenta una vez en cada uno: las cifras de una fila no se suman, y el
 //   total del tema cuenta cada proyecto una sola vez. Con dos temas, cuenta en los dos.
+// - Porcentaje (`parte`): proyectos del tema ÷ proyectos del partido en esa cámara. Compara a cada partido
+//   consigo mismo, así que no depende de cuántos legisladores tiene. Con proyectos de dos temas, los
+//   porcentajes pueden sumar más de 100. Referencia: la misma cuenta con todos los proyectos de la cámara.
 // - Firmantes: legisladores distintos del partido que firmaron alguno de esos proyectos. `deUnaPersona`: la
 //   mayor cantidad que una misma persona firmó sin otro legislador de su partido. Si es más de la mitad,
 //   la cifra depende de una persona (`concentrada`).
@@ -19,6 +22,9 @@ import { indice } from "./ficha.js";
 import { partidoUnificado } from "./partidos.js";
 import { perfilesDePartidos } from "./perfilPartidos.js";
 import { temas, temasDeProyectos } from "./temas.js";
+
+/** Temas de cada partido a la vista: los de mayor porcentaje, sin el de reserva. */
+export const TEMAS_PRINCIPALES = 3;
 
 const porPeriodo = new Map();
 
@@ -40,10 +46,11 @@ function cifras(proyectos) {
 }
 
 /**
- * { maximo, camaras: [{ camara, nombre, total, partidos: [{ id, sigla, nombre, clase, url, ...cifras }],
- * temas: [{ id, nombre, total, celdas }] }] }. Una celda por partido, en su orden, con
- * { proyectos, firmantes, deUnaPersona, concentrada }, o null si no tiene proyectos del tema. `maximo` es la
- * celda más alta de las dos cámaras, para dibujarlas con la misma escala.
+ * { maximo, camaras: [{ camara, nombre, total, partidos: [{ id, sigla, nombre, clase, url, ...cifras,
+ * principales }], temas: [{ id, nombre, total, parte, celdas }] }] }. Una celda por partido, en su orden, con
+ * { proyectos, firmantes, deUnaPersona, concentrada, parte }, o null si no tiene proyectos del tema.
+ * `principales`: { id, nombre, habitual (la parte de ese tema en toda la cámara), ...celda }. `maximo` es la
+ * parte más alta que se dibuja, para usar la misma escala en todas las tarjetas.
  */
 export function proyectosPorPartido(periodo) {
   if (porPeriodo.has(periodo)) return porPeriodo.get(periodo);
@@ -78,21 +85,31 @@ export function proyectosPorPartido(periodo) {
     const todos = new Set([...deCamara.values()].flatMap((x) => [...x.keys()]));
     const temasDe = new Map([...todos].map((idProyecto) => [idProyecto, temasDeProyectos([{ periodo, idProyecto }]).filtro]));
     const filas = temas()
-      .map((t) => ({
+      .map((t) => ({ t, total: [...todos].filter((id) => temasDe.get(id).includes(t.id)).length }))
+      .map(({ t, total }) => ({
         id: t.id,
         nombre: t.nombre,
         reserva: t.reserva,
-        total: [...todos].filter((id) => temasDe.get(id).includes(t.id)).length,
+        total,
+        parte: total / todos.size,
         celdas: partidos.map((p) => {
           const delTema = new Map([...deCamara.get(p.id)].filter(([id]) => temasDe.get(id).includes(t.id)));
-          return delTema.size ? cifras(delTema) : null;
+          return delTema.size ? { ...cifras(delTema), parte: delTema.size / p.proyectos } : null;
         }),
       }))
       .filter((t) => t.total > 0)
       .sort((a, b) => a.reserva - b.reserva || b.total - a.total);
-    return { camara, nombre, total: todos.size, partidos, temas: filas };
+    const conPrincipales = partidos.map((p, k) => ({
+      ...p,
+      principales: filas
+        .filter((t) => t.celdas[k] && !t.reserva)
+        .map((t) => ({ id: t.id, nombre: t.nombre, habitual: t.parte, ...t.celdas[k] }))
+        .sort((a, b) => b.parte - a.parte)
+        .slice(0, TEMAS_PRINCIPALES),
+    }));
+    return { camara, nombre, total: todos.size, partidos: conPrincipales, temas: filas };
   });
-  const maximo = Math.max(...camaras.flatMap((c) => c.temas.flatMap((t) => t.celdas.map((x) => x?.proyectos ?? 0))));
+  const maximo = Math.max(...camaras.flatMap((c) => c.partidos.flatMap((p) => p.principales.flatMap((t) => [t.parte, t.habitual]))));
   const resultado = { maximo, camaras };
   porPeriodo.set(periodo, resultado);
   return resultado;

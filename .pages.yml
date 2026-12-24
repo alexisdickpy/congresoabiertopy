@@ -2481,24 +2481,31 @@ content:
             type: text
             description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
       - name: proyectos
-        label: "Proyectos por tema y partido"
+        label: "En qué temas se concentra cada partido"
         type: object
         fields:
           - name: titulo
-            label: "Proyectos por tema y partido"
+            label: "¿En qué temas se concentra cada partido?"
             type: string
           - name: intro
-            label: "Sobre qué temas presentaron proyectos de ley los legisladores de …"
+            label: "De todos los proyectos de ley que firmaron sus legisladores en es…"
             type: text
-          - name: columnaTema
-            label: "Tema"
+          - name: elegirCamara
+            label: "Elegir cámara"
             type: string
-          - name: etiquetaGrafico
-            label: "{camara}: proyectos por tema y partido, temas con más proyectos"
+          - name: referencia
+            label: "La línea marca lo habitual en toda la cámara. Si la barra la pasa…"
+            type: text
+          - name: habitual
+            label: "En toda la cámara, {porcentaje}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {porcentaje}."
+          - name: etiquetaTarjetas
+            label: "{camara}: temas principales de cada partido"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {camara}."
           - name: etiquetaTabla
-            label: "{camara}: todos los temas, con proyectos y firmantes"
+            label: "{camara}: todos los temas, por partido"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {camara}."
           - name: unProyecto
@@ -2509,7 +2516,7 @@ content:
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
           - name: unFirmante
-            label: "1 firmante"
+            label: "una sola persona"
             type: string
           - name: variosFirmantes
             label: "{cantidad} firmantes"
@@ -2520,23 +2527,20 @@ content:
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
           - name: verTodos
-            label: "Ver los {temas} temas y cuántos legisladores firmaron"
+            label: "Ver los {temas} temas"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {temas}."
+          - name: columnaTema
+            label: "Tema"
+            type: string
+          - name: columnaCamara
+            label: "Toda la cámara"
+            type: string
           - name: todosLosTemas
-            label: "Todos los temas"
-            type: string
-          - name: referencias
-            label: "Referencias"
-            type: string
-          - name: circuloLleno
-            label: "Firmados por varios legisladores del partido"
-            type: string
-          - name: circuloHueco
-            label: "Más de la mitad los firmó una sola persona del partido"
+            label: "Proyectos firmados"
             type: string
           - name: nota
-            label: "La cantidad no mide productividad ni calidad legislativa, y los p…"
+            label: "Cuando casi todo lo firmó una sola persona, la cifra la describe …"
             type: text
           - name: enlaces
             label: "[Ver todos los proyectos]({url1}) · [Cómo se calcula]({url2})"

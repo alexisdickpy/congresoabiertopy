@@ -381,21 +381,24 @@ La lista, las definiciones y las palabras clave están en `datos/propios/temas.j
 
 Comprobación. Las pruebas del importador revisan las reglas (tildes, comienzo de palabra, varios temas, exclusivos, excepciones, encabezado de mensaje y "presentado por"), que lo revisado no se recalcule y que cada proyecto del período tenga tema o figure como pendiente. La compilación del sitio falla si una ley o una votación sobre un proyecto de ley no figura en la clasificación.
 
-### Proyectos por tema y partido
+### En qué temas se concentra cada partido
 
-Decisión de alcance (#178). La sección "Proyectos por tema y partido" de `/partidos/` muestra, con un cuadro por cámara, cuántos proyectos de ley de cada tema firmaron los legisladores de cada partido. Son proyectos presentados, no votos. El cálculo está en `sitio/src/lib/proyectosPorPartido.js`.
+Decisión de alcance (#178). La sección "¿En qué temas se concentra cada partido?" de `/partidos/` muestra, por cámara, qué parte de los proyectos de ley que firmó cada partido trata de cada tema. Son proyectos presentados, no votos. El cálculo está en `sitio/src/lib/proyectosPorPartido.js`.
 
-> cifra = proyectos de ley distintos del tema con al menos un legislador del partido, en esa cámara, como autor
+> porcentaje = proyectos del tema con al menos un legislador del partido, en esa cámara, como autor ÷ todos los proyectos del partido en esa cámara × 100
 
+- **Por qué porcentajes.** Con cantidades, los partidos con más legisladores encabezan casi todos los temas y no se ve en qué se concentra cada uno.
+- **Referencia.** La línea de cada barra es la misma cuenta con todos los proyectos firmados por legisladores de la cámara, incluidos los del partido.
 - **Proyectos.** Los `PROYECTO DE LEY` de `expedientes.json` (#27), ingresados en el período. No entran los que no tienen un legislador como autor.
-- **Varios autores.** Un proyecto cuenta una vez por partido. Si firman legisladores de varios partidos, cuenta una vez en cada uno, porque la API no distingue autor principal. Las cifras de una fila no se suman; el total del tema, que solo ordena las filas, cuenta cada proyecto una vez. Con dos temas, cuenta en los dos.
+- **Varios autores y varios temas.** Un proyecto cuenta una vez por partido y, si firman varios partidos, una vez en cada uno, porque la API no distingue autor principal. Con dos temas, cuenta en los dos: los porcentajes pueden sumar más de 100.
 - **Cámara.** La del legislador, no la de ingreso. Nunca se suman las dos.
-- **Quiénes hay detrás.** Cada cifra lleva sus firmantes, los legisladores distintos del partido con al menos uno de esos proyectos, estén o no en ejercicio. Si más de la mitad la firmó una misma persona, sin otro legislador de su partido en esa cámara, el círculo va hueco y la tabla da la cantidad: la cifra describe a esa persona más que al partido.
-- **No es un ranking.** #27 descartó ordenar por cantidad de proyectos. Los partidos van de más a menos legisladores en ejercicio en la cámara y la página avisa que la cantidad no mide productividad ni calidad.
-- **Dibujo.** Área del círculo proporcional a la cantidad, con la misma escala en las dos cámaras y un diámetro mínimo. A la vista, los seis temas con más proyectos de cada cámara; el desplegable tiene todos.
+- **Quiénes hay detrás.** Cada tarjeta lleva la cantidad de proyectos y de firmantes, los legisladores distintos del partido, estén o no en ejercicio. Si más de la mitad de los proyectos de un tema la firmó una misma persona, sin otro legislador de su partido en esa cámara, se dice cuántos son.
+- **Sin mínimo.** Las cantidades van siempre a la vista y la página avisa que con pocos proyectos uno solo mueve mucho el porcentaje.
+- **Sin calificar.** Los partidos van de más a menos legisladores en ejercicio en la cámara, no por cantidad de proyectos (#27), y no se habla de preferencias ni de motivos.
+- **A la vista.** Los tres temas de mayor porcentaje, sin "Otros asuntos", con la misma escala en todas las tarjetas. El desplegable tiene todos.
 - **Partido y tema.** El partido es el que la API registra para el período, sin fecha. El tema es la clasificación propia.
 
-Comprobación. Las pruebas recalculan todas las celdas desde `expedientes.json`, `legisladores.json` y `clasificacion-temas.json`.
+Comprobación. Las pruebas recalculan todas las cifras desde `expedientes.json`, `legisladores.json` y `clasificacion-temas.json`.
 
 ## Votos de partidos y bancadas por tema
 
@@ -421,7 +424,7 @@ Comprobación. Las pruebas recalculan a mano, con un recuento aparte de `votacio
 
 Decisión de alcance (#93). Las mismas cifras de los votos por tema, ordenadas por partido en lugar de por tema. Se calculan en `sitio/src/lib/perfilPartidos.js` tomando, para cada tema y cámara, la fila del partido en `votosPorTema`, sin otro cálculo.
 
-- **Índice `/partidos/`.** Empieza con la composición actual de cada cámara (la misma de la portada), sigue con la coincidencia de votos, la unidad de voto y los proyectos por tema y partido, y termina con un enlace al perfil de cada partido y a la página de cada tema (#178). Orden de los partidos: de más a menos legisladores en ejercicio en el Congreso y, a igualdad, por nombre; es solo un orden.
+- **Índice `/partidos/`.** Empieza con la composición actual de cada cámara (la misma de la portada), sigue con la coincidencia de votos, la unidad de voto y los temas en que se concentra cada partido, y termina con un enlace al perfil de cada partido y a la página de cada tema (#178). Orden de los partidos: de más a menos legisladores en ejercicio en el Congreso y, a igualdad, por nombre; es solo un orden.
 - **Perfil `/partidos/{partidoUnificado}/`.** Uno por cada partido unificado con al menos un legislador registrado en el período (11 en 2023-2028). Muestra los legisladores en ejercicio por cámara (los de la composición, sin vitalicios), el texto oficial del partido en cada cámara y una tabla compacta por cámara (#99), con una fila por tema en el orden de `temas.json`: una mini barra con el reparto, el porcentaje y la cantidad de `SI`, `NO`, `ABSTENCIÓN/BLANCO`, `NO VOTA` (solo si el partido tiene alguno en esa cámara) y `AUSENTE` sobre todos sus votos registrados en el tema, los votos registrados y las votaciones, y el nombre del tema enlazado a `/votos-por-tema/{tema}/`. Las mociones y otras opciones van juntas en la columna "Otras opciones", cuya cifra es su suma; el detalle de la celda nombra cada una con su cifra. Un tema sin votos del partido en esa cámara queda con la fila sin cifras.
 - **Sin repetir la página del tema.** El perfil no lista las votaciones; la lista con la etapa de cada una está en la página del tema, que enlaza a cada perfil desde el nombre del partido.
 - **Reglas.** Las de los votos por tema: cámaras por separado, sin cifra única de apoyo, sin umbral y con la cantidad de votaciones a la vista, partido según el registro del período. Si el partido no tuvo votos en un tema en una cámara, esa cámara no aparece; si no tuvo en ninguna, el tema lo dice. "Pendiente de clasificación" va al final si tiene votaciones.
