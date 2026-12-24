@@ -1,0 +1,84 @@
+# Une cada semana la rama principal a la rama laboratorio, para que la versión de prueba tenga los datos oficiales al día (#222).
+#
+# - Corre desde main, porque GitHub solo ejecuta las tareas programadas de la rama principal, pero solo escribe en
+#   laboratorio: no cambia nada del sitio publicado.
+# - Une todo main y no solo datos/. Copiar los datos sueltos haría que las dos ramas cambien los mismos archivos por
+#   separado y dejaría en conflicto el PR del Laboratorio (#203).
+# - Si hay un conflicto o una prueba falla, no se sube nada: la rama queda como estaba, la ejecución queda como fallida y
+#   GitHub avisa por correo. Ese conflicto se resuelve a mano.
+# - GitHub no deja que una tarea suba cambios en .github/workflows. La sincronización diaria no los toca; cuando un PR los
+#   cambia en main, hay que unir main a laboratorio a mano al integrarlo. Si no se hizo, esta tarea avisa.
+# - Corre antes que las otras tareas del lunes, que leen de esa rama.
+name: Datos oficiales en el Laboratorio
+
+on:
+  schedule:
+    - cron: "17 8 * * 1" # lunes, 05:17 en Paraguay (UTC-3)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: laboratorio-datos
+  cancel-in-progress: false
+
+jobs:
+  unir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RAMA: laboratorio
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: laboratorio
+          fetch-depth: 0 # para unir hace falta la historia
+
+      - name: Unir la rama principal
+        id: unir
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git merge-base --is-ancestor origin/main HEAD; then
+            echo "Nada que unir."
+            exit 0
+          fi
+          if ! git merge --no-edit -m "Une la rama principal: datos oficiales al día" origin/main; then
+            echo "::error::Hay que unir main a mano. En conflicto: $(git diff --name-only --diff-filter=U | paste -sd' ')"
+            exit 1
+          fi
+          if ! git diff --quiet HEAD^1 HEAD -- .github/workflows; then
+            echo "::error::Hay que unir main a mano: cambiaron tareas de GitHub y una tarea no puede subir esos archivos."
+            exit 1
+          fi
+          echo "hay=si" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v6
+        if: steps.unir.outputs.hay
+        with:
+          node-version-file: sitio/.node-version
+          cache: npm
+          cache-dependency-path: sitio/package-lock.json
+
+      - name: Comprobar la unión
+        if: steps.unir.outputs.hay
+        run: |
+          python3 -m unittest discover -s importador/pruebas -t .
+          python3 -m unittest discover -s laboratorio/pruebas -t .
+          cd sitio
+          npm ci --silent
+          npm test
+          npm run build
+          npm run test:compilacion
+
+      - name: Subir a la rama laboratorio
+        if: steps.unir.outputs.hay
+        run: |
+          for intento in 1 2 3; do
+            git push origin "HEAD:$RAMA" && exit 0
+            # Alguien subió algo mientras tanto: se suma, sin rehacer la unión.
+            git fetch -q origin "$RAMA"
+            git merge --no-edit FETCH_HEAD
+          done
+          exit 1
