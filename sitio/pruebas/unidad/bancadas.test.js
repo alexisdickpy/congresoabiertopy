@@ -56,7 +56,7 @@ test("el partido es el actual y la bancada, la oficial", () => {
     const l = oficiales.find((x) => x.idLegislador === a.idLegislador && x.partidoPolitico === a.partidoOficial);
     if (!l) continue;
     const suyas = personas.filter((p) => p.bancada === texto(l.bancada) && p.clase === clasePartido(a.partidoActual));
-    assert.ok(suyas.some((p) => p.nombre.includes(l.apellidos.trim().split(" ")[0])), l.apellidos);
+    assert.ok(suyas.some((p) => p.url.includes(`/${a.slug}/`)), a.slug);
   }
 });
 
