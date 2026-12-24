@@ -146,6 +146,33 @@ class Avisos(unittest.TestCase):
         self.assertEqual(texto.lower().count("presentado por"), 1)
         self.assertIn("Presentado por 🔴 Ana Pérez (ANR), 🔷 Luis Gómez (PPQ), Eva Díaz", texto)
 
+    def test_cambio_de_partido_en_los_autores_y_no_en_los_votos(self):
+        self.poner_partidos()
+        self.correr()
+        (self.salida / "propios" / "afiliaciones.json").write_bytes(json_bytes({"afiliaciones": [
+            {"idLegislador": 10, "partidoOficial": "Partido A", "partidoActual": "Partido B"},
+            {"idLegislador": 11, "partidoOficial": "Texto que la API ya cambió", "partidoActual": "Partido A"}]}))
+        # El cambio por sí solo no envía nada ni toca el registro.
+        registro = (self.salida / "propios" / "avisos-telegram.json").read_bytes()
+        self.correr()
+        self.assertEqual(self.enviados, [])
+        self.assertEqual((self.salida / "propios" / "avisos-telegram.json").read_bytes(), registro)
+        (self.salida / "fuente" / "2023-2028" / "votos.csv").write_text(
+            "idVotacion,idLegislador,sentidoVotacion\n2,10,SI\n", encoding="utf-8")
+        nueva = votacion(2)
+        nueva["proyecto"]["idProyecto"] = 50
+        self.poner(votaciones=[votacion(1), nueva], autores=[{"idProyecto": 50, "legislador": {
+            "idLegislador": 10, "nombres": "Ana", "apellidos": "Pérez", "partidoPolitico": "Partido A"}}])
+        nuevo = proyecto(2)
+        nuevo["autores"] = [{"idLegislador": 10, "nombres": "Ana", "apellidos": "Pérez"},
+                            {"idLegislador": 11, "nombres": "Luis", "apellidos": "Gómez"}]
+        self.poner_proyectos(proyecto(1, "Ana Pérez"), nuevo)
+        self.correr()
+        self.assertIn("🔷 Ana Pérez (PPQ), 🔷 Luis Gómez (PPQ)", self.textos("proyectos")[0])
+        texto, = self.textos("votaciones")
+        self.assertIn("Presentado por 🔷 Ana Pérez (PPQ)", texto)
+        self.assertIn("🔴 ANR " + "🟩" * 10 + " 1 Sí", texto)
+
     def test_proyecto_sin_autores_conserva_el_titulo_entero(self):
         self.correr()
         nuevo = proyecto(2, iniciativa="PODER EJECUTIVO")
