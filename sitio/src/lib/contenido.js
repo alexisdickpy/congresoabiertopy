@@ -24,6 +24,7 @@ import portada from "../contenido/portada.json" with { type: "json" };
 import privacidad from "../contenido/privacidad.json" with { type: "json" };
 import proyectos from "../contenido/proyectos.json" with { type: "json" };
 import rankings from "../contenido/rankings.json" with { type: "json" };
+import sesiones from "../contenido/sesiones.json" with { type: "json" };
 import sobre from "../contenido/sobre.json" with { type: "json" };
 import temas from "../contenido/temas.json" with { type: "json" };
 import test from "../contenido/test.json" with { type: "json" };
@@ -32,7 +33,7 @@ import { fill } from "./rellenar.js";
 
 export { fill };
 
-export const textos = { apoyo, buscar, coincidencia, colabora, contacto, datos, error404, estadisticas, general, interaccion, legisladores, leyes, metodologia, parecidos, partidos, portada, privacidad, proyectos, rankings, sobre, temas, test, votaciones };
+export const textos = { apoyo, buscar, coincidencia, colabora, contacto, datos, error404, estadisticas, general, interaccion, legisladores, leyes, metodologia, parecidos, partidos, portada, privacidad, proyectos, rankings, sesiones, sobre, temas, test, votaciones };
 
 const escapar = (valor) => String(valor).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 

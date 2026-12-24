@@ -8,6 +8,7 @@ import Hemiciclo from "../components/Hemiciclo.astro";
 import ResumenProyectos from "../components/ResumenProyectos.astro";
 import { periodos } from "../lib/datos.js";
 import { CANTIDAD_AUTORES, estadisticas } from "../lib/estadisticas.js";
+import { sesionesDiputados } from "../lib/sesiones.js";
 import * as rutas from "../lib/rutas.js";
 import { textos, fill, md, crudo } from "../lib/contenido.js";
 const tx = textos.estadisticas.pagina;
@@ -15,6 +16,8 @@ const txc = textos.general.comunes;
 
 const periodo = periodos().find((p) => p.vigente).id;
 const e = estadisticas(periodo);
+const txs = textos.sesiones.pagina;
+const sesiones = sesionesDiputados(periodo);
 const numero = (n: number) => n.toLocaleString("es-PY");
 ---
 
@@ -86,6 +89,8 @@ const numero = (n: number) => n.toLocaleString("es-PY");
   </div>
   <h2>{txc.decisionesSinVotacionNominal}</h2>
   <p class="lectura" set:html={md(tx.ademasDecisionesDelPlenarioSobre, { url1: crudo(rutas.decisionesSinNominal()), decisiones: numero(e.decisiones.length) })} />
+  <h2>{txs.enEstadisticasTitulo}</h2>
+  <p class="lectura" set:html={md(txs.enEstadisticas, { desde: sesiones.desde, cantidad: sesiones.ordinariasSinInicio, total: sesiones.tipos[0].total, url: crudo(rutas.sesionesSinQuorum()) })} />
   <p class="chico texto-suave" set:html={md(tx.metodologiaDatosAbiertos, { url1: crudo(rutas.metodologia()), url2: crudo(rutas.datosAbiertos()) })} />
 </Base>
 

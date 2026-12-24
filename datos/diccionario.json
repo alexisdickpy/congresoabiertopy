@@ -1703,6 +1703,81 @@
           "descripcion": "Siempre «SILpy»."
         }
       ]
+    },
+    "sesiones-diputados": {
+      "descripcion": "Sesiones ordinarias y extraordinarias de la Cámara de Diputados con el resultado de su control de quórum. No sale de la API de datos abiertos: sale de Sesión Digital, en el sitio de la Cámara de Diputados, que enlaza sesiones desde el 20/05/2025. No hay un registro equivalente del Senado en estos datos.",
+      "archivos": [
+        "fuente/{período}/sesiones-diputados.json",
+        "fuente/{período}/sesiones-diputados.csv"
+      ],
+      "campos": [
+        {
+          "campo": "idSesion",
+          "origen": "oficial",
+          "tipo": "texto",
+          "descripcion": "Código de la sesión en la dirección de su página, con la fecha (aammdd) y el tipo: SO, ordinaria; SE, extraordinaria. Un número al final distingue varias extraordinarias del mismo día."
+        },
+        {
+          "campo": "url",
+          "origen": "oficial",
+          "tipo": "texto",
+          "descripcion": "Página oficial de la sesión, con su cronología."
+        },
+        {
+          "campo": "titulo",
+          "origen": "oficial",
+          "tipo": "texto",
+          "descripcion": "Título de la sesión, tal como figura en su página. Puede tener errores en la fecha."
+        },
+        {
+          "campo": "horaInicio",
+          "origen": "oficial",
+          "tipo": "texto",
+          "descripcion": "Primera hora de la cronología."
+        },
+        {
+          "campo": "horaFin",
+          "origen": "oficial",
+          "tipo": "texto",
+          "descripcion": "Hora de finalización. En algunas sesiones la fuente publica `00:00`."
+        },
+        {
+          "campo": "controlInicial",
+          "origen": "oficial",
+          "tipo": "texto",
+          "descripcion": "Resultado del control de quórum del inicio de la sesión, en palabras de la fuente. Nulo si la página no lo indica."
+        },
+        {
+          "campo": "cierre",
+          "origen": "oficial",
+          "tipo": "texto",
+          "descripcion": "Texto con que la fuente registra que la sesión se levantó por falta de quórum después de comenzar. Nulo si no lo registra."
+        },
+        {
+          "campo": "_propio.fecha",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Fecha de la sesión (`aaaa-mm-dd`), según el código de su dirección."
+        },
+        {
+          "campo": "_propio.tipo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "ORDINARIA o EXTRAORDINARIA, según el código."
+        },
+        {
+          "campo": "_propio.estado",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "«sin quórum al inicio», «levantada por falta de quórum» (comenzó y se levantó después) o «ninguna de las dos», a partir de los dos textos oficiales."
+        },
+        {
+          "campo": "_propio.fuente",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Siempre «Cámara de Diputados, Sesión Digital»."
+        }
+      ]
     }
   }
 }

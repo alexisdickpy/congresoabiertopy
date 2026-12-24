@@ -35,6 +35,7 @@
     "valoresOficialesDelPeriodoLegislativo": "Valores oficiales del período legislativo {id}",
     "datosAgregadosPorEsteProyecto": "Datos agregados por este proyecto (no oficiales)",
     "cifrasCalculadasPorEsteProyecto": "Cifras calculadas por este proyecto (no oficiales)",
-    "otrosArchivos": "Otros archivos"
+    "otrosArchivos": "Otros archivos",
+    "sesionesDeDiputados": "Sesiones de la Cámara de Diputados desde el 20/05/2025, con el resultado de su control de quórum. Origen: Cámara de Diputados, Sesión Digital."
   }
 }

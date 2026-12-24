@@ -33,6 +33,7 @@ TABLAS = {
     "autores": "idProyecto",
     "expedientes": "idLegislador",
     "comisiones": "idComision",
+    "sesiones-diputados": "idSesion",
 }
 
 

@@ -186,6 +186,17 @@ Decisión de alcance (#57). La página `/rankings/` muestra, además de la lista
 - **Portada.** Estas listas no van en la portada.
 - **Título (#190).** "Más veces "AUSENTE" al votar" y "Más veces "presente" al votar". Hablan de cada votación y no de la sesión. `AUSENTE` es la palabra del registro oficial. "Presente" es propia, va entre comillas y la página la define: no figura como `AUSENTE` en esa votación. Antes eran más "ausentes" y más "presentes". La página aclara junto al título que solo cuenta votaciones nominales, las únicas con el voto de cada legislador publicado. Las direcciones (`#mas-ausentes` y `#mas-presentes`) no cambiaron.
 
+## Sesiones de Diputados y quórum
+
+Decisión de alcance (#185). `/sesiones-sin-quorum/` (`lib/sesiones.js`) usa `sesiones-diputados.json`, que arma `importador/diputados.py` con las páginas de [Sesión Digital](https://diputados.gov.py/sesiones/sesion-digital), en el sitio de la Cámara de Diputados. La API no registra el quórum.
+
+- **Lectura.** Los dos listados (año en curso y años anteriores) enlazan una página por sesión. Se guardan el título, las horas, el texto del primer control de quórum y el del cierre, sin cambios salvo los rótulos de columna que los cortan. En cada sincronización se piden los listados, las sesiones nuevas y las de los últimos 15 días. Una sesión guardada no se borra. Si la fuente falla, quedan las guardadas y un aviso; si una sesión se levanta por un motivo que el importador no reconoce, también se avisa.
+- **Estados** (`_propio.estado`, dato propio). "Sin quórum al inicio": el primer control dice que no reúne o no registra quórum. "Levantada por falta de quórum": comenzó y más adelante el texto dice que no hay quórum y que se levanta la sesión. "Ninguna de las dos": lo demás, incluidas las sesiones con un control intermedio sin quórum que continuaron.
+- **Presentación.** Ordinarias y extraordinarias van aparte. En las ordinarias sin quórum al inicio se indica si ese día hubo una extraordinaria que sí comenzó, porque un titular sin ese dato daría a entender que no se sesionó. No se nombran personas ni partidos.
+- **Cobertura.** Desde el 20/05/2025, la sesión más antigua que enlaza la fuente. Se probaron además las direcciones de los martes anteriores del período, con el mismo formato, y no existen. No incluye la sesión preparatoria ni la Comisión Permanente. En el sitio del Senado no se encontró un registro equivalente; sus actas y resultados, que están en SILpy, quedan por revisar.
+- **Verificación (24/12/2026).** Se leyó el texto oficial de las 27 sesiones sin quórum al inicio y de las 66 levantadas. Las 8 planillas de asistencia legibles de las primeras muestran 40 presentes o menos.
+- **Planillas de asistencia: no se usan.** Faltan en unas 20 sesiones, tienen varios formatos y muchas dicen "registro preliminar". Tampoco reemplazan las ausencias en votaciones nominales, porque miden otra cosa: en las 18 sesiones de 2026 con planilla legible y votaciones nominales, 2.119 de las 3.267 marcas AUSENTE corresponden a diputados que la planilla del mismo día da por presentes.
+
 ## NO VOTA y abstenciones en votaciones nominales
 
 Decisión de alcance (#38). Además de las ausencias, la ficha muestra otras dos cifras con **el mismo denominador**, todas las votaciones nominales del período en cuya lista oficial figura, de cualquier tipo de expediente.
