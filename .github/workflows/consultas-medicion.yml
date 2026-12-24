@@ -1,0 +1,67 @@
+# Mide cuánto aciertan los modelos de Workers AI al interpretar preguntas (consultas/README.md, #169): publica una
+# copia temporal, hace las preguntas de prueba y borra la copia. No toca el sitio ni los servicios publicados.
+
+name: Medición de las consultas en lenguaje natural
+
+on:
+  workflow_dispatch:
+    inputs:
+      conjunto:
+        description: Preguntas que se usan (ajuste o reservadas)
+        default: reservadas
+      modelos:
+        description: Modelos, separados por comas
+        default: clef-flash
+  push:
+    branches: [issue-169-medicion]
+    paths: [consultas/medicion/pedido.env]
+
+permissions:
+  contents: read
+
+concurrency: consultas-medicion
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: consultas/medicion
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+      CONJUNTO: ${{ inputs.conjunto }}
+      MODELOS: ${{ inputs.modelos }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: sitio/.node-version
+      - name: Instalar las herramientas
+        run: npm install --no-save --no-package-lock wrangler@4
+      - name: Qué se mide
+        if: github.event_name == 'push'
+        run: cat pedido.env >> "$GITHUB_ENV"
+      - name: Publicar la copia temporal
+        run: |
+          CLAVE=$(openssl rand -hex 24)
+          echo "::add-mask::$CLAVE"
+          echo "CLAVE=$CLAVE" >> "$GITHUB_ENV"
+          # El registro es público: la dirección temporal de la cuenta no se muestra.
+          npx wrangler deploy --var "CLAVE:$CLAVE" > "$RUNNER_TEMP/despliegue.txt" 2>&1 || { sed -E "s/[a-z0-9.-]+\.workers\.dev/***/g; s/$CLAVE/***/g" "$RUNNER_TEMP/despliegue.txt"; exit 1; }
+          URL=$(grep -oE 'https://[^ ]+workers\.dev' "$RUNNER_TEMP/despliegue.txt" | head -1)
+          echo "::add-mask::${URL#https://}"
+          echo "URL=$URL" >> "$GITHUB_ENV"
+      - name: Medir
+        run: |
+          node medir.mjs enviar "$URL" "$CONJUNTO" "$MODELOS" "$RUNNER_TEMP/salidas.json"
+          node medir.mjs resumir "$RUNNER_TEMP/salidas.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: salidas-${{ env.CONJUNTO }}
+          path: ${{ runner.temp }}/salidas.json
+      - name: Borrar la copia temporal
+        if: always()
+        run: npx wrangler delete --force
