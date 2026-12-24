@@ -56,10 +56,10 @@ Los votos distintos a la mayoría de su partido (#39) usan el texto oficial dent
 
 Partido y bancada siguen siendo un valor por período, sin fecha (ver las limitaciones).
 
-**Cambios de partido que la API no registra** (#180). Van a mano en [`datos/propios/afiliaciones.json`](../datos/propios/afiliaciones.json), con el texto oficial que corrigen, el partido actual, la fecha y las fuentes. Se aplican en `sitio/src/lib/afiliaciones.js`.
+**Cambios de partido que la API no registra** (#180). Van a mano en [`datos/propios/afiliaciones.json`](../datos/propios/afiliaciones.json), con el texto oficial que corrigen, el partido actual, la fecha y las fuentes. Se aplican en `sitio/src/lib/afiliaciones.js` y, para el bot, en `importador/avisos.py`.
 
-- **Dónde se usa el partido actual.** Composición de las cámaras, listado y su filtro, ficha, mapa, estadísticas de autores, proyectos presentados por partido y la etiqueta de cada persona en las comparaciones. Siempre con el valor oficial a la vista en la ficha.
-- **Dónde no.** Todo lo que se calcula con votos por partido (mayorías, votos distintos, unidad de voto, coincidencia, votos por tema, test de afinidad) y las votaciones y fichas de ley. El cambio no describe los votos anteriores, y aplicarlo haría figurar a alguien votando distinto a un partido en el que no estaba.
+- **Dónde se usa el partido actual.** Composición de las cámaras, listado y su filtro, ficha, mapa, estadísticas de autores, proyectos presentados por partido la etiqueta de cada persona en las comparaciones y los autores en los avisos del bot de Telegram (#181). Siempre con el valor oficial a la vista en la ficha.
+- **Dónde no.** Todo lo que se calcula con votos por partido (mayorías, votos distintos, unidad de voto, coincidencia, votos por tema, test de afinidad) y las votaciones y fichas de ley, además del voto por partido en los avisos del bot. El cambio no describe los votos anteriores, y aplicarlo haría figurar a alguien votando distinto a un partido en el que no estaba.
 - **Cuándo deja de aplicarse.** Cuando la API publica un texto distinto del que la entrada corrige.
 - **Requisitos.** El hecho confirmado por la persona o por el partido y al menos dos fuentes públicas.
 

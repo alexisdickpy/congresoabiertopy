@@ -15,7 +15,8 @@ ya no se usan.
 
 En los proyectos, a cada autor se le agrega su partido y un círculo de color (COLOR_PARTIDO), y del título se
 omite la parte final "presentado por...", que repetiría a los autores. En las votaciones, además, se agregan el
-voto por partido y los enlaces a la votación y al proyecto en SILpy.
+voto por partido y los enlaces a la votación y al proyecto en SILpy. El partido de un autor es el actual, con los
+cambios de datos/propios/afiliaciones.json (#181); el voto por partido usa el que registra la API, como el sitio.
 
 Si ya hay votación nominal de un trámite, no se avisa como decisión del plenario.
 
@@ -182,18 +183,26 @@ def siglas_de_partidos(salida):
     return {p["partidoPolitico"]: p["sigla"] for p in (leer_json(salida / "propios" / "partidos.json") or {"partidos": []})["partidos"]}
 
 
-def siglas_de_legisladores(salida):
-    """Sigla del partido de cada legislador. La API da el partido actual, no el de cada fecha."""
-    siglas = siglas_de_partidos(salida)
-    return {l["idLegislador"]: siglas.get(l.get("partidoPolitico")) for l in tablas(salida, "legisladores") if l.get("idLegislador")}
+def cambios_de_partido(salida):
+    """{(idLegislador, texto oficial): partido actual} de los cambios que la API todavía no registra (#180)."""
+    documento = leer_json(salida / "propios" / "afiliaciones.json") or {"afiliaciones": []}
+    return {(a["idLegislador"], a["partidoOficial"]): a["partidoActual"] for a in documento["afiliaciones"]}
+
+
+def siglas_de_legisladores(salida, cambios=None):
+    """Sigla del partido de cada legislador: el que registra la API o, con `cambios`, el actual."""
+    siglas, cambios = siglas_de_partidos(salida), cambios or {}
+    return {l["idLegislador"]: siglas.get(cambios.get((l["idLegislador"], l.get("partidoPolitico")), l.get("partidoPolitico")))
+            for l in tablas(salida, "legisladores") if l.get("idLegislador")}
 
 
 def autores_de_votaciones(salida):
     """{idProyecto: textos de autores con su partido}, según autores.json. Cada autor lleva el partido de su período."""
-    siglas, por_proyecto = siglas_de_partidos(salida), {}
+    siglas, cambios, por_proyecto = siglas_de_partidos(salida), cambios_de_partido(salida), {}
     for fila in tablas(salida, "autores"):
         legislador = fila.get("legislador") or {}
         partido = legislador.get("partidoPolitico")
+        partido = cambios.get((legislador.get("idLegislador"), partido), partido)
         nombre = f"{legislador.get('nombres') or ''} {legislador.get('apellidos') or ''}".strip()
         por_proyecto.setdefault(fila["idProyecto"], []).append(nombre_con_partido(nombre, siglas.get(partido) or partido))
     return por_proyecto
@@ -356,10 +365,11 @@ def mensajes_de(tipo, pendientes, votaciones, base, salida, hoy=None):
             return [(list(pendientes), mensaje_varias_leyes(list(por_numero), base))]
         return [([l["idLey"] for l in registros], mensaje_ley(registros, votaciones, base, hoy))
                 for registros in por_numero.values()]
-    siglas = siglas_de_legisladores(salida)
+    # Los autores van con su partido actual; los votos, con el que registra la API, como la página de la votación (#181).
+    siglas = siglas_de_legisladores(salida, cambios_de_partido(salida))
     if tipo == "votaciones":
         encabezado = f"Votaciones nominales de proyectos de ley nuevas en los datos abiertos\n\n{LEYENDA_VOTOS}"
-        por_partido = votos_por_partido(salida, set(pendientes), siglas)
+        por_partido = votos_por_partido(salida, set(pendientes), siglas_de_legisladores(salida))
         autores = autores_de_votaciones(salida)
         bloques = [bloque_votacion(v, base, por_partido.get(i), autores.get((v.get("proyecto") or {}).get("idProyecto")), hoy)
                    for i, v in pendientes.items()]
