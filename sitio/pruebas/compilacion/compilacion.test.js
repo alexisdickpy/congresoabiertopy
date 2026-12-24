@@ -1428,3 +1428,9 @@ test("los viajes van en dos listas separadas y enlazan a fichas que existen (#19
   for (const [, url] of html.matchAll(/href="(\/legisladores\/[^"]+\/)"/g)) assert.ok(existsSync(pagina(url)), url);
   assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.viajes()}"`));
 });
+
+test("la página de consultas apunta al servicio y no se indexa (#169)", () => {
+  const html = leer(rutas.consultas());
+  assert.ok(html.includes(`data-servicio="${rutas.apiConsultas()}"`));
+  assert.match(html, /<meta name="robots" content="[^"]*noindex/);
+});

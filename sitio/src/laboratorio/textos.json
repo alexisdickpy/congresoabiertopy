@@ -69,6 +69,11 @@
         "titulo": "Autores de leyes con varios proyectos",
         "texto": "Contar a los autores de todos los proyectos que terminaron en una misma ley.",
         "issue": 191
+      },
+      {
+        "titulo": "Preguntale a los datos",
+        "texto": "Escribí una pregunta con tus palabras y la respuesta sale de los datos del sitio.",
+        "issue": 169
       }
     ]
   },
@@ -475,5 +480,36 @@
         "**Lo que no muestra:** los viajes que las cámaras no publicaron en estas listas. Que alguien no figure no quiere decir que no haya viajado."
       ]
     }
+  },
+  "consultas": {
+    "titulo": "Preguntale a los datos",
+    "descripcion": "Preguntas en lenguaje natural sobre leyes, proyectos, votaciones y legisladores de Paraguay.",
+    "intro": "Escribí una pregunta sobre leyes, proyectos, votaciones o legisladores del período 2023-2028. Una inteligencia artificial interpreta la pregunta; la respuesta sale de los datos del sitio.",
+    "etiqueta": "Tu pregunta",
+    "boton": "Preguntar",
+    "ejemplos": "Por ejemplo:",
+    "sugerencias": [
+      "leyes de salud sancionadas en 2024",
+      "¿Cómo se votó la ley 7513?",
+      "¿Qué senadores tienen más ausencias en votaciones?"
+    ],
+    "privacidad": "No guardamos las preguntas. Se envían a un servicio de Cloudflare para interpretarlas: no escribas datos personales.",
+    "sinJavascript": "Para preguntar hace falta activar JavaScript. Los mismos datos están en [Leyes]({leyes}), [Proyectos]({proyectos}) y [Legisladores]({legisladores}).",
+    "buscar": {
+      "leyes": "Buscar leyes",
+      "proyectos": "Buscar proyectos",
+      "legisladores": "Ver legisladores"
+    },
+    "buscando": "Buscando…",
+    "vacia": "Escribí una pregunta.",
+    "sinServicio": "El servicio de preguntas no está disponible en este momento. Los mismos datos se pueden buscar en el sitio.",
+    "entendido": "Esto entendimos",
+    "entendidoAyuda": "Si no es lo que preguntaste, probá con otras palabras.",
+    "deTotal": "Se muestran {cantidad} de {total}.",
+    "opciones": "Elegí una opción",
+    "enlaces": "Buscar en el sitio",
+    "completa": "Ver la información completa",
+    "fuente": "{cita}. Actualizado el {fecha}.",
+    "respuesta": "Respuesta"
   }
 }

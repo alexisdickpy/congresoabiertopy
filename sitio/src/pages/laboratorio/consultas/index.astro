@@ -1,0 +1,231 @@
+---
+// Consultas en lenguaje natural (#169): la página envía la pregunta al servicio y muestra lo que responde, siempre como
+// texto. No guarda preguntas ni las pone en la dirección. Versión de prueba: no se indexa.
+import Base from "../../../layouts/Base.astro";
+import Aviso from "../../../laboratorio/Aviso.astro";
+import textos from "../../../laboratorio/textos.json";
+import { MAXIMO_PREGUNTA } from "../../../laboratorio/consultas.js";
+import { crudo, md } from "../../../lib/contenido.js";
+import * as rutas from "../../../lib/rutas.js";
+const tx = textos.consultas;
+/** Para cuando el servicio no contesta. */
+const enlaces = [[tx.buscar.leyes, rutas.leyes()], [tx.buscar.proyectos, rutas.proyectos()], [tx.buscar.legisladores, rutas.legisladores()]].map(([texto, ruta]) => ({ texto, enlace: `https://congresoabiertopy.com${ruta}` }));
+---
+
+<Base titulo={tx.titulo} descripcion={tx.descripcion} indexar={false}>
+  <Aviso />
+  <p class="chico"><a href={rutas.laboratorio()}>← {textos.portada.titulo}</a></p>
+  <h1>{tx.titulo}</h1>
+  <p class="lectura">{tx.intro}</p>
+  <noscript><p class="lectura" set:html={md(tx.sinJavascript, { leyes: crudo(rutas.leyes()), proyectos: crudo(rutas.proyectos()), legisladores: crudo(rutas.legisladores()) })} /></noscript>
+
+  <form class="consulta" hidden data-servicio={rutas.apiConsultas()} data-local={rutas.apiConsultasLocal()} data-textos={JSON.stringify(tx)} data-enlaces={JSON.stringify(enlaces)}>
+    <label for="pregunta">{tx.etiqueta}</label>
+    <div class="fila">
+      <input type="text" id="pregunta" maxlength={MAXIMO_PREGUNTA} autocomplete="off" enterkeyhint="send" aria-describedby="privacidad" />
+      <button type="submit" class="boton">{tx.boton}</button>
+    </div>
+    <p class="chico texto-suave" id="privacidad">{tx.privacidad}</p>
+    <div class="sugerencias">
+      <p class="chico">{tx.ejemplos}</p>
+      {tx.sugerencias.map((s) => <button type="button" class="opcion chico" data-pregunta={s}>{s}</button>)}
+    </div>
+  </form>
+  <p role="status" class="espera" data-espera></p>
+  <section class="respuesta" data-respuesta tabindex="-1" aria-label={tx.respuesta} hidden></section>
+</Base>
+
+<script>
+  import { enlaceSeguro, fechaDeActualizacion, preguntar } from "../../../laboratorio/consultas.js";
+  import { fill } from "../../../lib/rellenar.js";
+
+  const form = document.querySelector<HTMLFormElement>(".consulta")!;
+  const tx = JSON.parse(form.dataset.textos!);
+  const campo = form.querySelector("input")!;
+  const boton = form.querySelector<HTMLButtonElement>("[type=submit]")!;
+  const espera = document.querySelector<HTMLElement>("[data-espera]")!;
+  const zona = document.querySelector<HTMLElement>("[data-respuesta]")!;
+  const servicio = location.hostname === "localhost" ? form.dataset.local! : form.dataset.servicio!;
+
+  type Hijo = Node | string | null | undefined | false;
+  /** Elemento con texto: nada de la respuesta se interpreta como HTML. */
+  function el(etiqueta: string, clase: string, ...hijos: Hijo[]) {
+    const e = document.createElement(etiqueta);
+    if (clase) e.className = clase;
+    e.append(...hijos.filter((h): h is Node | string => Boolean(h)));
+    return e;
+  }
+  function vinculo(texto: string, url: string | null) {
+    const seguro = enlaceSeguro(url);
+    if (!seguro) return document.createTextNode(texto);
+    const a = document.createElement("a");
+    a.href = seguro;
+    a.textContent = texto;
+    return a;
+  }
+
+  function lista(l: any) {
+    const filas = l.elementos.map((x: any) =>
+      el("li", "",
+        el("p", "", x.enlace ? vinculo(x.titulo, x.enlace) : String(x.titulo)),
+        x.detalle && el("p", "chico detalle", x.detalle),
+        x.cifras && el("p", "chico", x.cifras),
+        [x.partido, x.estado, x.fecha].some(Boolean) && el("p", "chico texto-suave", [x.partido, x.estado, x.fecha].filter(Boolean).join(" · ")),
+      ));
+    return [
+      el("h3", "", l.titulo),
+      l.total > l.elementos.length && el("p", "chico texto-suave", fill(tx.deTotal, { cantidad: String(l.elementos.length), total: String(l.total) })),
+      el("ul", "elementos", ...filas),
+    ];
+  }
+
+  function mostrar(d: any, pregunta: string) {
+    if (!d) d = { estado: "error", mensaje: tx.sinServicio, enlaces: JSON.parse(form.dataset.enlaces!) };
+    const { entendido, mensaje, cifras = [], listas = [], opciones = [], enlaces = [], enlace, fuente, avisos = [] } = d;
+    const partes: Hijo[] = [];
+    if (entendido?.texto) partes.push(el("div", "entendido", el("p", "chico", el("strong", "", tx.entendido)), el("p", "", entendido.texto), el("p", "chico texto-suave", tx.entendidoAyuda)));
+    if (mensaje) partes.push(el("p", "mensaje", mensaje));
+    if (cifras.length) partes.push(el("dl", "cifras", ...cifras.map((c: any) => el("div", "", el("dt", "chico", c.etiqueta), el("dd", "", String(c.valor))))));
+    for (const l of listas) partes.push(...lista(l));
+    if (opciones.length) {
+      const botones = opciones.map((o: any) => {
+        const b = el("button", "opcion", o.texto, o.detalle && el("span", "chico texto-suave", o.detalle)) as HTMLButtonElement;
+        b.type = "button";
+        // Con `persona` se repite la pregunta original; con `pregunta`, se envía esa.
+        b.addEventListener("click", () => enviar(o.pregunta ?? pregunta, o.persona));
+        return b;
+      });
+      partes.push(el("h3", "", tx.opciones), el("div", "opciones", ...botones));
+    }
+    if (enlace && enlaceSeguro(enlace)) partes.push(el("p", "", vinculo(tx.completa, enlace)));
+    if (enlaces.length) partes.push(el("h3", "", tx.enlaces), el("ul", "", ...enlaces.map((x: any) => el("li", "", vinculo(x.texto, x.enlace)))));
+    if (avisos.length) partes.push(el("ul", "chico avisos", ...avisos.map((a: string) => el("li", "", a))));
+    if (fuente?.cita) partes.push(el("p", "chico texto-suave", fill(tx.fuente, { cita: fuente.cita, fecha: fechaDeActualizacion(fuente.actualizado) })));
+    zona.replaceChildren(...partes.filter((p): p is Node | string => Boolean(p)));
+    zona.dataset.estado = d.estado;
+    zona.hidden = false;
+    zona.focus({ preventScroll: true });
+    zona.scrollIntoView({ block: "nearest" });
+  }
+
+  let ocupado = false;
+  async function enviar(pregunta: string, persona?: string) {
+    if (ocupado) return;
+    pregunta = pregunta.trim();
+    if (!pregunta) {
+      espera.textContent = tx.vacia;
+      campo.focus();
+      return;
+    }
+    ocupado = true;
+    boton.disabled = true;
+    campo.value = pregunta;
+    zona.hidden = true;
+    espera.textContent = tx.buscando;
+    const d = await preguntar(servicio, { pregunta, persona });
+    espera.textContent = "";
+    ocupado = false;
+    boton.disabled = false;
+    mostrar(d, pregunta);
+  }
+
+  form.hidden = false;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    enviar(campo.value);
+  });
+  for (const b of form.querySelectorAll<HTMLElement>("[data-pregunta]")) b.addEventListener("click", () => enviar(b.dataset.pregunta!));
+</script>
+
+<style>
+  .consulta,
+  .respuesta {
+    max-width: 52rem;
+  }
+  .consulta[hidden],
+  .respuesta[hidden] {
+    display: none;
+  }
+  .fila {
+    display: flex;
+    gap: var(--espacio-3);
+  }
+  .fila input {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+  }
+  .consulta p {
+    margin: var(--espacio-2) 0;
+  }
+  .sugerencias {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-2);
+  }
+  .espera {
+    min-height: 1.5em;
+    margin: var(--espacio-3) 0;
+  }
+  /* Lo que sigue lo crea el navegador con la respuesta. */
+  .consulta .opcion,
+  .respuesta :global(.opcion) {
+    padding: var(--espacio-2) var(--espacio-3);
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    background: transparent;
+    color: var(--color-enlace);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .consulta .opcion {
+    font-size: var(--tamano-chico);
+  }
+  .respuesta {
+    overflow-wrap: anywhere;
+  }
+  .respuesta :global(.entendido) {
+    padding: var(--espacio-3) var(--espacio-4);
+    margin-bottom: var(--espacio-4);
+    border-left: var(--borde-grueso) solid var(--color-acento);
+    background: var(--color-superficie);
+  }
+  .respuesta :global(.entendido p) {
+    margin: 0;
+  }
+  .respuesta :global(.mensaje) {
+    font-size: var(--tamano-titulo-3);
+  }
+  .respuesta :global(.cifras) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
+    gap: var(--espacio-3) var(--espacio-5);
+    margin: var(--espacio-4) 0;
+  }
+  .respuesta :global(.cifras dd) {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-2);
+  }
+  .respuesta :global(.elementos) {
+    margin: 0 0 var(--espacio-5);
+    padding: 0;
+    list-style: none;
+  }
+  .respuesta :global(.elementos li) {
+    padding: var(--espacio-3) 0;
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  .respuesta :global(.elementos p) {
+    margin: 0;
+  }
+  .respuesta :global(.opciones) {
+    display: grid;
+    gap: var(--espacio-2);
+    margin-bottom: var(--espacio-4);
+  }
+  .respuesta :global(.opciones span) {
+    display: block;
+  }
+</style>

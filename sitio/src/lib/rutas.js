@@ -137,6 +137,10 @@ export const parametroAnio = "anio";
 /** Viajes oficiales de los legisladores (#199). Cámara elegida: ?camara=senado o ?camara=diputados. */
 export const viajes = () => `${laboratorio()}viajes/`;
 export const parametroCamaraViajes = "camara";
+/** Consultas en lenguaje natural (#169): página, servicio que responde y servicio local para probarla. */
+export const consultas = () => `${laboratorio()}consultas/`;
+export const apiConsultas = () => "https://congresoabiertopy.com/api/consultas";
+export const apiConsultasLocal = () => "http://localhost:8790/api/consultas";
 export const youtube = (idVideo) => `https://www.youtube.com/watch?v=${idVideo}`;
 export const issue = (numero) => `${repositorio}/issues/${numero}`;
 
