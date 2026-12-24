@@ -11,9 +11,6 @@ on:
   schedule:
     - cron: "17 9 * * 1" # lunes, 06:17 en Paraguay (UTC-3)
   workflow_dispatch:
-  push: # solo para probarla
-    branches: [laboratorio]
-    paths: [".github/workflows/viajes.yml"]
 
 permissions:
   contents: write
