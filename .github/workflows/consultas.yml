@@ -1,4 +1,5 @@
-# Despliega el servicio de consultas (consultas/, #169) en congresoabiertopy.com/api/consultas y lo prueba.
+# Despliega el servicio de consultas (consultas/, #169) en congresoabiertopy.com/api/consultas, lo prueba
+# con preguntas reales y mide el tiempo de procesador (el plan gratuito da 10 ms por consulta).
 # Por ahora solo atiende a la versión de prueba del Laboratorio. No toca el sitio.
 
 name: Despliegue de las consultas en lenguaje natural

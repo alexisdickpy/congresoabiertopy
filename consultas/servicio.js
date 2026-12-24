@@ -2,7 +2,7 @@
 // El contrato está en README.md. No guarda ni registra las preguntas.
 import { leer } from "../mcp/datos.js";
 import { describir, responder } from "./respuestas.js";
-import { extraer, vocabulario } from "./extraer.js";
+import { extraer } from "./extraer.js";
 import { interpretar, leerSalida, pedidoTexto } from "./interprete.js";
 
 export const MODELO = "@cf/zai-org/glm-4.7-flash";
@@ -29,7 +29,26 @@ const enlacesDeBusqueda = (sitio) => [["Buscar leyes", "/leyes/"], ["Buscar proy
 /** Toda respuesta tiene los mismos campos; los que no corresponden van vacíos. */
 const cuerpo = (estado, x = {}) => ({ estado, entendido: null, mensaje: null, cifras: [], listas: [], opciones: [], enlaces: [], enlace: null, fuente: null, avisos: [], ...x });
 
-/** Los legisladores y las palabras de los títulos, listos para comparar. Se reutilizan unos minutos entre consultas. */
+/**
+ * Guarda en memoria por unos minutos los archivos ya leídos, para no volver a procesarlos en cada consulta.
+ * Son datos públicos: no hay nada de la pregunta ni de la persona.
+ */
+export function conMemoria(pedir, { minutos = 5, maximo = 12 } = {}) {
+  const copias = new Map();
+  return async (url) => {
+    const copia = copias.get(url);
+    if (copia?.hasta > Date.now()) return { ok: true, status: 200, text: async () => copia.texto };
+    const r = await pedir(url);
+    if (!r.ok) return r;
+    const texto = await r.text();
+    copias.delete(url);
+    if (copias.size >= maximo) copias.delete(copias.keys().next().value);
+    copias.set(url, { texto, hasta: Date.now() + minutos * 60000 });
+    return { ok: true, status: 200, text: async () => texto };
+  };
+}
+
+/** Los legisladores, listos para comparar. Se reutilizan unos minutos entre consultas. */
 let guardado = { sitio: null, hasta: 0, lista: null };
 async function legisladoresDe(ctx) {
   if (guardado.sitio !== ctx.sitio || guardado.hasta < Date.now()) guardado = { sitio: ctx.sitio, hasta: Date.now() + 300000, lista: (await leer(ctx, "legisladores.json")).datos };
@@ -45,7 +64,7 @@ function opcionesDePersonas(slugs, legisladores) {
 }
 
 /**
- * Responde una pregunta. `ctx`: { sitio, pedir(url), modelo(entrada), vocabulario (lista de palabras), hoy }.
+ * Responde una pregunta. `ctx`: { sitio, pedir(url), modelo(entrada), vocabulario (vocabularioListo), hoy }.
  * `persona`: identificador elegido entre las opciones de una respuesta anterior; reemplaza al nombre ambiguo.
  */
 export async function consultar(ctx, pregunta, persona) {
@@ -54,7 +73,7 @@ export async function consultar(ctx, pregunta, persona) {
   const salida = await ctx.modelo(pedidoTexto(pregunta, extraer(pregunta, legisladores, ctx.hoy)));
   const elegido = leerSalida(salida);
   if (!elegido) throw new Error("salida del modelo sin la forma pedida");
-  const consulta = interpretar(pregunta, elegido, legisladores, ctx.hoy, { conModelo: true, vocabulario: (ctx.palabras ??= vocabulario(ctx.vocabulario)), persona: elegida?._propio.slug });
+  const consulta = interpretar(pregunta, elegido, legisladores, ctx.hoy, { conModelo: true, vocabulario: ctx.vocabulario, persona: elegida?._propio.slug });
 
   if (consulta.tipo === "sin_datos") return cuerpo("sin_datos", { mensaje: MENSAJES.sin_datos, enlaces: enlacesDeBusqueda(ctx.sitio) });
   if (consulta.tipo === "aclarar") {

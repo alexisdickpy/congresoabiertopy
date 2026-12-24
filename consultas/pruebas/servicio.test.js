@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { contexto } from "../../mcp/pruebas/apoyo.js";
+import { vocabulario, vocabularioListo } from "../extraer.js";
 import { entorno } from "../local.mjs";
-import { atender, claveDeVisitante } from "../servicio.js";
+import { atender, claveDeVisitante, conMemoria } from "../servicio.js";
+import palabras from "../vocabulario.json" with { type: "json" };
 
 const SITIO = "https://congresoabiertopy.com";
 const ORIGEN = "https://laboratorio.observatorio-legislativo-py.pages.dev";
@@ -48,4 +50,18 @@ test("el límite cuenta una conexión IPv6 por su red", () => {
   assert.equal(claveDeVisitante("2001:db8:1:2:3:4:5:6"), claveDeVisitante("2001:db8:1:2::9"));
   assert.equal(claveDeVisitante("2001:db8::1"), "2001:db8:0:0");
   assert.equal(claveDeVisitante("192.0.2.1"), "192.0.2.1");
+});
+
+test("el vocabulario guardado es el mismo que se calcularía", () => {
+  assert.deepEqual(vocabularioListo(palabras), vocabulario(palabras.palabras));
+});
+
+test("los archivos leídos se reutilizan; las fallas no se guardan", async () => {
+  let pedidos = 0;
+  const pedir = conMemoria(async (url) => (pedidos++, new Response("datos", { status: url === "falla" ? 500 : 200 })), { maximo: 2 });
+  for (const url of ["a", "a", "falla", "falla"]) await pedir(url);
+  assert.equal(pedidos, 3);
+  assert.equal(await (await pedir("a")).text(), "datos");
+  for (const url of ["b", "c", "a"]) await pedir(url); // "a" salió para hacer lugar
+  assert.equal(pedidos, 6);
 });

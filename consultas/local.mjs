@@ -5,11 +5,12 @@
 import fs from "node:fs";
 import http from "node:http";
 import { pathToFileURL } from "node:url";
+import { vocabularioListo } from "./extraer.js";
 import { atender } from "./servicio.js";
 
 const leerJson = (r) => JSON.parse(fs.readFileSync(new URL(r, import.meta.url)));
 const guardadas = leerJson("./medicion/salidas-guardadas.json");
-const vocabulario = leerJson("./vocabulario.json");
+const vocabulario = vocabularioListo(leerJson("./vocabulario.json"));
 const copias = new Map();
 const PUERTO = 8790;
 

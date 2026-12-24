@@ -218,6 +218,8 @@ export function vocabulario(palabras) {
   for (const p of palabras) if (p.length > 3 && !porSonido.has(sonido(p))) porSonido.set(sonido(p), p);
   return { conocidas, porSonido };
 }
+/** El mismo vocabulario a partir de vocabulario.json, que ya trae los sonidos. */
+export const vocabularioListo = ({ palabras, porSonido }) => ({ conocidas: new Set(palabras), porSonido: new Map(Object.entries(porSonido)) });
 /** "tavaco" → "tabaco", si solo la segunda figura en los títulos. Lo que no se reconoce queda igual. */
 export const corregirEscritura = (texto, { conocidas, porSonido }) => texto.split(" ").map((p) => (conocidas.has(p) ? p : (porSonido.get(sonido(p)) ?? p))).join(" ");
 
