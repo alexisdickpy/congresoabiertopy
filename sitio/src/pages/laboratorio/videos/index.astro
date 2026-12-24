@@ -5,12 +5,16 @@ import Base from "../../../layouts/Base.astro";
 import Aviso from "../../../laboratorio/Aviso.astro";
 import textos from "../../../laboratorio/textos.json";
 import { videos } from "../../../laboratorio/videos.js";
+import { claveDeSesion } from "../../../laboratorio/filtroVideos.js";
+import { normalizar } from "../../../lib/texto.js";
 import { crudo, fill, md } from "../../../lib/contenido.js";
 import * as rutas from "../../../lib/rutas.js";
 const tx = textos.videos;
 const { datos, sesiones, anios } = videos();
 /** Proyectos a la vista; el resto se despliega. */
 const A_LA_VISTA = 3;
+/** Sesiones por página, con el paginador del sitio. */
+const POR_PAGINA = 10;
 const fecha = (iso: string) => iso.split("-").reverse().join("/");
 const mes = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("es-PY", { month: "short", timeZone: "UTC" }).replace(".", "");
 const cifras = { cantidad: String(sesiones.length), total: String(datos.ultima), desde: fecha(sesiones.at(-1).fecha), hasta: fecha(sesiones[0].fecha) };
@@ -25,15 +29,27 @@ const horario = (s: any) => (s.fin ? fill(tx.horario, { inicio: s.inicio, fin: s
   <p class="lectura">{tx.intro}</p>
   <p class="lectura" set:html={md(datos.completa ? tx.alcanceCompleto : tx.alcance, cifras)} />
 
-  {anios.length > 1 && <nav class="anios chico" aria-label={tx.irAlAnio}>{anios.map((a) => <a href={`#anio-${a.anio}`}>{a.anio}</a>)}</nav>}
+  <form class="filtro-videos" role="search" hidden data-buscar={rutas.parametroBuscar} data-anio={rutas.parametroAnio} data-textos={JSON.stringify(tx.buscador)}>
+    <p>
+      <label for="buscar-video">{tx.buscador.buscar}</label>
+      <input type="search" id="buscar-video" autocomplete="off" aria-describedby="ayuda-video" />
+    </p>
+    <p>
+      <label for="anio-video">{tx.buscador.anio}</label>
+      <select id="anio-video">
+        <option value="">{tx.buscador.todos}</option>
+        {anios.map((a) => <option value={a.anio}>{a.anio} ({a.sesiones.length})</option>)}
+      </select>
+    </p>
+    <p class="chico texto-suave entera" id="ayuda-video">{tx.buscador.ayuda}</p>
+    <p class="entera" role="status" data-resultado></p>
+  </form>
 
-  {anios.map((a) => (
-    <section aria-labelledby={`anio-${a.anio}`}>
-      <h2 id={`anio-${a.anio}`}>{a.anio}</h2>
-      <ol class="sesiones-video">
-        {a.sesiones.map((s: any) => (
-          <li>
-            <p class="dia"><time datetime={s.fecha}><strong>{Number(s.fecha.slice(8))}</strong> {mes(s.fecha)}</time></p>
+      <h2 class="solo-lectores">{tx.sesiones}</h2>
+      <ol class="sesiones-video" data-paginar={POR_PAGINA}>
+        {sesiones.map((s: any) => (
+          <li data-clave={claveDeSesion(s)} data-anio={s.fecha.slice(0, 4)}>
+            <p class="dia"><time datetime={s.fecha}><strong>{Number(s.fecha.slice(8))}</strong> {mes(s.fecha)}<br />{s.fecha.slice(0, 4)}</time></p>
             <div>
               <h3>{nombre(s)}</h3>
               {horario(s) && <p class="chico texto-suave">{horario(s)}</p>}
@@ -49,7 +65,7 @@ const horario = (s: any) => (s.fin ? fill(tx.horario, { inicio: s.inicio, fin: s
                   <h4>{tx.seVoto}</h4>
                   {[s.votado.slice(0, A_LA_VISTA), s.votado.slice(A_LA_VISTA)].map((grupo: any[], k) => {
                     if (!grupo.length) return null;
-                    const lista = <ul class="votado">{grupo.map((p) => <li><p class="titulo">{p.titulo}</p><p class="chico">{p.votos.map((v: any) => <a href={v.url}>{v.resultado}</a>)}</p></li>)}</ul>;
+                    const lista = <ul class="votado">{grupo.map((p) => <li data-clave={normalizar(p.completo)}><p class="titulo">{p.titulo}</p><p class="chico">{p.votos.map((v: any) => <a href={v.url}>{v.resultado}</a>)}</p></li>)}</ul>;
                     return k ? <details><summary>{fill(tx.verMas, { cantidad: String(grupo.length) })}</summary>{lista}</details> : lista;
                   })}
                 </>
@@ -58,16 +74,17 @@ const horario = (s: any) => (s.fin ? fill(tx.horario, { inicio: s.inicio, fin: s
           </li>
         ))}
       </ol>
-    </section>
-  ))}
 
   {datos.sinUnir.length > 0 && (
     <section aria-labelledby="otros-videos">
       <h2 id="otros-videos">{tx.sinUnir.titulo}</h2>
       <p class="lectura">{tx.sinUnir.intro}</p>
+      <details>
+      <summary>{fill(tx.sinUnir.ver, { cantidad: String(datos.sinUnir.length) })}</summary>
       <ul class="lectura otros">
         {datos.sinUnir.map((v: any) => <li><a href={rutas.youtube(v.id)}>{v.titulo}</a><p class="chico texto-suave">{tx.sinUnir[v.motivo as keyof typeof tx.sinUnir]}</p></li>)}
       </ul>
+      </details>
     </section>
   )}
 
@@ -79,10 +96,81 @@ const horario = (s: any) => (s.fin ? fill(tx.horario, { inicio: s.inicio, fin: s
   </section>
 </Base>
 
+<script>
+  import { contiene, palabrasDe } from "../../../laboratorio/filtroVideos.js";
+  import { fill } from "../../../lib/rellenar.js";
+
+  const form = document.querySelector<HTMLFormElement>(".filtro-videos")!;
+  const tx = JSON.parse(form.dataset.textos!);
+  const texto = form.querySelector("input")!;
+  const anio = form.querySelector("select")!;
+  const resultado = form.querySelector<HTMLElement>("[data-resultado]")!;
+  const sesiones = [...document.querySelectorAll<HTMLElement>(".sesiones-video > li")].map((el) => {
+    const proyectos = [...el.querySelectorAll<HTMLElement>("li[data-clave]")];
+    return { el, proyectos, propia: el.dataset.clave!, detalle: el.querySelector("details") };
+  });
+
+  function aplicar() {
+    const palabras = palabrasDe(texto.value);
+    let cantidad = 0;
+    for (const { el, proyectos, propia, detalle } of sesiones) {
+      // Las palabras pueden repartirse entre la sesión y un mismo proyecto: "royalties diciembre 2026".
+      const hallados = proyectos.filter((p) => contiene(`${propia} ${p.dataset.clave}`, palabras));
+      const visible = (!anio.value || el.dataset.anio === anio.value) && (contiene(propia, palabras) || hallados.length > 0);
+      if (visible) cantidad++;
+      if (el.hidden === visible) el.hidden = !visible;
+      const porProyecto = palabras.length > 0 && !contiene(propia, palabras);
+      for (const p of proyectos) p.classList.toggle("hallado", porProyecto && hallados.includes(p));
+      if (detalle) detalle.open = porProyecto && hallados.some((p) => detalle.contains(p));
+    }
+    resultado.textContent = cantidad === 0 ? tx.ninguna : cantidad === 1 ? tx.una : fill(tx.varias, { cantidad: String(cantidad) });
+  }
+
+  const p = new URLSearchParams(location.search);
+  texto.value = p.get(form.dataset.buscar!) ?? "";
+  anio.value = [...anio.options].some((o) => o.value === p.get(form.dataset.anio!)) ? p.get(form.dataset.anio!)! : "";
+  form.hidden = false;
+  aplicar();
+  let espera: ReturnType<typeof setTimeout>;
+  form.addEventListener("input", () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      aplicar();
+      const nuevos = new URLSearchParams();
+      if (texto.value.trim()) nuevos.set(form.dataset.buscar!, texto.value.trim());
+      if (anio.value) nuevos.set(form.dataset.anio!, anio.value);
+      history.replaceState(null, "", String(nuevos) ? `?${nuevos}` : location.pathname);
+    }, 150);
+  });
+  form.addEventListener("submit", (e) => e.preventDefault());
+</script>
+
 <style>
-  .anios {
-    display: flex;
-    gap: var(--espacio-4);
+  .filtro-videos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 10rem;
+    gap: var(--espacio-2) var(--espacio-4);
+    max-width: 52rem;
+    margin: var(--espacio-4) 0;
+  }
+  .filtro-videos[hidden],
+  .sesiones-video > li[hidden] {
+    display: none;
+  }
+  .filtro-videos p {
+    margin: 0;
+  }
+  .filtro-videos .entera {
+    grid-column: 1 / -1;
+  }
+  .filtro-videos input,
+  .filtro-videos select {
+    width: 100%;
+    max-width: none;
+  }
+  .votado .hallado {
+    padding-left: var(--espacio-3);
+    border-left: var(--borde-grueso) solid var(--color-acento);
   }
   .sesiones-video {
     max-width: 52rem;
@@ -163,6 +251,9 @@ const horario = (s: any) => (s.fin ? fill(tx.horario, { inicio: s.inicio, fin: s
     margin: 0;
   }
   @media (max-width: 40rem) {
+    .filtro-videos {
+      grid-template-columns: minmax(0, 1fr);
+    }
     .sesiones-video > li {
       grid-template-columns: 3rem minmax(0, 1fr);
       gap: var(--espacio-3);

@@ -399,7 +399,8 @@
       "intro": "Estos videos no se pudieron unir a una sesión por su título. Se muestran con el título original.",
       "formato": "El título no indica tipo y número de sesión.",
       "no coincide": "El título no coincide con la fecha, el tipo o el número que figuran en la lista oficial de sesiones.",
-      "sin sesión": "No encontramos esa sesión en las fuentes que consultamos."
+      "sin sesión": "No encontramos esa sesión en las fuentes que consultamos.",
+      "ver": "Ver los {cantidad} videos"
     },
     "metodo": {
       "titulo": "Cómo se hizo",
@@ -411,7 +412,16 @@
       ]
     },
     "verVotacion": "Ver la votación",
-    "irAlAnio": "Ir a un año",
-    "tipoDelTitulo": "Ordinaria o extraordinaria, según el título del video."
+    "tipoDelTitulo": "Ordinaria o extraordinaria, según el título del video.",
+    "sesiones": "Sesiones",
+    "buscador": {
+      "buscar": "Buscar una sesión",
+      "anio": "Año",
+      "todos": "Todos",
+      "ayuda": "Por palabras del proyecto, autor, fecha o número: “pensión”, “diciembre 2026”, “16/12/2026”. Busca en los proyectos con votación nominal, no en lo que se dice en el video.",
+      "ninguna": "Ninguna sesión coincide. Probá con menos palabras o con otro año.",
+      "una": "1 sesión",
+      "varias": "{cantidad} sesiones"
+    }
   }
 }

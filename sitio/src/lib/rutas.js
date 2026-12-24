@@ -132,6 +132,8 @@ export const audiosDatos = () => `${audios()}datos.json`;
 export const parametroSesion = "sesion";
 /** Videos de las sesiones del Senado (#197). */
 export const videos = () => `${laboratorio()}videos/`;
+/** Año elegido (?anio=…); lo buscado va en parametroBuscar. */
+export const parametroAnio = "anio";
 export const youtube = (idVideo) => `https://www.youtube.com/watch?v=${idVideo}`;
 export const issue = (numero) => `${repositorio}/issues/${numero}`;
 

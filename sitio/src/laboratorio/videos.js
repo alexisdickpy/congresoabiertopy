@@ -17,7 +17,7 @@ const SENADO = "CAMARA DE SENADORES";
  */
 export const nombreDeProyecto = (acapite) => /[“"]\s*(QUE\s[^”"]{15,})/i.exec(acapite)?.[1].trim() ?? acapite;
 
-/** Proyectos votados en cada sesión: Map(número → [{ titulo, votos: [{ resultado, url }] }]). */
+/** Proyectos votados en cada sesión: Map(número → [{ titulo, completo (el título oficial entero), votos: [{ resultado, url }] }]). */
 export function votadoPorSesion(votaciones, conPagina) {
   const sesiones = new Map();
   for (const v of [...votaciones].sort((a, b) => a.idVotacion - b.idVotacion)) {
@@ -27,7 +27,7 @@ export function votadoPorSesion(votaciones, conPagina) {
     if (!sesiones.has(numero)) sesiones.set(numero, new Map());
     const proyectos = sesiones.get(numero);
     const id = v.proyecto.idProyecto;
-    if (!proyectos.has(id)) proyectos.set(id, { titulo: nombreDeProyecto(v.proyecto.acapite), votos: [] });
+    if (!proyectos.has(id)) proyectos.set(id, { titulo: nombreDeProyecto(v.proyecto.acapite), completo: v.proyecto.acapite, votos: [] });
     proyectos.get(id).votos.push({
       resultado: legible(v.tramitacion.resultadoTramite) || textos.videos.verVotacion,
       url: conPagina.has(v.idVotacion) ? rutas.votacion(v.idVotacion) : (v.appURL ?? rutas.votacionSilpy(v.idVotacion)),
