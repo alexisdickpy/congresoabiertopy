@@ -19,6 +19,20 @@ Necesita `curl` y `pdftotext`. Descarga solo los diarios que falten y escribe `d
 - **Reutilización:** la Ley 1328/98 de derecho de autor excluye de su protección los textos oficiales de carácter legislativo, con la obligación de respetar el texto y citar la fuente. Conviene confirmarlo con la cámara antes de pasar esta prueba al sitio.
 - **`pdftotext -raw`** es necesario: sin esa opción, en las páginas de dos columnas se mezclan los oradores.
 
+## Buscador en los debates (#198)
+
+```bash
+python -m laboratorio.debates CARPETA   # la misma CARPETA que las palabras: reutiliza los PDF ya descargados
+```
+
+Escribe un archivo por diario en `datos/debates/`, con cada intervención, su encabezado, el diputado al que se unió (o `null`) y el texto por página del PDF. Los diarios que no cambian dan el mismo archivo. Conviene correrlo junto con `laboratorio.palabras`: una prueba exige que los dos cubran las mismas sesiones.
+
+- **Mismas reglas** que las palabras para separar oradores y unirlos a un diputado. No entran la conducción ni la lectura de Secretaría.
+- **Texto:** el del PDF, sin corregir. Solo se quitan los encabezados de página, y las decisiones intercaladas ("-APROBADO-") se reemplazan por […].
+- **Índice:** se arma al compilar (`sitio/src/laboratorio/debates.js`), sin servidor ni servicios externos. Son unos 2.150 archivos chicos y el navegador descarga solo los que necesita: unos 55 KB la primera vez, unos 40 KB por palabra (hasta 130 KB) y 5 KB por fragmento, ya comprimidos.
+- **Reutilización:** el artículo 8 de la [Ley 1328/98](https://www.bacn.gov.py/leyes-paraguayas/908/ley-n-1328-de-derecho-de-autor-y-derechos-conexos) deja fuera de protección "los textos oficiales de carácter legislativo", con "la obligación de respetar los textos y citar la fuente". Por eso los fragmentos son literales y cada uno enlaza a su página.
+- **Antes de pasarla al sitio:** confirmar la reutilización con la cámara y decidir qué hacer con las personas particulares que se nombran en los debates, porque un buscador las hace más fáciles de encontrar.
+
 ## Más votaciones de Diputados (#195)
 
 ```bash

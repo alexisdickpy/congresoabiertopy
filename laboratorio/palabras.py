@@ -93,7 +93,7 @@ def limpiar(texto):
     lineas = []
     for linea in texto.replace("\f", "\n").split("\n"):
         linea = linea.strip()
-        if re.fullmatch(r"\d{1,3}|HONORABLE CÁMARA DE DIPUTADOS(?: \d{1,3})?|", linea):
+        if re.fullmatch(r"\d{1,3}|HONORABLE C[ÁA]MARA DE DIPUTADOS(?: \d{1,3})?|", linea):
             continue
         lineas.append(linea)
     return re.sub(r"\s+", " ", " ".join(lineas))
@@ -310,13 +310,17 @@ def leer(url, carpeta):
     texto = limpiar(txt.read_text("utf-8", "replace"))
     titulo = texto[:300].upper()
     tipo = next((t for t in ("EXTRAORDINARIA", "ESPECIAL", "PREPARATORIA", "ORDINARIA") if t in titulo), None)
-    return {"url": url, "fecha": fecha_de(texto), "tipo": tipo, "texto": texto}
+    return {"url": url, "fecha": fecha_de(texto), "tipo": tipo, "texto": texto, "txt": str(txt)}
 
 
-def principal(carpeta):
+def diputados():
+    return Personas(json.loads((RAIZ / "datos" / "fuente" / PERIODO / "legisladores.json").read_text("utf-8")))
+
+
+def diarios(carpeta):
+    """(diarios del período que se usan, cantidad publicada). Descarga los que falten."""
     carpeta = Path(carpeta)
     carpeta.mkdir(parents=True, exist_ok=True)
-    legisladores = json.loads((RAIZ / "datos" / "fuente" / PERIODO / "legisladores.json").read_text("utf-8"))
     with ThreadPoolExecutor(6) as e:
         documentos = list(e.map(lambda u: leer(u, carpeta), direcciones()))
     sin_fecha = [d["url"] for d in documentos if not d["fecha"]]
@@ -328,14 +332,19 @@ def principal(carpeta):
         if d["fecha"] and d["fecha"] >= DESDE and huella not in vistos:
             vistos.add(huella)
             usados.append(d)
+    return usados, len(documentos)
+
+
+def principal(carpeta):
+    usados, publicados = diarios(carpeta)
     with ProcessPoolExecutor(4) as e:
         for d, intervenciones in zip(usados, e.map(analizar, [d["texto"] for d in usados])):
             d["intervenciones"] = intervenciones
-    datos, sin_unir = contar(usados, Personas(legisladores))
+    datos, sin_unir = contar(usados, diputados())
     SALIDA.parent.mkdir(exist_ok=True)
     SALIDA.write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8", newline="\n")
     r = datos["reparto"]
-    print(f"{len(usados)} diarios de {len(documentos)}; {len(datos['terminos'])} términos; reparto {r}")
+    print(f"{len(usados)} diarios de {publicados}; {len(datos['terminos'])} términos; reparto {r}")
     print("Más texto sin unir a un diputado:", sin_unir.most_common(25))
 
 

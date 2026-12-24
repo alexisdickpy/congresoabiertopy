@@ -1396,3 +1396,11 @@ test("página de partidos: cuadros de coincidencia, nota de la composición, tí
     assert.ok(texto(p.url).includes("vistas desde la perspectiva del partido"), `${p.url} no tiene la nueva redacción`);
   }
 });
+
+test("el buscador de debates tiene todos los archivos que puede pedir (#198)", () => {
+  const abrir = (url) => JSON.parse(readFileSync(join(dist, url), "utf-8"));
+  const guia = abrir(rutas.debatesGuia());
+  guia.primeras.forEach((palabra, n) => assert.ok(Object.hasOwn(abrir(rutas.debatesIndice(n)), palabra), palabra));
+  guia.inicioTextos.forEach((desde, n) => assert.equal(abrir(rutas.debatesTextos(n))[0].desde, desde));
+  assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.debates()}"`));
+});

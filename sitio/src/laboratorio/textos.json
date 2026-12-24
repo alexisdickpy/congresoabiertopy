@@ -16,6 +16,12 @@
         "issue": 194
       },
       {
+        "titulo": "Qué dijo cada diputado",
+        "texto": "Buscá una palabra o una frase en los debates de Diputados: quién la dijo, cuándo y en qué página del diario oficial.",
+        "issue": 198,
+        "clave": "debates"
+      },
+      {
         "titulo": "Palabras del Senado",
         "texto": "El mismo análisis para los senadores, si sus actas recogen lo que dijo cada uno.",
         "issue": 204
@@ -35,11 +41,6 @@
         "titulo": "Videos del Senado",
         "texto": "La grabación oficial de cada sesión.",
         "issue": 197
-      },
-      {
-        "titulo": "Buscador de debates",
-        "texto": "Buscar una frase y ver en qué sesión se dijo y quién la dijo.",
-        "issue": 198
       },
       {
         "titulo": "Viajes oficiales",
@@ -237,6 +238,81 @@
       ],
       "excluidas": "Planillas que no se usaron ({cantidad})",
       "descargar": "Descargar las votaciones (JSON)"
+    }
+  },
+  "debates": {
+    "titulo": "Qué dijo cada diputado",
+    "descripcion": "Buscador en los debates de la Cámara de Diputados de Paraguay.",
+    "intro": "Buscá una palabra o una frase en {intervenciones} intervenciones de {sesiones} sesiones, del {desde} al {hasta}. Cada resultado lleva a su página del diario oficial.",
+    "buscador": {
+      "etiqueta": "Palabra o frase",
+      "boton": "Buscar",
+      "quien": "Quién habla",
+      "todos": "Todos",
+      "ejemplos": "Por ejemplo:",
+      "sugerencias": [
+        "Itaipú",
+        "caja fiscal",
+        "Hambre Cero",
+        "transporte público",
+        "voto en contra"
+      ],
+      "sinJavascript": "El buscador necesita JavaScript. Los diarios completos están en el [sitio de la Cámara]({fuente}).",
+      "cargando": "Buscando…",
+      "error": "No se pudieron cargar los datos. Probá de nuevo en un momento.",
+      "ninguno": "No aparece en los diarios publicados.",
+      "ningunoFiltro": "No hay resultados con ese filtro.",
+      "comun": "Esas palabras son demasiado comunes. Sumá alguna más específica.",
+      "una": "1 intervención",
+      "varias": "{cantidad} intervenciones",
+      "sesion": "en 1 sesión",
+      "sesiones": "en {cantidad} sesiones",
+      "como": "Cómo buscar",
+      "frase": "Frase exacta",
+      "sueltas": "Todas las palabras",
+      "quienes": "Quiénes lo dijeron",
+      "quienesNota": "Cantidad de intervenciones. Quien habla más, aparece más. Tocá una cara para ver solo las suyas.",
+      "verMas": "Ver a todos",
+      "cuando": "Cuándo",
+      "cuandoNota": "Intervenciones por trimestre. Tocá una barra para ver solo ese período.",
+      "trimestre": "{orden} trimestre de {anio}",
+      "ordenes": [
+        "1.er",
+        "2.º",
+        "3.er",
+        "4.º"
+      ],
+      "quitar": "Quitar filtros",
+      "resultados": "Lo que se dijo",
+      "orden": "De lo más reciente a lo más antiguo.",
+      "sinAtribuir": "Sin atribuir a un diputado",
+      "rotulo": "En el diario figura como “{rotulo}”.",
+      "sesionTipo": {
+        "ORDINARIA": "Sesión ordinaria",
+        "EXTRAORDINARIA": "Sesión extraordinaria",
+        "ESPECIAL": "Sesión especial",
+        "PREPARATORIA": "Sesión preparatoria"
+      },
+      "sesionSola": "Sesión",
+      "pagina": "Página {pagina} del diario oficial (PDF)",
+      "otraVez": "Aparece 1 vez más en esta intervención.",
+      "otrasVeces": "Aparece {cantidad} veces más en esta intervención.",
+      "mas": "Mostrar más",
+      "parecidas": "También se dijo:"
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "**Fuente:** el [Diario de Sesiones]({fuente}), la transcripción oficial de la Cámara de Diputados. Prevalece siempre el documento oficial: antes de citar, abrí el enlace a la página.",
+        "**Los fragmentos son literales** y breves. Para entender qué quiso decir alguien hay que leer la intervención completa. No hay resúmenes ni se clasifica a nadie a favor o en contra.",
+        "**Quién habla** se toma del encabezado de cada intervención. Si no corresponde con seguridad a un único diputado, como los invitados, figura sin atribuir y con el rótulo del diario. Si alguien lee un texto, figura como dicho por esa persona.",
+        "**Qué no entra:** la conducción de la sesión ni la lectura de Secretaría. Donde el diario intercala una decisión, como “-APROBADO-”, se marca el corte con […].",
+        "**Cómo busca:** no distingue tildes ni mayúsculas, y busca la palabra tal como se escribe: “jubilado” no trae “jubilados”. Las palabras muy comunes al final de la frase, como “de” o “la”, no se tienen en cuenta.",
+        "**Sesiones cubiertas:** las que ya tienen diario publicado, que suele salir semanas después. No todas lo tienen. El Senado no está incluido.",
+        "**Si no aparece,** puede ser que se haya transcripto de otra forma. No prueba que no se haya dicho.",
+        "**Partido:** el actual de cada diputado.",
+        "**Reutilización:** la Ley 1328/98 de derecho de autor excluye de su protección los textos oficiales de carácter legislativo, con la obligación de respetar el texto y citar la fuente."
+      ]
     }
   }
 }

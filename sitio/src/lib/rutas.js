@@ -119,6 +119,13 @@ export const parametroPalabra = "palabra";
 export const votacionesLaboratorio = () => `${laboratorio()}votaciones/`;
 export const votacionesLaboratorioDatos = () => `${votacionesLaboratorio()}datos.json`;
 export const parametroVotacion = "votacion";
+/** Buscador en los debates de Diputados (#198), los archivos que descarga, y lo buscado (?buscar=…&quien=…). */
+export const debates = () => `${laboratorio()}debates/`;
+export const debatesGuia = () => `${debates()}guia.json`;
+export const debatesIndice = (n) => `${debates()}indice/${n}.json`;
+export const debatesTextos = (n) => `${debates()}textos/${n}.json`;
+export const parametroBuscar = "buscar";
+export const parametroQuien = "quien";
 export const issue = (numero) => `${repositorio}/issues/${numero}`;
 
 /** Repositorio público del proyecto: código, datos y licencias. */
