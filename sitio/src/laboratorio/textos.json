@@ -508,7 +508,8 @@
       "quienes": {
         "titulo": "Quiénes figuran en más viajes",
         "puesto": "Puesto",
-        "nota": "Cada punto es un viaje y su color dice para qué fue. Más viajes no es mejor ni peor: algunos cargos, como representar al país en el Parlasur, incluyen sesiones en el exterior.",
+        "parlasur": "{n} del Parlasur",
+        "nota": "Tocá la cantidad para ver los viajes. Más viajes no es mejor ni peor: algunos cargos, como representar al país en el Parlasur, incluyen sesiones en el exterior.",
         "mas": "Ver los otros {n} legisladores"
       },
       "otraCamara": {

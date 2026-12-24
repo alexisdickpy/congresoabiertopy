@@ -182,7 +182,6 @@ export function graficos({ id, viajes }) {
       vigente: Boolean(oficial.get(suyos[0].persona.id)?._propio?.vigente),
       total: suyos.length,
       motivos: contar(suyos),
-      viajes: [...suyos].sort((a, b) => MOTIVOS.indexOf(a.motivo) - MOTIVOS.indexOf(b.motivo) || (a.mes ?? "").localeCompare(b.mes ?? "")),
     }))
     .sort(orden)
     // Quienes tienen la misma cantidad comparten el puesto.
