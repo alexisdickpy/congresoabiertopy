@@ -1149,7 +1149,7 @@ content:
             label: "Cómo se calculan los votos distintos a la mayoría"
             type: string
           - name: rankingsDeMasRebeldesY
-            label: "Rankings de más \"rebeldes\" y más \"ausentes\""
+            label: "Rankings de más \"rebeldes\" y más veces \"AUSENTE\" al votar"
             type: string
           - name: tituloPorCamara
             label: "{camara}, votaciones nominales por legislador"
@@ -2748,11 +2748,11 @@ content:
             type: text
             description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
           - name: masPresentesMenosAusencias
-            label: "Más \"presentes\", quienes menos figuran como AUSENTE"
+            label: "Enlace a la lista de menos veces \"AUSENTE\""
             type: text
             description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
           - name: masAusentesAusenciasEnVotaciones
-            label: "Más \"ausentes\", ausencias en votaciones nominales"
+            label: "Enlace a la lista de más veces \"AUSENTE\""
             type: text
             description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
           - name: lasCamarasSeMuestranPor
@@ -2817,10 +2817,10 @@ content:
             label: "partido registrado en la API."
             type: string
           - name: masPresentes
-            label: "Más \"presentes\""
+            label: "Menos veces \"AUSENTE\" al votar"
             type: string
           - name: legisladoresConMenosAusencias
-            label: "Legisladores con menos ausencias en votaciones nominales…"
+            label: "Legisladores que menos veces figuran como AUSENTE…"
             type: string
           - name: presentesVotacionesNominalesEnQue
             label: "Porcentaje = votaciones nominales en que no figura como AUSENTE ÷…"
@@ -2833,10 +2833,10 @@ content:
             label: "NO VOTA. Estaba en la lista de la votación y no emitió voto…"
             type: text
           - name: masAusentes
-            label: "Más \"ausentes\""
+            label: "Más veces \"AUSENTE\" al votar"
             type: string
           - name: legisladoresConMasAusenciasEn
-            label: "Legisladores con más ausencias en votaciones nominales."
+            label: "Legisladores que más veces figuran como AUSENTE…"
             type: string
           - name: ausenciasVotacionesNominalesEnQue
             label: "Ausencias = votaciones nominales en que figura como AUSENTE ÷…"
