@@ -3692,8 +3692,8 @@ content:
         label: "Herramientas para programar"
         type: object
         list:
-          min: 5
-          max: 5
+          min: 7
+          max: 7
         fields:
           - { name: id, label: "Identificador (no cambiar)", type: string }
           - { name: nombre, label: "Nombre", type: string }
