@@ -109,3 +109,13 @@ Escribe `datos/viajes.json`. El sitio del Senado falla a ratos: si se detiene, v
 - **Alcance:** solo legisladores del período. De las demás filas queda la cantidad, sin nombres. La lista del Senado no dice el cargo: se exige el primer apellido, y las erratas y los homónimos conocidos están en el módulo.
 - **Fechas:** la de Diputados es a veces la del viaje y a veces la de entrada del informe. Las que no pueden ser se conservan y llevan `fechaDudosa`.
 - **Viáticos:** solo los publica el Senado. Devolver todo no prueba que el viaje no se hizo: eso se muestra únicamente si la lista lo dice.
+
+## Diario de Sesiones y actas del Senado (#204 y #201)
+
+En preparación: `laboratorio/debates_senado.py` interpreta los documentos, pero todavía no los descarga ni hay página.
+
+- **Fuente:** la página de cada sesión en SILPY (`https://silpy.congreso.gov.py/web/sesion/ID`), que enlaza el acta y el Diario de Sesiones en Word.
+- **El acta es un resumen:** nombra a los presentes, a los "ausentes con aviso" y a quienes opinaron, sin lo que dijeron. No sirve para contar palabras.
+- **El Diario de Sesiones trae lo que dijo cada senador**, con su nombre antes de cada intervención. Se publica con demora.
+- **Falta de quórum:** solo se cuenta si el acta o el diario dice en la misma frase que la sesión se levantó por eso.
+- **Lectura:** de a una página, con pausa y guardando copia. Si el sitio bloquea los pedidos, no se intenta evitarlo.
