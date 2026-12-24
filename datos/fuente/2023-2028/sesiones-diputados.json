@@ -1,0 +1,2117 @@
+[
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-01-22",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": null,
+    "horaInicio": "10:35",
+    "idSesion": "250122-SE",
+    "titulo": "Sesión Extraordinaria, 22 de enero de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250122-SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2025-02-05",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "horaFin": null,
+    "horaInicio": "09:35",
+    "idSesion": "250205-SE",
+    "titulo": "Sesión Extraordinaria, 5 de febrero de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250205-SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-02-18",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": null,
+    "horaInicio": "10:30",
+    "idSesion": "250218-SE",
+    "titulo": "Sesión Extraordinaria, 18 de febrero de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250218-SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-03-04",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "13:18",
+    "horaInicio": "09:38",
+    "idSesion": "250304-SO",
+    "titulo": "Sesión Ordinaria, 4 de marzo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250304-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-03-11",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "17:05",
+    "horaInicio": "09:34",
+    "idSesion": "250311-SO",
+    "titulo": "Sesión Ordinaria, 11 de marzo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250311-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-03-18",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": "Se registra el quorum requerido.",
+    "horaFin": "14:25",
+    "horaInicio": "09:35",
+    "idSesion": "250318-SO",
+    "titulo": "Sesión Ordinaria, 18 de marzo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250318-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-03-25",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "15:33",
+    "horaInicio": "09:54",
+    "idSesion": "250325-SO",
+    "titulo": "Sesión Ordinaria, 25 de marzo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250325-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-04-01",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "14:20",
+    "horaInicio": "09:45",
+    "idSesion": "250401-SO",
+    "titulo": "Sesión Ordinaria, 1 de abril de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250401-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-04-08",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "14:20",
+    "horaInicio": "09:57",
+    "idSesion": "250408-SO",
+    "titulo": "Sesión Ordinaria, 8 de abril de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250408-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-04-10",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No reúne el quorum necesario. Se levanta la sesión.",
+    "controlInicial": "Se registra el quórum requerido.",
+    "horaFin": "10:40",
+    "horaInicio": "09:36",
+    "idSesion": "250410-SE",
+    "titulo": "Sesión Extraordinaria, 10 de abril de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250410-SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2025-04-22",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "horaFin": "16:22",
+    "horaInicio": "16:21",
+    "idSesion": "250422-SE",
+    "titulo": "Sesión Extraordinaria, 22 de abril de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250422-SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-04-22",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "16:20",
+    "horaInicio": "10:50",
+    "idSesion": "250422-SO",
+    "titulo": "Sesión Ordinaria, 22 de abril de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250422-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-04-29",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "Se registra el quórum requerido.",
+    "horaFin": "17:33",
+    "horaInicio": "10:07",
+    "idSesion": "250429-SO",
+    "titulo": "Sesión Ordinaria, 29 de abril de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250429-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-05-06",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "16:33",
+    "horaInicio": "10:02",
+    "idSesion": "250506-SO",
+    "titulo": "Sesión Ordinaria, 6 de mayo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250506-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-05-13",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "16:48",
+    "horaInicio": "09:47",
+    "idSesion": "250513-SO",
+    "titulo": "Sesión Ordinaria, 13 de mayo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250513-SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2025-05-20",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "horaFin": "11:50",
+    "horaInicio": "11:48",
+    "idSesion": "250520SE",
+    "titulo": "Sesión Extraordinaria, 20 de mayo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250520SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-05-20",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "11:08",
+    "horaInicio": "10:29",
+    "idSesion": "250520SO",
+    "titulo": "Sesión Ordinaria, 20 de mayo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250520SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2025-05-23",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "horaFin": "10:02",
+    "horaInicio": "09:59",
+    "idSesion": "250523SE",
+    "titulo": "Sesión Extraordinaria, 23 de mayo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250523SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-05-27",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "10:40",
+    "horaInicio": "10:25",
+    "idSesion": "250527SE",
+    "titulo": "Sesión Extraordinaria, 27 de mayo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250527SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-05-27",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "16:55",
+    "horaInicio": "10:04",
+    "idSesion": "250527SO",
+    "titulo": "Sesión Ordinaria, 27 de mayo de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250527SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-06-03",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "14:34",
+    "horaInicio": "10:07",
+    "idSesion": "250603SO",
+    "titulo": "Sesión Ordinaria, 3 de junio de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250603SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-06-10",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "11:41",
+    "horaInicio": "09:48",
+    "idSesion": "250610SO",
+    "titulo": "Sesión Ordinaria, 10 de junio de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250610SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-06-11",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "14:06",
+    "horaInicio": "10:22",
+    "idSesion": "250611SE",
+    "titulo": "Sesión Extraordinaria, 11 de junio de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250611SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-06-17",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "13:40",
+    "horaInicio": "09:50",
+    "idSesion": "250617SE",
+    "titulo": "Sesión Extraordinaria, 17 de junio de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250617SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2025-06-17",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se registra el quórum requerido Art. 38 del Reglamento Interno. Se levanta la sesión. Se convoca a sesión extraordinaria.",
+    "horaFin": "09:34",
+    "horaInicio": "09:32",
+    "idSesion": "250617SO",
+    "titulo": "Sesión Ordinaria, 17 de junio de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250617SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-06-24",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No reúne el quorum requerido. Se levanta la sesión.",
+    "controlInicial": "Se registra el quórum requerido.",
+    "horaFin": "16:11",
+    "horaInicio": "09:28",
+    "idSesion": "250624SO",
+    "titulo": "Sesión Ordinaria, 24 de junio de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250624SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-07-01",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No reúne el quorum requerido. Se levanta la sesión.",
+    "controlInicial": "Se registra el quórum requerido.",
+    "horaFin": "15:02",
+    "horaInicio": "09:34",
+    "idSesion": "250701SO",
+    "titulo": "Sesión Ordinaria, 1 de julio de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250701SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-07-08",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No reúne el quorum requerido. Se levanta la sesión.",
+    "controlInicial": "Se reúne el quorum requerido.",
+    "horaFin": "16:28",
+    "horaInicio": "09:33",
+    "idSesion": "250708SO",
+    "titulo": "Sesión Ordinaria, 8 de julio de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250708SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-07-15",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No reúne el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "15:58",
+    "horaInicio": "10:06",
+    "idSesion": "250715SO",
+    "titulo": "Sesión Ordinaria, 15 de julio de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250715SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-07-22",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No reúne el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "16:51",
+    "horaInicio": "10:22",
+    "idSesion": "250722SO",
+    "titulo": "Sesión Ordinaria, 22 de julio de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250722SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-07-29",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No reúne el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "13:38",
+    "horaInicio": "10:21",
+    "idSesion": "250729SO",
+    "titulo": "Sesión Ordinaria, 29 de julio de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250729SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-08-11",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum necesario. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "17:32",
+    "horaInicio": "14:31",
+    "idSesion": "250811SE",
+    "titulo": "Sesión Extraordinaria, 11 de agosto de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250811SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-08-12",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quorum necesario. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "14:57",
+    "horaInicio": "10:33",
+    "idSesion": "250812SO",
+    "titulo": "Sesión Ordinaria, 12 de agosto de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250812SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-08-19",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "13:24",
+    "horaInicio": "10:18",
+    "idSesion": "250819SE",
+    "titulo": "Sesión Extraordinaria, 19 de agosto de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250819SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-08-19",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum necesario. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "15:00",
+    "horaInicio": "14:57",
+    "idSesion": "250819SE-2",
+    "titulo": "Sesión Extraordinaria – Segunda Sesión, 19 de agosto de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250819SE-2/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-08-19",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "14:56",
+    "horaInicio": "09:31",
+    "idSesion": "250819SO",
+    "titulo": "Sesión Ordinaria, 19 de agosto de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250819SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-08-26",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "13:50",
+    "horaInicio": "10:05",
+    "idSesion": "250826SE",
+    "titulo": "Sesión Extraordinaria, 26 de agosto de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250826SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2025-08-26",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No reúne el quorum requerido. Se levanta la sesión. Se convoca a Sesión Extraordinaria.",
+    "horaFin": "00:00",
+    "horaInicio": "09:57",
+    "idSesion": "250826SO",
+    "titulo": "Sesión Ordinaria, 26 de agosto de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250826SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-09-02",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "13:01",
+    "horaInicio": "11:56",
+    "idSesion": "250902SE",
+    "titulo": "Sesión Extraordinaria, 2 de setiembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250902SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-09-02",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No reúne el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "16:01",
+    "horaInicio": "10:25",
+    "idSesion": "250902SO",
+    "titulo": "Sesión Ordinaria, 2 de setiembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250902SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-09-09",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": "Se registra el quorum requerido.",
+    "horaFin": "13:20",
+    "horaInicio": "09:43",
+    "idSesion": "250909SO",
+    "titulo": "Sesión Ordinaria, 9 de setiembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250909SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-09-16",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "00:00",
+    "horaInicio": "10:30",
+    "idSesion": "250916SE",
+    "titulo": "Sesión Extraordinaria, 16 de setiembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250916SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2025-09-16",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se registra el quorum requerido. Se levanta la sesión.",
+    "horaFin": "11:37",
+    "horaInicio": "11:35",
+    "idSesion": "250916SE2",
+    "titulo": "Sesión Extraordinaria – Segunda Sesión, 16 de setiembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250916SE2/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2025-09-16",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se registra el quorum requerido. Se levanta la sesión.",
+    "horaFin": "09:50",
+    "horaInicio": "09:47",
+    "idSesion": "250916SO",
+    "titulo": "Sesión Ordinaria, 16 de setiembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250916SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-09-23",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": "Se reúne el quórum requerido.",
+    "horaFin": "15:13",
+    "horaInicio": "10:03",
+    "idSesion": "250923SO",
+    "titulo": "Sesión Ordinaria, 23 de setiembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250923SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-09-30",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No registra el quorum requerido, Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "13:56",
+    "horaInicio": "10:12",
+    "idSesion": "250930SO",
+    "titulo": "Sesión Ordinaria, 30 de setiembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/250930SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2025-10-07",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No registra el quorum requerido. Se levanta la sesión.",
+    "horaFin": "12:55",
+    "horaInicio": "10:49",
+    "idSesion": "251007SE",
+    "titulo": "Sesión Extraordinaria, 7 de octubre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/251007SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2025-10-07",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No registra el quorum requerido. Se levanta la sesión. Se convoca a Sesión Extraordinaria.",
+    "horaFin": "10:06",
+    "horaInicio": "10:01",
+    "idSesion": "251007SO",
+    "titulo": "Sesión Ordinaria, 7 de octubre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/251007SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-10-14",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "15:59",
+    "horaInicio": "10:18",
+    "idSesion": "251014SO",
+    "titulo": "Sesión Ordinaria, 14 de octubre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/251014SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-10-21",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": "Se registra el quorum requerido.",
+    "horaFin": "11:17",
+    "horaInicio": "10:06",
+    "idSesion": "251021SO",
+    "titulo": "Sesión Ordinaria, 21 de octubre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/251021SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-10-28",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "15:34",
+    "horaInicio": "10:35",
+    "idSesion": "251028SO",
+    "titulo": "Sesión Ordinaria, 28 de octubre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/251028SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-11-04",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se reúne el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "13:53",
+    "horaInicio": "10:22",
+    "idSesion": "251104SO",
+    "titulo": "Sesión Ordinaria, 4 de noviembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/251104SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-11-11",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "16:24",
+    "horaInicio": "11:01",
+    "idSesion": "251111SE",
+    "titulo": "Sesión Extraordinaria, 11 de noviembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/251111SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-11-11",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "17:12",
+    "horaInicio": "16:25",
+    "idSesion": "251111SE2",
+    "titulo": "Sesión Extraordinaria – Segunda Sesión, 11 de noviembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/251111SE2/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-11-11",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "11:01",
+    "horaInicio": "09:53",
+    "idSesion": "251111SO",
+    "titulo": "Sesión Ordinaria, 11 de noviembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/251111SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-11-18",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "16:38",
+    "horaInicio": "10:18",
+    "idSesion": "251118SO",
+    "titulo": "Sesión Ordinaria, 18 de noviembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/251118SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-11-25",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No reúne el quorum requerido. Se levanta la sesión.",
+    "controlInicial": "Se reúne el quorum requerido.",
+    "horaFin": "16:50",
+    "horaInicio": "11:06",
+    "idSesion": "251125SO",
+    "titulo": "Sesión Ordinaria, 25 de noviembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/251125SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2025-12-02",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "16:07",
+    "horaInicio": "14:26",
+    "idSesion": "251202SE",
+    "titulo": "Sesión Extraordinaria, 2 de diciembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/251202SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-12-02",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "16:28",
+    "horaInicio": "10:56",
+    "idSesion": "251202SO",
+    "titulo": "Sesión Ordinaria, 2 de diciembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/251202SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-12-09",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No reúne el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "15:25",
+    "horaInicio": "11:00",
+    "idSesion": "251209SO",
+    "titulo": "Sesión Ordinaria, 9 de diciembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/251209SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2025-12-16",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No reúne el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "18:02",
+    "horaInicio": "11:52",
+    "idSesion": "251216SO",
+    "titulo": "Sesión Ordinaria, 16 de diciembre de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/251216SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-02-05",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "09:20",
+    "horaInicio": "08:56",
+    "idSesion": "260205SE",
+    "titulo": "Sesión Extraordinaria, 5 de febrero de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/260205SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-02-05",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "12:49",
+    "horaInicio": "10:27",
+    "idSesion": "260205SE2",
+    "titulo": "Sesión Extraordinaria – Segunda Sesión, 5 de febrero de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/260205SE2/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-02-05",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No reúne el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "15:10",
+    "horaInicio": "09:20",
+    "idSesion": "260205SE3",
+    "titulo": "Sesión Extraordinaria – Tercera Sesión, 5 de febrero de 2025",
+    "url": "https://diario-sesiones.diputados.gov.py/260205SE3/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-03-03",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No reúne el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "15:04",
+    "horaInicio": "10:22",
+    "idSesion": "260303SO",
+    "titulo": "Sesión Ordinaria, 3 de marzo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260303SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-03-10",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "15:40",
+    "horaInicio": "09:53",
+    "idSesion": "260310SE",
+    "titulo": "Sesión Extraordinaria, 10 de marzo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260310SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-03-10",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se registra el quorum requerido. Se convoca a Sesión Extraordinaria.",
+    "horaFin": "09:36",
+    "horaInicio": "09:34",
+    "idSesion": "260310SO",
+    "titulo": "Sesión Ordinaria, 10 de marzo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260310SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-03-17",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "14:05",
+    "horaInicio": "10:10",
+    "idSesion": "260317SE",
+    "titulo": "Sesión Extraordinaria, 17 de marzo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260317SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-03-17",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "19:07",
+    "horaInicio": "09:42",
+    "idSesion": "260317SO",
+    "titulo": "Sesión Ordinaria, 17 de marzo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260317SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-03-24",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "14:16",
+    "horaInicio": "11:59",
+    "idSesion": "260324SE",
+    "titulo": "Sesión Extraordinaria, 24 de marzo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260324SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-03-24",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "14:18",
+    "horaInicio": "10:55",
+    "idSesion": "260324SO",
+    "titulo": "Sesión Ordinaria, 24 de marzo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260324SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-03-31",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "12:47",
+    "horaInicio": "09:53",
+    "idSesion": "260331SE",
+    "titulo": "Sesión Extraordinaria, 31 de marzo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260331SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-03-31",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se registra el quorum requerido. Se levanta la sesión.",
+    "horaFin": "12:46",
+    "horaInicio": "12:43",
+    "idSesion": "260331SE2",
+    "titulo": "Sesión Extraordinaria – Segunda Sesión, 31 de marzo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260331SE2/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-03-31",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se registra el quorum requerido Se levanta la sesión.",
+    "horaFin": "09:38",
+    "horaInicio": "09:37",
+    "idSesion": "260331SO",
+    "titulo": "Sesión Ordinaria, 31 de marzo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260331SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-04-07",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "13:27",
+    "horaInicio": "10:16",
+    "idSesion": "260407SE",
+    "titulo": "Sesión Extraordinaria, 7 de abril de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260407SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-04-07",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "13:15",
+    "horaInicio": "11:44",
+    "idSesion": "260407SE2",
+    "titulo": "Sesión Extraordinaria – Segunda Sesión, 7 de abril de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260407SE2/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-04-07",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se registra el quorum requerido Se convoca a sesión extraordinaria.",
+    "horaFin": "09:46",
+    "horaInicio": "09:43",
+    "idSesion": "260407SO",
+    "titulo": "Sesión Ordinaria, 7 de abril de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260407SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-04-14",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "14:11",
+    "horaInicio": "10:01",
+    "idSesion": "260414SO",
+    "titulo": "Sesión Ordinaria, 14 de abril de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260414SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-04-21",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "15:17",
+    "horaInicio": "10:37",
+    "idSesion": "260421SO",
+    "titulo": "Sesión Ordinaria, 21 de abril de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260421SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-04-28",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "14:25",
+    "horaInicio": "10:08",
+    "idSesion": "260428SO",
+    "titulo": "Sesión Ordinaria, 28 de abril de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260428SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-05-05",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No registra el quorum requerido. Se levanta la sesión.",
+    "horaFin": "13:50",
+    "horaInicio": "13:45",
+    "idSesion": "260505SE",
+    "titulo": "Sesión Extraordinaria, 5 de mayo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260505SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-05-05",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "13:18",
+    "horaInicio": "10:21",
+    "idSesion": "260505SO",
+    "titulo": "Sesión Ordinaria, 5 de mayo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260505SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-05-12",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "14:52",
+    "horaInicio": "13:47",
+    "idSesion": "260512SE",
+    "titulo": "Sesión Extraordinaria, 12 de mayo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260512SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-05-12",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "15:43",
+    "horaInicio": "10:29",
+    "idSesion": "260512SO",
+    "titulo": "Sesión Ordinaria, 12 de mayo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260512SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-05-19",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "Se registra el quorum requerido.",
+    "horaFin": "14:58",
+    "horaInicio": "10:07",
+    "idSesion": "260519SO",
+    "titulo": "Sesión Ordinaria, 19 de mayo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260519SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-05-26",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No registra el quorum requerido Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "14:24",
+    "horaInicio": "10:00",
+    "idSesion": "260526SE",
+    "titulo": "Sesión Extraordinaria, 26 de mayo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260526SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-05-26",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No reúne el quorum requerido. Se llama a sesión extraordinaria.",
+    "horaFin": "09:50",
+    "horaInicio": "09:48",
+    "idSesion": "260526SO",
+    "titulo": "Sesión Ordinaria, 26 de mayo de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260526SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-06-02",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "11:16",
+    "horaInicio": "09:53",
+    "idSesion": "260602SO",
+    "titulo": "Sesión Ordinaria, 2 de junio de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260602SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-06-09",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "13:14",
+    "horaInicio": "10:01",
+    "idSesion": "260609SE",
+    "titulo": "Sesión Extraordinaria, 9 de junio de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260609SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-06-09",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se registra el quorum requerido. Se levanta la sesión.",
+    "horaFin": "09:36",
+    "horaInicio": "09:33",
+    "idSesion": "260609SO",
+    "titulo": "Sesión Ordinaria, 9 de junio de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260609SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-06-16",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "13:36",
+    "horaInicio": "09:55",
+    "idSesion": "260616SO",
+    "titulo": "Sesión Ordinaria, 16 de junio de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260616SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-06-23",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "13:57",
+    "horaInicio": "10:20",
+    "idSesion": "260623SO",
+    "titulo": "Sesión Ordinaria, 23 de junio de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260623SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-07-06",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "16:33",
+    "horaInicio": "14:26",
+    "idSesion": "260706SE",
+    "titulo": "Sesión Extraordinaria, 6 de julio de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260706SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-07-07",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "13:31",
+    "horaInicio": "10:13",
+    "idSesion": "260707SE",
+    "titulo": "Sesión Extraordinaria, 7 de julio de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260707SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-07-07",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "13:29",
+    "horaInicio": "12:12",
+    "idSesion": "260707SE2",
+    "titulo": "Sesión Extraordinaria – Segunda Sesión, 7 de julio de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260707SE2/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-07-07",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No registra el quorum requerido. Se convoca a sesión extraordinaria.",
+    "horaFin": "09:50",
+    "horaInicio": "09:39",
+    "idSesion": "260707SO",
+    "titulo": "Sesión Ordinaria, 7 de julio de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260707SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-07-14",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "14:06",
+    "horaInicio": "10:10",
+    "idSesion": "260714SE",
+    "titulo": "Sesión Extraordinaria, 14 de julio de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260714SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-07-14",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No registra el quorum requerido. Se convoca a sesión extraordinaria.",
+    "horaFin": "09:51",
+    "horaInicio": "09:50",
+    "idSesion": "260714SO",
+    "titulo": "Sesión Ordinaria, 14 de julio de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260714SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-07-21",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": "Se reúne el quorum requerido.",
+    "horaFin": "14:11",
+    "horaInicio": "09:42",
+    "idSesion": "260721SO",
+    "titulo": "Sesión Ordinaria, 21 de julio de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260721SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-07-28",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "13:24",
+    "horaInicio": "10:00",
+    "idSesion": "260728SO",
+    "titulo": "Sesión Ordinaria, 28 de julio de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260728SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-08-04",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "13:00",
+    "horaInicio": "10:04",
+    "idSesion": "260804SE",
+    "titulo": "Sesión Extraordinaria, 4 de agosto de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260804SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-08-04",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No reúne el quorum requerido. Se convoca a sesión extraordinaria.",
+    "horaFin": "09:34",
+    "horaInicio": "09:30",
+    "idSesion": "260804SO",
+    "titulo": "Sesión Ordinaria, 4 de agosto de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260804SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-08-11",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "14:30",
+    "horaInicio": "10:19",
+    "idSesion": "260811SE",
+    "titulo": "Sesión Extraordinaria, 11 de agosto de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260811SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-08-11",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se registra el quorum requerido. Se convoca a sesión extraordinaria.",
+    "horaFin": "09:33",
+    "horaInicio": "09:31",
+    "idSesion": "260811SO",
+    "titulo": "Sesión Ordinaria, 11 de agosto de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260811SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-08-12",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "12:03",
+    "horaInicio": "09:59",
+    "idSesion": "260812SE",
+    "titulo": "Sesión Extraordinaria, 12 de agosto de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260812SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-08-18",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "17:20",
+    "horaInicio": "09:33",
+    "idSesion": "260818SO",
+    "titulo": "Sesión Ordinaria, 18 de agosto de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260818SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-08-25",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": "Se registra el quorum requerido.",
+    "horaFin": "12:07",
+    "horaInicio": "10:30",
+    "idSesion": "260825SE",
+    "titulo": "Sesión Extraordinaria, 25 de agosto de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260825SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-08-25",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se registra el quorum requerido. Se convoca a sesión extraordinaria.",
+    "horaFin": "09:35",
+    "horaInicio": "09:31",
+    "idSesion": "260825SO",
+    "titulo": "Sesión Ordinaria, 25 de agosto de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260825SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-08-31",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "15:57",
+    "horaInicio": "14:32",
+    "idSesion": "260831SE",
+    "titulo": "Sesión Extraordinaria, 31 de agosto de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260831SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-09-01",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "15:28",
+    "horaInicio": "09:51",
+    "idSesion": "260901SE",
+    "titulo": "Sesión Extraordinaria, 1 de setiembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260901SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-09-01",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "15:11",
+    "horaInicio": "12:45",
+    "idSesion": "260901SE2",
+    "titulo": "Sesión Extraordinaria – Segunda Sesión, 1 de setiembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260901SE2/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-09-01",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se reúne el quorum requerido. Se convoca a sesión extraordinaria.",
+    "horaFin": "09:36",
+    "horaInicio": "09:34",
+    "idSesion": "260901SO",
+    "titulo": "Sesión Ordinaria, 1 de setiembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260901SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-09-08",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "15:03",
+    "horaInicio": "10:29",
+    "idSesion": "260908SE",
+    "titulo": "Sesión Extraordinaria, 9 de setiembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260908SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-09-08",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No se reúne el quórum requerido. Se convoca sesión extraordinaria.",
+    "horaFin": "09:30",
+    "horaInicio": "09:29",
+    "idSesion": "260908SO",
+    "titulo": "Sesión Ordinaria, 9 de setiembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260908SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-09-15",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "13:10",
+    "horaInicio": "09:32",
+    "idSesion": "260915SO",
+    "titulo": "Sesión Ordinaria, 15 de setiembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260915SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-09-22",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No registra el quórum requerido. Se levanta la sesión.",
+    "controlInicial": "Se registra el quorum requerido.",
+    "horaFin": "13:11",
+    "horaInicio": "09:36",
+    "idSesion": "260922SO",
+    "titulo": "Sesión Ordinaria, 22 de setiembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260922SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-09-29",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum necesario. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "12:01",
+    "horaInicio": "09:57",
+    "idSesion": "260929SE",
+    "titulo": "Sesión Extraordinaria, 29 de setiembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260929SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-09-29",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No registra el quorum requerido. Se convoca a Sesión Extraordinaria.",
+    "horaFin": "09:31",
+    "horaInicio": "09:29",
+    "idSesion": "260929SO",
+    "titulo": "Sesión Ordinaria, 29 de setiembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/260929SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-10-06",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se reúne el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "12:35",
+    "horaInicio": "09:36",
+    "idSesion": "261006SO",
+    "titulo": "Sesión Ordinaria, 6 de octubre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261006SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-10-13",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "13:55",
+    "horaInicio": "09:52",
+    "idSesion": "261013SE",
+    "titulo": "Sesión Extraordinaria, 13 de octubre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261013SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-10-13",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No registra el quorum requerido. Se convoca a sesión extraordinaria.",
+    "horaFin": "09:45",
+    "horaInicio": "09:41",
+    "idSesion": "261013SO",
+    "titulo": "Sesión Ordinaria, 13 de octubre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261013SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-10-20",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "13:04",
+    "horaInicio": "09:34",
+    "idSesion": "261020SO",
+    "titulo": "Sesión Ordinaria, 20 de octubre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261020SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-10-27",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "Se registra el quorum requerido.",
+    "horaFin": "14:58",
+    "horaInicio": "09:36",
+    "idSesion": "261027SO",
+    "titulo": "Sesión Ordinaria, 27 de octubre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261027SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-10-28",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No registra el quorum requerido. Se levanta la sesión.",
+    "horaFin": "09:33",
+    "horaInicio": "09:31",
+    "idSesion": "261028SE",
+    "titulo": "Sesión Extraordinaria, 28 de octubre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261028SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-10-28",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "11:13",
+    "horaInicio": "10:00",
+    "idSesion": "261028SE2",
+    "titulo": "Sesión Extraordinaria – Segunda Sesión, 28 de octubre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261028SE2/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-11-04",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "15:10",
+    "horaInicio": "10:35",
+    "idSesion": "261104SE",
+    "titulo": "Sesión Extraordinaria, 04 de Noviembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261104SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-11-05",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "14:31",
+    "horaInicio": "10:34",
+    "idSesion": "261105SE",
+    "titulo": "Sesión Extraordinaria, 5 de Noviembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261105SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-11-05",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "14:14",
+    "horaInicio": null,
+    "idSesion": "261105SE2",
+    "titulo": "Sesión Extraordinaria (2), 5 de Noviembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261105SE2/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-11-10",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": "Se registra el quorum requerido.",
+    "horaFin": "11:10",
+    "horaInicio": "09:40",
+    "idSesion": "261110SO",
+    "titulo": "Sesión Ordinaria, 10 de noviembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261110SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-11-12",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "19:08",
+    "horaInicio": "10:37",
+    "idSesion": "261112SE",
+    "titulo": "Sesión Extraordinaria, 12 de noviembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261112SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-11-17",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "15:06",
+    "horaInicio": "09:38",
+    "idSesion": "261117SO",
+    "titulo": "Sesión Ordinaria, 17 de noviembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261117SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-11-24",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se reúne el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "11:58",
+    "horaInicio": "10:16",
+    "idSesion": "261124SE",
+    "titulo": "Sesión Extraordinaria, 24 de noviembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261124SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-11-24",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No reúne el quorum requerido. Se convoca a Sesión Extraordinaria.",
+    "horaFin": "09:40",
+    "horaInicio": "09:39",
+    "idSesion": "261124SO",
+    "titulo": "Sesión Ordinaria, 24 de noviembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261124SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-12-01",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "12:47",
+    "horaInicio": "10:03",
+    "idSesion": "261201SE",
+    "titulo": "Sesión Extraordinaria, 1 de diciembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261201SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-12-01",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "11:50",
+    "horaInicio": "11:37",
+    "idSesion": "261201SE2",
+    "titulo": "Sesión Extraordinaria – Segunda Sesión, 1 de diciembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261201SE2/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "sin quórum al inicio",
+      "fecha": "2026-12-01",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": "No registra el quorum requerido. Se convoca a sesión extraordinaria.",
+    "horaFin": "09:43",
+    "horaInicio": "09:41",
+    "idSesion": "261201SO",
+    "titulo": "Sesión Ordinaria, 1 de diciembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261201SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-12-02",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "11:22",
+    "horaInicio": "09:36",
+    "idSesion": "261202SE",
+    "titulo": "Sesión Extraordinaria, 2 de diciembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261202SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-12-02",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "11:54",
+    "horaInicio": "11:23",
+    "idSesion": "261202SE2",
+    "titulo": "Sesión Extraordinaria – Segunda Sesión, 2 de diciembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261202SE2/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "ninguna de las dos",
+      "fecha": "2026-12-14",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": null,
+    "controlInicial": null,
+    "horaFin": "18:26",
+    "horaInicio": "14:32",
+    "idSesion": "261214SE",
+    "titulo": "Sesión Extraordinaria, 14 de diciembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261214SE/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-12-15",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "ORDINARIA"
+    },
+    "cierre": "No registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": "Se reúne el quorum requerido.",
+    "horaFin": "16:43",
+    "horaInicio": "10:48",
+    "idSesion": "261215SO",
+    "titulo": "Sesión Ordinaria, 15 de diciembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261215SO/index.htm"
+  },
+  {
+    "_propio": {
+      "estado": "levantada por falta de quórum",
+      "fecha": "2026-12-21",
+      "fuente": "Cámara de Diputados, Sesión Digital",
+      "tipo": "EXTRAORDINARIA"
+    },
+    "cierre": "No se registra el quorum requerido. Se levanta la sesión.",
+    "controlInicial": null,
+    "horaFin": "17:34",
+    "horaInicio": "14:32",
+    "idSesion": "261221SE",
+    "titulo": "Sesión Extraordinaria, 21 de diciembre de 2026",
+    "url": "https://diario-sesiones.diputados.gov.py/261221SE/index.htm"
+  }
+]

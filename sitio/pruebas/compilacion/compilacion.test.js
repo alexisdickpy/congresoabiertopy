@@ -17,6 +17,7 @@ import { observacionesDeLosDatos } from "../../src/lib/metodologia.js";
 import { menuPrincipal, vistasDeAnalisis } from "../../src/lib/navegacion.js";
 import { apoyo } from "../../src/lib/apoyo.js";
 import { parecidos } from "../../src/lib/parecidos.js";
+import { sesionesDiputados } from "../../src/lib/sesiones.js";
 import { composicionPorBancada } from "../../src/lib/bancadas.js";
 import { composicion, vistaPrevia } from "../../src/lib/portada.js";
 import { siglasDePartidos } from "../../src/lib/partidos.js";
@@ -293,6 +294,33 @@ test("proyectos de cada legislador: una fila por persona con sus cifras, enlaces
       for (const k of ["total", "ley", "tramite", "archivados"]) assert.match(panel, new RegExp(`<strong[^>]*>${c.total[k].toLocaleString("es-PY")}</strong>`), `${url} ${c.camara} ${k}`);
     }
   }
+});
+
+test("sesiones sin quórum: un cuadro y una fila por sesión, con su enlace, y por qué cubre solo Diputados y desde cuándo", () => {
+  const { id, fechaInicio } = periodos().find((p) => p.vigente);
+  const url = rutas.sesionesSinQuorum();
+  const html = leer(url);
+  const s = sesionesDiputados(id);
+  const tx = textos.sesiones.pagina;
+  for (const t of s.tipos) {
+    const panel = html.split(`data-tipo="${t.tipo}"`)[1].split("</section>")[0];
+    assert.deepEqual([...panel.matchAll(/<a class="cuadro (\w+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]), t.anios.flatMap((a) => a.sesiones.map((x) => [x.estado, x.url])), t.tipo);
+  }
+  const filas = [...html.matchAll(/data-sesion="([^"]+)" data-estado="(\w+)"/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(filas, [...s.sesiones].reverse().map((x) => [x.id, x.estado]));
+  const visible = html.replace(/<(script|style)[^]*?<\/\1>/g, "").replace(/<[^>]+>/g, "");
+  const cobertura = html.split(`id="${rutas.anclaCoberturaSesiones}"`)[1].split("</section>")[0];
+  for (const titulo of [tx.coberturaDiputadosTitulo, tx.coberturaSenadoTitulo, tx.coberturaPersonasTitulo]) assert.ok(cobertura.includes(titulo), titulo);
+  assert.ok(cobertura.includes(s.desde) && cobertura.includes(fechaInicio.split("-").reverse().join("/")), "Falta desde cuándo");
+  assert.ok(visible.includes(`En ${s.conExtraordinaria} de las ${s.ordinariasSinInicio}`), "Falta el aviso de la extraordinaria del mismo día");
+  const calificativo = visible.match(/.{0,30}\b(faltador|vagos?|faltazo|fracas[oó]|boicot|culpa)\b.{0,20}/i);
+  assert.equal(calificativo, null, calificativo?.[0]);
+  assert.ok(html.includes(`href="${rutas.sesionDigital()}"`) && html.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.sesiones)}"`));
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.sesiones}"`), "Falta la sección en la metodología");
+  // En Estadísticas tiene su propia sección, con los mismos cuadros, no solo un enlace.
+  const resumen = leer(rutas.estadisticas()).split(`id="${rutas.anclaSesionesEnEstadisticas}"`)[1] ?? "";
+  assert.equal([...resumen.matchAll(/<a class="cuadro \w+"/g)].length, s.sesiones.length);
+  assert.ok(resumen.includes(`href="${url}"`), "Estadísticas no enlaza la página");
 });
 
 test("coincidencia de votos: un bloque por grupo, cifras con su denominador, fórmula y títulos neutrales", () => {
@@ -714,7 +742,9 @@ test("ningún texto propio presenta AUSENTE como asistencia, faltas o inasistenc
       ),
     )
       .replaceAll(fijo(textos.general.pie.desarrolladoPorAlexisDickCon), " ")
-      .replaceAll(fijo(textos.portada.colaborar.texto), " ");
+      .replaceAll(fijo(textos.portada.colaborar.texto), " ")
+      // La metodología de las sesiones de Diputados (#185) habla del quórum, no de AUSENTE en una votación.
+      .replace(/falta de quórum|planillas de asistencia/gi, " ");
     for (const aclaracion of aclaraciones) visible = visible.replaceAll(aclaracion, " ");
     const encontrado = visible.match(new RegExp(`.{0,30}(${prohibidas.source}).{0,20}`, "i"));
     assert.ok(!encontrado, `En ${url}, "${encontrado?.[0]}"`);
@@ -1331,6 +1361,7 @@ test("ajustes de páginas (#98): tarjetas de enlace, 5 votaciones ajustadas por 
     rutas.metodologia(rutas.anclasMetodologia.posicionPartidos),
     rutas.coincidencia(),
     rutas.decisionesSinNominal(),
+    rutas.sesionesSinQuorum(),
     ...anios.map((a) => a.url),
   ]);
   assert.ok(vot.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.masAjustadas)}"`), '"Cómo se eligen" sigue como enlace');

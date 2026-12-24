@@ -1626,6 +1626,12 @@ content:
           - name: tarjetaCoincidenciaDescripcion
             label: "Tarjeta de coincidencia de votos: descripción"
             type: text
+          - name: tarjetaSesionesTitulo
+            label: "Sesiones sin quórum en Diputados"
+            type: string
+          - name: tarjetaSesionesDescripcion
+            label: "Qué sesiones no tuvieron quórum o se levantaron por falta de quór…"
+            type: text
           - name: tarjetaDecisionesTitulo
             label: "Tarjeta de decisiones sin votación nominal: título"
             type: string
@@ -2354,6 +2360,157 @@ content:
         fields:
           - { name: proyecto, label: "Número del expediente en SILpy", type: number }
           - { name: titulo, label: "Título corto", type: string }
+  - name: paginaSesiones
+    label: "Sesiones sin quórum"
+    type: file
+    path: sitio/src/contenido/sesiones.json
+    format: json
+    operations: { create: false, delete: false }
+    fields:
+      - name: pagina
+        label: "Página"
+        type: object
+        fields:
+          - name: titulo
+            label: "Sesiones sin quórum en Diputados"
+            type: string
+          - name: descripcion
+            label: "Qué sesiones de la Cámara de Diputados no tuvieron quórum al inic…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}."
+          - name: bajada
+            label: "El quórum es la cantidad mínima de diputados que tiene que haber …"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}, {hasta}."
+          - name: titularInicio
+            label: "sesiones ordinarias no tuvieron quórum al inicio"
+            type: string
+          - name: titularLevantadas
+            label: "sesiones ordinarias comenzaron y se levantaron después por falta …"
+            type: text
+          - name: de
+            label: "{cantidad} de {total}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}, {total}."
+          - name: mismoDia
+            label: "**No significa que ese día no se sesionó.** En {con} de las {tota…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {con}, {total}."
+          - name: ORDINARIA
+            label: "Sesiones ordinarias"
+            type: string
+          - name: EXTRAORDINARIA
+            label: "Sesiones extraordinarias"
+            type: string
+          - name: cadaCuadro
+            label: "Cada cuadro es una sesión, en orden de fecha. Al elegirlo se abre…"
+            type: text
+          - name: inicio
+            label: "Sin quórum al inicio"
+            type: string
+          - name: levantada
+            label: "Levantada después por falta de quórum"
+            type: string
+          - name: ninguna
+            label: "No registra ninguno de los dos casos"
+            type: string
+          - name: sesionesDelAnio
+            label: "{anio}: {total} sesiones"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {anio}, {total}."
+          - name: coberturaTitulo
+            label: "¿Por qué solo Diputados y desde esa fecha?"
+            type: string
+          - name: coberturaDiputadosTitulo
+            label: "Por qué Diputados"
+            type: string
+          - name: coberturaDiputados
+            label: "Los datos abiertos del Congreso no dicen si una sesión tuvo quóru…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {url}."
+          - name: coberturaFechaTitulo
+            label: "Por qué desde el {desde}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}."
+          - name: coberturaFecha
+            label: "Es la sesión más antigua que Diputados enlaza allí: solo están la…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {periodo}, {inicio}."
+          - name: coberturaSenadoTitulo
+            label: "Por qué no está el Senado"
+            type: string
+          - name: coberturaSenado
+            label: "En el sitio del Senado no encontramos un registro del control de …"
+            type: text
+          - name: coberturaPersonasTitulo
+            label: "Por qué no dice quiénes faltaron"
+            type: string
+          - name: coberturaPersonas
+            label: "Diputados publica planillas de asistencia de muchas sesiones, per…"
+            type: text
+          - name: listaTitulo
+            label: "Todas las sesiones"
+            type: string
+          - name: mostrar
+            label: "Mostrar"
+            type: string
+          - name: todas
+            label: "Todas"
+            type: string
+          - name: fecha
+            label: "Fecha"
+            type: string
+          - name: tipo
+            label: "Sesión"
+            type: string
+          - name: tipoORDINARIA
+            label: "Ordinaria"
+            type: string
+          - name: tipoEXTRAORDINARIA
+            label: "Extraordinaria"
+            type: string
+          - name: horario
+            label: "Horario"
+            type: string
+          - name: resultado
+            label: "Qué pasó"
+            type: string
+          - name: segunLaFuente
+            label: "Según el registro oficial"
+            type: string
+          - name: horarioDeA
+            label: "{inicio} a {fin}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {inicio}, {fin}."
+          - name: huboExtraordinaria
+            label: "Ese día hubo una extraordinaria"
+            type: string
+          - name: verOficial
+            label: "Página oficial de la sesión {tipo} del {fecha}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {tipo}, {fecha}."
+          - name: resultados
+            label: "{cantidad} sesiones"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: fuente
+            label: "**Fuente de esta página:** Cámara de Diputados, [Sesión Digital](…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {url}."
+          - name: enlaces
+            label: "[Cómo se calcula]({metodologia}) · [Descargar los datos]({datos})"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {metodologia}, {datos}."
+          - name: enEstadisticasTitulo
+            label: "Sesiones sin quórum en Diputados"
+            type: string
+          - name: enEstadisticas
+            label: "Qué pasó con el quórum en cada sesión de la Cámara de Diputados, …"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}, {hasta}."
+          - name: enEstadisticasEnlace
+            label: "Ver qué pasó en cada sesión y por qué solo está Diputados"
+            type: string
   - name: paginaParecidos
     label: "Quiénes votan parecido"
     type: file
@@ -3236,6 +3393,9 @@ content:
           - name: proyectosDeLeyDeCualquier
             label: "Proyectos de ley de cualquier iniciativa ingresados en los…"
             type: text
+          - name: sesionesDeDiputados
+            label: "Sesiones de la Cámara de Diputados desde el 22/01/2025, con el re…"
+            type: text
           - name: problemasQueEsteProyectoDetecto
             label: "Problemas que este proyecto detectó en los datos oficiales (fechas…"
             type: text
@@ -3455,8 +3615,8 @@ content:
         label: Secciones
         type: object
         list:
-          min: 38
-          max: 38
+          min: 39
+          max: 39
           collapsible:
             collapsed: true
             summary: "{titulo}"

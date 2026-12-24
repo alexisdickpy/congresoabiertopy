@@ -441,3 +441,23 @@ Se publica en `fuente/{período}/leyes-silpy.json`.
 |---|---|---|---|
 | `*` | oficial | objeto | Los mismos campos que una ley de la API, armados con lo que muestra el buscador de leyes de SILpy. SILpy no muestra `tipoPromulgacion` ni `observacionDecreto`, que no figuran. El proyecto es el de la API (`proyecto/{id}`) si ya lo publica; si no, lleva el título, el expediente, el tipo y la cámara de origen que muestra SILpy. |
 | `_propio.fuente` | propio | texto | Siempre «SILpy». |
+
+## sesiones-diputados
+
+Sesiones ordinarias y extraordinarias de la Cámara de Diputados con el resultado de su control de quórum. No sale de la API de datos abiertos: sale de Sesión Digital, en el sitio de la Cámara de Diputados, que enlaza sesiones desde el 22/01/2025. No hay un registro equivalente del Senado en estos datos.
+
+Se publica en `fuente/{período}/sesiones-diputados.json` y `fuente/{período}/sesiones-diputados.csv`, con 141 registros en total.
+
+| Campo | Origen | Tipo | Descripción |
+|---|---|---|---|
+| `idSesion` | oficial | texto | Código de la sesión en la dirección de su página, con la fecha (aammdd) y el tipo: SO, ordinaria; SE, extraordinaria. Hasta mayo de 2025 lleva un guion entre los dos. Un número al final distingue varias extraordinarias del mismo día. |
+| `url` | oficial | texto | Página oficial de la sesión, con su cronología. |
+| `titulo` | oficial | texto | Título de la sesión, tal como figura en su página. Puede tener errores en la fecha. |
+| `horaInicio` | oficial | texto | Primera hora de la cronología. |
+| `horaFin` | oficial | texto | Hora de finalización. En algunas sesiones la fuente publica `00:00`. |
+| `controlInicial` | oficial | texto | Resultado del control de quórum del inicio de la sesión, en palabras de la fuente. Nulo si la página no lo indica. |
+| `cierre` | oficial | texto | Texto con que la fuente registra que la sesión se levantó por falta de quórum después de comenzar. Nulo si no lo registra. |
+| `_propio.fecha` | propio | fecha | Fecha de la sesión (`aaaa-mm-dd`), según el código de su dirección. |
+| `_propio.tipo` | propio | texto | ORDINARIA o EXTRAORDINARIA, según el código. |
+| `_propio.estado` | propio | texto | «sin quórum al inicio», «levantada por falta de quórum» (comenzó y se levantó después) o «ninguna de las dos», a partir de los dos textos oficiales. |
+| `_propio.fuente` | propio | texto | Siempre «Cámara de Diputados, Sesión Digital». |

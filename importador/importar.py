@@ -22,7 +22,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import abiertos, fotos, silpy, temas
+from . import abiertos, diputados, fotos, silpy, temas
 from .api import BASE, Cliente, ErrorAPI, ListadoCambiado
 from .escribir import csv_bytes, escribir_si_cambia, json_bytes, leer_json
 from .fechas import a_iso
@@ -141,9 +141,10 @@ def registrar(salida, entrada):
 
 
 def importar(cliente, salida, id_periodo=None, ahora=None, progreso=print, permitir_disminucion=False,
-             actualizar_expedientes=False, pedir_silpy=None):
+             actualizar_expedientes=False, pedir_silpy=None, pedir_diputados=None):
     """Importa el período. `pedir_silpy(ruta, datos=None)` devuelve una página de SILpy (con `datos`, envía un
-    formulario); sin él no se consulta SILpy (#145, #152)."""
+    formulario); sin él no se consulta SILpy (#145, #152). `pedir_diputados(url)` devuelve una página de Sesión Digital de
+    la Cámara de Diputados (#185); sin él se conservan las sesiones guardadas."""
     salida = Path(salida)
     ahora = ahora or datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     avisos = []
@@ -456,6 +457,16 @@ def importar(cliente, salida, id_periodo=None, ahora=None, progreso=print, permi
     todas_las_notas = sorted(conservadas + nuevas, key=clave_nota)
 
     # --- Protección contra datos incompletos ---------------------------------------------
+    # --- Sesiones de Diputados y su control de quórum (#185) ------------------------------
+    # Otra fuente, fuera de la API: si falla, quedan las guardadas.
+    ruta_sesiones = salida / "fuente" / nombre / "sesiones-diputados.json"
+    sesiones_diputados = leer_json(ruta_sesiones) or []
+    if pedir_diputados:
+        sesiones_diputados, avisos_diputados = diputados.sesiones(
+            sesiones_diputados, date.fromisoformat(inicio), date.fromisoformat(fin), date.fromisoformat(hoy_iso),
+            pedir_diputados, progreso)
+        avisos += avisos_diputados
+
     cantidades = {
         "leyes": len(leyes),
         "numerosDeLey": len({l[PROPIO]["numeroLey"] for l in leyes}),
@@ -467,6 +478,7 @@ def importar(cliente, salida, id_periodo=None, ahora=None, progreso=print, permi
         "autores": len(autores),
         "expedientes": len(expedientes),
         "comisiones": len(comisiones),
+        "sesiones-diputados": len(sesiones_diputados),
     }
     ruta_estado = salida / "estado.json"
     estado = leer_json(ruta_estado) or {}
@@ -495,6 +507,7 @@ def importar(cliente, salida, id_periodo=None, ahora=None, progreso=print, permi
         carpeta / "comisiones.json": json_bytes(comisiones),
         carpeta / "proyectos-recientes.json": json_bytes(proyectos_recientes),
         carpeta / "proyectos.json": json_bytes(proyectos_listado),
+        ruta_sesiones: json_bytes(sesiones_diputados),
         ruta_decisiones: json_bytes(decisiones_plenario),
         ruta_personas: json_bytes({"personas": personas}),
         ruta_notas: json_bytes({"notas": todas_las_notas}),
@@ -627,15 +640,18 @@ def main(argv=None):
     cliente = Cliente(args.crudo, sin_red=args.sin_red, incremental=args.modo == "incremental")
     # Cada página de SILpy se pide una sola vez por ejecución, aunque la importación se repita.
     pedir_silpy = None if args.sin_red else silpy.con_memoria()
+    pedir_diputados = None if args.sin_red else diputados.descargar
     try:
         try:
             resultado = importar(cliente, args.salida, args.periodo, permitir_disminucion=args.permitir_disminucion,
-                                 actualizar_expedientes=args.actualizar_expedientes, pedir_silpy=pedir_silpy)
+                                 actualizar_expedientes=args.actualizar_expedientes, pedir_silpy=pedir_silpy,
+                                 pedir_diputados=pedir_diputados)
         except ListadoCambiado as e:
             print(f"AVISO: {e}. Se repite la importación en modo completo.", file=sys.stderr)
             cliente.pasar_a_completo()
             resultado = importar(cliente, args.salida, args.periodo, permitir_disminucion=args.permitir_disminucion,
-                                 actualizar_expedientes=args.actualizar_expedientes, pedir_silpy=pedir_silpy)
+                                 actualizar_expedientes=args.actualizar_expedientes, pedir_silpy=pedir_silpy,
+                                 pedir_diputados=pedir_diputados)
     except Exception as e:  # cualquier falla queda anotada en el registro de sincronizaciones
         if not isinstance(e, (ErrorAPI, ValueError)):
             traceback.print_exc()

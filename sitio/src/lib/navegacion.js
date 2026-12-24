@@ -81,7 +81,7 @@ export const menuPrincipal = () => [
   ...vistasDeAnalisis()
     .filter((v) => v.enMenu !== false)
     .map((v) => ({ url: v.urlMenu ?? v.url, texto: v.menu, incluye: [...(v.incluye ?? []), ...(v.urlMenu ? [v.url] : [])] })),
-  { url: rutas.estadisticas(), texto: tx.estadisticas },
+  { url: rutas.estadisticas(), texto: tx.estadisticas, incluye: [rutas.sesionesSinQuorum()] },
   { url: rutas.testAfinidad(), texto: txc.testDeAfinidad },
   { url: rutas.botTelegram(), texto: tx.botDeTelegram },
   { url: rutas.contacto(), texto: tx.contacto },

@@ -1,0 +1,155 @@
+---
+// Sesiones de Diputados sin quórum o levantadas por falta de quórum (#185, lib/sesiones.js). Un cuadro por sesión
+// para verlas todas juntas, por qué cubre solo Diputados y desde esa fecha, y la lista con el texto oficial.
+// Ordinarias y extraordinarias van aparte. No nombra a personas ni partidos y no atribuye motivos.
+import Base from "../layouts/Base.astro";
+import CuadrosSesiones from "../components/CuadrosSesiones.astro";
+import { periodos } from "../lib/datos.js";
+import { ESTADOS, fechaCorta, sesionesDiputados } from "../lib/sesiones.js";
+import * as rutas from "../lib/rutas.js";
+import { textos, fill, md, crudo } from "../lib/contenido.js";
+const tx = textos.sesiones.pagina as Record<string, string>;
+
+const vigente = periodos().find((p) => p.vigente);
+const s = sesionesDiputados(vigente.id);
+const oficial = (x: any) => fill(tx.verOficial, { tipo: tx[`tipo${x.tipo}`].toLowerCase(), fecha: x.fecha });
+const cobertura = [
+  { titulo: tx.coberturaDiputadosTitulo, texto: md(tx.coberturaDiputados, { url: crudo(rutas.sesionDigital()) }) },
+  { titulo: fill(tx.coberturaFechaTitulo, { desde: s.desde }), texto: md(tx.coberturaFecha, { periodo: vigente.id, inicio: fechaCorta(vigente.fechaInicio) }) },
+  { titulo: tx.coberturaSenadoTitulo, texto: md(tx.coberturaSenado) },
+  { titulo: tx.coberturaPersonasTitulo, texto: md(tx.coberturaPersonas) },
+];
+---
+
+<Base titulo={tx.titulo} descripcion={fill(tx.descripcion, { desde: s.desde })}>
+  <h1>{tx.titulo}</h1>
+  <p class="lectura">{fill(tx.bajada, { desde: s.desde, hasta: s.hasta })} <a href={`#${rutas.anclaCoberturaSesiones}`}>{tx.coberturaTitulo}</a></p>
+
+  <CuadrosSesiones periodo={vigente.id} />
+
+  <section id={rutas.anclaCoberturaSesiones} aria-labelledby="titulo-cobertura">
+    <h2 id="titulo-cobertura">{tx.coberturaTitulo}</h2>
+    <div class="cobertura">
+      {cobertura.map((c) => <div><h3>{c.titulo}</h3><p set:html={c.texto} /></div>)}
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-lista">
+    <h2 id="titulo-lista">{tx.listaTitulo}</h2>
+    <form class="filtro" hidden>
+      <label for="mostrar-sesiones">{tx.mostrar}</label>
+      <select id="mostrar-sesiones">
+        <option value="">{tx.todas}</option>
+        {ESTADOS.map((e) => <option value={e.clave}>{tx[e.clave]}</option>)}
+      </select>
+    </form>
+    <div>
+      <table>
+        <caption class="solo-lectores">{tx.listaTitulo}</caption>
+        <thead><tr><th scope="col">{tx.fecha}</th><th scope="col">{tx.tipo}</th><th scope="col">{tx.horario}</th><th scope="col">{tx.resultado}</th></tr></thead>
+        <tbody data-paginar="10">
+          {[...s.sesiones].reverse().map((x: any) => (
+            <tr data-sesion={x.id} data-estado={x.estado}>
+              <th scope="row"><a href={x.url} aria-label={oficial(x)}>{x.fecha}</a></th>
+              <td>{tx[`tipo${x.tipo}`]}</td>
+              <td class="horario">{x.inicio && x.fin ? fill(tx.horarioDeA, { inicio: x.inicio, fin: x.fin }) : (x.inicio ?? x.fin ?? textos.general.comunes.sinDato)}</td>
+              <td class="resultado">
+                <span class={`cuadro ${x.estado}`} aria-hidden="true" /> <strong>{tx[x.estado]}</strong>
+                {x.texto && <span class="oficial chico texto-suave">{tx.segunLaFuente}: “{x.texto}”</span>}
+                {x.extraordinaria && <a class="chico" href={x.extraordinaria}>{tx.huboExtraordinaria}</a>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="chico texto-suave lectura" set:html={md(tx.fuente, { url: crudo(rutas.sesionDigital()) })} />
+  <p class="chico" set:html={md(tx.enlaces, { metodologia: crudo(rutas.metodologia(rutas.anclasMetodologia.sesiones)), datos: crudo(rutas.datosAbiertos()) })} />
+</Base>
+
+<script>
+  const formulario = document.querySelector<HTMLFormElement>("form.filtro")!;
+  formulario.hidden = false;
+  formulario.addEventListener("submit", (e) => e.preventDefault());
+  formulario.querySelector("select")!.addEventListener("change", (e) => {
+    const estado = (e.target as HTMLSelectElement).value;
+    for (const fila of document.querySelectorAll<HTMLElement>("tr[data-estado]")) fila.hidden = !!estado && fila.dataset.estado !== estado;
+  });
+</script>
+
+<style>
+  .inicio {
+    --color-sesion: var(--color-sesion-inicio);
+  }
+  .levantada {
+    --color-sesion: var(--color-sesion-levantada);
+  }
+  .ninguna {
+    --color-sesion: var(--color-sesion-ninguna);
+  }
+  .cobertura {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--espacio-4) var(--espacio-6);
+  }
+  section {
+    min-width: 0;
+    margin-bottom: var(--espacio-6);
+  }
+  .cobertura h3 {
+    margin-top: 0;
+  }
+  .cobertura p {
+    margin-bottom: 0;
+  }
+  .cuadro {
+    display: inline-block;
+    width: var(--tamano-pip);
+    height: var(--tamano-pip);
+    background: var(--color-sesion);
+  }
+  .filtro {
+    margin-bottom: var(--espacio-3);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    padding: var(--espacio-2) var(--espacio-3) var(--espacio-2) 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
+  }
+  .oficial,
+  .resultado a {
+    display: block;
+  }
+  @media (max-width: 48rem) {
+    thead {
+      display: none;
+    }
+    tbody tr {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--espacio-3);
+      padding: var(--espacio-3) 0;
+      border-bottom: var(--borde-ancho) solid var(--color-borde);
+    }
+    tbody tr[hidden],
+    tbody tr:global(.fuera-de-pagina) {
+      display: none;
+    }
+    th,
+    td {
+      padding: 0;
+      border: 0;
+    }
+    .resultado {
+      flex-basis: 100%;
+    }
+  }
+</style>

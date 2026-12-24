@@ -28,6 +28,12 @@ export const buscar = () => "/buscar/";
 export const datosAbiertos = () => "/datos/";
 export const privacidad = () => "/privacidad/";
 export const estadisticas = () => "/estadisticas/";
+/** Sesiones de Diputados sin quórum o levantadas por falta de quórum (#185), y el ancla (id) de qué cubre. */
+export const sesionesSinQuorum = () => "/sesiones-sin-quorum/";
+export const anclaSesionesEnEstadisticas = "sesiones-sin-quorum";
+export const anclaCoberturaSesiones = "que-cubre";
+/** Listado oficial de sesiones de la Cámara de Diputados, fuente de esa página. */
+export const sesionDigital = () => "https://diputados.gov.py/sesiones/sesion-digital";
 export const proyectos = () => "/proyectos/";
 /** Ancla (id) de los filtros y la lista en la página de proyectos, debajo del cuadro de temas (#178). */
 export const anclaListaProyectos = "lista-de-proyectos";
@@ -97,6 +103,7 @@ export const anclasMetodologia = {
   expedientes: "expedientes-presentados",
   proyectosPorLegislador: "proyectos-por-legislador",
   comisiones: "comisiones",
+  sesiones: "sesiones-y-quorum",
   avisos: "avisos-del-bot-de-telegram",
   glosario: "glosario",
 };

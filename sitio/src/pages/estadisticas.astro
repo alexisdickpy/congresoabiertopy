@@ -4,10 +4,12 @@
 import Base from "../layouts/Base.astro";
 import AutoresConLeyes from "../components/AutoresConLeyes.astro";
 import BarrasCifras from "../components/BarrasCifras.astro";
+import CuadrosSesiones from "../components/CuadrosSesiones.astro";
 import Hemiciclo from "../components/Hemiciclo.astro";
 import ResumenProyectos from "../components/ResumenProyectos.astro";
 import { periodos } from "../lib/datos.js";
 import { CANTIDAD_AUTORES, estadisticas } from "../lib/estadisticas.js";
+import { sesionesDiputados } from "../lib/sesiones.js";
 import * as rutas from "../lib/rutas.js";
 import { textos, fill, md, crudo } from "../lib/contenido.js";
 const tx = textos.estadisticas.pagina;
@@ -15,6 +17,8 @@ const txc = textos.general.comunes;
 
 const periodo = periodos().find((p) => p.vigente).id;
 const e = estadisticas(periodo);
+const txs = textos.sesiones.pagina;
+const sesiones = sesionesDiputados(periodo);
 const numero = (n: number) => n.toLocaleString("es-PY");
 ---
 
@@ -42,6 +46,11 @@ const numero = (n: number) => n.toLocaleString("es-PY");
   </div>
 
   <ResumenProyectos periodo={periodo} />
+
+  <h2 id={rutas.anclaSesionesEnEstadisticas}>{txs.enEstadisticasTitulo}</h2>
+  <p class="lectura">{fill(txs.enEstadisticas, { desde: sesiones.desde, hasta: sesiones.hasta })}</p>
+  <CuadrosSesiones periodo={periodo} nivel={3} />
+  <p><a href={rutas.sesionesSinQuorum()}>{txs.enEstadisticasEnlace}</a></p>
 
   <h2>{txc.leyesSancionadas}</h2>
   <div class="columnas">
