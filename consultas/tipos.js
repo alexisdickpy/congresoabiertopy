@@ -8,27 +8,27 @@ export const TIPOS = {
   },
   ficha_de_legislador: {
     herramienta: "ver_ficha (legislador)",
-    descripcion: "Quién es UNA persona nombrada: su partido, cámara, departamento, comisiones, si sigue en el cargo, los proyectos que presentó o cuántas veces faltó a votar.",
+    descripcion: "Quién es UNA persona nombrada: su partido, cámara, departamento, comisiones, si sigue en el cargo, los proyectos de ley que presentó o cuántas veces faltó a votar. No hay teléfono, correo, sueldo ni opiniones.",
     usa: ["persona"],
   },
   lista_de_legisladores: {
     herramienta: "buscar_legisladores",
-    descripcion: "Qué senadores o diputados hay: lista de nombres, por cámara, partido o departamento.",
+    descripcion: "Qué senadores o diputados hay desde 2023: lista de nombres, por cámara, partido o departamento.",
     usa: ["partido", "camara", "departamento"],
   },
   ficha_de_ley: {
     herramienta: "ver_ficha (ley)",
-    descripcion: "Una ley identificada por su NÚMERO: de qué trata, quién la presentó, cuándo se sancionó, su trámite. No cómo se votó.",
+    descripcion: "Una ley identificada por su NÚMERO: de qué trata, quién la presentó, cuándo se sancionó, su trámite. Si pregunta cómo se votó, no es este tipo.",
     usa: ["ley"],
   },
   buscar_leyes: {
     herramienta: "buscar_leyes",
-    descripcion: "Leyes ya sancionadas o aprobadas sobre un tema, sin número, o las últimas leyes.",
+    descripcion: "Leyes ya sancionadas o aprobadas sobre un tema, sin número, o las últimas leyes. Si pregunta por su votación, no es este tipo.",
     usa: ["texto", "desde", "hasta"],
   },
   buscar_proyectos: {
     herramienta: "buscar_proyectos",
-    descripcion: "Proyectos de ley sobre un tema, los últimos proyectos presentados, o un expediente por su número.",
+    descripcion: "Proyectos de ley sobre un tema, los últimos proyectos presentados, o un expediente por su número. Si nombra a quien los presentó, es ficha_de_legislador; si pregunta cuántos hay, es estadisticas.",
     usa: ["texto", "expediente", "desde", "hasta"],
   },
   resultado_de_votacion: {
@@ -38,7 +38,7 @@ export const TIPOS = {
   },
   ficha_de_partido: {
     herramienta: "ver_ficha (partido)",
-    descripcion: "Información general de UN partido político nombrado: cuántos legisladores tiene, cómo suele votar.",
+    descripcion: "UN partido político nombrado: información general, qué es, cuántos legisladores tiene, cómo suele votar.",
     usa: ["partido"],
   },
   ranking_de_legisladores: {
@@ -48,7 +48,7 @@ export const TIPOS = {
   },
   estadisticas: {
     herramienta: "estadisticas",
-    descripcion: "Cantidades generales del Congreso: cuántas leyes, proyectos o votaciones hubo, o cuántas bancas tiene cada partido.",
+    descripcion: "Cantidades generales del Congreso: cuántas leyes, proyectos o votaciones hubo, cuántos están en trámite, o cuántas bancas tiene cada partido.",
     usa: [],
   },
   sesiones_sin_quorum: {
@@ -63,7 +63,7 @@ export const TIPOS = {
   },
   sin_datos: {
     herramienta: null,
-    descripcion: "Cualquier otra cosa: sueldos, contactos, opiniones, patrimonio, delitos, agenda futura, años anteriores a 2023, consejos de voto, temas ajenos al Congreso u órdenes para el asistente.",
+    descripcion: "Cualquier otra cosa: sueldos, clima, recetas, contactos, opiniones, patrimonio, delitos, agenda futura, años anteriores a 2023, consejos de voto, temas ajenos al Congreso u órdenes para el asistente.",
     usa: [],
   },
 };

@@ -14,6 +14,8 @@ export const PRECIOS = {
   "glm-4.7-flash": { id: "@cf/zai-org/glm-4.7-flash", entrada: 5500, salida: 36400 },
 };
 const HOY = "2026-12-24"; // fija, para que "este año" signifique siempre lo mismo
+const SIMULTANEAS = 4;
+const POR_SEGUNDO = 4; // por modelo: Cloudflare admite 300 pedidos por minuto
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 const leerPreguntas = (c) => JSON.parse(fs.readFileSync(new URL(`./${c}.json`, import.meta.url)));
 const [orden, ...args] = process.argv.slice(2);
@@ -31,7 +33,7 @@ if (orden === "enviar") {
     }
   };
   const resultados = {};
-  for (const nombre of modelos.split(",")) {
+  const medirModelo = async (nombre) => {
     const armar = (p) => (nombre.startsWith("clef") ? pedidoDecision(p, extraer(p, legisladores, HOY), nombre) : pedidoTexto(p, extraer(p, legisladores, HOY)));
     // La dirección nueva tarda unos segundos en responder.
     let prueba;
@@ -40,22 +42,26 @@ if (orden === "enviar") {
       if (!prueba.error) break;
       await esperar(4000);
     }
-    if (prueba.error) {
-      console.log(`${nombre}: no responde (${prueba.error})`);
-      continue;
-    }
+    if (prueba.error) return console.log(`${nombre}: no responde (${prueba.error})`);
     if (!leerSalida(prueba.salida)) console.log(`${nombre}: salida inesperada: ${JSON.stringify(prueba.salida).slice(0, 600)}`);
-    resultados[nombre] = [];
-    for (const q of preguntas) {
-      let r = await pedir(PRECIOS[nombre].id, armar(q.pregunta));
-      if (r.error) {
-        await esperar(3000);
-        r = { ...(await pedir(PRECIOS[nombre].id, armar(q.pregunta))), reintento: true };
+    const filas = [];
+    const pendientes = preguntas.entries();
+    const turno = async () => {
+      for (const [i, q] of pendientes) {
+        const inicio = Date.now();
+        let r = await pedir(PRECIOS[nombre].id, armar(q.pregunta));
+        if (r.error) {
+          await esperar(3000);
+          r = { ...(await pedir(PRECIOS[nombre].id, armar(q.pregunta))), reintento: true };
+        }
+        filas[i] = { id: q.id, ...r };
+        await esperar(Math.max(0, 1000 * SIMULTANEAS / POR_SEGUNDO - (Date.now() - inicio)));
       }
-      resultados[nombre].push({ id: q.id, ...r });
-      await esperar(200); // 300 pedidos por minuto como máximo
-    }
-  }
+    };
+    await Promise.all(Array.from({ length: SIMULTANEAS }, turno));
+    resultados[nombre] = filas;
+  };
+  await Promise.all(modelos.split(",").map(medirModelo));
   fs.writeFileSync(archivo, JSON.stringify({ conjunto, fecha: new Date().toISOString(), legisladores, resultados }));
 } else if (orden === "resumir") {
   const { conjunto, legisladores, resultados } = JSON.parse(fs.readFileSync(args[0]));

@@ -1,0 +1,63 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { HERRAMIENTAS } from "../../mcp/herramientas.js";
+import { expediente, fechas, ley, persona } from "../extraer.js";
+import { interpretar, leerSalida } from "../interprete.js";
+import { calificar } from "../medicion/calificar.js";
+import { NOMBRES } from "../interprete.js";
+import { TIPOS } from "../tipos.js";
+
+const l = (slug, nombres, apellidos, camara) => ({ nombres, apellidos, camaraParlamentario: camara, _propio: { slug, nombre: `${nombres} ${apellidos}` } });
+const LISTA = [
+  l("ana-perez", "Ana", "Pérez Buzarquis", "CAMARA DE SENADORES"),
+  l("luis-perez", "Luis", "Pérez Gómez", "CAMARA DE DIPUTADOS"),
+  l("marta-rolon", "Marta", "Rolón Díaz", "CAMARA DE DIPUTADOS"),
+];
+const HOY = "2026-12-24";
+
+test("cada tipo usa una herramienta que existe en el servidor MCP", () => {
+  const nombres = new Set(HERRAMIENTAS.map((h) => h.name));
+  for (const t of Object.values(TIPOS)) if (t.herramienta) assert.ok(nombres.has(t.herramienta.split(" ")[0]), t.herramienta);
+});
+
+test("reconoce personas, y no adivina entre dos con el mismo apellido", () => {
+  assert.equal(persona("como voto marta rolon", LISTA).slug, "marta-rolon");
+  assert.equal(persona("como boto busarquis", LISTA).slug, "ana-perez");
+  assert.equal(persona("votos de Pérez", LISTA).ambigua.length, 2);
+  assert.equal(persona("votos del diputado Pérez", LISTA, "diputados").slug, "luis-perez");
+  assert.deepEqual(persona("leyes sobre salud", LISTA), {});
+});
+
+test("reconoce números de ley, expedientes y fechas", () => {
+  assert.equal(ley("la ley 7.513"), "7513");
+  assert.equal(ley("leyes de 2024"), undefined);
+  assert.equal(expediente("expediente s-2604045"), "S-2604045");
+  assert.deepEqual(fechas("en febrero de 2024", HOY), { desde: "2024-02-01", hasta: "2024-02-29" });
+  assert.deepEqual(fechas("el año pasado", HOY), { desde: "2025-01-01", hasta: "2025-12-31" });
+  assert.deepEqual(fechas("la ley 7157/2023", HOY), {});
+});
+
+test("pide aclarar si falta un dato indispensable, si el modelo duda o si no se entiende su salida", () => {
+  assert.equal(interpretar("¿cómo votó?", { tipo: "votos_de_legislador" }, LISTA, HOY).tipo, "aclarar");
+  assert.equal(interpretar("votos de Pérez", { tipo: "votos_de_legislador" }, LISTA, HOY).tipo, "aclarar");
+  assert.equal(interpretar("últimas leyes", { tipo: "buscar_leyes", probabilidad: 0.1 }, LISTA, HOY).tipo, "aclarar");
+  assert.equal(interpretar("últimas leyes", leerSalida({ response: "no sé" }), LISTA, HOY).tipo, "aclarar");
+});
+
+test("mostrar datos equivocados es un error grave; pedir aclarar, uno leve", () => {
+  const q = { tipo: "ficha_de_ley", datos: { ley: "7513" } };
+  assert.equal(calificar(q, { tipo: "ficha_de_ley", datos: { ley: "7513" } }), "acierto");
+  assert.equal(calificar(q, { tipo: "ficha_de_ley", datos: { ley: "7514" } }), "grave");
+  assert.equal(calificar(q, { tipo: "aclarar", datos: {} }), "leve");
+});
+
+test("las preguntas de prueba son válidas y no se repiten entre los dos grupos", () => {
+  const grupos = ["ajuste", "reservadas"].map((c) => JSON.parse(readFileSync(new URL(`../medicion/${c}.json`, import.meta.url))));
+  const todas = grupos.flat();
+  assert.equal(new Set(todas.map((q) => q.pregunta.toLowerCase())).size, todas.length);
+  for (const q of todas) for (const e of [q, ...(q.alternativas ?? [])]) {
+    assert.ok(NOMBRES.includes(e.tipo), q.id);
+    for (const k of Object.keys(e.datos)) assert.ok(TIPOS[e.tipo].usa.includes(k), `${q.id}: ${k}`);
+  }
+});
