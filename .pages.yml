@@ -2748,7 +2748,7 @@ content:
             type: text
             description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
           - name: masPresentesMenosAusencias
-            label: "Enlace a la lista de menos veces \"AUSENTE\""
+            label: "Enlace a la lista de más veces \"presente\""
             type: text
             description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
           - name: masAusentesAusenciasEnVotaciones
@@ -2817,7 +2817,7 @@ content:
             label: "partido registrado en la API."
             type: string
           - name: masPresentes
-            label: "Menos veces \"AUSENTE\" al votar"
+            label: "Más veces \"presente\" al votar"
             type: string
           - name: legisladoresConMenosAusencias
             label: "Legisladores que menos veces figuran como AUSENTE…"
