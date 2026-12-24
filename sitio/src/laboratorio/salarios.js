@@ -24,12 +24,12 @@ export function mesesEntre(desde, hasta) {
   return salida;
 }
 
-/** { id: { dieta, representacion, presupuestado, devengado } } de un mes: solo lo fijo y sin pagos de otros meses. */
+/** { id: { dieta, representacion, presupuestado, devengado } } de un mes: solo lo fijo y sin pagos de otros meses. null: no figura. */
 export function fijoDe(filas) {
   const salida = new Map();
   for (const [id, objeto, presupuestado, devengado, otroMes] of filas) {
     if (!FIJOS.includes(objeto) || otroMes) continue;
-    if (!salida.has(id)) salida.set(id, { dieta: 0, representacion: 0, presupuestado: 0, devengado: 0 });
+    if (!salida.has(id)) salida.set(id, { dieta: null, representacion: null, presupuestado: 0, devengado: 0 });
     const x = salida.get(id);
     x[CONCEPTOS[objeto]] += presupuestado;
     x.presupuestado += presupuestado;

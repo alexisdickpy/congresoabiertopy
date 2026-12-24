@@ -14,6 +14,8 @@ test("los montos y los meses se escriben bien", () => {
 test("el monto fijo no suma viáticos, bonificaciones ni pagos de otros meses", () => {
   const filas = [[1, 112, 100, 80], [1, 113, 10, 8], [1, 133, 50, 50], [1, 232, 70, 70], [1, 112, 100, 80, "2025-01"]];
   assert.deepEqual(fijoDe(filas).get(1), { dieta: 100, representacion: 10, presupuestado: 110, devengado: 88 });
+  assert.equal(fijoDe([[1, 112, 100, 80]]).get(1).representacion, null);
+  assert.equal(fijoDe([[1, 112, 100, 80], [1, 113, 0, 0]]).get(1).representacion, 0);
 });
 
 test("el monto general es el que más se repite", () => {

@@ -576,6 +576,7 @@
       "nota": "Las presidencias y las vicepresidencias de cada cámara tienen gastos de representación más altos. Quien asume durante el mes puede figurar sin ellos.",
       "iguales": "Los otros {n} figuran con {monto} cada uno",
       "desglose": "Dieta {dieta} · Gastos de representación {representacion}",
+      "noFigura": "no figuran",
       "devengado": "Devengado: {monto}"
     },
     "general": {
@@ -593,7 +594,7 @@
       "sinDatos": "Sin datos en la nómina",
       "sinNomina": "Sin nómina publicada",
       "incompleta": "Nómina incompleta",
-      "palido": "En tono claro: montos que la nómina pone sin devengar (devengado: 0).",
+      "palido": "En tono más suave: montos que la nómina pone sin devengar (devengado: 0).",
       "deOtroMes": "corresponde a {mes}",
       "detalle": "Ver los montos mes por mes",
       "columnas": {
@@ -610,7 +611,7 @@
       "puntos": [
         "**Fuentes:** las nóminas mensuales que cada cámara publica por la Ley 5189/2014: [Senado]({senado}) y [Diputados]({diputados}), desde julio de 2023.",
         "**Solo legisladores.** Las nóminas incluyen a todo el personal. De ahí tomamos únicamente el nombre del legislador, el mes, el concepto y los montos.",
-        "**Presupuestado y devengado** son los nombres de las columnas de la nómina, que no explica su diferencia. En Diputados, el devengado de la dieta y de los gastos de representación es siempre menor en el mismo porcentaje para todos: {descuentos}. La [Ley 7714/2026]({ley}), promulgada el 8 de octubre de 2026, fija en 24 % el aporte jubilatorio de los legisladores, el mismo porcentaje que se ve desde ese mes.",
+        "**Presupuestado y devengado** son los nombres de las columnas de la nómina, que no explica su diferencia. En Diputados, el devengado de la dieta y de los gastos de representación es menor en el mismo porcentaje para todos: {descuentos}. La excepción es un pago de febrero de 2025, que figura con los dos montos iguales.",
         "**En el Senado**, los dos montos son iguales, salvo en pocos casos en que el devengado es menor o es 0. La nómina no explica por qué. Que sean iguales no quiere decir que no haya descuentos.",
         "**Pagos de otro mes:** cuando la nómina del Senado aclara que un pago corresponde a un mes anterior, lo indicamos. No es un aumento.",
         "**Aguinaldo:** la nómina de Diputados lo incluye en diciembre, sin monto devengado. La del Senado no lo incluye en las filas de los senadores.",

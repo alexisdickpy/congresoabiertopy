@@ -18,7 +18,6 @@ const diputados = camaras.find((c: any) => c.id === "diputados");
 const metodo = {
   senado: crudo(camaras.find((c: any) => c.id === "senado")?.fuente),
   diputados: crudo(diputados!.fuente),
-  ley: crudo(rutas.ley("7714")),
   descuentos: lista(diputados!.descuentos.map((d: any, i: number, todos: any[]) =>
     `${decimal(d.porcentaje)} % ${i === todos.length - 1 ? `desde ${mesLargo(d.desde)}` : `de ${mesLargo(d.desde)} a ${mesLargo(d.hasta)}`}`)),
 };
@@ -62,7 +61,7 @@ const metodo = {
               <li>
                 <span class="foto">{p.foto ? <img src={p.foto} alt="" width="48" height="48" loading="lazy" /> : <span class="sin-foto" aria-hidden="true"></span>}</span>
                 <span class="persona"><a href={p.url}>{p.nombre}</a> <span class="chico texto-suave"><span class={`pip ${p.clase}`}></span> {p.sigla}</span>
-                  <span class="desglose chico texto-suave">{fill(tx.distintos.desglose, { dieta: guaranies(p.dieta), representacion: guaranies(p.representacion) })}</span></span>
+                  <span class="desglose chico texto-suave">{fill(tx.distintos.desglose, { dieta: p.dieta === null ? tx.distintos.noFigura : guaranies(p.dieta), representacion: p.representacion === null ? tx.distintos.noFigura : guaranies(p.representacion) })}</span></span>
                 <span class="monto"><strong>{guaranies(p.presupuestado)}</strong>
                   {p.devengado !== p.presupuestado && <span class="chico texto-suave">{fill(tx.distintos.devengado, { monto: guaranies(p.devengado) })}</span>}</span>
               </li>
