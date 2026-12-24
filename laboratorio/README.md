@@ -75,3 +75,16 @@ Escribe `datos/videos-senado.json`. La clave es gratuita, no se guarda en el rep
 - **Tipo de sesión:** si ninguna de esas fuentes trae la sesión, alcanza con que las tramitaciones de `datos/` confirmen la fecha y el número. El tipo es entonces el del título (`tipoDelTitulo`) y la página lo avisa.
 - **No se usa el aviso RSS** del canal: el `robots.txt` de YouTube pide que los programas no lo lean.
 - **Renovación:** las [políticas de la API](https://developers.google.com/youtube/terms/developer-policies) piden renovar o borrar a los 30 días lo que se guarda de ella. Hay que resolver esa actualización antes de pasar la prueba al sitio.
+
+## Viajes oficiales (#199)
+
+```bash
+python -m laboratorio.viajes CARPETA   # CARPETA fuera del repositorio: guarda ahí las listas ya leídas
+```
+
+Escribe `datos/viajes.json`. El sitio del Senado falla a ratos: si se detiene, volver a correrlo sigue donde quedó.
+
+- **Fuentes:** las listas de transparencia de [Diputados](https://diputados.gov.py/transparencia/viajes-parlamentarios) y del [Senado](https://www.senado.gov.py/index.php/enlaces-adicionales/menu-transparencia-activa/sub-menu-detalles-de-viajes-nacionales-e-internacionales.html), esta desde julio de 2023. Van por separado: no se suman ni se comparan.
+- **Alcance:** solo legisladores del período. De las demás filas queda la cantidad, sin nombres. La lista del Senado no dice el cargo: se exige el primer apellido, y las erratas y los homónimos conocidos están en el módulo.
+- **Fechas:** la de Diputados es a veces la del viaje y a veces la de entrada del informe. Las que no pueden ser se conservan y llevan `fechaDudosa`.
+- **Viáticos:** solo los publica el Senado. Devolver todo no prueba que el viaje no se hizo: eso se muestra únicamente si la lista lo dice.

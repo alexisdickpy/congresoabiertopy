@@ -46,8 +46,9 @@
       },
       {
         "titulo": "Viajes oficiales",
-        "texto": "Misiones de los legisladores, con enlace al informe.",
-        "issue": 199
+        "texto": "A dónde viajó cada legislador, para qué y con qué informe, según las listas de cada cámara.",
+        "issue": 199,
+        "clave": "viajes"
       },
       {
         "titulo": "Remuneración mensual",
@@ -422,6 +423,57 @@
       "ninguna": "Ninguna sesión coincide. Probá con menos palabras o con otro año.",
       "una": "1 sesión",
       "varias": "{cantidad} sesiones"
+    }
+  },
+  "viajes": {
+    "titulo": "Viajes oficiales",
+    "descripcion": "Viajes oficiales de los legisladores de Paraguay publicados por la Cámara de Senadores y la Cámara de Diputados, con enlace a los informes.",
+    "intro": "A dónde viajaron los legisladores, para qué y qué informe presentaron, según las listas que publica cada cámara.",
+    "separadas": "**Cada cámara publica cosas distintas,** así que sus listas van por separado y no se pueden comparar.",
+    "camaras": {
+      "senado": "Senado",
+      "diputados": "Diputados"
+    },
+    "alcance": {
+      "senado": "Viajes al exterior y dentro del país, de {desde} a {hasta}. La lista del Senado incluye las misiones del Congreso Nacional, con algunos diputados, e informa el viático de cada persona.",
+      "diputados": "La lista no informa viáticos. La fecha es la que figura en ella: a veces es la del viaje y a veces la de entrega del informe."
+    },
+    "buscador": {
+      "camara": "Lista",
+      "buscar": "Buscar un viaje",
+      "anio": "Año",
+      "todos": "Todos",
+      "ayuda": "Por legislador, destino, motivo o fecha: “Uruguay”, “Panamá”, “marzo 2026”.",
+      "ninguna": "Ningún viaje coincide. Probá con menos palabras, con otro año o con la otra lista.",
+      "una": "1 viaje",
+      "varias": "{cantidad} viajes"
+    },
+    "tipos": {
+      "exterior": "Al exterior",
+      "interior": "Dentro del país"
+    },
+    "congreso": "Misión del Congreso Nacional",
+    "rango": "Del {desde} al {hasta}",
+    "undia": "El {desde}",
+    "enLista": "Fecha en la lista: {fecha}",
+    "otraFecha": "El mismo informe figura también con fecha {fechas}.",
+    "fechaDudosa": "La fecha figura así en la lista oficial y parece un error.",
+    "fechaDudosaMes": "La fecha figura así en la lista oficial de {mes} y parece un error.",
+    "viatico": "Viático asignado: Gs. {asignado} · devuelto: Gs. {devuelto}",
+    "noRealizado": "Figura como viaje no realizado",
+    "grupo": "{nombre}: la lista no los nombra. Los nombres pueden estar en el informe.",
+    "informe": "Ver informe",
+    "sinInforme": "La lista no enlaza un informe.",
+    "verLista": "Lista oficial del mes",
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "**Fuentes:** las listas de transparencia de la [Cámara de Senadores]({senado}) y de la [Cámara de Diputados]({diputados}). Los informes se abren en el sitio de cada cámara.",
+        "**Solo legisladores del período 2023-2028.** Quedan afuera los funcionarios y las personas que no pudimos identificar como legisladores: {otrasSenado} registros en la lista del Senado y {otrasDiputados} en la de Diputados. La lista del Senado no indica el cargo, así que puede faltar algún legislador escrito de otra forma.",
+        "**Un viaje, varias personas:** en el Senado juntamos a quienes figuran con las mismas fechas, el mismo destino y el mismo motivo. Cada uno conserva su viático y su informe.",
+        "**Viáticos:** los montos son los que publica el Senado. No incluyen los pasajes ni otros gastos que la lista no menciona. “No realizado” aparece solo cuando la lista lo dice: haber devuelto todo el viático no significa no haber viajado.",
+        "**Lo que no muestra:** los viajes que las cámaras no publicaron en estas listas. Que alguien no figure no quiere decir que no haya viajado."
+      ]
     }
   }
 }

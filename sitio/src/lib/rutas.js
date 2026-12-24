@@ -134,6 +134,9 @@ export const parametroSesion = "sesion";
 export const videos = () => `${laboratorio()}videos/`;
 /** Año elegido (?anio=…); lo buscado va en parametroBuscar. */
 export const parametroAnio = "anio";
+/** Viajes oficiales de los legisladores (#199). Cámara elegida: ?camara=senado o ?camara=diputados. */
+export const viajes = () => `${laboratorio()}viajes/`;
+export const parametroCamaraViajes = "camara";
 export const youtube = (idVideo) => `https://www.youtube.com/watch?v=${idVideo}`;
 export const issue = (numero) => `${repositorio}/issues/${numero}`;
 

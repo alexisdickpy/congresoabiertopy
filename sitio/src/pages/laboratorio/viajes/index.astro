@@ -1,0 +1,247 @@
+---
+// Viajes oficiales de los legisladores (#199), según la lista de cada cámara. Sin totales ni rankings: las listas no son
+// completas ni comparables. Versión de prueba: no se indexa.
+import Base from "../../../layouts/Base.astro";
+import Aviso from "../../../laboratorio/Aviso.astro";
+import textos from "../../../laboratorio/textos.json";
+import { viajes } from "../../../laboratorio/viajes.js";
+import { crudo, fill, md } from "../../../lib/contenido.js";
+import * as rutas from "../../../lib/rutas.js";
+const tx = textos.viajes;
+const { datos, camaras, anios } = viajes();
+/** Viajes por página, con el paginador del sitio. */
+const POR_PAGINA = 10;
+const fecha = (iso: string) => iso.split("-").reverse().join("/");
+const mes = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("es-PY", { month: "short", timeZone: "UTC" }).replace(".", "");
+const mesLargo = (iso: string) => new Date(`${iso}-15T12:00:00Z`).toLocaleDateString("es-PY", { month: "long", year: "numeric", timeZone: "UTC" });
+const alcance = { desde: mesLargo(datos.senado.desdeMes), hasta: mesLargo(datos.senado.hastaMes) };
+const cuando = (v: any) =>
+  !v.hasta ? fill(tx.enLista, { fecha: fecha(v.fecha) }) : v.hasta === v.fecha ? fill(tx.undia, { desde: fecha(v.fecha) }) : fill(tx.rango, { desde: fecha(v.fecha), hasta: fecha(v.hasta) });
+const detalle = (v: any) => [cuando(v), v.tipo && tx.tipos[v.tipo as keyof typeof tx.tipos], v.organismo?.startsWith("CONGRESO") && tx.congreso].filter(Boolean).join(" · ");
+const metodo = {
+  senado: crudo(datos.senado.fuente),
+  diputados: crudo(datos.diputados.fuente),
+  otrasSenado: String(datos.senado.otrasFilas),
+  otrasDiputados: String(datos.diputados.funcionarios + datos.diputados.sinIdentificar),
+};
+---
+
+<Base titulo={tx.titulo} descripcion={tx.descripcion} indexar={false}>
+  <Aviso />
+  <p class="chico"><a href={rutas.laboratorio()}>← {textos.portada.titulo}</a></p>
+  <h1>{tx.titulo}</h1>
+  <p class="lectura">{tx.intro}</p>
+  <p class="lectura" set:html={md(tx.separadas)} />
+
+  <form class="filtro-viajes" role="search" hidden data-buscar={rutas.parametroBuscar} data-anio={rutas.parametroAnio} data-camara={rutas.parametroCamaraViajes} data-textos={JSON.stringify(tx.buscador)}>
+    <fieldset class="entera">
+      <legend>{tx.buscador.camara}</legend>
+      {camaras.map((c, i) => <label><input type="radio" name="camara" value={c.id} checked={i === 0} /> {tx.camaras[c.id as keyof typeof tx.camaras]}</label>)}
+    </fieldset>
+    <p>
+      <label for="buscar-viaje">{tx.buscador.buscar}</label>
+      <input type="search" id="buscar-viaje" autocomplete="off" aria-describedby="ayuda-viaje" />
+    </p>
+    <p>
+      <label for="anio-viaje">{tx.buscador.anio}</label>
+      <select id="anio-viaje">
+        <option value="">{tx.buscador.todos}</option>
+        {anios.map((a) => <option value={a}>{a}</option>)}
+      </select>
+    </p>
+    <p class="chico texto-suave entera" id="ayuda-viaje">{tx.buscador.ayuda}</p>
+    <p class="entera" role="status" data-resultado></p>
+  </form>
+
+  {camaras.map((c) => (
+    <section data-lista={c.id} aria-labelledby={`lista-${c.id}`}>
+      <h2 id={`lista-${c.id}`}>{tx.camaras[c.id as keyof typeof tx.camaras]}</h2>
+      <p class="lectura chico">{fill(tx.alcance[c.id as keyof typeof tx.alcance], alcance)}</p>
+      <ol class="viajes" data-paginar={POR_PAGINA}>
+        {c.viajes.map((v: any) => (
+          <li data-clave={v.clave} data-anio={v.mesLista?.slice(0, 4) ?? (v.fechaDudosa ? "" : v.fecha.slice(0, 4))}>
+            <p class="dia"><time datetime={v.fecha}><strong>{Number(v.fecha.slice(8))}</strong> {mes(v.fecha)}<br />{v.fecha.slice(0, 4)}</time></p>
+            <div>
+              <h3>{v.destino}</h3>
+              <p class="chico texto-suave">{detalle(v)}</p>
+              {v.fechaDudosa && <p class="chico texto-suave">{v.mesLista ? fill(tx.fechaDudosaMes, { mes: mesLargo(v.mesLista) }) : tx.fechaDudosa}</p>}
+              <p class="motivo">{v.motivo}</p>
+              {v.grupo && <p class="chico">{fill(tx.grupo, { nombre: v.grupo })}</p>}
+              <ul class="viajeros">
+                {v.viajeros.map((p: any) => (
+                  <li>
+                    <p><a href={p.url}>{p.nombre}</a> <span class="chico texto-suave">{p.sigla}</span></p>
+                    {p.noRealizado && <p class="chico"><strong>{tx.noRealizado}</strong></p>}
+                    {p.asignado && <p class="chico texto-suave">{fill(tx.viatico, { asignado: p.asignado, devuelto: p.devuelto })}</p>}
+                    {p.informes && <p class="chico">{p.informes.length ? p.informes.map((u: string) => <a href={u}>{tx.informe}<span class="solo-lectores"> ({p.nombre}, {v.destino})</span></a>) : tx.sinInforme}</p>}
+                  </li>
+                ))}
+              </ul>
+              {c.id === "diputados" && <p class="chico">{v.informes.length ? v.informes.map((u: string) => <a href={u}>{tx.informe}<span class="solo-lectores"> ({v.destino}, {fecha(v.fecha)})</span></a>) : tx.sinInforme}</p>}
+              {v.otrasFechas && <p class="chico texto-suave">{fill(tx.otraFecha, { fechas: v.otrasFechas.map(fecha).join(", ") })}</p>}
+              {v.lista && <p class="chico"><a href={v.lista}>{tx.verLista}</a></p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+
+  <section aria-labelledby="como-se-hizo">
+    <h2 id="como-se-hizo">{tx.metodo.titulo}</h2>
+    <ul class="lectura chico metodo">
+      {tx.metodo.puntos.map((x) => <li set:html={md(x, metodo)} />)}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  import { contiene, palabrasDe } from "../../../laboratorio/filtroVideos.js";
+  import { fill } from "../../../lib/rellenar.js";
+
+  const form = document.querySelector<HTMLFormElement>(".filtro-viajes")!;
+  const tx = JSON.parse(form.dataset.textos!);
+  const texto = form.querySelector<HTMLInputElement>("[type=search]")!;
+  const anio = form.querySelector("select")!;
+  const camaras = [...form.querySelectorAll<HTMLInputElement>("[name=camara]")];
+  const resultado = form.querySelector<HTMLElement>("[data-resultado]")!;
+  const listas = [...document.querySelectorAll<HTMLElement>("[data-lista]")].map((el) => ({ el, viajes: [...el.querySelectorAll<HTMLElement>(".viajes > li")] }));
+  const elegida = () => camaras.find((c) => c.checked)!.value;
+
+  function aplicar() {
+    const palabras = palabrasDe(texto.value);
+    for (const { el, viajes } of listas) {
+      let cantidad = 0;
+      for (const v of viajes) {
+        const visible = (!anio.value || v.dataset.anio === anio.value) && contiene(v.dataset.clave!, palabras);
+        if (visible) cantidad++;
+        if (v.hidden === visible) v.hidden = !visible;
+      }
+      el.hidden = el.dataset.lista !== elegida();
+      if (!el.hidden) resultado.textContent = cantidad === 0 ? tx.ninguna : cantidad === 1 ? tx.una : fill(tx.varias, { cantidad: String(cantidad) });
+    }
+  }
+
+  const p = new URLSearchParams(location.search);
+  texto.value = p.get(form.dataset.buscar!) ?? "";
+  anio.value = [...anio.options].some((o) => o.value === p.get(form.dataset.anio!)) ? p.get(form.dataset.anio!)! : "";
+  for (const c of camaras) c.checked = c.value === p.get(form.dataset.camara!) || (c === camaras[0] && !camaras.some((x) => x.value === p.get(form.dataset.camara!)));
+  form.hidden = false;
+  aplicar();
+  let espera: ReturnType<typeof setTimeout>;
+  form.addEventListener("input", () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      aplicar();
+      const nuevos = new URLSearchParams();
+      if (!camaras[0].checked) nuevos.set(form.dataset.camara!, elegida());
+      if (texto.value.trim()) nuevos.set(form.dataset.buscar!, texto.value.trim());
+      if (anio.value) nuevos.set(form.dataset.anio!, anio.value);
+      history.replaceState(null, "", String(nuevos) ? `?${nuevos}` : location.pathname);
+    }, 150);
+  });
+  form.addEventListener("submit", (e) => e.preventDefault());
+</script>
+
+<style>
+  .filtro-viajes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 10rem;
+    gap: var(--espacio-2) var(--espacio-4);
+    max-width: 52rem;
+    margin: var(--espacio-4) 0;
+  }
+  .filtro-viajes[hidden],
+  [data-lista][hidden],
+  .viajes > li[hidden] {
+    display: none;
+  }
+  .filtro-viajes p {
+    margin: 0;
+  }
+  .filtro-viajes fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2) var(--espacio-5);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .filtro-viajes legend {
+    padding: 0;
+    font-size: var(--tamano-chico);
+    font-weight: bold;
+  }
+  .filtro-viajes .entera {
+    grid-column: 1 / -1;
+  }
+  .filtro-viajes [type="search"],
+  .filtro-viajes select {
+    width: 100%;
+    max-width: none;
+  }
+  .viajes {
+    max-width: 52rem;
+    margin: 0 0 var(--espacio-6);
+    padding: 0;
+    list-style: none;
+  }
+  .viajes > li {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: var(--espacio-4);
+    padding: var(--espacio-4) 0;
+    border-top: var(--borde-grueso) solid var(--color-acento);
+    overflow-wrap: anywhere;
+  }
+  .viajes p {
+    margin: 0;
+  }
+  .viajes .motivo {
+    margin: var(--espacio-2) 0;
+  }
+  .viajes .dia {
+    text-align: center;
+    color: var(--color-texto-suave);
+  }
+  .dia strong {
+    display: block;
+    color: var(--color-texto);
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-1);
+    line-height: 1;
+  }
+  h3 {
+    margin: 0;
+  }
+  .viajeros {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    gap: var(--espacio-3) var(--espacio-5);
+    margin: var(--espacio-3) 0;
+    padding: 0;
+    list-style: none;
+  }
+  .viajeros:empty {
+    display: none;
+  }
+  .viajeros li {
+    padding-top: var(--espacio-2);
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  .metodo li {
+    margin-bottom: var(--espacio-2);
+  }
+  @media (max-width: 40rem) {
+    .filtro-viajes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .viajes > li {
+      grid-template-columns: 3rem minmax(0, 1fr);
+      gap: var(--espacio-3);
+    }
+    .dia strong {
+      font-size: var(--tamano-titulo-2);
+    }
+  }
+</style>

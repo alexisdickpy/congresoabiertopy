@@ -149,12 +149,12 @@ def leer_planilla(lineas):
 
 
 class Personas:
-    """Une cada nombre de planilla con un único diputado. Ante la duda, no une."""
+    """Une cada nombre de planilla con un único legislador de la cámara (con "", de las dos). Ante la duda, no une."""
 
-    def __init__(self, legisladores):
+    def __init__(self, legisladores, camara="DIPUTADOS"):
         self.lista = [
             (x["idLegislador"], self.partes(x["nombres"]), self.partes(x["apellidos"]))
-            for x in legisladores if "DIPUTADOS" in x["camaraParlamentario"]
+            for x in legisladores if camara in x["camaraParlamentario"]
         ]
 
     @staticmethod

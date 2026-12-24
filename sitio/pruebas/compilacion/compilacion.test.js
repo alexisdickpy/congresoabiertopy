@@ -1421,3 +1421,10 @@ test("los videos del Senado se enlazan sin cargar nada de YouTube (#197)", () =>
   assert.ok(!/<(iframe|script|img|link)[^>]*(youtube|ytimg)/i.test(html));
   for (const [, url] of html.matchAll(/href="(\/votacion\/[^"]+)"/g)) assert.ok(existsSync(pagina(url)), url);
 });
+
+test("los viajes van en dos listas separadas y enlazan a fichas que existen (#199)", () => {
+  const html = leer(rutas.viajes());
+  for (const camara of ["senado", "diputados"]) assert.ok(html.includes(`data-lista="${camara}"`), camara);
+  for (const [, url] of html.matchAll(/href="(\/legisladores\/[^"]+\/)"/g)) assert.ok(existsSync(pagina(url)), url);
+  assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.viajes()}"`));
+});
