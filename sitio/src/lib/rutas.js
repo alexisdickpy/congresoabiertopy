@@ -126,6 +126,10 @@ export const debatesIndice = (n) => `${debates()}indice/${n}.json`;
 export const debatesTextos = (n) => `${debates()}textos/${n}.json`;
 export const parametroBuscar = "buscar";
 export const parametroQuien = "quien";
+/** Audios de las sesiones de Diputados (#196), sus datos y lo elegido (?sesion=… o ?quien=…). */
+export const audios = () => `${laboratorio()}audios/`;
+export const audiosDatos = () => `${audios()}datos.json`;
+export const parametroSesion = "sesion";
 export const issue = (numero) => `${repositorio}/issues/${numero}`;
 
 /** Repositorio público del proyecto: código, datos y licencias. */

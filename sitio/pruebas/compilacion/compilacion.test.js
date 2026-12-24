@@ -1404,3 +1404,13 @@ test("el buscador de debates tiene todos los archivos que puede pedir (#198)", (
   guia.inicioTextos.forEach((desde, n) => assert.equal(abrir(rutas.debatesTextos(n))[0].desde, desde));
   assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.debates()}"`));
 });
+
+test("la página de audios ofrece las mismas sesiones que sus datos (#196)", () => {
+  const { sesiones, diputados } = JSON.parse(readFileSync(join(dist, rutas.audiosDatos()), "utf-8"));
+  const html = leer(rutas.audios());
+  for (const s of sesiones) assert.ok(html.includes(`value="${s.id}"`), s.id);
+  for (const d of diputados) {
+    assert.ok(existsSync(pagina(d.url)), d.url);
+    if (d.foto) assert.ok(existsSync(join(dist, d.foto)), d.foto);
+  }
+});

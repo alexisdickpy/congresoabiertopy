@@ -61,11 +61,10 @@ export function votacionesLaboratorio() {
   return guardado;
 }
 
-/** Votaciones para el navegador, de la más reciente a la más antigua. Los votos van como posiciones en `diputados`. */
-function paraNavegador(d) {
+/** Lo que el navegador necesita de cada diputado de `presentes` (Set de identificadores, como texto). */
+export function fichas(presentes) {
   const slugs = new Map(personas().flatMap((p) => p.legisladores.map((l) => [String(l.idLegislador), p.slug])));
-  const presentes = new Set(d.votaciones.flatMap((v) => Object.keys(v.votos)));
-  const diputados = fuente(PERIODO, "legisladores.json")
+  return fuente(PERIODO, "legisladores.json")
     .filter((l) => presentes.has(String(l.idLegislador)))
     .map((l) => {
       const id = String(l.idLegislador);
@@ -80,6 +79,11 @@ function paraNavegador(d) {
         foto: existeEnDatos(`fotos/${PERIODO}/${id}.jpg`) ? rutas.fotoChica(PERIODO, id) : null,
       };
     });
+}
+
+/** Votaciones para el navegador, de la más reciente a la más antigua. Los votos van como posiciones en `diputados`. */
+function paraNavegador(d) {
+  const diputados = fichas(new Set(d.votaciones.flatMap((v) => Object.keys(v.votos))));
   // Por partido, del más numeroso al menos, para que cada bloque de votos agrupe los colores.
   const tamano = new Map();
   for (const x of diputados) tamano.set(x.sigla, (tamano.get(x.sigla) ?? 0) + 1);

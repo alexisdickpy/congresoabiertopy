@@ -48,3 +48,16 @@ Necesita `curl`. Descarga solo lo que falte y escribe `datos/votaciones-diputado
 - **Tipo** (proyecto, moción, control de quórum): clasificación propia, según el rótulo del enlace y el texto de la planilla.
 - **Comparación con los datos abiertos:** misma fecha, y votos idénticos o el mismo asunto con hasta un 25 % de votos distintos. Mandan los votos, porque la API asocia alguna votación a otro proyecto. Las que ya están llevan `enApi`; los votos distintos, en `diferencias`.
 - Los votos no se mezclan con los oficiales de `datos/`: son otra fuente y se muestran aparte.
+
+## Audios de las sesiones (#196)
+
+```bash
+python -m laboratorio.audios CARPETA   # la misma CARPETA que las votaciones: reutiliza las páginas de sesión
+```
+
+Escribe `datos/audios-diputados.json`. No descarga los audios: pide los primeros 8 KB de cada uno para saber si el enlace funciona y cuánto dura. Conviene correrlo después de `laboratorio.palabras`, de donde toma la lista de transcripciones.
+
+- **Fuente:** las páginas de [Sesión Digital](https://diputados.gov.py/sesiones/sesion-digital), desde enero de 2025, con un MP3 por orador y otro por tema.
+- **Alcance:** los oradores con audio propio son casi siempre los del espacio de oradores. Quien habla en el debate de un proyecto está dentro del audio del tema. No sirve para medir cuánto habló o trabajó alguien.
+- **Nombres:** se unen a un diputado si hay una sola opción. Una errata se acepta solo si las iniciales del nombre del archivo la confirman. Si las iniciales contradicen al orador anunciado, el audio lleva `dudoso` y la página lo avisa.
+- **Reproducción:** desde el servidor de la Cámara y solo cuando alguien toca un audio.

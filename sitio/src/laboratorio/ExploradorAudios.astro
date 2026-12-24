@@ -1,0 +1,474 @@
+---
+// Audios de una sesión o de un diputado (#196), con un reproductor fijo abajo. El audio se pide al sitio de la Cámara
+// recién al tocarlo.
+import textos from "./textos.json";
+import "../components/FotoLegislador.astro";
+import { crudo, md } from "../lib/contenido.js";
+import { audiosDatos, parametroQuien, parametroSesion, silpyExpediente } from "../lib/rutas.js";
+interface Props {
+  sesiones: any[];
+  diputados: any[];
+  fuente: string;
+}
+const { sesiones, diputados, fuente } = Astro.props;
+const tx = textos.audios.explorador;
+const fecha = (iso: string) => iso.split("-").reverse().join("/");
+---
+
+<section class="audios" data-audios data-url={audiosDatos()} data-sesion={parametroSesion} data-quien={parametroQuien} data-silpy={silpyExpediente("")} data-textos={JSON.stringify(tx)}>
+  <noscript><p set:html={md(tx.sinJavascript, { fuente: crudo(fuente) })} /></noscript>
+  <form data-filtros hidden>
+    <p>
+      <label for="elegir-sesion">{tx.sesion}</label>
+      <select id="elegir-sesion" data-elige-sesion>
+        <option value="" hidden></option>
+        {[...sesiones].reverse().map((s) => <option value={s.id}>{fecha(s.fecha)} · {tx.tipos[s.tipo as keyof typeof tx.tipos] ?? s.tipo}</option>)}
+      </select>
+    </p>
+    <p>
+      <label for="elegir-diputado">{tx.diputado}</label>
+      <select id="elegir-diputado" data-elige-diputado>
+        <option value="">{tx.elegir}</option>
+        {diputados.map((d) => <option value={d.id}>{d.nombre} ({d.sigla})</option>)}
+      </select>
+    </p>
+  </form>
+  <p role="status" data-estado></p>
+  <div data-contenido></div>
+  <div class="reproductor" data-reproductor role="region" aria-label={tx.suena} hidden>
+    <div class="que">
+      <span data-cara></span>
+      <p><strong data-nombre></strong><span class="chico texto-suave" data-detalle></span></p>
+      <button type="button" class="chico" data-proximo>{tx.proximo}</button>
+      <button type="button" class="chico" data-cerrar>{tx.cerrar}</button>
+    </div>
+    <audio controls preload="none"></audio>
+    <p class="chico" role="alert" data-falla hidden>{tx.noSuena}</p>
+    <p class="chico archivo"><a data-archivo>{tx.archivo}</a></p>
+  </div>
+</section>
+
+<script>
+  import { fill } from "../lib/rellenar.js";
+  import { duracion } from "./tiempo.js";
+
+  const caja = document.querySelector<HTMLElement>("[data-audios]")!;
+  const tx = JSON.parse(caja.dataset.textos!);
+  const uno = <T extends HTMLElement>(s: string) => caja.querySelector<T>(s)!;
+  const estado = uno("[data-estado]");
+  const contenido = uno("[data-contenido]");
+  const deSesion = uno<HTMLSelectElement>("[data-elige-sesion]");
+  const deDiputado = uno<HTMLSelectElement>("[data-elige-diputado]");
+  const reproductor = uno("[data-reproductor]");
+  const audio = uno<HTMLAudioElement>("audio");
+  const proximo = uno<HTMLButtonElement>("[data-proximo]");
+  const falla = uno("[data-falla]");
+  const POR_TANDA = 30;
+  let datos: any;
+  // Lo que se puede escuchar seguido: los audios en pantalla, en orden.
+  let cola: any[] = [];
+  let actual: any = null;
+
+  const fecha = (iso: string) => iso.split("-").reverse().join("/");
+  const fechaLarga = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("es-PY", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  /** Elemento con texto seguro: nada de los datos se interpreta como HTML. */
+  function el(etiqueta: string, { clase, texto, ...atributos }: Record<string, string> = {}, ...hijos: (Node | string)[]) {
+    const e = document.createElement(etiqueta);
+    if (clase) e.className = clase;
+    if (texto !== undefined) e.textContent = texto;
+    for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, v);
+    e.append(...hijos);
+    return e;
+  }
+  const persona = (a: any) => (a.d === undefined ? null : datos.diputados[a.d]);
+  function foto(p: any) {
+    if (!p) return el("span", { clase: "foto-legislador anonima", "aria-hidden": "true" }, el("span", { clase: "iniciales", texto: "?" }));
+    const iniciales = p.corto.split(" ").map((x: string) => x[0]).join("").slice(0, 2);
+    return el("span", { clase: `foto-legislador ${p.clase}` }, p.foto ? el("img", { src: p.foto, alt: "", loading: "lazy", width: "128", height: "128" }) : el("span", { clase: "iniciales", "aria-hidden": "true", texto: iniciales }));
+  }
+  const nombreDe = (a: any) => (a.t === undefined ? (persona(a)?.corto ?? a.r) : a.t);
+
+  function sonar(a: any) {
+    actual = a;
+    const s = a.sesion;
+    reproductor.hidden = false;
+    falla.hidden = true;
+    uno("[data-cara]").replaceChildren(...(a.t === undefined ? [foto(persona(a))] : []));
+    uno("[data-nombre]").textContent = nombreDe(a);
+    uno("[data-detalle]").textContent = `${fecha(s.fecha)} · ${tx.tipos[s.tipo] ?? s.tipo}`;
+    proximo.disabled = cola.indexOf(a) < 0 || cola.indexOf(a) === cola.length - 1;
+    audio.src = a.u;
+    uno<HTMLAnchorElement>("[data-archivo]").href = a.u;
+    // Si se cambia de audio antes de que empiece, el navegador rechaza el anterior: no es una falla.
+    audio.play().catch(() => {});
+    marcar();
+  }
+  function marcar() {
+    for (const b of contenido.querySelectorAll<HTMLElement>("[data-audio]")) {
+      const suena = b.dataset.audio === actual?.u;
+      b.classList.toggle("suena", suena);
+      b.setAttribute("aria-pressed", String(suena && !audio.paused));
+    }
+  }
+  function botonDe(a: any, clase: string, ...hijos: (Node | string)[]) {
+    const b = el("button", { type: "button", clase, "data-audio": a.u, "aria-pressed": "false" }, ...hijos);
+    b.addEventListener("click", () => {
+      if (actual?.u !== a.u) sonar(a);
+      else if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    });
+    return b;
+  }
+  const largo = (a: any) => (a.s === undefined ? "" : duracion(a.s));
+
+  function tema(a: any) {
+    const datosTema = el("p", { clase: "chico texto-suave" });
+    datosTema.append([a.h, largo(a)].filter(Boolean).join(" · "));
+    const cuerpo = el("div", {}, el("p", { clase: "asunto", texto: a.t }));
+    if (a.f) cuerpo.append(el("p", { clase: "chico" }, el("strong", { texto: a.f })));
+    if (a.e) {
+      const rotulo = fill(tx.expediente, { numero: a.e });
+      datosTema.append(" · ", a.p ? el("a", { href: caja.dataset.silpy! + a.p, texto: rotulo }) : rotulo);
+    }
+    cuerpo.append(datosTema);
+    const boton = botonDe(a, "tocar", el("span", { "aria-hidden": "true", clase: "triangulo" }));
+    boton.setAttribute("aria-label", `${tx.escuchar}: ${a.t}`);
+    return el("li", {}, boton, cuerpo);
+  }
+
+  function enlacesDe(s: any) {
+    return el("p", { clase: "chico enlaces" },
+      s.diario ? el("a", { href: s.diario.replaceAll(" ", "%20"), texto: tx.transcripcion }) : el("span", { clase: "etiqueta", texto: tx.sinTranscripcion }),
+      el("a", { href: s.url, texto: tx.oficial }));
+  }
+
+  function verSesion(s: any) {
+    const k = datos.sesiones.indexOf(s);
+    const oradores = s.audios.filter((a: any) => a.t === undefined);
+    const temas = s.audios.filter((a: any) => a.t !== undefined && !a.i);
+    const tramite = s.audios.filter((a: any) => a.i);
+    cola = [...oradores, ...temas];
+    // La lista va de la más nueva a la más vieja: la anterior en el tiempo es la que sigue.
+    const mover = (texto: string, otra: any) => {
+      const b = el("button", { type: "button", clase: "chico", texto });
+      if (otra) b.addEventListener("click", () => ir({ sesion: otra.id }));
+      else b.setAttribute("disabled", "");
+      return b;
+    };
+    const titulo = fechaLarga(s.fecha);
+    const partes: Node[] = [
+      el("div", { clase: "arriba" }, el("h2", { texto: titulo[0].toUpperCase() + titulo.slice(1) }), el("p", { clase: "mover" }, mover(tx.anterior, datos.sesiones[k + 1]), mover(tx.siguiente, datos.sesiones[k - 1]))),
+      enlacesDe(s),
+    ];
+    if (oradores.length) {
+      const ul = el("ul", { clase: "oradores" });
+      for (const a of oradores) {
+        const p = persona(a);
+        const li = el("li", {}, botonDe(a, "orador", foto(p), el("span", { clase: "nombre", texto: p?.corto ?? a.r }), el("span", { clase: "texto-suave", texto: largo(a) })));
+        if (!p) li.append(el("span", { clase: "aviso", texto: tx.sinUnir }));
+        if (a.x) li.append(el("span", { clase: "aviso", texto: tx.dudoso }));
+        ul.append(li);
+      }
+      partes.push(el("h3", { texto: tx.oradores }), el("p", { clase: "chico texto-suave", texto: tx.oradoresNota }), ul);
+    } else partes.push(el("p", { clase: "chico texto-suave", texto: tx.sinOradores }));
+    if (temas.length) partes.push(el("h3", { texto: tx.temas }), el("p", { clase: "chico texto-suave", texto: tx.temasNota }), el("ul", { clase: "lista-audios" }, ...temas.map(tema)));
+    if (tramite.length) partes.push(el("details", {}, el("summary", { texto: tx.tramite }), el("ul", { clase: "lista-audios" }, ...tramite.map(tema))));
+    contenido.replaceChildren(...partes);
+  }
+
+  function verDiputado(d: any) {
+    const k = datos.diputados.indexOf(d);
+    const suyos = datos.sesiones.flatMap((s: any) => s.audios.filter((a: any) => a.d === k));
+    cola = suyos;
+    let visibles = POR_TANDA;
+    const ul = el("ul", { clase: "lista-audios" });
+    const fila = (a: any) => {
+      const s = a.sesion;
+      const verla = el("a", { href: `?${caja.dataset.sesion}=${encodeURIComponent(s.id)}`, texto: fechaLarga(s.fecha) });
+      verla.addEventListener("click", (e) => {
+        if ((e as MouseEvent).ctrlKey || (e as MouseEvent).metaKey || (e as MouseEvent).shiftKey) return;
+        e.preventDefault();
+        ir({ sesion: s.id });
+      });
+      const boton = botonDe(a, "tocar", el("span", { "aria-hidden": "true", clase: "triangulo" }));
+      boton.setAttribute("aria-label", `${tx.escuchar}: ${d.nombre}, ${fecha(s.fecha)}`);
+      return el("li", {}, boton, el("div", {}, el("p", { clase: "asunto" }, verla), el("p", { clase: "chico texto-suave", texto: [tx.tipos[s.tipo], largo(a)].filter(Boolean).join(" · ") }), ...(a.x ? [el("p", { clase: "aviso", texto: tx.dudoso })] : []), ...(s.diario ? [el("p", { clase: "chico" }, el("a", { href: s.diario.replaceAll(" ", "%20"), texto: tx.transcripcion }))] : [])));
+    };
+    ul.append(...suyos.slice(0, visibles).map(fila));
+    const partes: Node[] = [
+      el("div", { clase: "persona" }, foto(d), el("div", {}, el("h2", { texto: suyos.length === 1 ? fill(tx.unoDeDiputado, { nombre: d.nombre }) : fill(tx.deDiputado, { cantidad: String(suyos.length), nombre: d.nombre }) }), el("p", { clase: "chico" }, el("a", { href: d.url, texto: tx.ficha })))),
+      ul,
+    ];
+    if (suyos.length > visibles) {
+      const mas = el("button", { type: "button", texto: tx.mas });
+      mas.addEventListener("click", () => {
+        const nuevas = suyos.slice(visibles, visibles + POR_TANDA).map(fila);
+        visibles += POR_TANDA;
+        ul.append(...nuevas);
+        nuevas[0].querySelector("button")?.focus();
+        if (suyos.length <= visibles) mas.remove();
+        marcar();
+      });
+      partes.push(el("p", {}, mas));
+    }
+    contenido.replaceChildren(...partes);
+  }
+
+  function mostrar() {
+    const p = new URLSearchParams(location.search);
+    const d = datos.diputados.find((x: any) => x.id === p.get(caja.dataset.quien!));
+    const s = datos.sesiones.find((x: any) => x.id === p.get(caja.dataset.sesion!)) ?? datos.sesiones[0];
+    deDiputado.value = d?.id ?? "";
+    deSesion.value = d ? "" : s.id;
+    if (d) verDiputado(d);
+    else verSesion(s);
+    marcar();
+  }
+  function ir({ sesion, quien }: { sesion?: string; quien?: string }) {
+    const [clave, valor] = quien ? [caja.dataset.quien!, quien] : [caja.dataset.sesion!, sesion!];
+    history.pushState(null, "", `?${clave}=${encodeURIComponent(valor)}`);
+    mostrar();
+  }
+
+  deSesion.addEventListener("change", () => ir({ sesion: deSesion.value }));
+  deDiputado.addEventListener("change", () => ir(deDiputado.value ? { quien: deDiputado.value } : { sesion: datos.sesiones[0].id }));
+  const seguir = () => {
+    const k = cola.indexOf(actual);
+    if (k >= 0 && k < cola.length - 1) sonar(cola[k + 1]);
+  };
+  proximo.addEventListener("click", seguir);
+  uno("[data-cerrar]").addEventListener("click", () => {
+    audio.pause();
+    actual = null;
+    audio.removeAttribute("src");
+    reproductor.hidden = true;
+    marcar();
+  });
+  audio.addEventListener("play", marcar);
+  audio.addEventListener("pause", marcar);
+  audio.addEventListener("ended", seguir);
+  audio.addEventListener("error", () => (falla.hidden = !actual));
+
+  estado.textContent = tx.cargando;
+  fetch(caja.dataset.url!)
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((d) => {
+      for (const s of d.sesiones) for (const a of s.audios) a.sesion = s;
+      datos = d;
+      estado.textContent = "";
+      uno("[data-filtros]").hidden = false;
+      mostrar();
+      addEventListener("popstate", mostrar);
+    })
+    .catch(() => (estado.textContent = tx.error));
+</script>
+
+<style is:global>
+  .audios {
+    margin: var(--espacio-5) 0 var(--espacio-7);
+  }
+  .audios [hidden] {
+    display: none !important;
+  }
+  .audios form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: 0 var(--espacio-4);
+    max-width: 52rem;
+  }
+  .audios select {
+    width: 100%;
+    max-width: none;
+  }
+  .audios .arriba {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-3);
+    margin-top: var(--espacio-4);
+  }
+  .audios .arriba h2,
+  .audios .arriba p {
+    margin: 0;
+  }
+  .audios .mover,
+  .audios .enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-2) var(--espacio-4);
+  }
+  .audios .enlaces {
+    margin: var(--espacio-3) 0 var(--espacio-5);
+  }
+  .audios .etiqueta {
+    padding: 0 var(--espacio-2);
+    border: var(--borde-ancho) solid var(--color-acento);
+    border-radius: var(--radio);
+  }
+  .audios h3 {
+    margin: var(--espacio-5) 0 var(--espacio-1);
+  }
+  .audios button:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+  .audios .oradores {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
+    gap: var(--espacio-3) var(--espacio-2);
+    margin: var(--espacio-3) 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+  .audios .orador {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espacio-1);
+    width: 100%;
+    padding: var(--espacio-2) var(--espacio-1);
+    border-color: transparent;
+    background: none;
+    color: var(--color-texto);
+    font-size: var(--tamano-chico);
+    font-weight: var(--peso-normal);
+    line-height: 1.25;
+  }
+  .audios .orador .foto-legislador {
+    --lado: 4.5rem;
+  }
+  .audios .orador:hover {
+    background: var(--color-superficie);
+  }
+  .audios .orador.suena {
+    border-color: var(--color-acento);
+    background: var(--color-superficie);
+  }
+  .audios .anonima {
+    border-style: dashed;
+  }
+  .audios .aviso {
+    display: block;
+    margin: 0;
+    font-size: var(--tamano-minimo);
+    line-height: 1.3;
+  }
+  .audios .lista-audios {
+    max-width: 52rem;
+    margin: var(--espacio-3) 0;
+    padding: 0;
+    list-style: none;
+  }
+  .audios .lista-audios > li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--espacio-4);
+    padding: var(--espacio-3) 0;
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  .audios .lista-audios p {
+    margin: 0 0 var(--espacio-1);
+  }
+  .audios .lista-audios .asunto {
+    overflow-wrap: anywhere;
+  }
+  .audios .tocar {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .audios .triangulo {
+    border-block: 0.45rem solid transparent;
+    border-left: 0.75rem solid currentColor;
+    margin-left: 0.2rem;
+  }
+  .audios .tocar.suena {
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+  }
+  .audios .tocar[aria-pressed="true"] .triangulo {
+    width: 0.75rem;
+    height: 0.9rem;
+    margin: 0;
+    border-block: 0;
+    border-inline: 0.25rem solid currentColor;
+  }
+  .audios .persona {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-4);
+    margin: var(--espacio-4) 0;
+  }
+  .audios .persona .foto-legislador {
+    --lado: 5rem;
+  }
+  .audios .persona h2,
+  .audios .persona p {
+    margin: 0;
+  }
+  /* Queda a la vista mientras se recorre la sección. */
+  .audios .reproductor {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin-top: var(--espacio-4);
+    padding: var(--espacio-3);
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-top: var(--borde-grueso) solid var(--color-acento);
+    background: var(--color-fondo);
+  }
+  .audios .que {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2) var(--espacio-3);
+    margin-bottom: var(--espacio-2);
+  }
+  .audios .que p {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+  }
+  .audios .que strong {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .audios .que .foto-legislador {
+    --lado: 2.75rem;
+  }
+  .audios .archivo {
+    margin: var(--espacio-1) 0 0;
+  }
+  .audios audio {
+    display: block;
+    width: 100%;
+    height: 2.5rem;
+  }
+  @media (max-width: 40rem) {
+    .audios .oradores {
+      grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr));
+    }
+    .audios .orador .foto-legislador {
+      --lado: 3.75rem;
+    }
+    .audios .lista-audios > li {
+      gap: var(--espacio-3);
+    }
+    .audios .que {
+      flex-wrap: wrap;
+    }
+    .audios .que p {
+      flex-basis: 12rem;
+    }
+    .audios .que button {
+      flex: 1;
+    }
+  }
+</style>

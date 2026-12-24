@@ -33,9 +33,10 @@
         "clave": "votaciones"
       },
       {
-        "titulo": "Oradores y audios",
-        "texto": "Quiénes hablaron en cada sesión de Diputados, con enlace al audio oficial.",
-        "issue": 196
+        "titulo": "Escuchar las sesiones",
+        "texto": "El audio oficial de cada orador y de cada proyecto debatido en Diputados. Muchas sesiones no tienen transcripción.",
+        "issue": 196,
+        "clave": "audios"
       },
       {
         "titulo": "Videos del Senado",
@@ -313,6 +314,63 @@
         "**Partido:** el actual de cada diputado.",
         "**Reutilización:** la Ley 1328/98 de derecho de autor excluye de su protección los textos oficiales de carácter legislativo, con la obligación de respetar el texto y citar la fuente."
       ]
+    }
+  },
+  "audios": {
+    "titulo": "Escuchar las sesiones",
+    "descripcion": "Audios oficiales de las sesiones de la Cámara de Diputados de Paraguay, por orador y por tema.",
+    "intro": "Elegí una sesión o un diputado y escuchá el audio oficial, sin buscarlo en la grabación completa. Hay {audios} audios de {sesiones} sesiones, del {desde} al {hasta}.",
+    "paraQue": "**Para qué sirve:** {sinDiario} de esas sesiones no tienen transcripción en el listado oficial, así que el audio es la forma de saber qué se dijo. En las demás, permite comprobar una frase en la voz de quien la dijo.",
+    "explorador": {
+      "sesion": "Sesión",
+      "diputado": "Diputado",
+      "elegir": "Elegir un diputado",
+      "anterior": "← Anterior",
+      "siguiente": "Siguiente →",
+      "cargando": "Cargando…",
+      "error": "No se pudieron cargar los datos. Probá de nuevo en un momento.",
+      "sinJavascript": "Para elegir y escuchar hace falta JavaScript. Los audios también están en la [página de la Cámara]({fuente}).",
+      "oradores": "Oradores",
+      "oradoresNota": "En el orden en que hablaron. Tocá una cara para escuchar.",
+      "temas": "Temas tratados",
+      "temasNota": "El debate de cada punto, con todas las voces en un mismo audio.",
+      "tramite": "Trámite de la sesión",
+      "sinOradores": "La página de esta sesión no tiene audios por orador.",
+      "transcripcion": "Leer la transcripción (PDF)",
+      "sinTranscripcion": "Sin transcripción en el listado oficial",
+      "oficial": "Página oficial de la sesión",
+      "archivo": "Audio oficial",
+      "expediente": "Expediente {numero}",
+      "deDiputado": "{cantidad} audios de {nombre}",
+      "unoDeDiputado": "1 audio de {nombre}",
+      "ficha": "Ver su ficha",
+      "escuchar": "Escuchar",
+      "suena": "Ahora suena",
+      "cerrar": "Cerrar",
+      "proximo": "Siguiente",
+      "sinUnir": "Nombre sin confirmar",
+      "dudoso": "El nombre del archivo no coincide con este orador: el audio puede ser de otra persona.",
+      "noSuena": "No se pudo reproducir. Probá con el enlace al audio oficial.",
+      "tipos": {
+        "ORDINARIA": "Ordinaria",
+        "EXTRAORDINARIA": "Extraordinaria",
+        "ESPECIAL": "Especial",
+        "PREPARATORIA": "Preparatoria"
+      },
+      "mas": "Mostrar más"
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "**Fuente:** [Sesión Digital]({fuente}), de la Cámara de Diputados. Los audios se escuchan desde el sitio de la Cámara: acá no se copian ni se modifican.",
+        "**Quiénes figuran:** los que la Cámara lista con audio propio, casi siempre los del espacio de oradores. Quienes hablaron durante el debate de un proyecto están dentro del audio de ese tema, sin separar.",
+        "**No es una medida de trabajo.** La cantidad o la duración de los audios no dice cuánto trabajó alguien ni cuánto habló en total.",
+        "**Nombres:** se unen a un diputado solo si hay una única opción. Los que no se pudieron confirmar figuran como los escribe la Cámara.",
+        "**Temas y resultados:** con el texto que publica la página de cada sesión.",
+        "**Transcripción:** se enlaza el Diario de Sesiones que lleva la fecha y el código de la sesión. “Sin transcripción” quiere decir que no figura en el [listado oficial](https://diputados.gov.py/sesiones/diario-sesiones) que leímos: puede publicarse después.",
+        "**Período:** la Cámara publica estas páginas desde enero de 2025."
+      ],
+      "descargar": "Descargar la lista (JSON)"
     }
   }
 }
