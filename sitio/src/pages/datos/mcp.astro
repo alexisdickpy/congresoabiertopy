@@ -1,10 +1,24 @@
 ---
-// Cómo conectar un asistente de IA a los datos (#206). El servidor es el Worker de mcp/. Textos en contenido/asistentes.json.
+// Servidor MCP para asistentes de IA (#206): qué es, la dirección y cómo conectarlo en cada uno. El servidor es el
+// Worker de mcp/. Textos en contenido/asistentes.json; un asistente nuevo para conversar es una entrada más en esa lista.
 import Base from "../../layouts/Base.astro";
 import * as rutas from "../../lib/rutas.js";
 import { crudo, md, mdBloque, textos } from "../../lib/contenido.js";
-const tx = textos.asistentes.pagina;
+const { pagina: tx, chat, programas } = textos.asistentes;
 const direccion = rutas.absoluta(rutas.servidorMcp());
+const nombre = "congreso-abierto";
+const json = (v: unknown) => JSON.stringify(v, null, 2);
+const general = json({ mcpServers: { [nombre]: { type: "http", url: direccion } } });
+/** Comando o configuración de cada herramienta para programar, por su id en contenido/asistentes.json. */
+const configuracion: Record<string, string> = {
+  "claude-code": `claude mcp add --transport http ${nombre} ${direccion}`,
+  codex: `[mcp_servers.${nombre}]\nurl = "${direccion}"`,
+  vscode: json({ servers: { [nombre]: { type: "http", url: direccion } } }),
+  cursor: json({ mcpServers: { [nombre]: { url: direccion } } }),
+  "gemini-cli": `gemini mcp add --transport http ${nombre} ${direccion}`,
+};
+const sinConfiguracion = programas.find((p: any) => !configuracion[p.id]);
+if (sinConfiguracion) throw new Error(`Falta la configuración de "${sinConfiguracion.id}" en datos/mcp.astro`);
 ---
 
 <Base titulo={tx.titulo} descripcion={tx.descripcion}>
@@ -12,24 +26,52 @@ const direccion = rutas.absoluta(rutas.servidorMcp());
   <div class="lectura">
     <p>{tx.bajada}</p>
 
+    <h2>{tx.queEsTitulo}</h2>
+    <Fragment set:html={mdBloque(tx.queEs)} />
+
     <h2>{tx.direccionTitulo}</h2>
     <p>{tx.direccion}</p>
-    <p class="direccion" data-copiar-direccion={direccion} data-copiada={tx.copiado} data-fallo={tx.noSePudoCopiar}>
+    <div class="copiable direccion" data-copiable>
       <code>{direccion}</code>
       <button type="button" class="chico" hidden>{tx.copiar}</button>
-      <span class="texto-suave chico" role="status"></span>
-    </p>
+    </div>
 
-    <h2>{tx.claudeTitulo}</h2>
-    <Fragment set:html={mdBloque(tx.claudePasos, { urlClaude: crudo("https://claude.ai/customize/connectors") })} />
-    <p class="texto-suave">{tx.claudeNota}</p>
+    <h2>{tx.pasosTitulo}</h2>
+    <p>{tx.pasos}</p>
 
-    <h2>{tx.chatgptTitulo}</h2>
-    <Fragment set:html={mdBloque(tx.chatgptPasos, { urlChatgpt: crudo("https://chatgpt.com/plugins") })} />
-    <p class="texto-suave">{tx.chatgptNota}</p>
+    <h3>{tx.chatTitulo}</h3>
+    {
+      chat.map((a: any) => (
+        <details>
+          <summary>{a.nombre}</summary>
+          <p class="texto-suave chico" set:html={md(a.requisitos)} />
+          <Fragment set:html={mdBloque(a.pasos)} />
+        </details>
+      ))
+    }
 
-    <h2>{tx.otrosTitulo}</h2>
-    <p>{tx.otros}</p>
+    <h3>{tx.programasTitulo}</h3>
+    {
+      programas.map((a: any) => (
+        <details>
+          <summary>{a.nombre}</summary>
+          <p set:html={md(a.pasos)} />
+          <div class="copiable" data-copiable>
+            <pre><code>{configuracion[a.id]}</code></pre>
+            <button type="button" class="chico" hidden>{tx.copiar}</button>
+          </div>
+        </details>
+      ))
+    }
+
+    <h3>{tx.otrosTitulo}</h3>
+    <p set:html={md(tx.otros)} />
+    <div class="copiable" data-copiable>
+      <pre><code>{general}</code></pre>
+      <button type="button" class="chico" hidden>{tx.copiar}</button>
+    </div>
+    <p class="texto-suave chico">{tx.cambios}</p>
+    <p class="aviso-copiado chico" role="status" data-copiado={tx.copiado} data-fallo={tx.noSePudoCopiar}></p>
 
     <h2>{tx.ejemplosTitulo}</h2>
     <Fragment set:html={mdBloque(tx.ejemplos)} />
@@ -48,28 +90,57 @@ const direccion = rutas.absoluta(rutas.servidorMcp());
 <script>
   import { copiarTexto } from "../../lib/copiar.js";
 
-  for (const caja of document.querySelectorAll<HTMLElement>("[data-copiar-direccion]")) {
+  const aviso = document.querySelector<HTMLElement>("[data-copiado]")!;
+  for (const caja of document.querySelectorAll<HTMLElement>("[data-copiable]")) {
     const boton = caja.querySelector("button")!;
-    const aviso = caja.querySelector<HTMLElement>("[role=status]")!;
+    const rotulo = boton.textContent;
     boton.hidden = false;
     boton.addEventListener("click", async () => {
-      aviso.textContent = ((await copiarTexto(caja.dataset.copiarDireccion!)) ? caja.dataset.copiada : caja.dataset.fallo) ?? "";
+      const bien = await copiarTexto(caja.querySelector("code")!.textContent!);
+      // El resultado se lee en el propio botón y, para lectores de pantalla o si falla, en el aviso.
+      aviso.textContent = (bien ? aviso.dataset.copiado : aviso.dataset.fallo) ?? "";
+      if (!bien) return caja.append(aviso);
+      boton.textContent = aviso.dataset.copiado!;
+      setTimeout(() => (boton.textContent = rotulo), 2000);
     });
   }
 </script>
 
 <style>
-  .direccion {
+  .copiable {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
+    justify-content: space-between;
     gap: var(--espacio-2) var(--espacio-3);
+    margin: var(--espacio-3) 0;
     padding: var(--espacio-3);
     background: var(--color-superficie);
     border-radius: var(--radio);
   }
+  .copiable pre {
+    flex: 1 1 14rem;
+    min-width: 0;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .direccion {
+    align-items: center;
+  }
   .direccion code {
     font-size: var(--tamano-titulo-3);
     overflow-wrap: anywhere;
+  }
+  details {
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  details:last-of-type {
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
+  }
+  summary {
+    padding: var(--espacio-3) 0;
+    font-weight: var(--peso-fuerte);
+    cursor: pointer;
   }
 </style>

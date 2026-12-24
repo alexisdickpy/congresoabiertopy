@@ -748,6 +748,9 @@ test("página para conectar un asistente de IA: dirección completa y enlaces (#
   assert.ok(leer(rutas.datosAbiertos()).includes(`href="${rutas.documentacionMcp()}"`), "La página de datos no la enlaza");
   const html = leer(rutas.documentacionMcp());
   assert.ok(html.includes(rutas.absoluta(rutas.servidorMcp())));
+  assert.match(html, /<h1[^>]*>[^<]*MCP/);
+  for (const a of [...textos.asistentes.chat, ...textos.asistentes.programas]) assert.ok(html.includes(a.nombre), `Falta ${a.nombre}`);
+  assert.ok(!html.includes("undefined"));
   assert.ok(html.includes(`href="${rutas.privacidad()}"`) && html.includes(`href="${rutas.documentacionApi()}"`));
   assert.ok(!existsSync(join(dist, rutas.servidorMcp())), "/mcp es del Worker");
 });

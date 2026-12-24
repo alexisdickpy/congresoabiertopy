@@ -135,6 +135,9 @@ content:
           - name: privacidadYAvisoLegal
             label: "Privacidad y aviso legal"
             type: string
+          - name: asistentesDeIa
+            label: "Asistentes de IA (MCP)"
+            type: string
           - name: avisosPorTelegram
             label: "Avisos por Telegram"
             type: string
@@ -3590,7 +3593,7 @@ content:
               - { name: titulo, label: "Título", type: string }
               - { name: descripcion, label: "Descripción", type: string }
   - name: asistentes
-    label: "Conectar un asistente de IA"
+    label: "MCP: conecta tu asistente de IA"
     type: file
     path: sitio/src/contenido/asistentes.json
     format: json
@@ -3601,13 +3604,19 @@ content:
         type: object
         fields:
           - name: titulo
-            label: "Conectar un asistente de IA"
+            label: "MCP: conecta tu asistente de IA"
             type: string
           - name: descripcion
-            label: "Cómo conectar Claude, ChatGPT u otro asistente de IA a los dato…"
+            label: "Servidor MCP gratuito y sin clave para consultar los datos del …"
             type: text
           - name: bajada
-            label: "Puedes hacerle preguntas sobre leyes, proyectos, legisladores y…"
+            label: "Pregúntale a tu asistente de IA por leyes, proyectos, legislado…"
+            type: text
+          - name: queEsTitulo
+            label: "Qué es MCP"
+            type: string
+          - name: queEs
+            label: "MCP (*Model Context Protocol*) es un estándar abierto que permi…"
             type: text
           - name: direccionTitulo
             label: "La dirección"
@@ -3619,36 +3628,31 @@ content:
             label: "Copiar"
             type: string
           - name: copiado
-            label: "Dirección copiada."
+            label: "Copiado."
             type: string
           - name: noSePudoCopiar
-            label: "No se pudo copiar. Selecciona la dirección y cópiala a mano."
+            label: "No se pudo copiar. Selecciona el texto y cópialo a mano."
             type: string
-          - name: claudeTitulo
-            label: "En Claude"
+          - name: pasosTitulo
+            label: "Cómo conectarlo"
             type: string
-          - name: claudePasos
-            label: "1. Entra a [Conectores]({urlClaude}) con tu cuenta. 2. Elige **…"
-            type: text
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlClaude}. Los enlaces van como [texto](dirección)."
-          - name: claudeNota
-            label: "Funciona también con la cuenta gratuita, que permite un solo co…"
-            type: text
-          - name: chatgptTitulo
-            label: "En ChatGPT"
+          - name: pasos
+            label: "Elige tu asistente. La conexión se hace una sola vez."
             type: string
-          - name: chatgptPasos
-            label: "1. Entra a [Plugins]({urlChatgpt}) desde la computadora. 2. Eli…"
-            type: text
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlChatgpt}. Los enlaces van como [texto](dirección)."
-          - name: chatgptNota
-            label: "Según OpenAI, está disponible en las cuentas Business, Enterpri…"
-            type: text
+          - name: chatTitulo
+            label: "Asistentes para conversar"
+            type: string
+          - name: programasTitulo
+            label: "Herramientas para programar"
+            type: string
           - name: otrosTitulo
-            label: "En otros asistentes"
+            label: "Otros asistentes"
             type: string
           - name: otros
-            label: "Sirve cualquier programa que acepte servidores MCP remotos por …"
+            label: "Sirve cualquier programa que acepte servidores MCP remotos (*St…"
+            type: text
+          - name: cambios
+            label: "Los nombres de los menús cambian seguido. Si no coinciden, busc…"
             type: text
           - name: ejemplosTitulo
             label: "Qué puedes preguntar"
@@ -3676,6 +3680,24 @@ content:
             label: "El servidor lee la [API pública]({urlApi}), que también se pued…"
             type: text
             description: "Partes automáticas, no las borres ni les cambies el nombre: {urlApi}, {urlTecnica}. Los enlaces van como [texto](dirección)."
+      - name: chat
+        label: "Asistentes para conversar"
+        type: object
+        list: true
+        fields:
+          - { name: nombre, label: "Nombre", type: string }
+          - { name: requisitos, label: "Quién puede usarlo", type: text }
+          - { name: pasos, label: "Pasos (uno por línea, numerados)", type: text }
+      - name: programas
+        label: "Herramientas para programar"
+        type: object
+        list:
+          min: 5
+          max: 5
+        fields:
+          - { name: id, label: "Identificador (no cambiar)", type: string }
+          - { name: nombre, label: "Nombre", type: string }
+          - { name: pasos, label: "Pasos (la configuración va aparte)", type: text }
   - name: metodologia
     label: "Metodología"
     type: file
