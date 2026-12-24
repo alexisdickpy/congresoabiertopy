@@ -49,7 +49,7 @@ Alexis no programa: explicarle en español simple y decirle exactamente qué hac
 | `datos/` | Copia propia de los datos. La genera el importador, no se edita a mano, salvo lo indicado en su guía | [datos/README.md](datos/README.md) |
 | `bot/` | Bot de Telegram (Cloudflare Workers) | [bot/README.md](bot/README.md) |
 | `contacto/` | Formulario de contacto (Cloudflare Workers) | [contacto/README.md](contacto/README.md) |
-| `docs/` | [Arquitectura y decisiones](docs/decisiones/0001-arquitectura.md), [metodología](docs/metodologia.md), [edición de textos](docs/edicion-de-textos.md), [SEO](docs/seo.md) | |
+| `docs/` | [Arquitectura y decisiones](docs/decisiones/0001-arquitectura.md), [metodología](docs/metodologia.md), [API pública](docs/api.md), [edición de textos](docs/edicion-de-textos.md), [SEO](docs/seo.md) | |
 
 En el sitio:
 

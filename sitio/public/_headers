@@ -1,0 +1,5 @@
+# API pública (#205): cualquier sitio puede leer estos archivos desde el navegador (CORS). Son datos, no
+# páginas, así que quedan fuera de los buscadores. /api/contacto es de otro servicio y no lleva estas reglas.
+/api/v1/*
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex

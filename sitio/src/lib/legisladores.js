@@ -76,7 +76,7 @@ export const esDeProyectoDeLey = (v) => v.proyecto?.tipoProyecto === PROYECTO_DE
 
 // Votos de cada legislador en todas las votaciones nominales, por período.
 const votosPorPeriodo = new Map();
-function votosDelPeriodo(periodo) {
+export function votosDelPeriodo(periodo) {
   if (votosPorPeriodo.has(periodo)) return votosPorPeriodo.get(periodo);
   const i = indice(periodo);
   const porLegislador = new Map();

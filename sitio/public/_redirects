@@ -5,3 +5,6 @@
 # El índice de votos por tema pasó al final de la página de partidos (#124); las páginas de cada tema siguen.
 /votos-por-tema/ /partidos/#votos-por-tema 301
 /votos-por-tema /partidos/#votos-por-tema 301
+# La carpeta de la API responde con su índice (#205).
+/api/v1/ /api/v1/index.json 200
+/api/v1 /api/v1/index.json 200

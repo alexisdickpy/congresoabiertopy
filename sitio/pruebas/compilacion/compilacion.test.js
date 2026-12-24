@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 
+import { archivosDeLaApi, conjuntos, INDICE } from "../../src/lib/api.js";
 import { leyes } from "../../src/lib/catalogo.js";
 import { archivosDeDatos, estado, periodos } from "../../src/lib/datos.js";
 import { detalleDeRegistro } from "../../src/lib/ficha.js";
@@ -719,6 +720,39 @@ test("tabla calculada servida y enlazada desde datos abiertos", () => {
   }
 });
 
+test("API pública: cada archivo publicado, su documentación, CORS y su índice (#205)", () => {
+  const enDisco = readdirSync(join(dist, rutas.carpetaApi()), { recursive: true, withFileTypes: true }).filter((a) => a.isFile());
+  const archivos = archivosDeLaApi();
+  assert.equal(enDisco.length, archivos.length);
+  for (const a of archivos) assert.equal(readFileSync(join(dist, rutas.archivoApi(a.ruta)), "utf-8"), a.contenido(), a.ruta);
+
+  assert.ok(leer(rutas.datosAbiertos()).includes(`href="${rutas.documentacionApi()}"`), "La página de datos no enlaza la API");
+  const html = leer(rutas.documentacionApi());
+  for (const c of conjuntos()) for (const a of c.archivos) assert.ok(html.includes(rutas.archivoApi(a.patron)), `Falta ${a.patron} en la documentación`);
+  const enlaces = [...html.matchAll(/href="(\/api\/v1\/[^"]*)"/g)].map((m) => m[1]);
+  assert.ok(enlaces.includes(rutas.archivoApi(INDICE)));
+  for (const e of enlaces) assert.ok(existsSync(join(dist, e)), e);
+
+  // CORS solo para la API: /api/contacto es de otro servicio.
+  const reglas = readFileSync(join(dist, "_headers"), "utf-8").split(/\r?\n/).filter((l) => l.trim() && !l.startsWith("#"));
+  assert.deepEqual(reglas.filter((l) => !/^\s/.test(l)), [`${rutas.carpetaApi()}*`]);
+  assert.ok(reglas.some((l) => l.trim() === "Access-Control-Allow-Origin: *"));
+  const redirecciones = readFileSync(join(dist, "_redirects"), "utf-8");
+  assert.ok(redirecciones.includes(`${rutas.carpetaApi()} ${rutas.archivoApi(INDICE)} 200`));
+  assert.ok(!existsSync(join(dist, rutas.apiContacto())));
+});
+
+// Cloudflare Pages gratuito: 20.000 archivos y 25 MiB por archivo. La prueba falla antes, para tener tiempo de
+// decidir qué sacar o agrupar (docs/api.md).
+test("cantidad y tamaño de los archivos con margen bajo los límites de Cloudflare Pages (#205)", () => {
+  const archivos = readdirSync(dist, { recursive: true, withFileTypes: true }).filter((a) => a.isFile());
+  assert.ok(archivos.length < 15_000, `dist tiene ${archivos.length} archivos`);
+  for (const a of archivos) {
+    const bytes = statSync(join(a.parentPath, a.name)).size;
+    assert.ok(bytes < 22 * 1024 * 1024, `${a.name} pesa ${bytes} bytes`);
+  }
+});
+
 test("ningún texto propio presenta AUSENTE como asistencia, faltas o inasistencias", () => {
   // Se revisan los textos del sitio, sin los valores oficiales (títulos de proyectos y leyes, que
   // pueden tratar de asistencia social y se muestran sin cambios). La firma dice "con asistencia de
@@ -730,7 +764,7 @@ test("ningún texto propio presenta AUSENTE como asistencia, faltas o inasistenc
   // sesiones)". Se toman de los textos editables, no se copian acá.
   const unEspacio = (t) => t.replace(/\s+/g, " ");
   const aclaraciones = [...new Set(todosLosTextos(textos.rankings).flatMap((t) => unEspacio(t).match(/\([^()]*\bno\b[^()]*\)/gi) ?? []))];
-  const urls = [rutas.inicio(), rutas.metodologia(), rutas.legisladores(), rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.partidos(), rutas.rankings(), ...paginasDeVotaciones(), ...algunasVotaciones(), ...legisladores().map((p) => p.url)];
+  const urls = [rutas.inicio(), rutas.metodologia(), rutas.legisladores(), rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.partidos(), rutas.rankings(), rutas.documentacionApi(), ...paginasDeVotaciones(), ...algunasVotaciones(), ...legisladores().map((p) => p.url)];
   for (const url of urls) {
     let visible = unEspacio(
       decodificar(

@@ -1,0 +1,117 @@
+---
+// Documentación de la API pública (#205): qué direcciones hay, cómo es cada respuesta, ejemplos y cómo citar.
+// La tabla sale de lib/api.js, así que un conjunto nuevo aparece solo. Textos en contenido/api.json.
+import Base from "../../layouts/Base.astro";
+import { conjuntos, INDICE } from "../../lib/api.js";
+import { actualizacion, cita } from "../../lib/catalogo.js";
+import * as rutas from "../../lib/rutas.js";
+import { crudo, md, textos } from "../../lib/contenido.js";
+const tx = textos.api.pagina;
+const { avisos, fuentes } = textos.api;
+
+const fuente = cita();
+const fecha = actualizacion();
+const lista = conjuntos();
+const numero = (n: number) => n.toLocaleString("es-PY");
+const indice = rutas.archivoApi(INDICE);
+const direccion = (patron: string) => rutas.absoluta(rutas.carpetaApi()) + patron;
+/** Un registro real para los ejemplos. */
+const ejemplo = (id: string) => direccion(lista.find((c: any) => c.id === id).archivos[1].entradas[0].ruta);
+
+const enNavegador = `const respuesta = await fetch("${ejemplo("votaciones")}");
+const { meta, datos } = await respuesta.json();
+
+for (const voto of datos.votos) {
+  console.log(voto.nombres, voto.apellidos, voto.sentidoVotacion);
+}
+console.log(meta.cita, meta.actualizado);`;
+const enPython = `import json
+from urllib.request import Request, urlopen
+
+pedido = Request("${direccion("leyes.json")}", headers={"User-Agent": "mi-programa"})
+respuesta = json.load(urlopen(pedido))
+
+for ley in respuesta["datos"][:10]:
+    print(ley["numeroLey"], ley["fechaSancion"], ley["_propio"]["tituloCorto"])`;
+---
+
+<Base titulo={tx.titulo} descripcion={tx.descripcion}>
+  <h1>{tx.titulo}</h1>
+  <div class="lectura">
+    <p>{tx.bajada}</p>
+    <p set:html={md(tx.comoFunciona, { fecha: crudo(`<time datetime="${fecha.iso}">${fecha.texto}</time>`) })} />
+
+    <h2>{tx.empezarTitulo}</h2>
+    <pre tabindex="0"><code><a href={indice}>{rutas.absoluta(indice)}</a></code></pre>
+    <p set:html={md(tx.empezar, { urlIndice: crudo(indice) })} />
+  </div>
+
+  <h2>{tx.direccionesTitulo}</h2>
+  {
+    lista.map((c: any) => (
+      <section>
+        <h3>{c.nombre}</h3>
+        <p class="lectura">{c.descripcion}</p>
+        <ul class="direcciones">
+          {c.archivos.map((a: any) => (
+            <li>
+              <code>{rutas.archivoApi(a.patron)}</code>
+              <p class="chico">
+                {a.descripcion}
+                <a href={rutas.archivoApi(a.entradas[0].ruta)} aria-label={`${tx.verEjemplo}: ${a.descripcion}`}>{tx.verEjemplo}</a>
+                {a.entradas.length > 1 && <span class="texto-suave">({tx.cantidad}: {numero(a.entradas.length)})</span>}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <div class="lectura">
+    <h2>{tx.respuestaTitulo}</h2>
+    <p set:html={md(tx.respuesta)} />
+    <p set:html={md(tx.oficialYPropio, { urlDiccionario: crudo(rutas.archivoDatos("diccionario.md")), urlTecnica: crudo(rutas.documentacionTecnicaApi()) })} />
+
+    <h2>{tx.ejemplosTitulo}</h2>
+    <p>{tx.ejemploNavegador}</p>
+    <pre tabindex="0"><code>{enNavegador}</code></pre>
+    <p>{tx.ejemploPython}</p>
+    <pre tabindex="0"><code>{enPython}</code></pre>
+    <p set:html={md(tx.ejemploPlanilla, { urlDatos: crudo(rutas.datosAbiertos()) })} />
+
+    <h2>{tx.avisosTitulo}</h2>
+    <ul>
+      {[avisos.ausente, avisos.partidoActual, avisos.camaras, avisos.temas, avisos.independiente].map((a) => <li>{a}</li>)}
+    </ul>
+
+    <h2>{tx.citaTitulo}</h2>
+    <p set:html={md(tx.cita, { licencia: fuente.licencia, cita: fuente.cita, citaSesiones: fuentes.sesionDigitalCita, urlLicencia: crudo(rutas.licenciaDatos()) })} />
+
+    <h2>{tx.limitesTitulo}</h2>
+    <p set:html={md(tx.limites, { urlDatos: crudo(rutas.datosAbiertos()) })} />
+    <p>{tx.estabilidad}</p>
+  </div>
+</Base>
+
+<style>
+  pre {
+    overflow-x: auto;
+    padding: var(--espacio-3);
+    border: var(--borde-ancho) solid var(--color-borde);
+  }
+  .direcciones {
+    list-style: none;
+    padding: 0;
+  }
+  .direcciones li {
+    padding: var(--espacio-2) 0;
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
+  }
+  .direcciones code {
+    overflow-wrap: anywhere;
+  }
+  .direcciones p {
+    margin: var(--espacio-1) 0 0;
+  }
+</style>

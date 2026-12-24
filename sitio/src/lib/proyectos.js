@@ -36,6 +36,10 @@ export function proyectosDeLey(periodo) {
       url: r.url ?? valor(p.appURL),
       expediente: r.expediente ?? valor(p.expedienteCamara),
       estado: r.estado ?? valor(p.estadoProyecto),
+      // Textos oficiales que solo usa la API (#205).
+      fechaIngreso: r.fechaIngreso ?? valor(p.fechaIngresoExpediente),
+      iniciativa: r.iniciativa ?? valor(p.iniciativa),
+      camaraOrigen: r.camaraOrigen ?? valor(p.origenProyecto),
       ingreso: r.ingreso ?? p._propio?.fechaIngreso ?? p._propio?.fechaIngresoExpediente ?? null,
     });
   };

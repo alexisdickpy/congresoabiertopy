@@ -1,0 +1,173 @@
+{
+  "pagina": {
+    "titulo": "API pública",
+    "descripcion": "API gratuita y sin clave con los legisladores, leyes, proyectos y votaciones del Congreso Nacional del Paraguay, con ejemplos para empezar.",
+    "bajada": "Una API permite que otro sitio, una aplicación o una planilla lean los datos de Congreso Abierto de forma automática. Es gratuita, de solo lectura y no pide registro ni clave.",
+    "comoFunciona": "Cada dirección es un archivo JSON. Se puede abrir en el navegador o leer desde un programa. Los archivos se vuelven a generar cada vez que se actualizan los datos; la última comprobación con la fuente es del {fecha}.",
+    "empezarTitulo": "Para empezar",
+    "empezar": "El [índice]({urlIndice}) tiene todas las direcciones disponibles, con un ejemplo de cada una. Lo que va entre llaves se reemplaza por el identificador del registro, que está en la lista de cada conjunto.",
+    "direccionesTitulo": "Direcciones disponibles",
+    "direccion": "Dirección",
+    "contenido": "Contenido",
+    "cantidad": "Archivos",
+    "verEjemplo": "Ver un ejemplo",
+    "respuestaTitulo": "Cómo es cada respuesta",
+    "respuesta": "Todas tienen dos partes: `meta`, con la cita, la licencia, el período, la fecha de actualización y los avisos para leer bien los datos, y `datos`, con el contenido.",
+    "oficialYPropio": "Los campos oficiales conservan el nombre y el valor que publica el Congreso, aunque tengan errores. Todo lo que agrega este proyecto, como los temas, los porcentajes o los títulos recortados, está dentro de `_propio`. El [diccionario de datos]({urlDiccionario}) describe los campos oficiales y la [documentación técnica]({urlTecnica}), los de la API.",
+    "ejemplosTitulo": "Ejemplos",
+    "ejemploNavegador": "En una página web, con JavaScript:",
+    "ejemploPython": "Con Python, sin instalar nada:",
+    "ejemploPlanilla": "En Excel: Datos → Obtener datos → Desde la web, y pega la dirección de una lista. Para una planilla suele ser más cómodo descargar los [archivos CSV]({urlDatos}).",
+    "avisosTitulo": "Para leer bien los datos",
+    "citaTitulo": "Cómo citar",
+    "cita": "Los datos se pueden reutilizar bajo la licencia {licencia}, citando **\"{cita}\"** y la fecha de actualización. Las sesiones de Diputados son la excepción: su origen es \"{citaSesiones}\", que no indica una licencia. Más detalles en la [licencia de los datos]({urlLicencia}).",
+    "limitesTitulo": "Límites",
+    "limites": "La API no permite filtrar por varios campos a la vez: para eso conviene leer una lista y filtrarla. Tampoco incluye los expedientes que no son proyectos de ley, que están completos en los [datos abiertos]({urlDatos}).",
+    "estabilidad": "Las direcciones de la versión 1 no van a cambiar. Se pueden sumar campos y conjuntos nuevos; un cambio que rompa lo anterior saldría como otra versión, con aviso."
+  },
+  "avisos": {
+    "independiente": "Congreso Abierto es un proyecto independiente, sin vínculo con el Congreso Nacional ni aval de su parte.",
+    "propio": "Los campos oficiales se publican sin cambios. Lo que agrega este proyecto está dentro de _propio y no es un dato oficial.",
+    "ausente": "AUSENTE significa que el legislador no registró su voto en esa votación nominal. No indica si estuvo en la sesión.",
+    "partidoActual": "El partido y la bancada son los que el Congreso registra hoy, sin historial. Pueden no ser los que el legislador tenía al votar o al presentar un proyecto.",
+    "camaras": "Las cifras de Senadores y de Diputados van por separado y no deben sumarse.",
+    "sesiones": "Las sesiones de Diputados vienen de otra fuente, que no indica una licencia.",
+    "quorum": "Los estados de quórum son una lectura propia de los textos oficiales. No hay datos equivalentes del Senado.",
+    "temas": "Los temas son una clasificación propia, no oficial."
+  },
+  "fuentes": {
+    "publicadoPor": "Congreso Abierto, proyecto independiente sin aval del Congreso Nacional",
+    "sesionDigitalNombre": "Cámara de Diputados, Sesión Digital",
+    "sesionDigitalCita": "Origen de los datos: Cámara de Diputados, Sesión Digital",
+    "sesionDigitalLicencia": "La fuente no indica una licencia"
+  },
+  "conjuntos": [
+    {
+      "id": "legisladores",
+      "nombre": "Legisladores",
+      "descripcion": "Senadores y diputados del período, en ejercicio o no.",
+      "archivos": [
+        {
+          "descripcion": "Lista de legisladores, con su cámara, partido y bancada."
+        },
+        {
+          "descripcion": "Ficha de un legislador, con sus datos oficiales, comisiones y cifras de votos y proyectos."
+        },
+        {
+          "descripcion": "Todos los votos nominales de un legislador, del más reciente al más antiguo."
+        },
+        {
+          "descripcion": "Proyectos de ley en los que un legislador figura como autor."
+        }
+      ]
+    },
+    {
+      "id": "leyes",
+      "nombre": "Leyes",
+      "descripcion": "Leyes sancionadas en el período.",
+      "archivos": [
+        {
+          "descripcion": "Lista de leyes, de la más reciente a la más antigua."
+        },
+        {
+          "descripcion": "Ficha de una ley, con sus autores, su tramitación y sus votaciones nominales."
+        }
+      ]
+    },
+    {
+      "id": "proyectos",
+      "nombre": "Proyectos de ley",
+      "descripcion": "Proyectos de ley del período, hayan llegado a ser ley o no.",
+      "archivos": [
+        {
+          "descripcion": "Lista de proyectos, del más reciente al más antiguo."
+        },
+        {
+          "descripcion": "Ficha de un proyecto, con sus autores, su estado oficial y sus votaciones nominales."
+        }
+      ]
+    },
+    {
+      "id": "votaciones",
+      "nombre": "Votaciones nominales",
+      "descripcion": "Votaciones en las que se publica el voto de cada legislador, sobre cualquier tipo de expediente.",
+      "archivos": [
+        {
+          "descripcion": "Lista de votaciones, de la más reciente a la más antigua, con sus totales oficiales."
+        },
+        {
+          "descripcion": "Una votación, con el voto de cada legislador y la posición de cada partido."
+        }
+      ]
+    },
+    {
+      "id": "partidos",
+      "nombre": "Partidos",
+      "descripcion": "Partidos con legisladores en el período. Un mismo partido puede tener textos oficiales distintos en cada cámara.",
+      "archivos": [
+        {
+          "descripcion": "Lista de partidos, con sus legisladores en ejercicio en cada cámara."
+        },
+        {
+          "descripcion": "Un partido, con sus legisladores actuales y cómo votaron por tema en cada cámara."
+        }
+      ]
+    },
+    {
+      "id": "votaciones-nominales-por-legislador",
+      "nombre": "Votaciones nominales por legislador",
+      "descripcion": "Cuántas veces figura cada legislador como AUSENTE, NO VOTA o ABSTENCIÓN/BLANCO, y cuántas votó distinto a la mayoría de su bancada y de su partido.",
+      "archivos": [
+        {
+          "descripcion": "Una fila por legislador, con cantidades, totales y porcentajes."
+        }
+      ]
+    },
+    {
+      "id": "estadisticas",
+      "nombre": "Estadísticas principales",
+      "descripcion": "Cifras generales del período: leyes, proyectos, votaciones y composición de cada cámara.",
+      "archivos": [
+        {
+          "descripcion": "Todas las estadísticas en un solo archivo."
+        }
+      ]
+    },
+    {
+      "id": "sesiones-diputados",
+      "nombre": "Sesiones de Diputados",
+      "descripcion": "Sesiones de la Cámara de Diputados desde el 22/01/2025, con el resultado de su control de quórum.",
+      "archivos": [
+        {
+          "descripcion": "Todas las sesiones y su resumen por año."
+        }
+      ]
+    },
+    {
+      "id": "temas",
+      "nombre": "Temas",
+      "descripcion": "Temas con los que este proyecto clasifica las leyes y los proyectos.",
+      "archivos": [
+        {
+          "descripcion": "Lista de temas, con su identificador y su definición."
+        }
+      ]
+    },
+    {
+      "id": "busqueda",
+      "nombre": "Índices de búsqueda",
+      "descripcion": "Archivos livianos para encontrar un registro por sus palabras, sin descargar los listados. Están en minúsculas y sin acentos, y cada palabra aparece una sola vez.",
+      "archivos": [
+        {
+          "descripcion": "Palabras de cada legislador: nombre, cámara, departamento, partido y bancada."
+        },
+        {
+          "descripcion": "Palabras del título de cada ley y su número."
+        },
+        {
+          "descripcion": "Palabras del título de cada proyecto y su número de expediente."
+        }
+      ]
+    }
+  ]
+}
