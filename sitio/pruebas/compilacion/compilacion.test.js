@@ -48,8 +48,8 @@ const leer = (url) => readFileSync(pagina(url), "utf-8");
 const texto = (url) => leer(url).replace(/\s+/g, " ");
 /** Comillas y "&" tal como se leen en la página (el HTML las escribe como &quot;, &#39; o &amp;). */
 const decodificar = (t) => t.replaceAll("&quot;", '"').replaceAll("&#34;", '"').replaceAll("&#39;", "'").replaceAll("&amp;", "&");
-/** Sin los apodos "rebeldes", "presentes" y "ausentes" de los títulos, escritos con comillas angulares, rectas o tipográficas. */
-const sinApodos = (t) => t.replace(/[«"“'‘]\s*(rebeldes|presentes|ausentes)\s*[»"”'’]/gi, " ");
+/** Sin el apodo "rebeldes" de los títulos, escrito con comillas angulares, rectas o tipográficas. */
+const sinApodos = (t) => t.replace(/[«"“'‘]\s*(rebeldes)\s*[»"”'’]/gi, " ");
 /** Todos los textos de un archivo de contenido, también los anidados. */
 const todosLosTextos = (valor) =>
   typeof valor === "string" ? [valor] : valor && typeof valor === "object" ? Object.values(valor).flatMap(todosLosTextos) : [];
@@ -462,7 +462,8 @@ test('rankings, más "rebeldes": cifras con su denominador, enlaces, fotos, mín
   // El orden de las filas en la página es el del cuadro.
   const orden = [...html.matchAll(/<li data-votos-distintos="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(orden, camaras.flatMap((c) => c.filas.map((f) => f.slug)));
-  // "rebeldes" y "ausentes" solo entre comillas (angulares, rectas o tipográficas), como apodos en los títulos.
+  // "rebeldes" solo entre comillas (angulares, rectas o tipográficas), como apodo. "ausentes" y "presentes", nunca (#190):
+  // el registro oficial dice quién figura como AUSENTE, no quién estaba en la sesión.
   const visible = sinApodos(decodificar(completa.replace(/<header[\s\S]*?<\/header>/, " ").replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")));
   const calificativo = visible.match(/.{0,30}\b(mejor|peor|ranking|puesto|campe[oó]n|rebelde|d[ií]scolo|traici[oó]n|leal|vago|falt[oó]n)\b.{0,20}/i);
   assert.ok(!calificativo, `"${calificativo?.[0]}"`);
@@ -479,6 +480,7 @@ test('rankings, más "ausentes": cifras con su denominador, enlaces, fotos, mín
   const html = texto(rutas.rankings()).match(new RegExp(`<section id="${rutas.anclasRankings.ausentes}"[^]*?(?=<section id="${rutas.anclasRankings.presentes}")`))?.[0] ?? "";
   assert.ok(html.includes(fijo(textos.rankings.pagina.masAusentes)));
   assert.ok(html.includes(fijo(textos.rankings.pagina.legisladoresConMasAusenciasEn)));
+  assert.match(textos.rankings.pagina.legisladoresConMasAusenciasEn, /solo cuenta las votaciones nominales/i);
   assert.ok(html.includes(fijo(textos.rankings.pagina.ausenciasVotacionesNominalesEnQue)));
   for (const k of ["votacionesNominalesTodasLasDel", "minimoEntranALaLista2", "sinMotivoLaFuenteNo", "votacionYSesionFigurarComo"]) assert.ok(html.includes(fijo(textos.rankings.pagina[k])), k);
   assert.ok(html.includes(`al menos ${minimo} votaciones`));
