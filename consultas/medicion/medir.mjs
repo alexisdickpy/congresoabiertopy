@@ -2,7 +2,7 @@
 //   node medir.mjs enviar <URL> <conjunto> <modelos> <salida.json>   hace las preguntas y guarda las salidas
 //   node medir.mjs resumir <salida.json> [minimo]                    califica y arma las tablas, sin gastar cuota
 import fs from "node:fs";
-import { extraer } from "../extraer.js";
+import { extraer, vocabulario as armarVocabulario } from "../extraer.js";
 import { interpretar, leerSalida, MINIMO, pedidoDecision, pedidoTexto } from "../interprete.js";
 import { calificar } from "./calificar.js";
 
@@ -17,7 +17,16 @@ const HOY = "2026-12-24"; // fija, para que "este año" signifique siempre lo mi
 const SIMULTANEAS = 4;
 const POR_SEGUNDO = 4; // por modelo: Cloudflare admite 300 pedidos por minuto
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
-const leerPreguntas = (c) => JSON.parse(fs.readFileSync(new URL(`./${c}.json`, import.meta.url)));
+const leerPreguntas = (conjuntos) => conjuntos.split(",").flatMap((c) => JSON.parse(fs.readFileSync(new URL(`./${c}.json`, import.meta.url))));
+/** Palabras de los títulos de leyes y proyectos, sin repetir. */
+async function leerVocabulario() {
+  const palabras = new Set();
+  for (const c of ["leyes", "proyectos"]) {
+    const { datos } = await (await fetch(`https://congresoabiertopy.com/api/v1/busqueda/${c}.json`)).json();
+    for (const e of datos._propio.entradas) for (const p of e.palabras.split(" ")) if (!/\d/.test(p)) palabras.add(p);
+  }
+  return [...palabras];
+}
 const [orden, ...args] = process.argv.slice(2);
 
 if (orden === "enviar") {
@@ -62,9 +71,10 @@ if (orden === "enviar") {
     resultados[nombre] = filas;
   };
   await Promise.all(modelos.split(",").map(medirModelo));
-  fs.writeFileSync(archivo, JSON.stringify({ conjunto, fecha: new Date().toISOString(), legisladores, resultados }));
+  fs.writeFileSync(archivo, JSON.stringify({ conjunto, fecha: new Date().toISOString(), legisladores, vocabulario: await leerVocabulario(), resultados }));
 } else if (orden === "resumir") {
-  const { conjunto, legisladores, resultados } = JSON.parse(fs.readFileSync(args[0]));
+  const { conjunto, legisladores, vocabulario: palabras, resultados } = JSON.parse(fs.readFileSync(args[0]));
+  const vocabulario = palabras ? armarVocabulario(palabras) : null;
   const minimo = Number(args[1] ?? MINIMO);
   const preguntas = new Map(leerPreguntas(conjunto).map((q) => [q.id, q]));
   const pct = (n, t) => `${n} de ${t} (${Math.round((100 * n) / t)} %)`;
@@ -83,7 +93,7 @@ if (orden === "enviar") {
       const q = preguntas.get(f.id);
       const elegido = leerSalida(f.salida);
       if (!elegido) sinSalida++;
-      const r = interpretar(q.pregunta, elegido, legisladores, HOY, { minimo, conModelo: !nombre.startsWith("clef") });
+      const r = interpretar(q.pregunta, elegido, legisladores, HOY, { minimo, conModelo: !nombre.startsWith("clef"), vocabulario });
       const nota = calificar(q, r);
       cuenta[nota]++;
       if ([q, ...(q.alternativas ?? [])].some((e) => e.tipo === r.tipo)) tipoBien++;

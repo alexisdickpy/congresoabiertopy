@@ -15,50 +15,81 @@ export function distancia(a, b) {
 }
 /** Escritura aproximada al sonido, para comparar "busarquis" con "buzarquis" o "patrik" con "patrick". */
 const sonido = (p) => p.replace(/ck/g, "k").replace(/qu(?=[ei])/g, "k").replace(/c(?=[ei])/g, "s").replace(/[cq]/g, "k").replace(/z/g, "s").replace(/v/g, "b").replace(/h/g, "").replace(/ll/g, "y").replace(/(.)\1/g, "$1");
-/** 2 si son iguales, 1 si se parecen, 0 si no. */
+/** Si para pasar de una palabra a otra alcanza con cambiar, agregar o quitar una letra. */
+function cerca(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  let j = 0;
+  while (j < Math.min(a.length, b.length) - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++;
+  return Math.max(a.length, b.length) - i - j <= 1;
+}
+const conSonido = (p) => ({ p, s: sonido(p) });
+/** 2 si son iguales, 1,5 si suenan igual, 1 si cambia una letra, 0 si no se parecen. */
 function parecido(a, b) {
-  if (a === b) return 2;
-  if (a.length < 4 || b.length < 4) return 0;
-  const [x, y] = [sonido(a), sonido(b)];
-  if (x === y) return 1.5;
-  return Math.min(x.length, y.length) >= 6 && distancia(x, y) <= 1 ? 1 : 0;
+  if (a.p === b.p) return 2;
+  if (a.p.length < 4 || b.p.length < 4) return 0;
+  if (a.s === b.s) return 1.5;
+  return a.s.length >= 6 && b.s.length >= 6 && cerca(a.s, b.s) ? 1 : 0;
 }
 
 // Palabras comunes que también son nombres o apellidos: solas no alcanzan para reconocer a alguien.
-const COMUNES = new Set("del de la las los el blanco rios franco puerto pilar central san pedro vera rosario leon mercado ley leyes lista libre concepcion santa victoria luz sol villa campo jesus maria jose juan carlos luis".split(" "));
+const COMUNES = new Set("del de la las los el blanco rios franco puerto pilar central san pedro vera rosario leon mercado ley leyes lista libre concepcion santa victoria luz sol villa campo jesus maria jose juan carlos luis dia dias".split(" "));
 /** Apodos de uso público. */
 const APODOS = { bachi: "basilio nunez", "beto ovelar": "silvio ovelar", "yamy nal": "norma aquino", chaqueñito: "javier vera", "lalo gomes": "eulalio gomes", "nano galaverna": "juan carlos galaverna" };
 
+/** Nombres y apellidos ya separados: prepararlos en cada pregunta gastaba casi todo el procesamiento. */
+const preparados = new WeakMap();
+function preparar(legisladores) {
+  if (!preparados.has(legisladores)) {
+    preparados.set(
+      legisladores,
+      legisladores.map((l) => ({
+        l,
+        nombres: normalizar(l.nombres).split(" ").map(conSonido),
+        apellidos: normalizar(l.apellidos).split(" ").filter((p) => p.length > 2 && !["del", "las", "los", "vda"].includes(p)).map(conSonido),
+      })),
+    );
+  }
+  return preparados.get(legisladores);
+}
+
 /**
- * Persona nombrada en el texto: { slug }, { ambigua: [slugs] } o {}.
- * `legisladores`: registros de /api/v1/legisladores.json.
+ * Persona nombrada en el texto: { slug, firme }, { ambigua: [slugs] } o {}. `firme`: coinciden dos palabras o más.
+ * `legisladores`: registros de /api/v1/legisladores.json. `todas`: el texto es solo un nombre, así que cada palabra
+ * tiene que ser de esa persona ("Santiago Peña" no es otra persona de apellido Peña).
  */
-export function persona(texto, legisladores, camara) {
+export function persona(texto, legisladores, camara, { todas = false } = {}) {
   let t = normalizar(texto);
-  for (const [apodo, nombre] of Object.entries(APODOS)) t = t.replace(new RegExp(`\\b${apodo}\\b`), nombre);
-  const palabras = t.split(" ").filter((p) => p.length > 2 && !/\d/.test(p));
+  for (const [apodo, nombre] of Object.entries(APODOS)) t = t.replace(normalizar(apodo), nombre);
+  const palabras = t.split(" ").filter((p) => p.length > 2 && !/\d/.test(p) && !RELLENO.has(p)).map(conSonido).filter((p) => !PARTICULAS.has(p.p));
+  if (!palabras.length) return {};
   let mejor = 0;
   let lista = [];
-  for (const l of legisladores) {
-    const nombres = normalizar(l.nombres).split(" ");
-    const apellidos = normalizar(l.apellidos).split(" ").filter((p) => p.length > 2 && !["del", "las", "los", "vda"].includes(p));
+  let firme = false;
+  for (const { l, nombres, apellidos } of preparar(legisladores)) {
     let puntos = 0;
-    let firmes = 0;
+    let coinciden = 0;
+    let raras = 0;
     let deApellido = false;
     for (const p of palabras) {
-      const ap = Math.max(0, ...apellidos.map((x, i) => parecido(p, x) && parecido(p, x) + (i === 0 ? 0.5 : 0)));
-      const no = Math.max(0, ...nombres.map((x) => parecido(p, x)));
-      const v = Math.max(ap, no);
+      let ap = 0;
+      apellidos.forEach((x, i) => {
+        const v = parecido(p, x);
+        if (v) ap = Math.max(ap, v + (i === 0 ? 0.5 : 0));
+      });
+      let v = ap;
+      for (const x of nombres) v = Math.max(v, parecido(p, x));
       if (!v) continue;
       puntos += v;
+      coinciden++;
       if (ap) deApellido = true;
-      if (!COMUNES.has(p)) firmes++;
+      if (!COMUNES.has(p.p)) raras++;
     }
-    if (!firmes) continue;
-    // Solo un nombre de pila: vale si es poco común (lo decide el desempate) y está bien escrito.
+    if (!raras || (todas && coinciden < palabras.length)) continue;
     if (!deApellido && puntos < 2) continue;
     if (!deApellido) puntos -= 0.4;
-    if (puntos > mejor + 0.01) [mejor, lista] = [puntos, [l]];
+    if (puntos > mejor + 0.01) [mejor, lista, firme] = [puntos, [l], coinciden > 1];
     else if (Math.abs(puntos - mejor) <= 0.01) lista.push(l);
   }
   if (lista.length > 1 && camara) {
@@ -66,8 +97,9 @@ export function persona(texto, legisladores, camara) {
     if (deCamara.length) lista = deCamara;
   }
   if (!lista.length) return {};
-  return lista.length === 1 ? { slug: lista[0]._propio.slug } : { ambigua: lista.map((l) => l._propio.slug) };
+  return lista.length === 1 ? { slug: lista[0]._propio.slug, firme } : { ambigua: lista.map((l) => l._propio.slug) };
 }
+const PARTICULAS = new Set(["del", "las", "los", "vda", "don", "doña", "dona", "señor", "senor", "señora", "senora"]);
 
 const PARTIDOS = [
   ["asociacion-nacional-republicana-anr", /\b(anr|colorad[oa]s?|asociacion nacional republicana)\b/],
@@ -86,11 +118,14 @@ const ALIAS_DEPARTAMENTO = { "PTE. HAYES": /\bpresidente hayes\b|\bpte hayes\b/,
 
 export const partido = (t) => PARTIDOS.find(([, r]) => r.test(normalizar(t)))?.[0];
 export const departamento = (t) => DEPARTAMENTOS.find((d) => (ALIAS_DEPARTAMENTO[d] ?? new RegExp(`\\b${normalizar(d)}\\b`)).test(normalizar(t)));
+const DE_SENADORES = ["senado", "senador", "senadora", "senadores", "senadoras"].map(conSonido);
+const DE_DIPUTADOS = ["diputado", "diputada", "diputados", "diputadas"].map(conSonido);
 export function camara(t) {
   const n = normalizar(t);
-  const hay = (...formas) => n.split(" ").some((p) => formas.some((f) => parecido(p, f)));
-  const s = hay("senado", "senador", "senadora", "senadores", "senadoras");
-  const d = hay("diputado", "diputada", "diputados", "diputadas");
+  const palabras = n.split(" ").map(conSonido);
+  const hay = (formas) => palabras.some((p) => formas.some((f) => parecido(p, f)));
+  const s = hay(DE_SENADORES);
+  const d = hay(DE_DIPUTADOS);
   return s === d ? undefined : s ? "senadores" : "diputados";
 }
 
@@ -142,18 +177,31 @@ export function metrica(texto) {
 
 // Palabras de la pregunta que no son el tema.
 const RELLENO = new Set(
-  "a al con de del el en la las lo los o u y e para por x que q se su sus un una unos unas es son fue ser era hay ay ahi algun alguna algunos algunas sobre acerca respecto relacion tema temas tiene tienen tenga tengan ver cual cuales como cuando donde quien quienes kien cuanto cuanta cuantos cuantas me te le les nos si no ya ese esa eso este esta esto mas muy todo toda todos todas ley leyes lei leis proyecto proyectos projecto projectos expediente voto votos votar votaron votacion votaciones boto botos resultado resultados senado senador senadora senadores senadoras diputado diputada diputados diputadas camara camaras congreso nacional nacionales legislador legisladora legisladores partido bancada sancionada sancionadas sancionado aprobada aprobadas aprobado aprobados aprobo aprobaron tramite estado existe existen busca buscar buscame quiero kiero saber sabes mostrame mostrar dame pasame decime contame info informacion datos lista che year año años ano anos pasado ultimo ultima ultimos ultimas ultimamente recientes reciente nuevo nueva nuevos nuevas ingreso presentado presentados presentada presentaron presento paso favor contra porfa favor durante desde hasta entre estan esta vigente vigentes actual actualmente algo cosa cosas fueron hubo habia hacer trata tratan refiere referente figura figuran abstuvo abstencion abstenciones ausente ausencias falto faltas"
+  "a al con de del el en la las lo los o u y e para por x que q se su sus un una unos unas es son fue ser era hay ay ahi algun alguna algunos algunas sobre acerca respecto relacion tema temas tiene tienen tenga tengan ver cual cuales como cuando donde quien quienes kien cuanto cuanta cuantos cuantas me te le les nos si no ya ese esa eso este esta esto mas muy todo toda todos todas ley leyes lei leis proyecto proyectos projecto projectos expediente voto votos votar votaron votacion votaciones boto botos resultado resultados senado senador senadora senadores senadoras diputado diputada diputados diputadas camara camaras congreso nacional nacionales legislador legisladora legisladores partido bancada sancionada sancionadas sancionado aprobada aprobadas aprobado aprobados aprobo aprobaron tramite estado existe existen busca buscar buscame quiero kiero saber sabes mostrame mostrar dame pasame decime contame info informacion datos lista che year año años ano anos pasado ultimo ultima ultimos ultimas ultimamente recientes reciente nuevo nueva nuevos nuevas ingreso presentado presentados presentada presentaron presento paso favor contra porfa favor durante desde hasta entre estan esta vigente vigentes actual actualmente algo cosa cosas fueron hubo habia hacer trata tratan refiere referente figura figuran abstuvo abstencion abstenciones ausente ausencias falto faltas historial vez veces salio salieron quedo ingresaron ayer hoy cada nominal nominales registro registros"
     .split(" "),
 );
-const esRelleno = (p) => RELLENO.has(p) || (p.length >= 5 && [...RELLENO].some((r) => r.length >= 5 && parecido(p, r)));
+const RELLENO_CON_SONIDO = [...RELLENO].filter((p) => p.length >= 5).map(conSonido);
+const esRelleno = (p) => RELLENO.has(p.p) || (p.p.length >= 5 && RELLENO_CON_SONIDO.some((r) => parecido(p, r)));
 /** Lo que queda de la pregunta al quitar lo ya reconocido: el tema para el buscador. */
 export function tema(texto, quitar = []) {
-  const fuera = quitar.flatMap((x) => normalizar(x).split(" ")).filter(Boolean);
+  const fuera = quitar.flatMap((x) => normalizar(x).split(" ")).filter(Boolean).map(conSonido);
   return normalizar(texto)
     .split(" ")
-    .filter((p) => p.length > 1 && !/\d/.test(p) && !esRelleno(p) && !MESES.includes(p) && !fuera.some((x) => parecido(p, x)))
+    .map(conSonido)
+    .filter((p) => p.p.length > 1 && !/\d/.test(p.p) && !esRelleno(p) && !MESES.includes(p.p) && !fuera.some((x) => parecido(p, x)))
+    .map((p) => p.p)
     .join(" ");
 }
+
+/** Palabras de los títulos de leyes y proyectos, para corregir la escritura del tema. `palabras`: lista sin repetir. */
+export function vocabulario(palabras) {
+  const conocidas = new Set(palabras);
+  const porSonido = new Map();
+  for (const p of palabras) if (p.length > 3 && !porSonido.has(sonido(p))) porSonido.set(sonido(p), p);
+  return { conocidas, porSonido };
+}
+/** "tavaco" → "tabaco", si solo la segunda figura en los títulos. Lo que no se reconoce queda igual. */
+export const corregirEscritura = (texto, { conocidas, porSonido }) => texto.split(" ").map((p) => (conocidas.has(p) ? p : (porSonido.get(sonido(p)) ?? p))).join(" ");
 
 /** Todo lo que el programa reconoce en una pregunta. */
 export function extraer(pregunta, legisladores, hoy) {
@@ -165,6 +213,7 @@ export function extraer(pregunta, legisladores, hoy) {
   const sinPartido = PARTIDOS.reduce((t, [, r]) => t.replace(new RegExp(r, "g"), " "), normalizar(pregunta));
   return {
     persona: quien.slug,
+    personaFirme: quien.firme,
     personaAmbigua: quien.ambigua,
     ley: ley(pregunta),
     expediente: expediente(pregunta),
