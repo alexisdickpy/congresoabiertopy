@@ -41,8 +41,11 @@ Necesita `curl` y el `pdftotext` de [Xpdf](https://www.xpdfreader.com/download.h
 | Prueba | Quién la renueva | Cuándo |
 |---|---|---|
 | Debates, palabras, votaciones y audios de Diputados | `.github/workflows/laboratorio-diputados.yml` | Lunes |
+| Datos oficiales y resto de la rama principal (#222) | `.github/workflows/laboratorio-datos.yml` | Lunes, antes que las demás |
 | Viajes de Diputados | `.github/workflows/viajes.yml` | Lunes |
 | Viajes y videos del Senado | `laboratorio.tarea_senado`, desde una computadora | Domingos |
+
+La tarea de los datos oficiales une `main` a `laboratorio` y sube la unión solo si pasan todas las pruebas. Ante un conflicto o una prueba que falla no cambia nada y GitHub avisa por correo: la unión se hace a mano. También avisa si en `main` cambió alguna tarea de `.github/workflows`, porque GitHub no deja que otra tarea suba esos archivos: conviene unir `main` a mano al integrar un PR así.
 
 Debates, votaciones y audios comparten `laboratorio/renovacion.py`. Con `--recientes` se lee lo nuevo y las sesiones de los 60 días anteriores a la última lectura; un cambio en una más vieja no se ve hasta la próxima lectura completa (a mano en GitHub, con la opción "completa"). Si la Cámara no contesta, si una sesión que tenía material aparece vacía o si falta más del 5 %, el programa termina con error y queda la última copia. Las líneas `REVISAR` señalan una sola vez cada nombre sin unir, planilla que dejó de servir, audio que no contesta o diario ilegible o retirado.
 
