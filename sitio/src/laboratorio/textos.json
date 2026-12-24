@@ -243,7 +243,8 @@
         "**Resultado:** es el que declara la planilla. Puede no coincidir con el grupo más votado, porque algunas decisiones exigen una mayoría especial.",
         "**Tipos:** proyecto, moción o control de quórum es una clasificación propia, según el texto de la planilla.",
         "**Ausentes:** no se deducen. Quien no figura pudo no estar o no haber votado.",
-        "**Período:** la Cámara publica estas planillas desde enero de 2025. Para 2023 y 2024 no encontramos planillas."
+        "**Período:** la Cámara publica estas planillas desde enero de 2025. Para 2023 y 2024 no encontramos planillas.",
+        "**Última lectura:** {leido}."
       ],
       "excluidas": "Planillas que no se usaron ({cantidad})",
       "descargar": "Descargar las votaciones (JSON)"
@@ -376,7 +377,8 @@
         "**Nombres:** se unen a un diputado solo si hay una única opción. Los que no se pudieron confirmar figuran como los escribe la Cámara.",
         "**Temas y resultados:** con el texto que publica la página de cada sesión.",
         "**Transcripción:** se enlaza el Diario de Sesiones que lleva la fecha y el código de la sesión. “Sin transcripción” quiere decir que no figura en el [listado oficial](https://diputados.gov.py/sesiones/diario-sesiones) que leímos: puede publicarse después.",
-        "**Período:** la Cámara publica estas páginas desde enero de 2025."
+        "**Período:** la Cámara publica estas páginas desde enero de 2025.",
+        "**Última lectura:** {leido}."
       ],
       "descargar": "Descargar la lista (JSON)"
     }

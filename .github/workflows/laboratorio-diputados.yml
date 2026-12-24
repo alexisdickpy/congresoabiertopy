@@ -1,0 +1,90 @@
+# Actualización semanal de las votaciones y los audios de Diputados para la versión de prueba (#195, #196, #217).
+#
+# - Corre desde main, porque GitHub solo ejecuta las tareas programadas de la rama principal, pero confirma en la rama
+#   laboratorio: no cambia nada del sitio publicado.
+# - La lista de sesiones, los legisladores y las votaciones oficiales son los de main, que se sincronizan a diario. Se usan
+#   para leer y comparar, y no se confirman en laboratorio.
+# - Lee las sesiones de los últimos 60 días. Lanzada a mano con "completa", vuelve a leer todas.
+# - Si la fuente falla, viene incompleta o los datos nuevos no pasan las pruebas, no se confirma nada y la ejecución queda
+#   como fallida (GitHub avisa por correo). También avisa, después de confirmar, si hay un nombre para revisar a mano.
+name: Votaciones y audios de Diputados
+
+on:
+  push: # temporal, para probarla
+    branches: [laboratorio]
+    paths: [".github/workflows/laboratorio-diputados.yml"]
+  schedule:
+    - cron: "47 9 * * 1" # lunes, 06:47 en Paraguay (UTC-3)
+  workflow_dispatch:
+    inputs:
+      completa:
+        description: "Volver a leer todas las sesiones desde enero de 2025"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: laboratorio-diputados
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: laboratorio
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: sitio/.node-version
+          cache: npm
+          cache-dependency-path: sitio/package-lock.json
+
+      - name: Leer las votaciones y los audios
+        env:
+          RECIENTES: ${{ !inputs.completa && '--recientes' || '' }}
+        run: |
+          set -o pipefail
+          git fetch -q --depth 1 origin main
+          git restore --source=FETCH_HEAD --worktree datos/fuente
+          for programa in votaciones audios; do
+            python3 -m "laboratorio.$programa" "$RUNNER_TEMP/sesiones" $RECIENTES 2>&1 | tee -a "$RUNNER_TEMP/resumen.txt" || fallo=1
+          done
+          cat "$RUNNER_TEMP/resumen.txt" >> "$GITHUB_STEP_SUMMARY"
+          git restore datos/fuente
+          exit ${fallo:-0}
+
+      - name: Comprobar los datos
+        run: |
+          python3 -m unittest laboratorio.pruebas.test_votaciones laboratorio.pruebas.test_audios
+          cd sitio
+          npm ci --silent
+          node pruebas/unidad/laboratorio.test.js
+          node pruebas/unidad/audios.test.js
+
+      - name: Confirmar en la rama laboratorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add laboratorio/datos/votaciones-diputados.json laboratorio/datos/audios-diputados.json
+          if git diff --cached --quiet; then
+            echo "Nada que confirmar."
+            exit 0
+          fi
+          git commit -q -m "Votaciones y audios de Diputados actualizados"
+          for intento in 1 2 3; do
+            git push origin HEAD:laboratorio && exit 0
+            git pull --rebase origin laboratorio
+          done
+          exit 1
+
+      - name: Avisar si hay algo para revisar a mano
+        run: |
+          if grep '^REVISAR' "$RUNNER_TEMP/resumen.txt"; then
+            echo "::error::Hay votaciones o audios para revisar a mano. El detalle está en el resumen."
+            exit 1
+          fi

@@ -17,6 +17,7 @@ const mayor = Math.max(...v.meses.map((m: any) => m.abiertas + m.nuevas));
 const alto = (n: number) => `height:${((n / mayor) * 100).toFixed(2)}%`;
 const anios = [...new Set(v.meses.map((m: any) => m.id.slice(0, 4)))] as string[];
 const valores = {
+  leido: fecha(v.datos.leido),
   fuente: crudo(v.datos.fuente),
   planillas: numero(v.datos.planillas),
   usadas: numero(v.datos.votaciones.length),

@@ -33,10 +33,22 @@ Escribe un archivo por diario en `datos/debates/`, con cada intervención, su en
 - **Reutilización:** el artículo 8 de la [Ley 1328/98](https://www.bacn.gov.py/leyes-paraguayas/908/ley-n-1328-de-derecho-de-autor-y-derechos-conexos) deja fuera de protección "los textos oficiales de carácter legislativo", con "la obligación de respetar los textos y citar la fuente". Por eso los fragmentos son literales y cada uno enlaza a su página.
 - **Antes de pasarla al sitio:** confirmar la reutilización con la cámara y decidir qué hacer con las personas particulares que se nombran en los debates, porque un buscador las hace más fáciles de encontrar.
 
+## Actualización automática (#217)
+
+| Prueba | Quién la renueva | Cuándo |
+|---|---|---|
+| Votaciones y audios de Diputados | `.github/workflows/laboratorio-diputados.yml` | Lunes |
+| Viajes de Diputados | `.github/workflows/viajes.yml` | Lunes |
+| Viajes del Senado | `laboratorio.tarea_senado`, desde una computadora | Domingos |
+| Palabras, buscador y videos | A mano, por ahora | |
+
+Votaciones y audios comparten `laboratorio/renovacion.py`. Con `--recientes` se leen las sesiones de los 60 días anteriores a la última lectura; un cambio en una más vieja no se ve hasta la próxima lectura completa (a mano en GitHub, con la opción "completa"). Si la Cámara no contesta, si una sesión que tenía material aparece vacía o si falta más del 5 %, el programa termina con error y queda la última copia. Las líneas `REVISAR` señalan una sola vez cada nombre sin unir, planilla que dejó de servir o audio que no contesta.
+
 ## Más votaciones de Diputados (#195)
 
 ```bash
 python -m laboratorio.votaciones CARPETA   # CARPETA fuera del repositorio: guarda ahí las páginas y planillas
+python -m laboratorio.votaciones CARPETA --recientes   # con una carpeta vacía: solo las últimas sesiones
 ```
 
 Necesita `curl`. Descarga solo lo que falte y escribe `datos/votaciones-diputados.json`.
@@ -53,6 +65,7 @@ Necesita `curl`. Descarga solo lo que falte y escribe `datos/votaciones-diputado
 
 ```bash
 python -m laboratorio.audios CARPETA   # la misma CARPETA que las votaciones: reutiliza las páginas de sesión
+python -m laboratorio.audios CARPETA --recientes
 ```
 
 Escribe `datos/audios-diputados.json`. No descarga los audios: pide los primeros 8 KB de cada uno para saber si el enlace funciona y cuánto dura. Conviene correrlo después de `laboratorio.palabras`, de donde toma la lista de transcripciones.

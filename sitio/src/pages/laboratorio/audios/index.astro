@@ -25,7 +25,7 @@ const fecha = (iso: string) => iso.split("-").reverse().join("/");
   <section aria-labelledby="como-se-hizo">
     <h2 id="como-se-hizo">{tx.metodo.titulo}</h2>
     <ul class="lectura chico metodo">
-      {tx.metodo.puntos.map((x) => <li set:html={md(x, { fuente: crudo(a.datos.fuente) })} />)}
+      {tx.metodo.puntos.map((x) => <li set:html={md(x, { fuente: crudo(a.datos.fuente), leido: fecha(a.datos.leido) })} />)}
     </ul>
     <p class="chico"><a href={rutas.audiosDatos()} download="audios-diputados.json">{tx.metodo.descargar}</a></p>
   </section>

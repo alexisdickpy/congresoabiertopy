@@ -1,10 +1,11 @@
 """Audios de las sesiones de Diputados publicados en Sesión Digital (#196).
 
-    python -m laboratorio.audios CARPETA
+    python -m laboratorio.audios CARPETA [--recientes]
 
 CARPETA guarda, fuera del repositorio, las páginas de sesión (la misma que usa laboratorio/votaciones.py) y el
 comienzo de cada audio, de donde sale su duración. No descarga los audios: el sitio enlaza los oficiales.
-Escribe laboratorio/datos/audios-diputados.json.
+Con --recientes se leen solo las últimas sesiones (laboratorio/renovacion.py).
+Escribe laboratorio/datos/audios-diputados.json, salvo que la lectura falle o venga incompleta.
 
 Criterios:
 - Orador: el que anuncia la página. Se une a un diputado si hay una sola opción. Una errata de escritura se acepta solo
@@ -21,10 +22,12 @@ import json
 import re
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote, unquote, urljoin
 
+from laboratorio.renovacion import MINIMO, ejecutar, exigir_completo, hoy, por_leer
 from laboratorio.votaciones import DATOS, RAIZ, RE_ENLACE, RE_EXPEDIENTE, RE_FILA, Personas, bajar, plano, sin_tildes
 
 SALIDA = RAIZ / "laboratorio" / "datos" / "audios-diputados.json"
@@ -165,12 +168,31 @@ def codigo_de(nombre):
     return (m[1], int(m[2] or 1)) if m else None
 
 
-def principal(carpeta):
-    carpeta = Path(carpeta)
+def medir_todos(audios, carpeta, antes):
+    """Agrega segundos y bytes a cada audio. `antes`: los de la última copia, por dirección. Devuelve las direcciones que
+    no contestaron: conservan la medida que tenían, si había."""
+    urls = [a["url"] for a in audios]
+    for espera in (0, 20):
+        faltan = [u for u in urls if not archivo_de(u, carpeta).exists()]
+        if faltan:
+            time.sleep(espera)
+            with ThreadPoolExecutor(4) as hilos:
+                list(hilos.map(lambda i: bajar_comienzos(faltan[i:i + 20], carpeta), range(0, len(faltan), 20)))
+    mudos = [u for u in urls if not archivo_de(u, carpeta).exists()]
+    if len(mudos) > len(urls) * (1 - MINIMO):
+        raise RuntimeError(f"no contestan {len(mudos)} de {len(urls)} audios")
+    for a in audios:
+        viejo = antes.get(a["url"], {}) if a["url"] in mudos else None
+        a["segundos"], a["bytes"] = medir(a["url"], carpeta) if viejo is None else (viejo.get("segundos"), viejo.get("bytes"))
+    return mudos
+
+
+def renovar(carpeta, previo, recientes):
+    """El contenido nuevo de SALIDA."""
     for c in ("sd", "mp3"):
         (carpeta / c).mkdir(parents=True, exist_ok=True)
     leer = lambda n: json.loads((DATOS / n).read_text("utf-8"))
-    sesiones, personas = leer("sesiones-diputados.json"), Personas(leer("legisladores.json"))
+    todas, personas = leer("sesiones-diputados.json"), Personas(leer("legisladores.json"))
     proyecto_de = {
         x["expedienteCamara"]: x["idProyecto"]
         for archivo in ("expedientes.json", "proyectos.json", "proyectos-recientes.json") for x in leer(archivo) if x.get("expedienteCamara")
@@ -178,38 +200,40 @@ def principal(carpeta):
     diarios = collections.defaultdict(list)
     for d in json.loads(DIARIOS.read_text("utf-8"))["sesiones"]:
         diarios[d["fecha"], codigo_de(unquote(d["url"]).rsplit("/", 1)[1])].append(d["url"])
-    salida, sin_unir, dudosos = [], collections.Counter(), []
+    sesiones = por_leer(todas, previo, recientes)
+    leidas = {s["idSesion"] for s in sesiones}
+    salida = [s for s in previo.get("sesiones", []) if s["id"] not in leidas] if len(sesiones) < len(todas) else []
+    antes = {a["url"]: a for s in previo.get("sesiones", []) for a in s["audios"]}
     with ThreadPoolExecutor(4) as hilos:
         paginas = list(hilos.map(lambda s: bajar(s["url"], carpeta / "sd" / f"{s['idSesion']}.htm"), sesiones))
-        leidas = [leer_audios(p.read_bytes().decode("windows-1252", errors="replace"), s["url"]) for s, p in zip(sesiones, paginas)]
-        list(hilos.map(lambda audios: bajar_comienzos([a["url"] for a in audios], carpeta / "mp3"), leidas))
-        for s, audios in zip(sesiones, leidas):
-            clave = s["_propio"]["fecha"], s["_propio"]["tipo"]
-            suyos = diarios[clave[0], codigo_de(s["idSesion"])]
-            for a in audios:
-                a["segundos"], a["bytes"] = medir(a["url"], carpeta / "mp3")
-                if "orador" in a:
-                    a["idLegislador"], a["dudoso"] = unir(a["orador"], a["url"], personas)
-                    if a["idLegislador"] is None:
-                        sin_unir[a["orador"]] += 1
-                    if a["dudoso"]:
-                        dudosos.append((a["orador"], unquote(a["url"]).rsplit("/", 1)[1]))
-                else:
-                    a["proyecto"] = proyecto_de.get(a["expediente"])
-            if audios:
-                salida.append({
-                    "id": s["idSesion"], "fecha": clave[0], "tipo": clave[1], "titulo": s["titulo"], "url": s["url"],
-                    "diario": suyos[0] if len(suyos) == 1 else None, "audios": audios,
-                })
+    nuevas = [leer_audios(p.read_bytes().decode("windows-1252", errors="replace"), s["url"]) for s, p in zip(sesiones, paginas)]
+    mudos = medir_todos([a for audios in nuevas for a in audios], carpeta / "mp3", antes)
+    for s, audios in zip(sesiones, nuevas):
+        for a in audios:
+            if "orador" in a:
+                a["idLegislador"], a["dudoso"] = unir(a["orador"], a["url"], personas)
+            else:
+                a["proyecto"] = proyecto_de.get(a["expediente"])
+        if audios:
+            salida.append({"id": s["idSesion"], "fecha": s["_propio"]["fecha"], "tipo": s["_propio"]["tipo"], "titulo": s["titulo"], "url": s["url"], "diario": None, "audios": audios})
+    for s in salida:  # también las de antes: la transcripción se publica después
+        suyos = diarios[s["fecha"], codigo_de(s["id"])]
+        s["diario"] = suyos[0] if len(suyos) == 1 else None
     salida.sort(key=lambda s: (s["fecha"], s["id"]))
-    datos = {"fuente": "https://diputados.gov.py/sesiones/sesion-digital", "sesiones": salida}
-    SALIDA.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
+    sesion = lambda lista: [s["id"] for s in lista for _ in s["audios"]]
+    exigir_completo(sesion(previo.get("sesiones", [])), sesion(salida), "audios")
     todos = [a for s in salida for a in s["audios"]]
-    print(f"{len(salida)} sesiones; {len(todos)} audios; {sum('orador' in a for a in todos)} de oradores; con diario: {sum(bool(s['diario']) for s in salida)}")
-    print("No responden:", [a["url"] for a in todos if a["bytes"] is None], "sin duración:", sum(a["segundos"] is None and a["bytes"] is not None for a in todos))
-    print("Sin unir:", dict(sin_unir))
-    print("Dudosos:", dudosos)
+    print(f"{len(todas)} sesiones, {len(sesiones)} leídas ahora; {len(salida)} con audios; {len(todos)} audios; "
+          f"{sum('orador' in a for a in todos)} de oradores; con diario: {sum(bool(s['diario']) for s in salida)}")
+    print("Sin duración:", sum(a["segundos"] is None and bool(a["bytes"]) for a in todos))
+    for a in todos:
+        viejo, archivo = antes.get(a["url"], {}), unquote(a["url"]).rsplit("/", 1)[1]
+        if a["bytes"] is None and (viejo.get("bytes") or not viejo):
+            print(f"REVISAR, audio que no {'contesta' if a['url'] in mudos else 'está'}: {a['url']}")
+        if "orador" in a and a["idLegislador"] is None and (viejo.get("orador"), viejo.get("idLegislador")) != (a["orador"], None):
+            print(f"REVISAR, orador {'que no coincide con el archivo' if a['dudoso'] else 'sin identificar'}: {a['orador']} ({archivo})")
+    return json.dumps({"fuente": "https://diputados.gov.py/sesiones/sesion-digital", "leido": hoy(), "sesiones": salida}, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":
-    principal(sys.argv[1])
+    sys.exit(ejecutar("audios", SALIDA, renovar))

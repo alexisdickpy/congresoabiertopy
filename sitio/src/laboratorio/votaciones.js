@@ -32,8 +32,6 @@ export function votacionesLaboratorio() {
   if (guardado) return guardado;
   const d = JSON.parse(readFileSync(RUTA, "utf-8"));
   const nuevas = d.votaciones.filter((v) => !v.enApi);
-  const abiertas = fuente(PERIODO, "votaciones.json").filter((v) => v.tramitacion?.camaraTramite === "CAMARA DE DIPUTADOS");
-  const fechaDe = (v) => v.tramitacion._propio.fechaTramite;
 
   // Meses desde la primera sesión con planillas: las que ya estaban y las que se suman.
   const meses = new Map();
@@ -42,19 +40,18 @@ export function votacionesLaboratorio() {
     if (!meses.has(id)) meses.set(id, { id, abiertas: 0, nuevas: 0 });
     return meses.get(id);
   };
-  const desde = d.votaciones[0].fecha;
-  for (const v of abiertas) if (fechaDe(v) >= desde) mes(fechaDe(v)).abiertas++;
+  for (const [id, cantidad] of Object.entries(d.abiertas.porMes)) mes(id).abiertas = cantidad;
   for (const v of nuevas) mes(v.fecha).nuevas++;
 
   guardado = {
     datos: d,
-    desde,
+    desde: d.votaciones[0].fecha,
     hasta: d.votaciones.at(-1).fecha,
     nuevas: nuevas.length,
     porTipo: Object.fromEntries(TIPOS.map((t) => [t, nuevas.filter((v) => v.tipo === t).length])),
     coinciden: d.votaciones.length - nuevas.length,
-    ultimaAbierta: abiertas.map(fechaDe).sort().at(-1),
-    posteriores: nuevas.filter((v) => v.fecha > abiertas.map(fechaDe).sort().at(-1)).length,
+    ultimaAbierta: d.abiertas.hasta,
+    posteriores: nuevas.filter((v) => v.fecha > d.abiertas.hasta).length,
     meses: [...meses.values()].sort((a, b) => a.id.localeCompare(b.id)),
     paraNavegador: () => paraNavegador(d),
   };

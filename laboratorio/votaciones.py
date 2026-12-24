@@ -1,9 +1,10 @@
 """Votaciones de la Cámara de Diputados publicadas en Sesión Digital (#195).
 
-    python -m laboratorio.votaciones CARPETA
+    python -m laboratorio.votaciones CARPETA [--recientes]
 
-CARPETA guarda, fuera del repositorio, las páginas de sesión y las planillas. Solo se pide lo que falte.
-Escribe laboratorio/datos/votaciones-diputados.json.
+CARPETA guarda, fuera del repositorio, las páginas de sesión y las planillas. Solo se pide lo que falte: para volver a
+leer, usar una carpeta vacía. Con --recientes se leen solo las últimas sesiones (laboratorio/renovacion.py).
+Escribe laboratorio/datos/votaciones-diputados.json, salvo que la lectura falle o venga incompleta.
 
 Criterios:
 - Una planilla se usa solo si la cantidad de nombres de cada grupo es la que ella misma declara y si cada nombre
@@ -29,10 +30,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote, unquote, urljoin
 
+from laboratorio.renovacion import MINIMO, ejecutar, exigir_completo, hoy, no_existe, por_leer
+
 RAIZ = Path(__file__).resolve().parent.parent
 DATOS = RAIZ / "datos" / "fuente" / "2023-2028"
 SALIDA = RAIZ / "laboratorio" / "datos" / "votaciones-diputados.json"
 PLANILLAS = (".odt", ".ods")
+NO_ESTA = "no se pudo descargar"
+SIN_UNIR = "nombres sin un único diputado: "
 
 # Nombres de las planillas que no alcanzan para reconocer a la persona con los de datos/. Revisados uno por uno.
 EQUIVALENCIAS = {
@@ -217,7 +222,7 @@ def armar(sesion, enlace, planilla, personas, proyecto_de):
             else:
                 votos[id_] = clave
     if dudosos:
-        return None, "nombres sin un único diputado: " + ", ".join(dudosos)
+        return None, SIN_UNIR + ", ".join(dudosos)
     fecha = sesion["_propio"]["fecha"]
     if planilla["fecha"] and planilla["fecha"] != fecha:
         return None, f"la planilla dice {planilla['fecha']} y la sesión es del {fecha}"
@@ -306,20 +311,11 @@ def bajar(url, archivo):
     return archivo
 
 
-def principal(carpeta):
-    carpeta = Path(carpeta)
-    (carpeta / "sd").mkdir(parents=True, exist_ok=True)
-    (carpeta / "odt").mkdir(exist_ok=True)
-    leer = lambda n: json.loads((DATOS / n).read_text(encoding="utf-8"))
-    sesiones, personas = leer("sesiones-diputados.json"), Personas(leer("legisladores.json"))
-    proyecto_de = {
-        x["expedienteCamara"]: x["idProyecto"]
-        for archivo in ("expedientes.json", "proyectos.json", "proyectos-recientes.json") for x in leer(archivo) if x.get("expedienteCamara")
-    }
-    votaciones, excluidas, vistas = [], [], set()
+def leer_planillas(carpeta, sesiones, personas, proyecto_de, vistas):
+    """(votaciones, excluidas) de esas sesiones, sin las direcciones ya `vistas`."""
+    votaciones, excluidas, trabajos = [], [], []
     with ThreadPoolExecutor(4) as hilos:
         paginas = list(hilos.map(lambda s: bajar(s["url"], carpeta / "sd" / f"{s['idSesion']}.htm"), sesiones))
-        trabajos = []
         for s, archivo in zip(sesiones, paginas):
             for e in leer_sesion(archivo.read_bytes().decode("windows-1252", errors="replace"), s["url"]):
                 if e["url"] not in vistas:
@@ -331,7 +327,9 @@ def principal(carpeta):
             try:
                 return leer_planilla(parrafos(bajar(t[1]["url"], nombre(*t))))
             except subprocess.CalledProcessError:
-                return "no se pudo descargar"
+                if no_existe(t[1]["url"]):
+                    return NO_ESTA
+                raise RuntimeError(f"no responde: {t[1]['url']}") from None
             except (ValueError, KeyError, zipfile.BadZipFile) as e:
                 return f"no se pudo leer: {e}"
 
@@ -342,31 +340,68 @@ def principal(carpeta):
             votaciones.append(v)
         else:
             excluidas.append({"sesion": s["idSesion"], "fecha": s["_propio"]["fecha"], "rotulo": e["rotulo"], "url": e["url"], "motivo": motivo})
-    votaciones.sort(key=lambda v: (v["fecha"], v["sesion"], v["hora"] or "", v["id"]))
-    pares = unir_con_api(votaciones, leer("votaciones.json"), votos_api(DATOS / "votos.csv"))
-    unidas = {a["idVotacion"] for _, a, _ in pares}
-    sin_planilla = [
-        a["idVotacion"] for a in leer("votaciones.json")
-        if a["tramitacion"]["camaraTramite"] == "CAMARA DE DIPUTADOS" and a["idVotacion"] not in unidas
-        and a["tramitacion"]["_propio"]["fechaTramite"] >= votaciones[0]["fecha"]
+    return votaciones, excluidas
+
+
+def para_revisar(excluidas, previo):
+    """De las planillas excluidas, las que antes se usaban y las nuevas con un nombre sin unir o un archivo que falta."""
+    usadas, conocidas = {v["url"] for v in previo.get("votaciones", [])}, {(x["url"], x["motivo"]) for x in previo.get("excluidas", [])}
+    return [
+        x for x in excluidas if x["url"] in usadas
+        or (x["url"], x["motivo"]) not in conocidas and (x["motivo"] == NO_ESTA or x["motivo"].startswith(SIN_UNIR))
     ]
+
+
+def renovar(carpeta, previo, recientes):
+    """El contenido nuevo de SALIDA."""
+    (carpeta / "sd").mkdir(parents=True, exist_ok=True)
+    (carpeta / "odt").mkdir(exist_ok=True)
+    leer = lambda n: json.loads((DATOS / n).read_text(encoding="utf-8"))
+    todas, personas = leer("sesiones-diputados.json"), Personas(leer("legisladores.json"))
+    proyecto_de = {
+        x["expedienteCamara"]: x["idProyecto"]
+        for archivo in ("expedientes.json", "proyectos.json", "proyectos-recientes.json") for x in leer(archivo) if x.get("expedienteCamara")
+    }
+    sesiones = por_leer(todas, previo, recientes)
+    leidas = {s["idSesion"] for s in sesiones}
+    # Sin --recientes no queda nada de antes, aunque la sesión ya no figure en la lista.
+    quedan = lambda clave: [x for x in previo.get(clave, []) if x["sesion"] not in leidas] if len(sesiones) < len(todas) else []
+    votaciones, excluidas = [{**v, "enApi": None} for v in quedan("votaciones")], quedan("excluidas")
+    nuevas, otras = leer_planillas(carpeta, sesiones, personas, proyecto_de, {x["url"] for x in votaciones + excluidas})
+    votaciones += nuevas
+    excluidas += otras
+    sesion = lambda lista: [x["sesion"] for x in lista]
+    exigir_completo(sesion(previo.get("votaciones", []) + previo.get("excluidas", [])), sesion(votaciones + excluidas), "planillas")
+    exigir_completo([], sesion(votaciones), "votaciones")
+    if len(votaciones) < len(previo.get("votaciones", [])) * MINIMO:
+        raise ValueError(f"se pueden usar {len(votaciones)} planillas y antes {len(previo['votaciones'])}")
+    votaciones.sort(key=lambda v: (v["fecha"], v["sesion"], v["hora"] or "", v["id"]))
+    excluidas.sort(key=lambda x: x["fecha"])
+    api = [a for a in leer("votaciones.json") if a["tramitacion"]["camaraTramite"] == "CAMARA DE DIPUTADOS"]
+    fecha_de = lambda a: a["tramitacion"]["_propio"]["fechaTramite"]
+    pares = unir_con_api(votaciones, api, votos_api(DATOS / "votos.csv"))
+    unidas = {a["idVotacion"] for _, a, _ in pares}
+    del_periodo = [a for a in api if fecha_de(a) >= votaciones[0]["fecha"]]
     diferencias = [
         {"id": v["id"], "enApi": a["idVotacion"], "legisladores": sorted(d)} for v, a, d in pares if d
     ]
-    salida = {
+    print(f"{len(todas)} sesiones, {len(sesiones)} leídas ahora; {len(votaciones) + len(excluidas)} planillas; {len(votaciones)} usadas; {len(excluidas)} excluidas")
+    print("Por tipo:", dict(collections.Counter(v["tipo"] for v in votaciones)))
+    print(f"En los datos abiertos: {len(pares)}; idénticas voto por voto: {len(pares) - len(diferencias)}")
+    for x in para_revisar(excluidas, previo):
+        print(f"REVISAR, planilla sin usar del {x['fecha']}: {x['motivo']} {x['url']}")
+    return json.dumps({
         "fuente": "https://diputados.gov.py/sesiones/sesion-digital",
-        "planillas": len(trabajos),
+        "leido": hoy(),
+        "planillas": len(votaciones) + len(excluidas),
         "votaciones": votaciones,
         "excluidas": excluidas,
         "diferencias": diferencias,
-        "apiSinPlanilla": sin_planilla,
-    }
-    SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-    print(f"{len(trabajos)} planillas; {len(votaciones)} usadas; {len(excluidas)} excluidas")
-    print("Por tipo:", dict(collections.Counter(v["tipo"] for v in votaciones)))
-    print(f"En los datos abiertos: {len(pares)}; idénticas voto por voto: {len(pares) - len(diferencias)}")
-    return salida
+        "apiSinPlanilla": [a["idVotacion"] for a in del_periodo if a["idVotacion"] not in unidas],
+        # Las de los datos abiertos con los que se comparó, que pueden ser más nuevos que los de esta rama.
+        "abiertas": {"hasta": max(map(fecha_de, api)), "porMes": dict(sorted(collections.Counter(fecha_de(a)[:7] for a in del_periodo).items()))},
+    }, ensure_ascii=False, indent=1, sort_keys=True)
 
 
 if __name__ == "__main__":
-    principal(sys.argv[1])
+    sys.exit(ejecutar("votaciones", SALIDA, renovar))
