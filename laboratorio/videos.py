@@ -2,15 +2,16 @@
 
     python -m laboratorio.videos CARPETA
 
-CARPETA guarda, fuera del repositorio, la página de actas del Senado (actas.html) y la lista de videos (videos.json).
-Para renovarlas, borrarlas de ahí. La lista de videos se pide a la API de YouTube con la clave de la variable de
-entorno YOUTUBE_CLAVE, que nunca se escribe. Sin clave y sin videos.json, se detiene.
-No descarga videos ni subtítulos. Escribe laboratorio/datos/videos-senado.json.
+CARPETA guarda, fuera del repositorio, la página de actas del Senado: con una carpeta vacía se lee de nuevo. La lista de
+videos se pide a la API de YouTube con la clave de la variable de entorno YOUTUBE_CLAVE, que nunca se escribe.
+No descarga videos ni subtítulos. Escribe laboratorio/datos/videos-senado.json, salvo que la lectura falle o venga
+incompleta (#217). La corre cada domingo laboratorio/tarea_senado.py: YouTube pide renovar o borrar estos datos a los 30 días.
 
 Criterios:
 - Un video se une a una sesión solo si coinciden la fecha, el tipo y el número de su título ("2026 12 16 SO211").
 - Sesiones: la página de actas del Senado (las 50 más recientes) y, para las anteriores, las que figuran en las
-  votaciones nominales y en las decisiones del plenario de datos/. Si las fuentes no coinciden, se detiene.
+  votaciones nominales y en las decisiones del plenario de datos/, o en la última copia. Si las actas y las otras no
+  coinciden, se detiene.
 - Si ninguna trae la sesión, alcanza con que las tramitaciones de datos/ confirmen la fecha y el número, que no se repite
   en el período. En ese caso el tipo es el del título y la sesión lleva "tipoDelTitulo".
 - Los demás videos quedan sin unir, con el motivo y su título original.
@@ -22,9 +23,10 @@ import os
 import re
 import subprocess
 import sys
-from pathlib import Path
 
-from laboratorio.votaciones import DATOS, RAIZ, bajar
+from laboratorio.renovacion import MINIMO, ejecutar, hoy
+from laboratorio.viajes import bajar_lista
+from laboratorio.votaciones import DATOS, RAIZ
 
 SALIDA = RAIZ / "laboratorio" / "datos" / "videos-senado.json"
 ACTAS = "https://www.senado.gov.py/index.php/menu-sesiones/sub-menu-actas.html"
@@ -113,36 +115,51 @@ def pedir_videos(clave):
             input=f'header = "X-Goog-Api-Key: {clave}"\n'.encode(), capture_output=True, check=True)
         d = json.loads(r.stdout)
         if "error" in d:
-            raise SystemExit(f"YouTube respondió: {d['error'].get('message')}")
+            raise RuntimeError(f"YouTube respondió: {d['error'].get('message')}")
         videos += [(x["snippet"]["resourceId"]["videoId"], x["snippet"]["title"]) for x in d["items"]]
         if not d.get("nextPageToken") or d["items"][-1]["snippet"]["publishedAt"][:10] < DESDE:
             return videos
         pagina = "&pageToken=" + d["nextPageToken"]
 
 
-def principal(carpeta):
-    carpeta = Path(carpeta)
-    lista = carpeta / "videos.json"
-    if not lista.exists():
-        clave = os.environ.get("YOUTUBE_CLAVE")
-        if not clave:
-            raise SystemExit("Falta la variable de entorno YOUTUBE_CLAVE")
-        lista.write_text(json.dumps({"completa": True, "videos": pedir_videos(clave)}, ensure_ascii=False), "utf-8")
-    d = json.loads(lista.read_text("utf-8"))
-    actas = leer_actas(bajar(ACTAS, carpeta / "actas.html").read_text("utf-8"))
+def anteriores(previo, votadas):
+    """{número: sesión} de la última copia: la página de actas solo trae las 50 más recientes y las que salen de ella se
+    conservan. Si los datos abiertos dicen otra cosa, valen los datos abiertos."""
+    guardadas = {s["numero"]: {k: x for k, x in s.items() if k != "videos"} for s in previo.get("sesiones", []) if not s.get("tipoDelTitulo")}
+    return {n: s for n, s in guardadas.items() if all(votadas.get(n, s)[k] == s[k] for k in ("fecha", "tipo", "url"))}
+
+
+def renovar(carpeta, previo, recientes):
+    """El contenido nuevo de SALIDA. Siempre se lee la lista entera: son unos pocos pedidos."""
+    clave = os.environ.get("YOUTUBE_CLAVE")
+    if not clave:
+        raise RuntimeError("falta la variable de entorno YOUTUBE_CLAVE")
+    carpeta.mkdir(parents=True, exist_ok=True)
+    actas = leer_actas(bajar_lista(ACTAS, carpeta / "actas.html", "silpy.congreso.gov.py/sesion/"))
+    if not actas:
+        raise ValueError("la página de actas no trae sesiones")
+    videos = pedir_videos(clave)
     datos = lambda archivo: json.loads((DATOS / archivo).read_text("utf-8"))
     votadas = sesiones_de_datos(datos("votaciones.json") + datos("decisiones-plenario.json")["decisiones"])
-    sesiones = reunir(actas, votadas)
-    unidas, sueltos = unir(d["videos"], sesiones, confirmadas(datos("tramitaciones.json")))
-    salida = {
-        "canal": f"https://www.youtube.com/channel/{CANAL}", "actas": ACTAS, "completa": d["completa"],
-        "ultima": max(sesiones), "sesiones": unidas, "sinUnir": sueltos,
-    }
-    SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
-    print(f"{len(d['videos'])} videos; {len(actas)} actas; {len(sesiones)} sesiones conocidas; {len(unidas)} con video")
+    sesiones = {**reunir(actas, votadas), **anteriores(previo, votadas), **actas}
+    unidas, sueltos = unir(videos, sesiones, confirmadas(datos("tramitaciones.json")))
+    cuantos = lambda unidas, sueltos: sum(len(s["videos"]) for s in unidas) + len(sueltos)
+    hay, habia = cuantos(unidas, sueltos), cuantos(previo.get("sesiones", []), previo.get("sinUnir", []))
+    if not unidas or hay < habia * MINIMO or len(unidas) < len(previo.get("sesiones", [])) * MINIMO:
+        raise ValueError(f"trae {hay} videos y {len(unidas)} sesiones; había {habia} y {len(previo.get('sesiones', []))}")
+    print(f"Videos: {hay} del período; {len(actas)} actas; {len(sesiones)} sesiones conocidas; {len(unidas)} con video")
+    antes = {s["numero"] for s in previo.get("sesiones", [])} - {s["numero"] for s in unidas}
+    if antes:
+        print("REVISAR, sesiones que tenían video y ahora no:", *sorted(antes))
+    conocidos = {(x["id"], x["motivo"]) for x in previo.get("sinUnir", [])}
     for x in sueltos:
-        print("Sin unir:", x["motivo"], "|", x["titulo"])
+        if (x["id"], x["motivo"]) not in conocidos:
+            print("REVISAR, video sin unir:", x["motivo"], "|", x["titulo"])
+    return json.dumps({
+        "canal": f"https://www.youtube.com/channel/{CANAL}", "actas": ACTAS, "leido": hoy(),
+        "ultima": max(sesiones), "sesiones": unidas, "sinUnir": sueltos,
+    }, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":
-    principal(sys.argv[1])
+    sys.exit(ejecutar("videos", SALIDA, renovar))

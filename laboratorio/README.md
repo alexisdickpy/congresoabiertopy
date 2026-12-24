@@ -42,8 +42,7 @@ Necesita `curl` y el `pdftotext` de [Xpdf](https://www.xpdfreader.com/download.h
 |---|---|---|
 | Debates, palabras, votaciones y audios de Diputados | `.github/workflows/laboratorio-diputados.yml` | Lunes |
 | Viajes de Diputados | `.github/workflows/viajes.yml` | Lunes |
-| Viajes del Senado | `laboratorio.tarea_senado`, desde una computadora | Domingos |
-| Videos del Senado | A mano, por ahora | |
+| Viajes y videos del Senado | `laboratorio.tarea_senado`, desde una computadora | Domingos |
 
 Debates, votaciones y audios comparten `laboratorio/renovacion.py`. Con `--recientes` se lee lo nuevo y las sesiones de los 60 días anteriores a la última lectura; un cambio en una más vieja no se ve hasta la próxima lectura completa (a mano en GitHub, con la opción "completa"). Si la Cámara no contesta, si una sesión que tenía material aparece vacía o si falta más del 5 %, el programa termina con error y queda la última copia. Las líneas `REVISAR` señalan una sola vez cada nombre sin unir, planilla que dejó de servir, audio que no contesta o diario ilegible o retirado.
 
@@ -90,7 +89,8 @@ Escribe `datos/videos-senado.json`. La clave es gratuita, no se guarda en el rep
 - **Unión:** fecha, tipo y número del título tienen que coincidir. Los demás videos se listan aparte, con su motivo.
 - **Tipo de sesión:** si ninguna de esas fuentes trae la sesión, alcanza con que las tramitaciones de `datos/` confirmen la fecha y el número. El tipo es entonces el del título (`tipoDelTitulo`) y la página lo avisa.
 - **No se usa el aviso RSS** del canal: el `robots.txt` de YouTube pide que los programas no lo lean.
-- **Renovación:** las [políticas de la API](https://developers.google.com/youtube/terms/developer-policies) piden renovar o borrar a los 30 días lo que se guarda de ella. Hay que resolver esa actualización antes de pasar la prueba al sitio.
+- **Renovación (#217):** las [políticas de la API](https://developers.google.com/youtube/terms/developer-policies) piden renovar o borrar a los 30 días lo que se guarda de ella. La lista se renueva cada domingo con `laboratorio.tarea_senado`. Si pasan más de 15 días sin leerla, avisa la tarea del lunes de los viajes. Si llega a 30, hay que renovarla a mano o borrar `datos/videos-senado.json` y su página.
+- **Si una lectura falla** o trae menos del 95 % de los videos que había, se conserva la última copia.
 
 ## Viajes oficiales (#199)
 

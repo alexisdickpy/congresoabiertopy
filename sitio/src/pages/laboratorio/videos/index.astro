@@ -27,7 +27,7 @@ const horario = (s: any) => (s.fin ? fill(tx.horario, { inicio: s.inicio, fin: s
   <p class="chico"><a href={rutas.laboratorio()}>← {textos.portada.titulo}</a></p>
   <h1>{tx.titulo}</h1>
   <p class="lectura">{tx.intro}</p>
-  <p class="lectura" set:html={md(datos.completa ? tx.alcanceCompleto : tx.alcance, cifras)} />
+  <p class="lectura" set:html={md(tx.alcance, cifras)} />
 
   <form class="filtro-videos" role="search" hidden data-buscar={rutas.parametroBuscar} data-anio={rutas.parametroAnio} data-textos={JSON.stringify(tx.buscador)}>
     <p>
@@ -91,7 +91,7 @@ const horario = (s: any) => (s.fin ? fill(tx.horario, { inicio: s.inicio, fin: s
   <section aria-labelledby="como-se-hizo">
     <h2 id="como-se-hizo">{tx.metodo.titulo}</h2>
     <ul class="lectura chico otros">
-      {tx.metodo.puntos.map((x) => <li set:html={md(x, { canal: crudo(datos.canal), actas: crudo(datos.actas), audios: crudo(rutas.audios()) })} />)}
+      {tx.metodo.puntos.map((x) => <li set:html={md(x, { canal: crudo(datos.canal), actas: crudo(datos.actas), audios: crudo(rutas.audios()), leido: fecha(datos.leido) })} />)}
     </ul>
   </section>
 </Base>

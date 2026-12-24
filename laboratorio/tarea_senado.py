@@ -1,10 +1,11 @@
-"""Actualización semanal de los viajes del Senado desde una computadora (#215).
+"""Actualización semanal de los viajes (#215) y los videos (#217) del Senado desde una computadora.
 
     python -m laboratorio.tarea_senado
 
 La corre el Programador de tareas de Windows, porque el sitio del Senado rechaza los pedidos de GitHub. Usa una copia del
-repositorio solo para esto, nunca una donde se trabaja. Trae la última versión de la rama, lee las listas nuevas y las
-recientes, comprueba los datos y los sube. Si algo falla, no sube nada. Deja el detalle en tmp/tarea-senado.log.
+repositorio solo para esto, nunca una donde se trabaja. Trae la última versión de la rama, lee lo nuevo,
+comprueba los datos y los sube. Si una de las dos lecturas falla, queda su última copia y la otra se sube igual. Los videos
+necesitan la variable de entorno YOUTUBE_CLAVE. Deja el detalle en tmp/tarea-senado.log.
 """
 
 import os
@@ -16,7 +17,11 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 REGISTRO = RAIZ / "tmp" / "tarea-senado.log"
-DATOS = "laboratorio/datos/viajes.json"
+# (datos, lectura, pruebas, mensaje)
+LECTURAS = [
+    ("laboratorio/datos/viajes.json", ("viajes", "--camara", "senado", "--recientes"), "test_viajes", "Viajes oficiales: datos del Senado actualizados"),
+    ("laboratorio/datos/videos-senado.json", ("videos",), "test_videos", "Videos del Senado actualizados"),
+]
 RAMA = "laboratorio"
 MARCA = "tarea.senado"  # configuración de git que identifica la copia propia de esta tarea
 
@@ -30,35 +35,57 @@ def correr(*orden):
     return texto
 
 
-def actualizar():
-    if subprocess.run(["git", "config", "--get", MARCA], cwd=RAIZ, capture_output=True).returncode:
-        raise RuntimeError("esta no es la copia propia de la tarea")
-    correr("git", "checkout", "--", DATOS)
-    correr("git", "pull", "-q", "--rebase", "origin", RAMA)
-    with tempfile.TemporaryDirectory() as carpeta:
-        resumen = correr(sys.executable, "-m", "laboratorio.viajes", carpeta, "--camara", "senado", "--recientes")
-    correr(sys.executable, "-m", "unittest", "laboratorio.pruebas.test_viajes")
-    if correr("git", "status", "--porcelain", "--", DATOS):
-        correr("git", "commit", "-q", "-m", "Viajes oficiales: datos del Senado actualizados", "--", DATOS)
+def leer(datos, programa, pruebas, mensaje):
+    """Renueva y confirma unos datos. Si algo falla, los deja como estaban."""
+    try:
+        with tempfile.TemporaryDirectory() as carpeta:
+            resumen = correr(sys.executable, "-m", f"laboratorio.{programa[0]}", carpeta, *programa[1:])
+        correr(sys.executable, "-m", "unittest", f"laboratorio.pruebas.{pruebas}")
+        if correr("git", "status", "--porcelain", "--", datos):
+            correr("git", "commit", "-q", "-m", mensaje, "--", datos)
+        return resumen
+    except Exception:
+        correr("git", "checkout", "--", datos)
+        raise
+
+
+def subir():
     for intento in range(3):
         try:
-            correr("git", "push", "-q", "origin", f"HEAD:{RAMA}")
-            return resumen
+            return correr("git", "push", "-q", "origin", f"HEAD:{RAMA}")
         except RuntimeError:
             if intento == 2:
                 raise
             correr("git", "pull", "-q", "--rebase", "origin", RAMA)
 
 
+def actualizar():
+    """(lo que pasó, si algo falló)."""
+    if subprocess.run(["git", "config", "--get", MARCA], cwd=RAIZ, capture_output=True).returncode:
+        raise RuntimeError("esta no es la copia propia de la tarea")
+    correr("git", "checkout", "--", *(datos for datos, *_ in LECTURAS))
+    correr("git", "pull", "-q", "--rebase", "origin", RAMA)
+    textos, fallo = [], False
+    for lectura in LECTURAS:
+        try:
+            textos.append(leer(*lectura))
+        except Exception as e:
+            textos.append(f"ERROR, queda la última copia. {e}")
+            fallo = True
+    subir()
+    return "\n".join(textos), fallo
+
+
 def principal():
     REGISTRO.parent.mkdir(exist_ok=True)
     try:
-        resultado, codigo = "OK\n" + actualizar(), 0
+        texto, fallo = actualizar()
+        resultado = ("CON ERRORES\n" if fallo else "OK\n") + texto
     except Exception as e:
-        resultado, codigo = f"ERROR, no se subió nada. {e}", 1
+        resultado, fallo = f"ERROR, no se subió nada. {e}", True
     with REGISTRO.open("a", encoding="utf-8") as f:
         f.write(f"{datetime.now():%Y-%m-%d %H:%M} {resultado}\n\n")
-    return codigo
+    return int(fallo)
 
 
 if __name__ == "__main__":

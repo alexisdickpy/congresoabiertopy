@@ -305,7 +305,9 @@ def principal(argumentos=None):
         SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
     for camara, error in errores.items():
         print(f"ERROR en {camara}, se conserva la última copia. {error}")
-    for camara, dia in atrasadas(salida, date.today()):
+    # Los videos los lee la misma tarea que los viajes del Senado, y YouTube pide renovarlos o borrarlos a los 30 días (#217).
+    videos = json.loads(SALIDA.with_name("videos-senado.json").read_text("utf-8"))
+    for camara, dia in atrasadas({**salida, "videos del Senado": videos}, date.today()):
         print(f"REVISAR, {camara} sin leer desde el {dia}: su tarea semanal puede no estar corriendo")
     return 1 if errores else 0
 
