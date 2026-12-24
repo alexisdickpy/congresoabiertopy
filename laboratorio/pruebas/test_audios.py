@@ -36,7 +36,7 @@ class Leer(unittest.TestCase):
 class Unir(unittest.TestCase):
     def test_iniciales_contrarias_quedan_dudosas(self):
         self.assertEqual(a.unir("Ana Pérez", "x/261215SOLO%2001%20AP.mp3", GENTE), (1, False))
-        self.assertEqual(a.unir("Ana Pérez", "x/261215SOLO%2001%20LS.mp3", GENTE), (1, True))
+        self.assertEqual(a.unir("Ana Pérez", "x/261215SOLO%2001%20LS.mp3", GENTE), (None, True))
         self.assertEqual(a.unir("Miguel del Puerto", "x/261215SOLO%2008%20MDP.mp3", GENTE), (4, False))
         self.assertEqual(a.unir("Ana Pérez", "x/261215SOLO%2001%20APe.mp3", GENTE), (1, False))
 

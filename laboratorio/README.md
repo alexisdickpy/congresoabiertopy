@@ -59,5 +59,5 @@ Escribe `datos/audios-diputados.json`. No descarga los audios: pide los primeros
 
 - **Fuente:** las páginas de [Sesión Digital](https://diputados.gov.py/sesiones/sesion-digital), desde enero de 2025, con un MP3 por orador y otro por tema.
 - **Alcance:** los oradores con audio propio son casi siempre los del espacio de oradores. Quien habla en el debate de un proyecto está dentro del audio del tema. No sirve para medir cuánto habló o trabajó alguien.
-- **Nombres:** se unen a un diputado si hay una sola opción. Una errata se acepta solo si las iniciales del nombre del archivo la confirman. Si las iniciales contradicen al orador anunciado, el audio lleva `dudoso` y la página lo avisa.
+- **Nombres:** se unen a un diputado si hay una sola opción. Una errata se acepta solo si las iniciales del nombre del archivo la confirman. Si las iniciales contradicen al orador anunciado, el audio lleva `dudoso`, queda sin unir y la página lo avisa.
 - **Reproducción:** desde el servidor de la Cámara y solo cuando alguien toca un audio.

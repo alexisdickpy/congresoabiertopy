@@ -10693,7 +10693,7 @@
      "orador": "Yamil Esgaib",
      "segundos": 236,
      "bytes": 3114647,
-     "idLegislador": 101391,
+     "idLegislador": null,
      "dudoso": true
     },
     {
@@ -22783,7 +22783,7 @@
      "orador": "Raúl Benítez",
      "segundos": 109,
      "bytes": 1121739,
-     "idLegislador": 101417,
+     "idLegislador": null,
      "dudoso": true
     },
     {
@@ -22792,7 +22792,7 @@
      "orador": "Rocío Vallejo",
      "segundos": 274,
      "bytes": 2770821,
-     "idLegislador": 101389,
+     "idLegislador": null,
      "dudoso": true
     },
     {

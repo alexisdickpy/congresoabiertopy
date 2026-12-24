@@ -165,8 +165,7 @@ const fecha = (iso: string) => iso.split("-").reverse().join("/");
       for (const a of oradores) {
         const p = persona(a);
         const li = el("li", {}, botonDe(a, "orador", foto(p), el("span", { clase: "nombre", texto: p?.corto ?? a.r }), el("span", { clase: "texto-suave", texto: largo(a) })));
-        if (!p) li.append(el("span", { clase: "aviso", texto: tx.sinUnir }));
-        if (a.x) li.append(el("span", { clase: "aviso", texto: tx.dudoso }));
+        if (!p) li.append(el("span", { clase: "aviso", texto: a.x ? tx.dudoso : tx.sinUnir }));
         ul.append(li);
       }
       partes.push(el("h3", { texto: tx.oradores }), el("p", { clase: "chico texto-suave", texto: tx.oradoresNota }), ul);
@@ -192,7 +191,7 @@ const fecha = (iso: string) => iso.split("-").reverse().join("/");
       });
       const boton = botonDe(a, "tocar", el("span", { "aria-hidden": "true", clase: "triangulo" }));
       boton.setAttribute("aria-label", `${tx.escuchar}: ${d.nombre}, ${fecha(s.fecha)}`);
-      return el("li", {}, boton, el("div", {}, el("p", { clase: "asunto" }, verla), el("p", { clase: "chico texto-suave", texto: [tx.tipos[s.tipo], largo(a)].filter(Boolean).join(" · ") }), ...(a.x ? [el("p", { clase: "aviso", texto: tx.dudoso })] : []), ...(s.diario ? [el("p", { clase: "chico" }, el("a", { href: s.diario.replaceAll(" ", "%20"), texto: tx.transcripcion }))] : [])));
+      return el("li", {}, boton, el("div", {}, el("p", { clase: "asunto" }, verla), el("p", { clase: "chico texto-suave", texto: [tx.tipos[s.tipo], largo(a)].filter(Boolean).join(" · ") }), ...(s.diario ? [el("p", { clase: "chico" }, el("a", { href: s.diario.replaceAll(" ", "%20"), texto: tx.transcripcion }))] : [])));
     };
     ul.append(...suyos.slice(0, visibles).map(fila));
     const partes: Node[] = [

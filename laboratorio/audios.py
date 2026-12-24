@@ -9,7 +9,8 @@ Escribe laboratorio/datos/audios-diputados.json.
 Criterios:
 - Orador: el que anuncia la página. Se une a un diputado si hay una sola opción. Una errata de escritura se acepta solo
   si, además, las iniciales del nombre del archivo son las de esa persona. Si no, queda sin unir.
-- Si las iniciales del archivo no pueden ser las del orador anunciado, el audio lleva "dudoso": puede estar mal enlazado.
+- Si las iniciales del archivo no pueden ser las del orador anunciado, el audio lleva "dudoso" y
+  queda sin unir: puede estar mal enlazado.
 - Asunto, hora y resultado: como los publica la página.
 - Transcripción: el Diario de Sesiones con la misma fecha y el mismo código en el nombre del archivo (SO, SE, SE2).
 """
@@ -81,7 +82,8 @@ def unir(nombre, url, personas):
     id_ = personas.buscar(nombre)
     if id_ is not None:
         _, nombres, apellidos = next(x for x in personas.lista if x[0] == id_)
-        return id_, bool(iniciales and not puede_ser(iniciales, nombres, apellidos))
+        dudoso = bool(iniciales and not puede_ser(iniciales, nombres, apellidos))
+        return (None if dudoso else id_), dudoso
     if not iniciales:
         return None, False
     parecida = lambda p, opciones: bool(difflib.get_close_matches(p, opciones, 1, 0.8))

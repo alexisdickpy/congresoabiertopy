@@ -20,6 +20,8 @@ test("cada audio llega al navegador con su dirección, su orador o su tema", () 
       if ("orador" in o.x) {
         assert.equal(x.d === undefined ? x.r : Number(n.diputados[x.d].id), o.x.idLegislador ?? o.x.orador, x.u);
         assert.equal(Boolean(x.x), o.x.dudoso);
+        // Un audio dudoso no se le atribuye a nadie.
+        if (x.x) assert.equal(x.d, undefined, x.u);
       } else assert.equal(x.t, o.x.asunto ?? "");
       cuenta++;
     }
