@@ -282,7 +282,15 @@ test("proyectos de cada legislador: una fila por persona con sus cifras, enlaces
   assert.ok(html.includes(fijo(textos.legisladores.proyectosPorLegislador.aviso)), "Falta el aviso");
   assert.ok(html.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.proyectosPorLegislador)}"`));
   assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.proyectosPorLegislador}"`), "Falta la sección en la metodología");
-  assert.ok(texto(rutas.estadisticas()).includes(`href="${rutas.proyectosPresentados()}"`));
+  // El resumen por cámara, en Estadísticas y al final de Legisladores.
+  for (const url of [rutas.estadisticas(), rutas.legisladores()]) {
+    const resumen = texto(url).split('class="resumen-proyectos"')[1] ?? "";
+    assert.ok(resumen.includes(`href="${rutas.proyectosPresentados()}"`), url);
+    for (const c of proyectosPorLegislador(periodo)) {
+      const panel = resumen.split(`data-resumen="${c.camara}"`)[1] ?? "";
+      for (const k of ["total", "ley", "tramite", "archivados"]) assert.match(panel, new RegExp(`<strong[^>]*>${c.total[k].toLocaleString("es-PY")}</strong>`), `${url} ${c.camara} ${k}`);
+    }
+  }
 });
 
 test("coincidencia de votos: un bloque por grupo, cifras con su denominador, fórmula y títulos neutrales", () => {

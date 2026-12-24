@@ -116,8 +116,13 @@
     "conjunto": "Entre todos presentaron {total} proyectos: {ley} ya son ley, {tramite} siguen en trámite y {archivados} fueron archivados o retirados.",
     "tituloTabla": "{camara}: proyectos de ley presentados por cada legislador",
     "sinResultados": "Ningún legislador coincide con la búsqueda.",
-    "nota": "El total de cada cámara cuenta cada proyecto una sola vez, así que no es la suma de las filas. Los que firmaron senadores y diputados están en las dos cámaras. El estado es el oficial de la última actualización. Los proyectos se actualizan una vez por semana. El partido es el actual.",
-    "enlaces": "[Ver todos los proyectos]({url1}) · [Cómo se calcula]({url2})"
+    "nota": "El total de cada cámara cuenta cada proyecto una sola vez, así que no es la suma de las filas. Los que firmaron senadores y diputados están en las dos cámaras. A veces varios proyectos terminan en una sola ley, por eso la cantidad de leyes puede no ser igual a la de la ficha o la de Estadísticas. El estado es el oficial de la última actualización. Los proyectos se actualizan una vez por semana. El partido es el actual.",
+    "enlaces": "[Ver todos los proyectos]({url1}) · [Cómo se calcula]({url2})",
+    "resumenTitulo": "Proyectos de ley presentados",
+    "resumenBajada": "Cuántos proyectos presentaron los legisladores de cada cámara en el período, y qué pasó con ellos.",
+    "resumenProyectos": "proyectos presentados",
+    "resumenNota": "Son los proyectos firmados por al menos un legislador, sin los que envió solo el Poder Ejecutivo. Cada proyecto cuenta una vez por cámara. Los que firmaron senadores y diputados están en las dos.",
+    "resumenEnlace": "Ver los proyectos de cada legislador"
   },
   "filtro": {
     "todas": "Todas",

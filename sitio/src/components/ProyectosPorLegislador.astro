@@ -3,9 +3,10 @@
 // foto, una barra por estado y las cifras, que llevan a la lista de sus proyectos. Se ordena por cualquier
 // columna (lib/ordenProyectos.js), se busca por nombre y un botón pasa de una cámara a la otra. Sin JavaScript
 // se ven las dos cámaras, por apellido.
+import BarraProyectos from "./BarraProyectos.astro";
 import FotoLegislador from "./FotoLegislador.astro";
 import { ORDENES } from "../lib/ordenProyectos.js";
-import { PARTES, proyectosPorLegislador } from "../lib/proyectosPorLegislador.js";
+import { proyectosPorLegislador } from "../lib/proyectosPorLegislador.js";
 import { parametroOrdenProyectos } from "../lib/rutas.js";
 import { textos, fill } from "../lib/contenido.js";
 const tx = textos.legisladores.proyectosPorLegislador;
@@ -17,9 +18,6 @@ interface Props {
 const { periodo } = Astro.props;
 const camaras = proyectosPorLegislador(periodo);
 const numero = (n: number) => n.toLocaleString("es-PY");
-const nombres: Record<string, string> = { ley: tx.ley, tramite: tx.tramite, archivados: tx.archivados, otros: tx.otros };
-const ancho = (n: number, sobre: number) => `width:${((n / sobre) * 100).toFixed(2)}%`;
-const partesDe = (c: any) => PARTES.filter((p) => p !== "otros" || c.total.otros > 0);
 const columnas = [
   { orden: "presentados", campo: "total", titulo: tx.presentados },
   { orden: "ley", campo: "ley", titulo: tx.ley },
@@ -49,12 +47,7 @@ const columnas = [
       <section data-camara={c.camara}>
         <h2>{c.nombre}</h2>
         <p class="conjunto">{fill(tx.conjunto, { total: numero(c.total.total), ley: numero(c.total.ley), tramite: numero(c.total.tramite), archivados: numero(c.total.archivados) })}</p>
-        <div class="barra grande" aria-hidden="true">
-          {partesDe(c).map((p) => <span class={p} style={ancho(c.total[p], c.total.total)}></span>)}
-        </div>
-        <ul class="leyenda chico" aria-hidden="true">
-          {partesDe(c).map((p) => <li><span class={`muestra ${p}`}></span> {nombres[p]}</li>)}
-        </ul>
+        <BarraProyectos cifras={c.total} sobre={c.total.total} leyenda />
         <div>
           <table>
             <caption class="solo-lectores">{fill(tx.tituloTabla, { camara: c.nombre })}</caption>
@@ -78,7 +71,7 @@ const columnas = [
                     </div>
                   </th>
                   <td class="celda-barra" aria-hidden="true">
-                    <div class="barra">{PARTES.filter((p) => f[p] > 0).map((p) => <span class={p} style={ancho(f[p], c.maximo)}></span>)}</div>
+                    <BarraProyectos cifras={f} sobre={c.maximo} />
                   </td>
                   {columnas.map((k) => <td class={`cifra ${k.campo}`} data-etiqueta={k.titulo}>{f.enlaces[k.campo] ? <a href={f.enlaces[k.campo]}>{f[k.campo]}</a> : f[k.campo]}</td>)}
                 </tr>
@@ -198,49 +191,6 @@ const columnas = [
   .conjunto {
     margin: 0 0 var(--espacio-2);
     font-weight: var(--peso-fuerte);
-  }
-  .barra {
-    display: flex;
-    height: var(--alto-barra-votos);
-    border-radius: var(--radio);
-    overflow: hidden;
-  }
-  .barra.grande {
-    height: var(--espacio-5);
-  }
-  .barra span {
-    flex: none;
-  }
-  .barra .ley,
-  .muestra.ley {
-    background: var(--color-proyecto-ley);
-  }
-  .barra .tramite,
-  .muestra.tramite {
-    background: var(--color-proyecto-tramite);
-  }
-  .barra .archivados,
-  .muestra.archivados {
-    background: var(--color-proyecto-archivado);
-  }
-  .barra .otros,
-  .muestra.otros {
-    background: var(--color-borde);
-  }
-  .leyenda {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacio-1) var(--espacio-4);
-    margin: var(--espacio-2) 0 var(--espacio-4);
-    padding: 0;
-  }
-  .muestra {
-    display: inline-block;
-    width: var(--tamano-pip);
-    height: var(--tamano-pip);
-    border-radius: var(--radio);
-    vertical-align: -0.05em;
   }
   table {
     width: 100%;

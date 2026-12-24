@@ -149,7 +149,7 @@ Decisión de alcance (#184). La página `/legisladores/proyectos-presentados/` r
 
 - **Cifras.** Presentados, ya son ley (`PUBLICADO`), en trámite (`EN TRAMITE`) y archivados o retirados (`ARCHIVADO` y `RETIRADO`). Un estado nuevo de la API iría en "Otros estados", para que nada quede sin contar.
 - **Legisladores.** Todos los del período, en ejercicio o no, incluidos los que no presentaron ninguno. Sin los senadores vitalicios.
-- **Totales.** Un proyecto con varios autores cuenta para cada uno. El total de la cámara cuenta cada proyecto una sola vez, así que no es la suma de las filas. Las dos cámaras no se suman.
+- **Totales.** Un proyecto con varios autores cuenta para cada uno. El total de la cámara cuenta cada proyecto una sola vez, así que no es la suma de las filas. Las dos cámaras no se suman. A veces varios proyectos terminan en una sola ley, por eso esta cantidad de leyes puede diferir de la de Estadísticas, que cuenta una ley por número. El resumen por cámara se repite en Estadísticas y al final de Legisladores.
 - **Orden.** Empieza por apellido y se puede ordenar por cualquier columna (`?orden=`). No es un ranking: no numera a nadie ni destaca a los primeros. La página avisa que la cantidad no mide productividad ni calidad y que no todos ejercieron todo el período.
 
 Comprobación. Las pruebas comparan cada fila con la ficha y con un recuento directo de `expedientes.json`.

@@ -4,6 +4,7 @@
 import Base from "../layouts/Base.astro";
 import BarrasCifras from "../components/BarrasCifras.astro";
 import Hemiciclo from "../components/Hemiciclo.astro";
+import ResumenProyectos from "../components/ResumenProyectos.astro";
 import { periodos } from "../lib/datos.js";
 import { CANTIDAD_AUTORES, estadisticas } from "../lib/estadisticas.js";
 import * as rutas from "../lib/rutas.js";
@@ -39,6 +40,8 @@ const numero = (n: number) => n.toLocaleString("es-PY");
     }
   </div>
 
+  <ResumenProyectos periodo={periodo} />
+
   <h2>{txc.leyesSancionadas}</h2>
   <div class="columnas">
     <section>
@@ -59,7 +62,6 @@ const numero = (n: number) => n.toLocaleString("es-PY");
       <h3>{tx.legisladoresConMasLeyesDe}</h3>
       <p class="chico texto-suave">{fill(tx.losPrimerosMuchasLeyesTienen, { cantidad: CANTIDAD_AUTORES })}</p>
       <BarrasCifras filas={e.autores} />
-      <p class="chico"><a href={rutas.proyectosPresentados()}>{tx.verProyectosPresentados}</a></p>
     </section>
   </div>
 

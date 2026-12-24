@@ -2,6 +2,7 @@
 // Listado de legisladores del período vigente: en ejercicio y, aparte, los que ya no ejercen.
 import Base from "../../layouts/Base.astro";
 import FiltroLegisladores from "../../components/FiltroLegisladores.astro";
+import ResumenProyectos from "../../components/ResumenProyectos.astro";
 import TablaLegisladores from "../../components/TablaLegisladores.astro";
 import TarjetasEnlace from "../../components/TarjetasEnlace.astro";
 import { periodos } from "../../lib/datos.js";
@@ -59,6 +60,7 @@ const conNombreConocido = todos.some((l) => l.partidoConocido);
       </section>
     )
   }
+  <ResumenProyectos periodo={periodo} />
 </Base>
 
 <style>
