@@ -123,6 +123,10 @@ export function autor(texto, pregunta, legisladores, cam) {
 }
 
 export const partido = (t) => PARTIDOS.find(([, r]) => r.test(normalizar(t)))?.[0];
+/** Nombre para mostrar de cada departamento oficial. */
+export const DEPARTAMENTOS_CON_NOMBRE = Object.fromEntries(
+  DEPARTAMENTOS.map((d) => [d, { "PTE. HAYES": "Presidente Hayes", CAPITAL: "la Capital", CONCEPCION: "Concepción" }[d] ?? d.toLowerCase().replace(/(^| )(\p{L})/gu, (_, e, l) => e + l.toUpperCase())]),
+);
 const PARTES_DEPARTAMENTO = DEPARTAMENTOS.map((d) => [d, normalizar(d).split(" ").map(conSonido)]);
 export function departamento(t) {
   const n = normalizar(t);

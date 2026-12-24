@@ -133,10 +133,11 @@ function temaDelModelo(propuesto, pregunta, nombre) {
 }
 
 /** Consulta final: tipo y solo los datos que ese tipo usa. Si falta uno indispensable, pide aclarar. */
-export function interpretar(pregunta, elegido, legisladores, hoy, { minimo = MINIMO, minimoHayDatos = MINIMO_HAY_DATOS, conModelo = false, vocabulario = null } = {}) {
+export function interpretar(pregunta, elegido, legisladores, hoy, { minimo = MINIMO, minimoHayDatos = MINIMO_HAY_DATOS, conModelo = false, vocabulario = null, persona = undefined } = {}) {
   if (!elegido) return { tipo: "aclarar", datos: {} };
   let { tipo } = elegido;
   const d = extraer(pregunta, legisladores, hoy);
+  const posibles = d.personaAmbigua;
   if (elegido.probabilidad !== undefined && elegido.probabilidad < minimo) tipo = "aclarar";
   if (conModelo) {
     // Estos modelos también proponen la persona, la ley, el tema y la métrica; el programa los comprueba.
@@ -151,10 +152,19 @@ export function interpretar(pregunta, elegido, legisladores, hoy, { minimo = MIN
     const quien = autor(d.texto, pregunta, legisladores, d.camara);
     [d.persona, d.personaAmbigua] = [quien.slug, quien.ambigua];
   }
+  // Elegida por la persona entre varias con el mismo apellido.
+  if (persona) {
+    [d.persona, d.personaFirme, d.personaAmbigua] = [persona, true, undefined];
+    d.texto = tema(d.texto ?? "", [persona.replaceAll("-", " ")]) || undefined;
+    if (tipo === "aclarar") tipo = /\b[vb]ot/.test(normalizar(pregunta)) ? "votos_de_legislador" : "ficha_de_legislador";
+  }
   if (vocabulario && d.texto) d.texto = corregirEscritura(d.texto, vocabulario);
   if (elegido.hayDatos !== undefined && elegido.hayDatos < minimoHayDatos && tipo !== "aclarar") tipo = "sin_datos";
   tipo = corregir(tipo, d, pregunta);
+  if (tipo === "aclarar" && (d.personaAmbigua ?? posibles)) return { tipo, datos: {}, personas: d.personaAmbigua ?? posibles };
   if (SIN_RESPUESTA.includes(tipo)) return { tipo, datos: {} };
+  if (NECESITA[tipo] && !NECESITA[tipo](d) && d.personaAmbigua) return { tipo: "aclarar", datos: {}, personas: d.personaAmbigua };
+  if (NECESITA[tipo] && !NECESITA[tipo](d) && elegido.persona) return { tipo: "aclarar", datos: {}, desconocida: true };
   if (NECESITA[tipo] && !NECESITA[tipo](d)) return { tipo: "aclarar", datos: {} };
   // Con el número de ley alcanza; las demás palabras sobran.
   if (d.ley || d.expediente) delete d.texto;

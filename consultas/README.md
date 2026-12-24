@@ -37,7 +37,7 @@ Un acierto exige que coincidan el tipo de consulta y todos los datos. Cloudflare
 
 - Las preguntas las escribió un asistente de IA, no son de usuarios reales, y el mismo autor escribió el intérprete.
 - Con 122 preguntas, el resultado real estaría entre el 90 % y el 98 %, aproximadamente.
-- Mide la interpretación, no la respuesta final. Las herramientas de búsqueda todavía no filtran leyes ni proyectos por fecha, y algunas preguntas lo piden.
+- Mide la interpretación, no la respuesta final.
 - Los 4 errores graves de la segunda medición se corrigieron después, en el programa. Al recalificar las mismas salidas, los aciertos pasan a 120 de 122, pero **ese número no es una medición**: la cifra válida sigue siendo 116 (95 %) hasta medir con preguntas nuevas.
 - Para que un error grave se note, la respuesta tiene que decir qué se entendió ("Votos de… en 2025").
 
@@ -52,3 +52,258 @@ El flujo "Medición de las consultas en lenguaje natural" (a mano desde *Actions
 ```bash
 npm test --prefix consultas
 ```
+
+## Servicio
+
+**No está desplegado.** Desplegarlo necesita la autorización del responsable del proyecto.
+
+`worker.js` recibe el pedido, `servicio.js` lo atiende, `interprete.js` interpreta la pregunta y `respuestas.js` arma la respuesta con la API pública. El modelo no escribe ningún texto ni cifra de la respuesta.
+
+### Pedido
+
+`POST https://congresoabiertopy.com/api/consultas`, con `Content-Type: application/json`. Solo se atiende desde el sitio y desde la versión de prueba del Laboratorio (`ORIGENES` en `wrangler.toml`).
+
+- `pregunta`: texto, hasta 300 caracteres.
+- `persona` (opcional): identificador de un legislador, tomado de una opción de la respuesta anterior.
+
+### Respuesta
+
+Siempre es JSON con los mismos campos. Los que no corresponden van en `null` o como lista vacía. Mostrar todo como texto, no como HTML.
+
+| Campo | Contenido |
+|---|---|
+| `estado` | `respuesta`, `sin_resultados`, `aclarar`, `sin_datos` (el sitio no tiene esos datos), `limite`, `cuota` o `error` |
+| `entendido` | `{ texto, tipo, datos }`. Mostrar siempre `texto` si no es `null` |
+| `mensaje` | Resumen de la respuesta, o qué pasó |
+| `cifras` | `[{ etiqueta, valor }]` |
+| `listas` | `[{ titulo, total, elementos }]`. Los elementos tienen `titulo` y, según el caso, `detalle`, `cifras`, `fecha`, `estado`, `partido` y `enlace` (puede ser `null`). `total` puede ser mayor que lo que se muestra |
+| `opciones` | `[{ texto, detalle?, persona?, pregunta? }]`. Con `pregunta`, enviar esa pregunta. Con `persona`, repetir la pregunta original con ese identificador |
+| `enlaces` | `[{ texto, enlace }]`: búsquedas del sitio, para cuando no hay respuesta |
+| `enlace` | Página con la información completa |
+| `fuente` | `{ cita, actualizado, licencia }`. Mostrar la cita con la fecha |
+| `avisos` | Aclaraciones que se muestran con los datos |
+
+Estados HTTP: 200 en los cuatro primeros; 400, 403 y 405 (`error`) si el pedido está mal formado, viene de otro sitio o no es POST; 429 (`limite`); 503 (`cuota`); 502 (`error`).
+
+### Privacidad y límite por visitante
+
+Las preguntas no se guardan ni se registran (`observability` desactivado). Se envían a Workers AI para interpretarlas.
+
+El límite es de 5 preguntas por minuto y usa el contador de Cloudflare. La clave es la dirección IP (en IPv6, solo la red). Cloudflare la usa para contar durante ese minuto; el servicio no la guarda ni la escribe en ningún lado. El conteo es aproximado y separado en cada centro de datos de Cloudflare.
+
+### Probar en local
+
+Con `node consultas/local.mjs` responde en `http://localhost:8790/api/consultas`, para páginas en `http://localhost:4321` o `4322`. No necesita cuenta ni gasta cuota. Usa los datos publicados y las respuestas guardadas del modelo a las 310 preguntas de `medicion/`; las demás preguntas se interpretan con una regla simple que no sirve para medir. Para ver los otros casos, agregar al pedido `"simular": "limite"`, `"cuota"` o `"error"` (solo existe en local).
+
+En Windows puede hacer falta `NODE_OPTIONS=--use-system-ca`.
+
+### Ejemplos
+
+Son respuestas del servicio local, con las listas recortadas a un elemento y las opciones a dos.
+
+**Con resultados.** Pedido: `{"pregunta":"leyes de salud sancionadas en 2024"}`. Estado HTTP 200.
+
+```json
+{
+  "estado": "respuesta",
+  "entendido": {
+    "texto": "Leyes sancionadas sobre “salud” en 2024",
+    "tipo": "buscar_leyes",
+    "datos": {
+      "texto": "salud",
+      "desde": "2024-01-01",
+      "hasta": "2024-12-31"
+    }
+  },
+  "mensaje": "15 leyes.",
+  "cifras": [],
+  "listas": [
+    {
+      "titulo": "De la más reciente a la más antigua",
+      "total": 15,
+      "elementos": [
+        {
+          "titulo": "Ley 7.448",
+          "detalle": "QUE DESAFECTA DEL DOMINIO PÚBLICO UNA FRACCIÓN DEL INMUEBLE PROPIEDAD DEL MINISTERIO DE EDUCACIÓN Y CIENCIAS A SER DESTINADO A EDIFICIO PÚBLICO DE ACUERDO AL ARTÍCULO 267 DE LA LEY…",
+          "fecha": "18/12/2024",
+          "enlace": "https://congresoabiertopy.com/leyes/7448/"
+        }
+      ]
+    }
+  ],
+  "opciones": [],
+  "enlaces": [],
+  "enlace": "https://congresoabiertopy.com/leyes/",
+  "fuente": {
+    "cita": "Origen de los datos: Datos Abiertos Poder Legislativo",
+    "actualizado": "2026-12-24T14:57:26Z",
+    "licencia": "CC BY 4.0"
+  },
+  "avisos": [
+    "Se busca en los títulos, no en el texto completo de las leyes."
+  ]
+}
+```
+
+**Sin resultados.** Pedido: `{"pregunta":"¿Hay alguna ley sobre energía solar?"}`. Estado HTTP 200.
+
+```json
+{
+  "estado": "sin_resultados",
+  "entendido": {
+    "texto": "Leyes sancionadas sobre “energia solar”",
+    "tipo": "buscar_leyes",
+    "datos": {
+      "texto": "energia solar"
+    }
+  },
+  "mensaje": "No figura ninguna ley con esas palabras en el título, entre las sancionadas desde el 01/07/2023.",
+  "cifras": [],
+  "listas": [],
+  "opciones": [],
+  "enlaces": [],
+  "enlace": "https://congresoabiertopy.com/leyes/",
+  "fuente": {
+    "cita": "Origen de los datos: Datos Abiertos Poder Legislativo",
+    "actualizado": "2026-12-24T14:57:26Z",
+    "licencia": "CC BY 4.0"
+  },
+  "avisos": []
+}
+```
+
+**Hay que aclarar, con opciones.** Pedido: `{"pregunta":"¿Cómo votó Ovelar?"}`. Estado HTTP 200.
+
+```json
+{
+  "estado": "aclarar",
+  "entendido": null,
+  "mensaje": "Hay más de un legislador con ese apellido. ¿De quién se trata?",
+  "cifras": [],
+  "listas": [],
+  "opciones": [
+    {
+      "texto": "Silvio Adalberto Ovelar Benítez",
+      "persona": "silvio-adalberto-ovelar-benitez",
+      "detalle": "Senadores · Asociación Nacional Republicana ANR"
+    },
+    {
+      "texto": "Blanca Margarita Ovelar de Duarte",
+      "persona": "blanca-margarita-ovelar-de-duarte",
+      "detalle": "Senadores · Asociación Nacional Republicana ANR"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Buscar leyes",
+      "enlace": "https://congresoabiertopy.com/leyes/"
+    }
+  ],
+  "enlace": null,
+  "fuente": null,
+  "avisos": []
+}
+```
+
+**Pregunta no entendida.** Pedido: `{"pregunta":"hola"}`. Estado HTTP 200.
+
+```json
+{
+  "estado": "aclarar",
+  "entendido": null,
+  "mensaje": "No quedó claro de quién o de qué ley se trata. Probá con el nombre y apellido, el número de ley o el tema.",
+  "cifras": [],
+  "listas": [],
+  "opciones": [
+    {
+      "texto": "¿Qué leyes hay sobre protección animal?",
+      "pregunta": "¿Qué leyes hay sobre protección animal?"
+    },
+    {
+      "texto": "¿Cómo se votó la ley 7513?",
+      "pregunta": "¿Cómo se votó la ley 7513?"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Buscar leyes",
+      "enlace": "https://congresoabiertopy.com/leyes/"
+    }
+  ],
+  "enlace": null,
+  "fuente": null,
+  "avisos": []
+}
+```
+
+**Límite alcanzado.** Pedido: `{"pregunta":"hola"}`. Estado HTTP 429.
+
+```json
+{
+  "estado": "limite",
+  "entendido": null,
+  "mensaje": "Hiciste muchas preguntas seguidas. Esperá un minuto y volvé a intentar.",
+  "cifras": [],
+  "listas": [],
+  "opciones": [],
+  "enlaces": [
+    {
+      "texto": "Buscar leyes",
+      "enlace": "https://congresoabiertopy.com/leyes/"
+    }
+  ],
+  "enlace": null,
+  "fuente": null,
+  "avisos": []
+}
+```
+
+**Cuota agotada.** Pedido: `{"pregunta":"hola"}`. Estado HTTP 503.
+
+```json
+{
+  "estado": "cuota",
+  "entendido": null,
+  "mensaje": "Se alcanzó el máximo de preguntas de hoy. Vuelve a estar disponible a las 21:00 de Paraguay. Mientras tanto, los datos se pueden buscar en el sitio.",
+  "cifras": [],
+  "listas": [],
+  "opciones": [],
+  "enlaces": [
+    {
+      "texto": "Buscar leyes",
+      "enlace": "https://congresoabiertopy.com/leyes/"
+    }
+  ],
+  "enlace": null,
+  "fuente": null,
+  "avisos": []
+}
+```
+
+**Error.** Pedido: `{"pregunta":"hola"}`. Estado HTTP 502.
+
+```json
+{
+  "estado": "error",
+  "entendido": null,
+  "mensaje": "No se pudo responder en este momento. Se puede volver a intentar.",
+  "cifras": [],
+  "listas": [],
+  "opciones": [],
+  "enlaces": [
+    {
+      "texto": "Buscar leyes",
+      "enlace": "https://congresoabiertopy.com/leyes/"
+    }
+  ],
+  "enlace": null,
+  "fuente": null,
+  "avisos": []
+}
+```
+
+### Falta comprobar
+
+- El tiempo de procesador en Cloudflare: el plan gratuito da 10 ms por consulta y solo se puede medir con el servicio desplegado.
+- El modelo real funcionando junto con las respuestas.
+- El límite por visitante en Cloudflare.

@@ -1,0 +1,24 @@
+# Configuración del Worker de consultas en lenguaje natural (#169). Todavía no está desplegado. No usa secretos.
+name = "congreso-abierto-consultas"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+routes = [{ pattern = "congresoabiertopy.com/api/consultas", zone_name = "congresoabiertopy.com" }]
+
+[vars]
+SITIO = "https://congresoabiertopy.com"
+# Otras páginas que pueden preguntar, separadas por espacios: la versión de prueba del Laboratorio (#193).
+ORIGENES = "https://laboratorio.observatorio-legislativo-py.pages.dev"
+
+[ai]
+binding = "AI"
+
+# Límite por visitante: 5 preguntas por minuto. Cloudflare lleva la cuenta en memoria; este Worker no guarda nada.
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1690"
+simple = { limit = 5, period = 60 }
+
+# Sin registros: no queda constancia de quién consulta ni de qué pregunta.
+[observability]
+enabled = false
