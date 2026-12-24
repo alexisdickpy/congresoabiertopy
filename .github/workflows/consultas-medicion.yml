@@ -11,10 +11,7 @@ on:
         default: reservadas
       modelos:
         description: Modelos, separados por comas
-        default: clef-flash
-  push:
-    branches: [issue-169-medicion]
-    paths: [consultas/medicion/pedido.env]
+        default: glm-4.7-flash
 
 permissions:
   contents: read
@@ -41,9 +38,6 @@ jobs:
           node-version-file: sitio/.node-version
       - name: Instalar las herramientas
         run: npm install --no-save --no-package-lock wrangler@4
-      - name: Qué se mide
-        if: github.event_name == 'push'
-        run: cat pedido.env >> "$GITHUB_ENV"
       - name: Publicar la copia temporal
         run: |
           CLAVE=$(openssl rand -hex 24)
