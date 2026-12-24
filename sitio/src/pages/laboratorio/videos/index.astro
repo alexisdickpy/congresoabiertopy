@@ -13,7 +13,7 @@ const { datos, sesiones, anios } = videos();
 const A_LA_VISTA = 3;
 const fecha = (iso: string) => iso.split("-").reverse().join("/");
 const mes = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("es-PY", { month: "short", timeZone: "UTC" }).replace(".", "");
-const cifras = { cantidad: String(sesiones.length), desde: fecha(sesiones.at(-1).fecha), hasta: fecha(sesiones[0].fecha) };
+const cifras = { cantidad: String(sesiones.length), total: String(datos.ultima), desde: fecha(sesiones.at(-1).fecha), hasta: fecha(sesiones[0].fecha) };
 const nombre = (s: any) => fill(tx.sesion, { tipo: tx.tipos[s.tipo as keyof typeof tx.tipos] ?? s.tipo, numero: String(s.numero) });
 const horario = (s: any) => (s.fin ? fill(tx.horario, { inicio: s.inicio, fin: s.fin }) : s.inicio ? fill(tx.desdeHora, { inicio: s.inicio }) : null);
 ---
@@ -24,6 +24,8 @@ const horario = (s: any) => (s.fin ? fill(tx.horario, { inicio: s.inicio, fin: s
   <h1>{tx.titulo}</h1>
   <p class="lectura">{tx.intro}</p>
   <p class="lectura" set:html={md(datos.completa ? tx.alcanceCompleto : tx.alcance, cifras)} />
+
+  {anios.length > 1 && <nav class="anios chico" aria-label={tx.irAlAnio}>{anios.map((a) => <a href={`#anio-${a.anio}`}>{a.anio}</a>)}</nav>}
 
   {anios.map((a) => (
     <section aria-labelledby={`anio-${a.anio}`}>
@@ -39,8 +41,9 @@ const horario = (s: any) => (s.fin ? fill(tx.horario, { inicio: s.inicio, fin: s
                 {s.videos.map((id: string, k: number) => (
                   <a class="boton chico" href={rutas.youtube(id)}>{s.videos.length > 1 ? fill(tx.verParte, { n: String(k + 1) }) : tx.ver}<span class="solo-lectores"> ({nombre(s)}, {fecha(s.fecha)})</span></a>
                 ))}
-                <a class="chico" href={s.url}>{tx.oficial}</a>
+                {s.url && <a class="chico" href={s.url}>{tx.oficial}</a>}
               </p>
+              {s.tipoDelTitulo && <p class="chico texto-suave">{tx.tipoDelTitulo}</p>}
               {s.votado.length === 0 ? <p class="chico texto-suave">{tx.sinNominal}</p> : (
                 <>
                   <h4>{tx.seVoto}</h4>
@@ -77,6 +80,10 @@ const horario = (s: any) => (s.fin ? fill(tx.horario, { inicio: s.inicio, fin: s
 </Base>
 
 <style>
+  .anios {
+    display: flex;
+    gap: var(--espacio-4);
+  }
   .sesiones-video {
     max-width: 52rem;
     margin: 0 0 var(--espacio-6);
@@ -112,7 +119,7 @@ const horario = (s: any) => (s.fin ? fill(tx.horario, { inicio: s.inicio, fin: s
   h4 {
     font-size: var(--tamano-chico);
   }
-  .enlaces {
+  .sesiones-video .enlaces {
     display: flex;
     flex-wrap: wrap;
     align-items: center;

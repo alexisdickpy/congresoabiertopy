@@ -15,6 +15,7 @@ class Titulos(unittest.TestCase):
             "2026 12 16 SO211": ("2026-12-16", "ORDINARIA", 211),
             "2026 11 26 SE205 PGN": ("2026-11-26", "EXTRAORDINARIA", 205),
             "2023-07-06 so 02": ("2023-07-06", "ORDINARIA", 2),
+            "2025 09 10  SO(130)": ("2025-09-10", "ORDINARIA", 130),
             "2026 11 05 SC RENUNCIA": None,
             "2026 11 06 JURAMENTO": None,
             "Sesión del 16/12/2026": None,
@@ -44,6 +45,14 @@ class Unir(unittest.TestCase):
         unidas, sueltos = v.unir(videos, v.leer_actas(ACTAS))
         self.assertEqual([(s["numero"], s["videos"]) for s in unidas], [(211, ["a", "b"])])
         self.assertEqual({x["id"]: x["motivo"] for x in sueltos}, {"c": "no coincide", "d": "no coincide", "e": "sin sesión", "f": "formato"})
+
+
+    def test_las_tramitaciones_confirman_fecha_y_numero(self):
+        t = lambda fecha, n, camara="CAMARA DE SENADORES": {"tramitacion": {"camaraTramite": camara, "numeroSesion": n, "_propio": {"fechaTramite": fecha}}}
+        tramitadas = v.confirmadas([t("2025-04-02", "101"), t("2025-04-09", "102", "CAMARA DE DIPUTADOS"), t("2025-04-02", "")])
+        unidas, sueltos = v.unir([("a", "2025 04 02 SO101"), ("b", "2025 04 09 SO102"), ("c", "2025 04 03 SO101")], v.leer_actas(ACTAS), tramitadas)
+        self.assertEqual([(s["numero"], s["tipoDelTitulo"], s["videos"]) for s in unidas], [(101, True, ["a"])])
+        self.assertEqual([(x["id"], x["motivo"]) for x in sueltos], [("b", "sin sesión"), ("c", "no coincide")])
 
 
 class Archivo(unittest.TestCase):

@@ -70,7 +70,8 @@ python -m laboratorio.videos CARPETA   # con la clave de la API de YouTube en la
 
 Escribe `datos/videos-senado.json`. La clave es gratuita, no se guarda en el repositorio y solo hace falta para leer la lista de videos.
 
-- **Fuentes:** el [canal del Diario de Sesiones de la Cámara de Senadores](https://www.youtube.com/channel/UC2jP0uAygswKIUPqxG6Rw3A) y, para saber qué sesiones existen, la [página de actas](https://www.senado.gov.py/index.php/menu-sesiones/sub-menu-actas.html) (las 50 más recientes) y las votaciones nominales de `datos/`.
+- **Fuentes:** el [canal del Diario de Sesiones de la Cámara de Senadores](https://www.youtube.com/channel/UC2jP0uAygswKIUPqxG6Rw3A) y, para saber qué sesiones existen, la [página de actas](https://www.senado.gov.py/index.php/menu-sesiones/sub-menu-actas.html) (las 50 más recientes) y las votaciones nominales y decisiones del plenario de `datos/`.
 - **Unión:** fecha, tipo y número del título tienen que coincidir. Los demás videos se listan aparte, con su motivo.
-- **Alcance actual:** `completa: false` mientras solo estén los 15 videos más recientes. No se usa el aviso RSS para actualizar: el `robots.txt` de YouTube pide que los programas no lo lean.
+- **Tipo de sesión:** si ninguna de esas fuentes trae la sesión, alcanza con que las tramitaciones de `datos/` confirmen la fecha y el número. El tipo es entonces el del título (`tipoDelTitulo`) y la página lo avisa.
+- **No se usa el aviso RSS** del canal: el `robots.txt` de YouTube pide que los programas no lo lean.
 - **Renovación:** las [políticas de la API](https://developers.google.com/youtube/terms/developer-policies) piden renovar o borrar a los 30 días lo que se guarda de ella. Hay que resolver esa actualización antes de pasar la prueba al sitio.

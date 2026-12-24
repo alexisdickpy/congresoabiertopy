@@ -379,7 +379,7 @@
     "descripcion": "Grabaciones oficiales de las sesiones de la Cámara de Senadores de Paraguay, con lo que se votó en cada una.",
     "intro": "La grabación oficial de cada sesión del Senado, junto a los proyectos que se votaron ese día.",
     "alcance": "**Por ahora están las {cantidad} sesiones más recientes con video identificado,** del {desde} al {hasta}. Falta completar desde julio de 2023.",
-    "alcanceCompleto": "Hay {cantidad} sesiones con video, del {desde} al {hasta}.",
+    "alcanceCompleto": "Hay video de {cantidad} de las {total} sesiones del período, del {desde} al {hasta}.",
     "sesion": "{tipo} N.º {numero}",
     "tipos": {
       "ORDINARIA": "Ordinaria",
@@ -405,11 +405,13 @@
       "titulo": "Cómo se hizo",
       "puntos": [
         "**Fuente:** el [canal del Diario de Sesiones de la Cámara de Senadores]({canal}). Los videos se ven en YouTube: acá solo están los enlaces.",
-        "**A qué sesión corresponde:** cada video se une a una sesión solo si coinciden la fecha, el tipo y el número con la [lista de actas del Senado]({actas}) o con los datos abiertos del Congreso.",
+        "**A qué sesión corresponde:** cada video se une a una sesión solo si coinciden la fecha, el tipo y el número con la [lista de actas del Senado]({actas}) o con los datos abiertos del Congreso. En algunas sesiones los datos confirman la fecha y el número, pero no el tipo: ahí se usa el del título y se avisa.",
         "**Qué se votó:** solo las votaciones nominales, que son las que registran el voto de cada senador. El Senado también decide sin votación nominal, y eso no figura acá.",
         "**Diputados:** sus videos no llevan la fecha en el título, así que no se pueden unir con seguridad. Sus sesiones se pueden [escuchar por orador]({audios})."
       ]
     },
-    "verVotacion": "Ver la votación"
+    "verVotacion": "Ver la votación",
+    "irAlAnio": "Ir a un año",
+    "tipoDelTitulo": "Ordinaria o extraordinaria, según el título del video."
   }
 }

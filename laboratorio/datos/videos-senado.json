@@ -1,9 +1,2072 @@
 {
  "canal": "https://www.youtube.com/channel/UC2jP0uAygswKIUPqxG6Rw3A",
  "actas": "https://www.senado.gov.py/index.php/menu-sesiones/sub-menu-actas.html",
- "completa": false,
+ "completa": true,
  "ultima": 211,
  "sesiones": [
+  {
+   "numero": 2,
+   "fecha": "2023-07-06",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108834",
+   "videos": [
+    "E5tFsKR5gWw"
+   ]
+  },
+  {
+   "numero": 3,
+   "fecha": "2023-07-13",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108836",
+   "videos": [
+    "9Vwll1wMR5U"
+   ]
+  },
+  {
+   "numero": 4,
+   "fecha": "2023-07-20",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108838",
+   "videos": [
+    "hmIFQ_ymbws"
+   ]
+  },
+  {
+   "numero": 5,
+   "fecha": "2023-07-27",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108840",
+   "videos": [
+    "yUdTNqaozis"
+   ]
+  },
+  {
+   "numero": 6,
+   "fecha": "2023-08-03",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108842",
+   "videos": [
+    "LCUuVUv-hl8"
+   ]
+  },
+  {
+   "numero": 7,
+   "fecha": "2023-08-03",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "ZQAqPeFkZ8w"
+   ]
+  },
+  {
+   "numero": 8,
+   "fecha": "2023-08-09",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108844",
+   "videos": [
+    "OpZ-SBCW6Ck"
+   ]
+  },
+  {
+   "numero": 9,
+   "fecha": "2023-08-14",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "jsgnQPfaDMo"
+   ]
+  },
+  {
+   "numero": 11,
+   "fecha": "2023-08-30",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108867",
+   "videos": [
+    "bSbKEPbfev8"
+   ]
+  },
+  {
+   "numero": 12,
+   "fecha": "2023-09-06",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108876",
+   "videos": [
+    "gux0-A0LQp8"
+   ]
+  },
+  {
+   "numero": 13,
+   "fecha": "2023-09-13",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108878",
+   "videos": [
+    "VoJXPSNNgCM"
+   ]
+  },
+  {
+   "numero": 14,
+   "fecha": "2023-09-20",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108881",
+   "videos": [
+    "xxkwMgTJQ8c"
+   ]
+  },
+  {
+   "numero": 15,
+   "fecha": "2023-09-27",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108882",
+   "videos": [
+    "j1DEn81gAcI"
+   ]
+  },
+  {
+   "numero": 16,
+   "fecha": "2023-10-02",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108885",
+   "videos": [
+    "ZSggGh-5Utc"
+   ]
+  },
+  {
+   "numero": 17,
+   "fecha": "2023-10-04",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "7x5QGUce_HI"
+   ]
+  },
+  {
+   "numero": 18,
+   "fecha": "2023-10-11",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108891",
+   "videos": [
+    "f2dshk4J_vI"
+   ]
+  },
+  {
+   "numero": 19,
+   "fecha": "2023-10-17",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108892",
+   "videos": [
+    "sYj_HAZA6Ic"
+   ]
+  },
+  {
+   "numero": 20,
+   "fecha": "2023-10-25",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108896",
+   "videos": [
+    "bhy8CmI-VLA"
+   ]
+  },
+  {
+   "numero": 21,
+   "fecha": "2023-10-25",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108898",
+   "videos": [
+    "eeJxUG1aOug"
+   ]
+  },
+  {
+   "numero": 22,
+   "fecha": "2023-11-01",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108902",
+   "videos": [
+    "ScsZrHBU40w"
+   ]
+  },
+  {
+   "numero": 23,
+   "fecha": "2023-11-01",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "SCDOB_7Q6dE"
+   ]
+  },
+  {
+   "numero": 24,
+   "fecha": "2023-11-08",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108913",
+   "videos": [
+    "0aCLfciERuY"
+   ]
+  },
+  {
+   "numero": 25,
+   "fecha": "2023-11-15",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108916",
+   "videos": [
+    "GcwzapoA6c8"
+   ]
+  },
+  {
+   "numero": 26,
+   "fecha": "2023-11-22",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "jJKsdLMiq7I"
+   ]
+  },
+  {
+   "numero": 27,
+   "fecha": "2023-11-23",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "dtLWa9ma0SM"
+   ]
+  },
+  {
+   "numero": 28,
+   "fecha": "2023-11-29",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108932",
+   "videos": [
+    "ER3mhfnt3Fo"
+   ]
+  },
+  {
+   "numero": 29,
+   "fecha": "2023-12-06",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "lB9MmCvU7_A"
+   ]
+  },
+  {
+   "numero": 30,
+   "fecha": "2023-12-12",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108944",
+   "videos": [
+    "XilkkUCcPLM"
+   ]
+  },
+  {
+   "numero": 31,
+   "fecha": "2023-12-12",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108954",
+   "videos": [
+    "UinhC8HkGsk"
+   ]
+  },
+  {
+   "numero": 32,
+   "fecha": "2023-12-12",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108955",
+   "videos": [
+    "7tv3LXqMIQE"
+   ]
+  },
+  {
+   "numero": 33,
+   "fecha": "2023-12-13",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108952",
+   "videos": [
+    "lIIv1D0hB18"
+   ]
+  },
+  {
+   "numero": 34,
+   "fecha": "2023-12-20",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108962",
+   "videos": [
+    "s2BIexlCf20"
+   ]
+  },
+  {
+   "numero": 36,
+   "fecha": "2024-02-14",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109002",
+   "videos": [
+    "PoE1HCowxkQ"
+   ]
+  },
+  {
+   "numero": 37,
+   "fecha": "2024-02-15",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "uOCDFIThpc4"
+   ]
+  },
+  {
+   "numero": 38,
+   "fecha": "2024-02-15",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108992",
+   "videos": [
+    "wtQKsQ5Xm8Y"
+   ]
+  },
+  {
+   "numero": 39,
+   "fecha": "2024-03-07",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "xDivCoeWpcA"
+   ]
+  },
+  {
+   "numero": 40,
+   "fecha": "2024-03-13",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "K0WP8NY3XCM"
+   ]
+  },
+  {
+   "numero": 41,
+   "fecha": "2024-03-13",
+   "tipo": "PREPARATORIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109112",
+   "videos": [
+    "dOQpQf9DsHM"
+   ]
+  },
+  {
+   "numero": 42,
+   "fecha": "2024-03-13",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "r0zXRwcY8DI"
+   ]
+  },
+  {
+   "numero": 43,
+   "fecha": "2024-03-19",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "HcYrcEOKlmc"
+   ]
+  },
+  {
+   "numero": 44,
+   "fecha": "2024-03-20",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "wU-zA_QLw0Y"
+   ]
+  },
+  {
+   "numero": 45,
+   "fecha": "2024-04-03",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "46qZ_iVRQHs"
+   ]
+  },
+  {
+   "numero": 46,
+   "fecha": "2024-04-04",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "hJQ8EOSGnZ8"
+   ]
+  },
+  {
+   "numero": 48,
+   "fecha": "2024-04-10",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109202",
+   "videos": [
+    "rPX1GGRqt7M"
+   ]
+  },
+  {
+   "numero": 49,
+   "fecha": "2024-04-17",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109222",
+   "videos": [
+    "tY6D0694Lus"
+   ]
+  },
+  {
+   "numero": 50,
+   "fecha": "2024-04-24",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "IKqhKsK5bMw"
+   ]
+  },
+  {
+   "numero": 51,
+   "fecha": "2024-04-30",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109302",
+   "videos": [
+    "PSvGtNWJHJM"
+   ]
+  },
+  {
+   "numero": 52,
+   "fecha": "2024-05-07",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109312",
+   "videos": [
+    "z5sp91kFxDM"
+   ]
+  },
+  {
+   "numero": 54,
+   "fecha": "2024-05-21",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109342",
+   "videos": [
+    "-3-YC1VvrbY"
+   ]
+  },
+  {
+   "numero": 55,
+   "fecha": "2024-05-22",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109352",
+   "videos": [
+    "IcJc4M0hXyE"
+   ]
+  },
+  {
+   "numero": 56,
+   "fecha": "2024-05-29",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109372",
+   "videos": [
+    "TtOdINygbjA"
+   ]
+  },
+  {
+   "numero": 57,
+   "fecha": "2024-06-05",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109402",
+   "videos": [
+    "YUVeEgCCY_E"
+   ]
+  },
+  {
+   "numero": 58,
+   "fecha": "2024-06-12",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109412",
+   "videos": [
+    "rtXLTfr8cvc"
+   ]
+  },
+  {
+   "numero": 59,
+   "fecha": "2024-06-19",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109432",
+   "videos": [
+    "enEdOwS73gQ"
+   ]
+  },
+  {
+   "numero": 60,
+   "fecha": "2024-06-26",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109452",
+   "videos": [
+    "WiIb8rAruwk"
+   ]
+  },
+  {
+   "numero": 61,
+   "fecha": "2024-07-03",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109462",
+   "videos": [
+    "OrNaKktT14o"
+   ]
+  },
+  {
+   "numero": 62,
+   "fecha": "2024-07-08",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109482",
+   "videos": [
+    "foLcuPQ_6fg"
+   ]
+  },
+  {
+   "numero": 63,
+   "fecha": "2024-07-10",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109512",
+   "videos": [
+    "Vc0cYS-d3ZU"
+   ]
+  },
+  {
+   "numero": 64,
+   "fecha": "2024-07-17",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109542",
+   "videos": [
+    "OFTWUZWitKI"
+   ]
+  },
+  {
+   "numero": 65,
+   "fecha": "2024-07-17",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "5xiQGfGuh4k"
+   ]
+  },
+  {
+   "numero": 66,
+   "fecha": "2024-07-24",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109562",
+   "videos": [
+    "UWp5T_f78As"
+   ]
+  },
+  {
+   "numero": 67,
+   "fecha": "2024-07-30",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109602",
+   "videos": [
+    "G44YHpMF8lY"
+   ]
+  },
+  {
+   "numero": 68,
+   "fecha": "2024-07-31",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109582",
+   "videos": [
+    "8CDLR3Mlf9A"
+   ]
+  },
+  {
+   "numero": 69,
+   "fecha": "2024-08-07",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "FpjaW4t9uP8"
+   ]
+  },
+  {
+   "numero": 70,
+   "fecha": "2024-08-07",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109632",
+   "videos": [
+    "UrsZoLjQ3jU"
+   ]
+  },
+  {
+   "numero": 71,
+   "fecha": "2024-08-13",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109652",
+   "videos": [
+    "sTdKMm8W4s8"
+   ]
+  },
+  {
+   "numero": 72,
+   "fecha": "2024-08-14",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109662",
+   "videos": [
+    "ns2IhtDGodc"
+   ]
+  },
+  {
+   "numero": 74,
+   "fecha": "2024-08-27",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109742",
+   "videos": [
+    "El6U0QCenF0"
+   ]
+  },
+  {
+   "numero": 75,
+   "fecha": "2024-08-28",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109752",
+   "videos": [
+    "HxZnjknadh8"
+   ]
+  },
+  {
+   "numero": 76,
+   "fecha": "2024-09-04",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109792",
+   "videos": [
+    "IX9JBYF2yCM"
+   ]
+  },
+  {
+   "numero": 77,
+   "fecha": "2024-09-10",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109812",
+   "videos": [
+    "33vqCfaKpFo"
+   ]
+  },
+  {
+   "numero": 78,
+   "fecha": "2024-09-18",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "0GBb5aQqxVI"
+   ]
+  },
+  {
+   "numero": 79,
+   "fecha": "2024-09-25",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109872",
+   "videos": [
+    "q_gUa6Dz-Ms"
+   ]
+  },
+  {
+   "numero": 80,
+   "fecha": "2024-10-02",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109902",
+   "videos": [
+    "0UgmZsXMUUE"
+   ]
+  },
+  {
+   "numero": 81,
+   "fecha": "2024-10-09",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109922",
+   "videos": [
+    "jn8z3QzSh8A"
+   ]
+  },
+  {
+   "numero": 82,
+   "fecha": "2024-10-16",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109952",
+   "videos": [
+    "fSYcB4eHQgQ"
+   ]
+  },
+  {
+   "numero": 83,
+   "fecha": "2024-10-23",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/109982",
+   "videos": [
+    "zJhFRNdQKwM"
+   ]
+  },
+  {
+   "numero": 84,
+   "fecha": "2024-10-29",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110002",
+   "videos": [
+    "KL2V6S5BmfU"
+   ]
+  },
+  {
+   "numero": 85,
+   "fecha": "2024-10-30",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110042",
+   "videos": [
+    "7dhwNONGQvA"
+   ]
+  },
+  {
+   "numero": 86,
+   "fecha": "2024-11-06",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "vPHQXwxTcJU"
+   ]
+  },
+  {
+   "numero": 87,
+   "fecha": "2024-11-13",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110102",
+   "videos": [
+    "_5_8SNZcX78"
+   ]
+  },
+  {
+   "numero": 88,
+   "fecha": "2024-11-13",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110112",
+   "videos": [
+    "wii6ZvJegdM"
+   ]
+  },
+  {
+   "numero": 89,
+   "fecha": "2024-11-20",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110142",
+   "videos": [
+    "lat7IlcJTME"
+   ]
+  },
+  {
+   "numero": 90,
+   "fecha": "2024-11-27",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110172",
+   "videos": [
+    "fVM7aVK2kYY"
+   ]
+  },
+  {
+   "numero": 91,
+   "fecha": "2024-11-28",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110192",
+   "videos": [
+    "IWrpu_cxuAU"
+   ]
+  },
+  {
+   "numero": 94,
+   "fecha": "2024-12-04",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110232",
+   "videos": [
+    "MZLBMwyQ7No"
+   ]
+  },
+  {
+   "numero": 95,
+   "fecha": "2024-12-11",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110252",
+   "videos": [
+    "7BR1FI0V_cA"
+   ]
+  },
+  {
+   "numero": 96,
+   "fecha": "2024-12-18",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110292",
+   "videos": [
+    "G5FZKsG-JMk"
+   ]
+  },
+  {
+   "numero": 97,
+   "fecha": "2025-03-05",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "2WYTBQy1sHE"
+   ]
+  },
+  {
+   "numero": 98,
+   "fecha": "2025-03-12",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "uOQ0VFME82o"
+   ]
+  },
+  {
+   "numero": 99,
+   "fecha": "2025-03-19",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110462",
+   "videos": [
+    "GgpMVpAbv4A"
+   ]
+  },
+  {
+   "numero": 100,
+   "fecha": "2025-03-26",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110482",
+   "videos": [
+    "F6lTfitGyqs"
+   ]
+  },
+  {
+   "numero": 101,
+   "fecha": "2025-04-02",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "zItkrNzcEes"
+   ]
+  },
+  {
+   "numero": 102,
+   "fecha": "2025-04-09",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110532",
+   "videos": [
+    "QY_gl-k9Ch4"
+   ]
+  },
+  {
+   "numero": 103,
+   "fecha": "2025-04-23",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "x9rOIC8rQuY"
+   ]
+  },
+  {
+   "numero": 104,
+   "fecha": "2025-04-23",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "0Lv5fHdZI4g"
+   ]
+  },
+  {
+   "numero": 105,
+   "fecha": "2025-04-30",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110622",
+   "videos": [
+    "hzZiyLdOno8"
+   ]
+  },
+  {
+   "numero": 106,
+   "fecha": "2025-04-30",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110632",
+   "videos": [
+    "_72Y5CAZWmE"
+   ]
+  },
+  {
+   "numero": 107,
+   "fecha": "2025-05-07",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110652",
+   "videos": [
+    "yyTBquvEmLI"
+   ]
+  },
+  {
+   "numero": 108,
+   "fecha": "2025-05-12",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "q7tKBUj0KYw"
+   ]
+  },
+  {
+   "numero": 109,
+   "fecha": "2025-05-20",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110692",
+   "videos": [
+    "UXfZxGC6ZNA"
+   ]
+  },
+  {
+   "numero": 110,
+   "fecha": "2025-05-21",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110702",
+   "videos": [
+    "hz71S4PvE84"
+   ]
+  },
+  {
+   "numero": 111,
+   "fecha": "2025-05-28",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "ZWJJyRefbQs"
+   ]
+  },
+  {
+   "numero": 112,
+   "fecha": "2025-05-28",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110762",
+   "videos": [
+    "yGZ-769fd_0"
+   ]
+  },
+  {
+   "numero": 113,
+   "fecha": "2025-06-04",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110792",
+   "videos": [
+    "2mVFipWgQHs"
+   ]
+  },
+  {
+   "numero": 114,
+   "fecha": "2025-06-11",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "DTYVL-h6je4"
+   ]
+  },
+  {
+   "numero": 115,
+   "fecha": "2025-06-13",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "Kv5v487JURU"
+   ]
+  },
+  {
+   "numero": 116,
+   "fecha": "2025-06-18",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110852",
+   "videos": [
+    "c3KP66OCrEQ"
+   ]
+  },
+  {
+   "numero": 117,
+   "fecha": "2025-06-25",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110882",
+   "videos": [
+    "x0yVsHTJd4Q"
+   ]
+  },
+  {
+   "numero": 119,
+   "fecha": "2025-07-09",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "8At4JkJz_qs"
+   ]
+  },
+  {
+   "numero": 120,
+   "fecha": "2025-07-16",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110952",
+   "videos": [
+    "HcHlQBrXZ1M"
+   ]
+  },
+  {
+   "numero": 121,
+   "fecha": "2025-07-23",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/110982",
+   "videos": [
+    "uFN_x2GMGrU"
+   ]
+  },
+  {
+   "numero": 122,
+   "fecha": "2025-07-30",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111002",
+   "videos": [
+    "7V9cTVWB-uk"
+   ]
+  },
+  {
+   "numero": 123,
+   "fecha": "2025-08-06",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111022",
+   "videos": [
+    "ibk3N8upvmY"
+   ]
+  },
+  {
+   "numero": 124,
+   "fecha": "2025-08-13",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111052",
+   "videos": [
+    "RHaVVe8tvNM"
+   ]
+  },
+  {
+   "numero": 125,
+   "fecha": "2025-08-20",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111072",
+   "videos": [
+    "GzLetgYk9NA"
+   ]
+  },
+  {
+   "numero": 126,
+   "fecha": "2025-08-27",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "8luL0GnB5p4"
+   ]
+  },
+  {
+   "numero": 127,
+   "fecha": "2025-09-03",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "OI6XcGsKIZ8"
+   ]
+  },
+  {
+   "numero": 128,
+   "fecha": "2025-09-03",
+   "tipo": "PREPARATORIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111162",
+   "videos": [
+    "-KWhBxU-1A0"
+   ]
+  },
+  {
+   "numero": 129,
+   "fecha": "2025-09-09",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "-w8fMjUpjTc"
+   ]
+  },
+  {
+   "numero": 130,
+   "fecha": "2025-09-10",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111173",
+   "videos": [
+    "IiED-KNtQRQ"
+   ]
+  },
+  {
+   "numero": 131,
+   "fecha": "2025-09-16",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111222",
+   "videos": [
+    "7jF2JssPgiw"
+   ]
+  },
+  {
+   "numero": 132,
+   "fecha": "2025-09-17",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "alU9UBA36C0"
+   ]
+  },
+  {
+   "numero": 133,
+   "fecha": "2025-09-24",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111242",
+   "videos": [
+    "zbNrqn_ONHM"
+   ]
+  },
+  {
+   "numero": 134,
+   "fecha": "2025-10-01",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "JWCoMu0mEMg"
+   ]
+  },
+  {
+   "numero": 135,
+   "fecha": "2025-10-02",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111282",
+   "videos": [
+    "-gmDdW5aHeE"
+   ]
+  },
+  {
+   "numero": 136,
+   "fecha": "2025-10-08",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111302",
+   "videos": [
+    "el4BOz_0v4M"
+   ]
+  },
+  {
+   "numero": 137,
+   "fecha": "2025-10-15",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "Vgvz1LNtmOU"
+   ]
+  },
+  {
+   "numero": 139,
+   "fecha": "2025-10-29",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111372",
+   "videos": [
+    "oNdRVUlt55E"
+   ]
+  },
+  {
+   "numero": 140,
+   "fecha": "2025-11-05",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "VGAocn1Pbcg"
+   ]
+  },
+  {
+   "numero": 141,
+   "fecha": "2025-11-05",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111402",
+   "videos": [
+    "InSRWwvIPlU"
+   ]
+  },
+  {
+   "numero": 142,
+   "fecha": "2025-11-12",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111432",
+   "videos": [
+    "r_IpDGZA2-g"
+   ]
+  },
+  {
+   "numero": 143,
+   "fecha": "2025-11-19",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111462",
+   "videos": [
+    "TMIXiynro2U"
+   ]
+  },
+  {
+   "numero": 144,
+   "fecha": "2025-11-27",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111482",
+   "videos": [
+    "nK03d0gK0iQ"
+   ]
+  },
+  {
+   "numero": 145,
+   "fecha": "2025-12-03",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111502",
+   "videos": [
+    "N3MEh_P0Pdg"
+   ]
+  },
+  {
+   "numero": 146,
+   "fecha": "2025-12-10",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111532",
+   "videos": [
+    "SWHWTBbGf38"
+   ]
+  },
+  {
+   "numero": 147,
+   "fecha": "2025-12-17",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111552",
+   "videos": [
+    "ZOPqcHbvb0Q"
+   ]
+  },
+  {
+   "numero": 148,
+   "fecha": "2026-02-10",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "OCC3_ckzs2M"
+   ]
+  },
+  {
+   "numero": 149,
+   "fecha": "2026-03-04",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111642",
+   "videos": [
+    "egJw2WWt6jM"
+   ]
+  },
+  {
+   "numero": 150,
+   "fecha": "2026-03-11",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111692",
+   "videos": [
+    "9TOaL2do-hw"
+   ]
+  },
+  {
+   "numero": 151,
+   "fecha": "2026-03-11",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": null,
+   "tipoDelTitulo": true,
+   "videos": [
+    "K4SQLdOYjJA"
+   ]
+  },
+  {
+   "numero": 152,
+   "fecha": "2026-03-18",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111732",
+   "videos": [
+    "oLA9LJFc9GA"
+   ]
+  },
+  {
+   "numero": 153,
+   "fecha": "2026-03-18",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111752",
+   "videos": [
+    "cAxr5edTI8w"
+   ]
+  },
+  {
+   "numero": 155,
+   "fecha": "2026-03-30",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111792",
+   "videos": [
+    "KgIqYV_jOJU"
+   ]
+  },
+  {
+   "numero": 156,
+   "fecha": "2026-03-30",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111812",
+   "videos": [
+    "0TNjaNbbpdE"
+   ]
+  },
+  {
+   "numero": 157,
+   "fecha": "2026-04-08",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111842",
+   "videos": [
+    "SMVP3F8vQz4"
+   ]
+  },
+  {
+   "numero": 159,
+   "fecha": "2026-04-22",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111912",
+   "videos": [
+    "1JIi70i1BkM"
+   ]
+  },
+  {
+   "numero": 160,
+   "fecha": "2026-04-29",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111932",
+   "videos": [
+    "jTKLVwLfIF4"
+   ]
+  },
+  {
+   "numero": 161,
+   "fecha": "2026-05-06",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/111952",
+   "videos": [
+    "ubGGvtIp_pU"
+   ]
+  },
+  {
+   "numero": 162,
+   "fecha": "2026-05-12",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:09",
+   "fin": "13:37",
+   "url": "https://silpy.congreso.gov.py/sesion/111982",
+   "videos": [
+    "aI3j-LG3HXU"
+   ]
+  },
+  {
+   "numero": 163,
+   "fecha": "2026-05-12",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "13:41",
+   "fin": "15:40",
+   "url": "https://silpy.congreso.gov.py/sesion/112002",
+   "videos": [
+    "NH03nEP-vv0"
+   ]
+  },
+  {
+   "numero": 164,
+   "fecha": "2026-05-20",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:45",
+   "fin": "15:05",
+   "url": "https://silpy.congreso.gov.py/sesion/112022",
+   "videos": [
+    "V5Pew-fv_MY"
+   ]
+  },
+  {
+   "numero": 165,
+   "fecha": "2026-05-27",
+   "tipo": "ORDINARIA",
+   "inicio": "09:32",
+   "fin": "14:28",
+   "url": "https://silpy.congreso.gov.py/sesion/112052",
+   "videos": [
+    "UzKfrRhqTik"
+   ]
+  },
+  {
+   "numero": 166,
+   "fecha": "2026-05-27",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "14:40",
+   "fin": "15:56",
+   "url": "https://silpy.congreso.gov.py/sesion/112072",
+   "videos": [
+    "t79r18W4bNo"
+   ]
+  },
+  {
+   "numero": 167,
+   "fecha": "2026-06-02",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:33",
+   "fin": "14:46",
+   "url": "https://silpy.congreso.gov.py/sesion/112082",
+   "videos": [
+    "WrhV-_y4k-s"
+   ]
+  },
+  {
+   "numero": 168,
+   "fecha": "2026-06-10",
+   "tipo": "ORDINARIA",
+   "inicio": "09:37",
+   "fin": "14:46",
+   "url": "https://silpy.congreso.gov.py/sesion/112112",
+   "videos": [
+    "b0k2RgIqlRs"
+   ]
+  },
+  {
+   "numero": 169,
+   "fecha": "2026-06-17",
+   "tipo": "ORDINARIA",
+   "inicio": "09:33",
+   "fin": "16:08",
+   "url": "https://silpy.congreso.gov.py/sesion/112142",
+   "videos": [
+    "A5wluhTT6RU"
+   ]
+  },
+  {
+   "numero": 170,
+   "fecha": "2026-06-24",
+   "tipo": "ORDINARIA",
+   "inicio": "09:38",
+   "fin": "14:36",
+   "url": "https://silpy.congreso.gov.py/sesion/112162",
+   "videos": [
+    "L8HODuxVe_I"
+   ]
+  },
+  {
+   "numero": 171,
+   "fecha": "2026-07-01",
+   "tipo": "ORDINARIA",
+   "inicio": "09:32",
+   "fin": "15:49",
+   "url": "https://silpy.congreso.gov.py/sesion/112182",
+   "videos": [
+    "q48i3JLq4dw"
+   ]
+  },
+  {
+   "numero": 172,
+   "fecha": "2026-07-08",
+   "tipo": "ORDINARIA",
+   "inicio": "09:40",
+   "fin": "15:37",
+   "url": "https://silpy.congreso.gov.py/sesion/112202",
+   "videos": [
+    "8gLmp1gB_F8"
+   ]
+  },
+  {
+   "numero": 174,
+   "fecha": "2026-07-22",
+   "tipo": "ORDINARIA",
+   "inicio": "09:30",
+   "fin": "12:27",
+   "url": "https://silpy.congreso.gov.py/sesion/112272",
+   "videos": [
+    "ZzGcVKfSh58"
+   ]
+  },
+  {
+   "numero": 175,
+   "fecha": "2026-07-29",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:37",
+   "fin": "14:40",
+   "url": "https://silpy.congreso.gov.py/sesion/112292",
+   "videos": [
+    "ZO3_4nn1PaI"
+   ]
+  },
+  {
+   "numero": 176,
+   "fecha": "2026-08-05",
+   "tipo": "ORDINARIA",
+   "inicio": "09:38",
+   "fin": "13:37",
+   "url": "https://silpy.congreso.gov.py/sesion/112312",
+   "videos": [
+    "Ojd6tdQQ0A0"
+   ]
+  },
+  {
+   "numero": 177,
+   "fecha": "2026-08-12",
+   "tipo": "ORDINARIA",
+   "inicio": "09:39",
+   "fin": "15:34",
+   "url": "https://silpy.congreso.gov.py/sesion/112352",
+   "videos": [
+    "ektbMKtDNsU"
+   ]
+  },
+  {
+   "numero": 178,
+   "fecha": "2026-08-19",
+   "tipo": "ORDINARIA",
+   "inicio": "09:31",
+   "fin": "14:26",
+   "url": "https://silpy.congreso.gov.py/sesion/112392",
+   "videos": [
+    "hzqgFDZAHGE"
+   ]
+  },
+  {
+   "numero": 179,
+   "fecha": "2026-08-26",
+   "tipo": "ORDINARIA",
+   "inicio": "09:41",
+   "fin": "19:00",
+   "url": "https://silpy.congreso.gov.py/sesion/112412",
+   "videos": [
+    "BfEyE_TQcOE"
+   ]
+  },
+  {
+   "numero": 180,
+   "fecha": "2026-08-26",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "13:49",
+   "fin": "16:14",
+   "url": "https://silpy.congreso.gov.py/sesion/112432",
+   "videos": [
+    "iyhLbPhFRcY"
+   ]
+  },
+  {
+   "numero": 181,
+   "fecha": "2026-09-02",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:11",
+   "fin": "11:27",
+   "url": "https://silpy.congreso.gov.py/sesion/112462",
+   "videos": [
+    "mdym5ibSwDs"
+   ]
+  },
+  {
+   "numero": 182,
+   "fecha": "2026-09-09",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "11:33",
+   "fin": "16:34",
+   "url": "https://silpy.congreso.gov.py/sesion/112502",
+   "videos": [
+    "o97HX6pw5mc"
+   ]
+  },
+  {
+   "numero": 183,
+   "fecha": "2026-09-16",
+   "tipo": "ORDINARIA",
+   "inicio": "09:40",
+   "fin": "14:37",
+   "url": "https://silpy.congreso.gov.py/sesion/112532",
+   "videos": [
+    "4w5iuC_RCsE"
+   ]
+  },
+  {
+   "numero": 184,
+   "fecha": "2026-09-23",
+   "tipo": "ORDINARIA",
+   "inicio": "09:41",
+   "fin": "14:07",
+   "url": "https://silpy.congreso.gov.py/sesion/112552",
+   "videos": [
+    "1EXuDa8ZKi4"
+   ]
+  },
+  {
+   "numero": 186,
+   "fecha": "2026-10-07",
+   "tipo": "ORDINARIA",
+   "inicio": "09:38",
+   "fin": "14:59",
+   "url": "https://silpy.congreso.gov.py/sesion/112602",
+   "videos": [
+    "h6yEnLiDsFY"
+   ]
+  },
+  {
+   "numero": 187,
+   "fecha": "2026-10-14",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:09",
+   "fin": "14:10",
+   "url": "https://silpy.congreso.gov.py/sesion/112622",
+   "videos": [
+    "ip7bLEcNNU0"
+   ]
+  },
+  {
+   "numero": 188,
+   "fecha": "2026-10-21",
+   "tipo": "ORDINARIA",
+   "inicio": "09:37",
+   "fin": "09:56",
+   "url": "https://silpy.congreso.gov.py/sesion/112652",
+   "videos": [
+    "6pRxnJrHLqg"
+   ]
+  },
+  {
+   "numero": 189,
+   "fecha": "2026-10-28",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:00",
+   "fin": "12:32",
+   "url": "https://silpy.congreso.gov.py/sesion/112682",
+   "videos": [
+    "OfXb-qLGb8M"
+   ]
+  },
+  {
+   "numero": 190,
+   "fecha": "2026-10-28",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:59",
+   "fin": "11:01",
+   "url": "https://silpy.congreso.gov.py/sesion/112712",
+   "videos": [
+    "orX7b6n5iXM"
+   ]
+  },
+  {
+   "numero": 191,
+   "fecha": "2026-11-03",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "14:56",
+   "fin": "19:13",
+   "url": "https://silpy.congreso.gov.py/sesion/112732",
+   "videos": [
+    "oWN2jjLpqdI"
+   ]
+  },
+  {
+   "numero": 192,
+   "fecha": "2026-11-04",
+   "tipo": "ORDINARIA",
+   "inicio": "09:41",
+   "fin": "17:42",
+   "url": "https://silpy.congreso.gov.py/sesion/112722",
+   "videos": [
+    "U4-eBPsJ2Uw"
+   ]
+  },
+  {
+   "numero": 193,
+   "fecha": "2026-11-04",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "16:08",
+   "fin": "16:40",
+   "url": "https://silpy.congreso.gov.py/sesion/112762",
+   "videos": [
+    "PuMbpu9CVEA"
+   ]
+  },
+  {
+   "numero": 194,
+   "fecha": "2026-11-05",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "19:56",
+   "fin": "20:59",
+   "url": "https://silpy.congreso.gov.py/sesion/112782",
+   "videos": [
+    "G_2xTJVylQ4"
+   ]
+  },
+  {
+   "numero": 195,
+   "fecha": "2026-11-06",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:43",
+   "fin": "12:51",
+   "url": "https://silpy.congreso.gov.py/sesion/112792",
+   "videos": [
+    "l5Er1_PVbLk"
+   ]
+  },
+  {
+   "numero": 196,
+   "fecha": "2026-11-06",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "13:10",
+   "fin": "14:35",
+   "url": "https://silpy.congreso.gov.py/sesion/112813",
+   "videos": [
+    "6DMbs0Ne34Q"
+   ]
+  },
+  {
+   "numero": 197,
+   "fecha": "2026-11-06",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "15:38",
+   "fin": "17:54",
+   "url": "https://silpy.congreso.gov.py/sesion/112812",
+   "videos": [
+    "4q1uaxAB5eA"
+   ]
+  },
+  {
+   "numero": 198,
+   "fecha": "2026-11-06",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "18:00",
+   "fin": "18:58",
+   "url": "https://silpy.congreso.gov.py/sesion/112822",
+   "videos": [
+    "j9QFQh2gHF4"
+   ]
+  },
   {
    "numero": 199,
    "fecha": "2026-11-06",
@@ -13,6 +2076,28 @@
    "url": "https://silpy.congreso.gov.py/sesion/112832",
    "videos": [
     "sGPZwwe9gEY"
+   ]
+  },
+  {
+   "numero": 200,
+   "fecha": "2026-11-09",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "11:14",
+   "fin": "14:36",
+   "url": "https://silpy.congreso.gov.py/sesion/112842",
+   "videos": [
+    "YeJ2P0NP1i0"
+   ]
+  },
+  {
+   "numero": 201,
+   "fecha": "2026-11-11",
+   "tipo": "ORDINARIA",
+   "inicio": "09:00",
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/112852",
+   "videos": [
+    "SxuejKThtKA"
    ]
   },
   {
@@ -145,6 +2230,90 @@
    "titulo": "2026 11 05 SC RENUNCIA DEL PRESIDENTE DE LA REPUBLICA SANTIAGO PEÑA",
    "fecha": "2026-11-05",
    "motivo": "formato"
+  },
+  {
+   "id": "aCKwr_r11UM",
+   "titulo": "2026 09 29 SO185",
+   "fecha": "2026-09-29",
+   "motivo": "no coincide"
+  },
+  {
+   "id": "PMDkA5vFRMQ",
+   "titulo": "2026 07 08  SO173",
+   "fecha": "2026-07-08",
+   "motivo": "no coincide"
+  },
+  {
+   "id": "PZeheW1fJIw",
+   "titulo": "2026 04 15 SO158",
+   "fecha": "2026-04-15",
+   "motivo": "no coincide"
+  },
+  {
+   "id": "0f73kUuvnFI",
+   "titulo": "2026 03 25 SO154",
+   "fecha": "2026-03-25",
+   "motivo": "no coincide"
+  },
+  {
+   "id": "O9vDUgnyauY",
+   "titulo": "2025 10 22 SO138",
+   "fecha": "2025-10-22",
+   "motivo": "no coincide"
+  },
+  {
+   "id": "um0Bduj_jKI",
+   "titulo": "2025 07 02 SO118",
+   "fecha": "2025-07-02",
+   "motivo": "no coincide"
+  },
+  {
+   "id": "KBatmLXxC0Y",
+   "titulo": "2024 12 02 SE093",
+   "fecha": "2024-12-02",
+   "motivo": "no coincide"
+  },
+  {
+   "id": "4SGruS5XAWw",
+   "titulo": "2024 12 02 SE092",
+   "fecha": "2024-12-02",
+   "motivo": "sin sesión"
+  },
+  {
+   "id": "5FgrchJ7afA",
+   "titulo": "2024 08 21 RESERVADA",
+   "fecha": "2024-08-21",
+   "motivo": "formato"
+  },
+  {
+   "id": "x9DHswyDahI",
+   "titulo": "2024 05 07 SE053",
+   "fecha": "2024-05-07",
+   "motivo": "sin sesión"
+  },
+  {
+   "id": "WjWdcjJl2IU",
+   "titulo": "2024 04 04 SE047",
+   "fecha": "2024-04-04",
+   "motivo": "sin sesión"
+  },
+  {
+   "id": "kPRqs7o3tPs",
+   "titulo": "2023 12 20 SE035",
+   "fecha": "2023-12-20",
+   "motivo": "sin sesión"
+  },
+  {
+   "id": "GxYHigboXrA",
+   "titulo": "2023 09 20 SO013 4to intermedio",
+   "fecha": "2023-09-20",
+   "motivo": "no coincide"
+  },
+  {
+   "id": "nQZxqFNqADQ",
+   "titulo": "2023 08 14 SO010",
+   "fecha": "2023-08-14",
+   "motivo": "no coincide"
   }
  ]
 }

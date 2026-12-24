@@ -10,7 +10,9 @@ No descarga videos ni subtítulos. Escribe laboratorio/datos/videos-senado.json.
 Criterios:
 - Un video se une a una sesión solo si coinciden la fecha, el tipo y el número de su título ("2026 12 16 SO211").
 - Sesiones: la página de actas del Senado (las 50 más recientes) y, para las anteriores, las que figuran en las
-  votaciones nominales de datos/. Si las dos fuentes no coinciden, se detiene.
+  votaciones nominales y en las decisiones del plenario de datos/. Si las fuentes no coinciden, se detiene.
+- Si ninguna trae la sesión, alcanza con que las tramitaciones de datos/ confirmen la fecha y el número, que no se repite
+  en el período. En ese caso el tipo es el del título y la sesión lleva "tipoDelTitulo".
 - Los demás videos quedan sin unir, con el motivo y su título original.
 """
 
@@ -32,7 +34,7 @@ LISTA = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxRes
 DESDE = "2023-07-01"
 TIPOS = {"O": "ORDINARIA", "E": "EXTRAORDINARIA", "P": "PREPARATORIA"}
 
-RE_TITULO = re.compile(r"\s*(20\d\d)[ ._/-]+(\d\d)[ ._/-]+(\d\d)\s+S\.?\s?([OEP])\.?\s*(?:N[°º.]*\s*)?0*(\d+)\b", re.I)
+RE_TITULO = re.compile(r"\s*(20\d\d)[ ._/-]+(\d\d)[ ._/-]+(\d\d)\s+S\.?\s?([OEP])\.?\s*(?:N[°º.]*\s*)?\(?0*(\d+)\b", re.I)
 RE_FECHA = re.compile(r"\s*(20\d\d)[ ._/-]+(\d\d)[ ._/-]+(\d\d)\b")
 RE_ACTA = re.compile(
     r'href="(https://silpy\.congreso\.gov\.py/sesion/\d+)" title="(\w+) (\d+)".*?'
@@ -53,10 +55,10 @@ def leer_actas(pagina):
     }
 
 
-def sesiones_de_votaciones(votaciones):
-    """{número: sesión} de las votaciones nominales del Senado."""
+def sesiones_de_datos(registros):
+    """{número: sesión} de las votaciones o decisiones del Senado."""
     salida = {}
-    for v in votaciones:
+    for v in registros:
         s = v["tramitacion"].get("idSesion") or {}
         if s.get("camaraSesion") == "CAMARA DE SENADORES" and s.get("numeroSesion"):
             n = int(s["numeroSesion"])
@@ -73,14 +75,24 @@ def reunir(actas, votadas):
     return {**votadas, **actas}
 
 
-def unir(videos, sesiones):
+def confirmadas(tramitaciones):
+    """{(fecha, número)} de las sesiones del Senado que nombran las tramitaciones."""
+    return {
+        (t["_propio"]["fechaTramite"], int(t["numeroSesion"])) for t in (x["tramitacion"] for x in tramitaciones)
+        if t.get("camaraTramite") == "CAMARA DE SENADORES" and str(t.get("numeroSesion") or "").isdigit() and t["_propio"]["fechaTramite"] >= DESDE
+    }
+
+
+def unir(videos, sesiones, tramitadas=frozenset()):
     """(sesiones con sus videos, videos sin unir con su motivo). Los videos llegan como (id, título)."""
-    unidos, sueltos = {}, []
+    unidos, sueltos, sesiones = {}, [], dict(sesiones)
     for id_, titulo in videos:
         fecha = RE_FECHA.match(titulo)
         if fecha and "-".join(fecha.groups()) < DESDE:
             continue
         leido = leer_titulo(titulo)
+        if leido and leido[2] not in sesiones and (leido[0], leido[2]) in tramitadas:
+            sesiones[leido[2]] = {"numero": leido[2], "fecha": leido[0], "tipo": leido[1], "inicio": None, "fin": None, "url": None, "tipoDelTitulo": True}
         sesion = leido and sesiones.get(leido[2])
         if sesion and (sesion["fecha"], sesion["tipo"]) == leido[:2]:
             unidos.setdefault(leido[2], []).append(id_)
@@ -118,9 +130,10 @@ def principal(carpeta):
         lista.write_text(json.dumps({"completa": True, "videos": pedir_videos(clave)}, ensure_ascii=False), "utf-8")
     d = json.loads(lista.read_text("utf-8"))
     actas = leer_actas(bajar(ACTAS, carpeta / "actas.html").read_text("utf-8"))
-    votadas = sesiones_de_votaciones(json.loads((DATOS / "votaciones.json").read_text("utf-8")))
+    datos = lambda archivo: json.loads((DATOS / archivo).read_text("utf-8"))
+    votadas = sesiones_de_datos(datos("votaciones.json") + datos("decisiones-plenario.json")["decisiones"])
     sesiones = reunir(actas, votadas)
-    unidas, sueltos = unir(d["videos"], sesiones)
+    unidas, sueltos = unir(d["videos"], sesiones, confirmadas(datos("tramitaciones.json")))
     salida = {
         "canal": f"https://www.youtube.com/channel/{CANAL}", "actas": ACTAS, "completa": d["completa"],
         "ultima": max(sesiones), "sesiones": unidas, "sinUnir": sueltos,
