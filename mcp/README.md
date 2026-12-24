@@ -16,7 +16,7 @@ Permite que un asistente de IA consulte los datos de Congreso Abierto (#206). Es
 
 | Nombre | Para qué |
 |---|---|
-| `buscar_legisladores`, `buscar_leyes`, `buscar_proyectos` | Buscar por palabras o número. Devuelven el identificador que piden las demás. |
+| `buscar_legisladores`, `buscar_leyes`, `buscar_proyectos` | Buscar por palabras o número. Sin texto, dan el listado: las leyes y los proyectos, del más reciente al más antiguo. Devuelven el identificador que piden las demás. |
 | `ver_ficha` | Un legislador, una ley, un proyecto o un partido. |
 | `ver_votacion` | Una votación nominal, con el voto de cada legislador. |
 | `votos_de_legislador` | Los votos de una persona, con filtros por sentido, título, ley y fechas. |

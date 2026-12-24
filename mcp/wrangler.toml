@@ -2,9 +2,9 @@
 name = "congreso-abierto-mcp"
 main = "worker.js"
 compatibility_date = "2026-10-01"
-# Solo en el dominio del sitio (sitio/src/lib/rutas.js, servidorMcp).
+# Solo en el dominio del sitio (sitio/src/lib/rutas.js, servidorMcp). El * acepta la barra final y los parámetros.
 workers_dev = false
-routes = [{ pattern = "congresoabiertopy.com/mcp", zone_name = "congresoabiertopy.com" }]
+routes = [{ pattern = "congresoabiertopy.com/mcp*", zone_name = "congresoabiertopy.com" }]
 
 [vars]
 SITIO = "https://congresoabiertopy.com"

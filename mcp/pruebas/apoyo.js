@@ -18,6 +18,7 @@ export const ARCHIVOS = {
   "busqueda/proyectos.json": { meta: meta("busqueda", null), datos: { _propio: { entradas: [{ id: 5, palabras: "s 1 tabaco" }, { id: 6, palabras: "s 2 tabaco" }] } } },
   "proyectos.json": { meta: meta("proyectos", `${SITIO}/proyectos/`), datos: [{ idProyecto: 5, _propio: { ley: "7100", api: "/api/v1/proyectos/5.json" } }, { idProyecto: 6, _propio: { ley: null, api: "/api/v1/proyectos/6.json" } }] },
   "proyectos/6.json": { meta: meta("proyectos", null), datos: { idProyecto: 6, appURL: "https://silpy.congreso.gov.py/expediente/6" } },
+  "legisladores.json": { meta: meta("legisladores", `${SITIO}/legisladores/`), datos: [{ apellidos: "Pérez", _propio: { slug: "ana-perez", api: "/api/v1/legisladores/ana-perez.json" } }] },
   "legisladores/ana-perez.json": { meta: meta("legisladores", `${SITIO}/legisladores/ana-perez/`), datos: { comisiones: Array.from({ length: 40 }, (_, n) => ({ n })) } },
   "legisladores/ana-perez/votos.json": {
     meta: meta("legisladores", `${SITIO}/legisladores/ana-perez/`),

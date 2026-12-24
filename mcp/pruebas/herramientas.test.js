@@ -35,6 +35,20 @@ test("buscar: palabras en cualquier orden, comienzos, acentos y números con pun
   assert.deepEqual(terminos("la ley"), ["la", "ley"]);
 });
 
+test("buscar sin texto, o pidiendo solo \"leyes\", da el listado en su orden", async () => {
+  for (const conjunto of ["leyes", "proyectos", "legisladores"]) {
+    const listado = await usar("leer_datos", { direccion: `${conjunto}.json`, limite: 25 });
+    const r = await usar(`buscar_${conjunto}`, { limite: 25 });
+    assert.equal(r.total, listado.total);
+    assert.deepEqual(r.resultados.map((x) => x._propio.api), listado.datos.map((x) => x._propio.api));
+    assert.ok(r.resultados.every((x) => x.enlace.startsWith("https://")));
+    assert.ok(r.fuente.cita && r.fuente.actualizado);
+  }
+  const todas = await usar("buscar_leyes", {});
+  for (const texto of ["ley", "Últimas leyes", "las leyes más recientes"]) assert.deepEqual(await usar("buscar_leyes", { texto }), todas);
+  assert.equal((await usar("buscar_leyes", { desde: 1, limite: 1 })).resultados[0].numeroLey, todas.resultados[1].numeroLey);
+});
+
 test("buscar proyectos: enlaza la ley o la ficha oficial, y pagina", async () => {
   const r = await usar("buscar_proyectos", { texto: "tabaco" });
   assert.deepEqual(r.resultados.map((x) => x.enlace), ["https://congresoabiertopy.com/leyes/7100/", "https://silpy.congreso.gov.py/expediente/6"]);
@@ -76,7 +90,7 @@ test("errores claros y sin salir de la API", async () => {
   assert.match((await usar("ver_ficha", { tipo: "ley", id: "9999" })).error, /No existe/);
   assert.match((await usar("ver_ficha", { tipo: "ley", id: "../x" })).error, /identificador/);
   assert.match((await usar("ver_ficha", { tipo: "otro", id: "1" })).error, /uno de estos/);
-  assert.match((await usar("buscar_leyes", {})).error, /Falta/);
+  assert.match((await usar("ver_votacion", {})).error, /Falta/);
   assert.match((await usar("buscar_leyes", { texto: "a", limite: 99 })).error, /entre 1 y 25/);
   assert.match((await usar("buscar_leyes", { texto: "a", constructor: 1 })).error, /No existe el argumento/);
   assert.match((await usar("estadisticas", {}, { ...contexto(), pedir: async () => new Response("", { status: 503 }) })).error, /volver a intentar/);
