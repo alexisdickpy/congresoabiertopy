@@ -84,7 +84,7 @@ En `v1` no se quitan direcciones ni campos, ni cambia su significado. Agregar s�
    ```
 
    Lo oficial va con su nombre; lo propio, dentro de `_propio`. Senadores y Diputados, siempre por separado.
-3. Sumar sus textos a `conjuntos` en `contenido/api.json`, con una descripción por archivo y en el mismo orden, y subir `min` y `max` de esa lista en `.pages.yml`.
+3. Sumar sus textos a `conjuntos` en `contenido/api.json`, con un título y una descripción por archivo y en el mismo orden, y subir `min` y `max` de esa lista en `.pages.yml`.
 4. Agregar una prueba de sus valores contra `datos/` en `sitio/pruebas/unidad/api.test.js`.
 5. Agregarlo a la tabla de direcciones de este documento.
 

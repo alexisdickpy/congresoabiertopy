@@ -728,7 +728,9 @@ test("API pública: cada archivo publicado, su documentación, CORS y su índice
 
   assert.ok(leer(rutas.datosAbiertos()).includes(`href="${rutas.documentacionApi()}"`), "La página de datos no enlaza la API");
   const html = leer(rutas.documentacionApi());
-  for (const c of conjuntos()) for (const a of c.archivos) assert.ok(html.includes(rutas.archivoApi(a.patron)), `Falta ${a.patron} en la documentación`);
+  // Las partes variables de cada dirección van destacadas con una etiqueta propia.
+  const sinEtiquetas = html.replace(/<\/?b\b[^>]*>/g, "");
+  for (const c of conjuntos()) for (const a of c.archivos) assert.ok(sinEtiquetas.includes(rutas.archivoApi(a.patron)), `Falta ${a.patron} en la documentación`);
   const enlaces = [...html.matchAll(/href="(\/api\/v1\/[^"]*)"/g)].map((m) => m[1]);
   assert.ok(enlaces.includes(rutas.archivoApi(INDICE)));
   for (const e of enlaces) assert.ok(existsSync(join(dist, e)), e);
