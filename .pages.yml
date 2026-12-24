@@ -3009,6 +3009,9 @@ content:
             label: "{cantidad} presentados"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: verAnalisisCompleto
+            label: "Ver el análisis completo, con todos los legisladores"
+            type: string
           - name: votacionesNominalesSobreProyectosDe
             label: "Votaciones nominales sobre proyectos de ley"
             type: string

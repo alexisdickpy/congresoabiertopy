@@ -63,6 +63,7 @@ const numero = (n: number) => n.toLocaleString("es-PY");
       <h3>{tx.legisladoresConMasLeyesDe}</h3>
       <p class="chico texto-suave">{fill(tx.losPrimerosMuchasLeyesTienen, { cantidad: CANTIDAD_AUTORES })}</p>
       <AutoresConLeyes filas={e.autores} />
+      <p class="nota"><a href={rutas.proyectosPresentados()}>{tx.verAnalisisCompleto}</a></p>
     </section>
   </div>
 

@@ -283,6 +283,7 @@ test("proyectos de cada legislador: una fila por persona con sus cifras, enlaces
   assert.ok(html.includes(fijo(textos.legisladores.proyectosPorLegislador.aviso)), "Falta el aviso");
   assert.ok(html.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.proyectosPorLegislador)}"`));
   assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.proyectosPorLegislador}"`), "Falta la sección en la metodología");
+  assert.match(texto(rutas.estadisticas()).split('class="autores-leyes"')[1] ?? "", new RegExp(`href="${rutas.proyectosPresentados()}"[^>]*>${textos.estadisticas.pagina.verAnalisisCompleto}`));
   // El resumen por cámara, en Estadísticas, y sus diez legisladores con más proyectos convertidos en ley.
   for (const url of [rutas.estadisticas()]) {
     const resumen = texto(url).split('class="resumen-proyectos"')[1] ?? "";
