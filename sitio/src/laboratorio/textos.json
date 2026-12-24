@@ -73,7 +73,8 @@
       {
         "titulo": "Preguntale a los datos",
         "texto": "Escribí una pregunta con tus palabras y la respuesta sale de los datos del sitio.",
-        "issue": 169
+        "issue": 169,
+        "clave": "consultas"
       }
     ]
   },

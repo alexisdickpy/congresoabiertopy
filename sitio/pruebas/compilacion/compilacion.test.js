@@ -1432,5 +1432,6 @@ test("los viajes van en dos listas separadas y enlazan a fichas que existen (#19
 test("la página de consultas apunta al servicio y no se indexa (#169)", () => {
   const html = leer(rutas.consultas());
   assert.ok(html.includes(`data-servicio="${rutas.apiConsultas()}"`));
+  assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.consultas()}"`));
   assert.match(html, /<meta name="robots" content="[^"]*noindex/);
 });

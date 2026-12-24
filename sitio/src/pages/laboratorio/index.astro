@@ -6,7 +6,7 @@ import textos from "../../laboratorio/textos.json";
 import { crudo, md } from "../../lib/contenido.js";
 import * as rutas from "../../lib/rutas.js";
 const tx = textos.portada;
-const URLS: Record<string, string> = { palabras: rutas.palabras(), debates: rutas.debates(), audios: rutas.audios(), videos: rutas.videos(), viajes: rutas.viajes(), votaciones: rutas.votacionesLaboratorio() };
+const URLS: Record<string, string> = { palabras: rutas.palabras(), debates: rutas.debates(), audios: rutas.audios(), videos: rutas.videos(), viajes: rutas.viajes(), consultas: rutas.consultas(), votaciones: rutas.votacionesLaboratorio() };
 const listas = tx.pruebas.filter((p) => p.clave);
 const pendientes = tx.pruebas.filter((p) => !p.clave);
 ---
