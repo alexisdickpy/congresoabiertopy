@@ -11,7 +11,7 @@ Observatorio legislativo independiente y portal de datos abiertos para explorar 
 - Ficha de cada legislador del período, con su partido, su bancada, sus votos en las votaciones nominales sobre proyectos de ley (hayan llegado a ser ley o no, con filtro por estado oficial del proyecto) y las leyes de su autoría.
 - Leyes por tema, indicadores de participación en votaciones, coincidencia entre partidos y rankings.
 - Test de afinidad basado en votaciones reales y avisos por Telegram.
-- Datos abiertos descargables.
+- Datos abiertos descargables y una [API pública](docs/api.md), gratuita y sin clave.
 
 ## Fuente de los datos
 
