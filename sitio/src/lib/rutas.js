@@ -115,6 +115,10 @@ export const palabras = () => `${laboratorio()}palabras/`;
 export const palabrasDatos = () => `${palabras()}datos.json`;
 /** Palabra elegida en el buscador (?palabra=…). */
 export const parametroPalabra = "palabra";
+/** Más votaciones de Diputados (#195), los datos de su explorador y la votación abierta (?votacion=…). */
+export const votacionesLaboratorio = () => `${laboratorio()}votaciones/`;
+export const votacionesLaboratorioDatos = () => `${votacionesLaboratorio()}datos.json`;
+export const parametroVotacion = "votacion";
 export const issue = (numero) => `${repositorio}/issues/${numero}`;
 
 /** Repositorio público del proyecto: código, datos y licencias. */
@@ -242,4 +246,5 @@ export const parametroEstadoVotos = "estado";
 export const parametroBusqueda = "q";
 
 /** Votación en SILpy, para las que no están en datos/ (otra legislatura o enlace no resuelto). */
+export const silpyExpediente = (idProyecto) => `https://silpy.congreso.gov.py/expediente/${idProyecto}`;
 export const votacionSilpy = (idVotacion) => `https://silpy.congreso.gov.py/votacion/${idVotacion}`;

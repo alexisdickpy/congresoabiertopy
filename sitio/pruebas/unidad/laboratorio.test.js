@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { buscarTermino, cadaDiezMil, claveDe } from "../../src/laboratorio/buscador.js";
 import { anchoDe, armarNube } from "../../src/laboratorio/nube.js";
+import { filtrar, votoDe } from "../../src/laboratorio/filtroVotaciones.js";
+import { votacionesLaboratorio } from "../../src/laboratorio/votaciones.js";
 import { distintivos, MINIMO_DIPUTADO, palabras, sinRepetir, vaEnListas } from "../../src/laboratorio/palabras.js";
 import { direccionesDelSitemap } from "../../src/lib/seo.js";
 import { menuPrincipal } from "../../src/lib/navegacion.js";
@@ -63,4 +65,34 @@ test("en la nube ninguna palabra se toca ni tapa el centro, y a más usos, más 
     assert.ok(Math.hypot(Math.max(0, Math.abs(a.x) - a.w / 2), Math.max(0, Math.abs(a.y) - a.h / 2)) > 44);
   });
   assert.equal(n.palabras[0].letra, Math.max(...n.palabras.map((p) => p.letra)));
+});
+
+test("votaciones: filtros y voto de un diputado", () => {
+  const v = [
+    { tipo: "proyecto", nueva: true, asunto: "Proyecto de Ley de Energía", rotulo: "A consideración", si: "Aprobación", resultado: "Rechazado", expedientes: ["D-123456"], fecha: "2026-12-02", votos: [[0, 2], [3], [1]] },
+    { tipo: "quorum", nueva: false, asunto: "Control de quórum", rotulo: null, si: null, resultado: null, expedientes: [], fecha: "2026-11-02", votos: [[0], [], []] },
+  ];
+  assert.deepEqual(filtrar(v, {}), v);
+  assert.deepEqual(filtrar(v, { tipo: "quorum" }), [v[1]]);
+  assert.deepEqual(filtrar(v, { soloNuevas: true }), [v[0]]);
+  assert.deepEqual(filtrar(v, { texto: "energia rechazado" }), [v[0]]);
+  assert.deepEqual(filtrar(v, { texto: "D-123456 02/12/2026" }), [v[0]]);
+  assert.deepEqual(filtrar(v, { texto: "salud" }), []);
+  assert.deepEqual([0, 1, 3, 9].map((k) => votoDe(v[0], k)), ["SI", "NO", "BLANCO", null]);
+});
+
+test("votaciones: lo que ve el navegador cuadra con las planillas", () => {
+  const { datos, nuevas, coinciden, meses, porTipo, paraNavegador } = votacionesLaboratorio();
+  assert.equal(nuevas + coinciden, datos.votaciones.length);
+  assert.equal(Object.values(porTipo).reduce((s, n) => s + n, 0), nuevas);
+  assert.equal(meses.reduce((s, m) => s + m.nuevas, 0), nuevas);
+  const n = paraNavegador();
+  assert.equal(n.votaciones.length, datos.votaciones.length);
+  const originales = new Map(datos.votaciones.map((v) => [v.id, v]));
+  for (const v of n.votaciones) {
+    const o = originales.get(v.id);
+    assert.deepEqual(v.votos.map((g) => g.length), [o.totales.SI, o.totales.BLANCO, o.totales.NO], v.id);
+    ["SI", "BLANCO", "NO"].forEach((clave, i) => v.votos[i].forEach((k) => assert.equal(o.votos[n.diputados[k].id], clave, v.id)));
+    if (o.enApi) assert.ok(!v.nueva);
+  }
 });

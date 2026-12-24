@@ -22,8 +22,9 @@
       },
       {
         "titulo": "Más votaciones de Diputados",
-        "texto": "Votaciones nominales que la cámara publica por sesión y que no están en los datos abiertos del Congreso.",
-        "issue": 195
+        "texto": "Votaciones de proyectos, mociones y controles de quórum que Diputados publica por sesión y que no están en los datos abiertos del Congreso.",
+        "issue": 195,
+        "clave": "votaciones"
       },
       {
         "titulo": "Oradores y audios",
@@ -161,5 +162,81 @@
       "casiSolo": ", casi nadie más la usa"
     },
     "ayuda": "Más grande, más repetida. Tocá cualquier palabra para ver quién la usa y cuándo."
+  },
+  "votaciones": {
+    "titulo": "Más votaciones de Diputados",
+    "descripcion": "Votaciones de la Cámara de Diputados de Paraguay que no están en los datos abiertos del Congreso.",
+    "intro": "La Cámara publica una planilla por cada votación. Leímos las de {desde} a {hasta} y encontramos **{nuevas} votaciones que no están en los datos abiertos** del Congreso, la fuente que usa este sitio.",
+    "cifras": {
+      "proyecto": "sobre proyectos",
+      "mocion": "sobre mociones",
+      "quorum": "controles de quórum"
+    },
+    "meses": {
+      "titulo": "Qué se suma",
+      "intro": "Votaciones de Diputados por mes. Los datos abiertos llegan hasta el {ultima}.",
+      "abiertas": "Ya estaban en los datos abiertos",
+      "nuevas": "Se suman con las planillas",
+      "detalle": "{mes}: {abiertas} ya estaban, {nuevas} se suman",
+      "tabla": "Ver los números",
+      "mes": "Mes"
+    },
+    "explorador": {
+      "titulo": "Explorar las votaciones",
+      "ayuda": "Cada punto es un diputado. Tocá una votación para ver quién votó qué.",
+      "tipo": "Tipo",
+      "todas": "Todas",
+      "tipos": {
+        "proyecto": "Proyectos",
+        "mocion": "Mociones",
+        "quorum": "Quórum"
+      },
+      "buscar": "Buscar por tema, expediente o resultado",
+      "diputado": "Ver el voto de",
+      "cualquiera": "Elegir un diputado",
+      "soloNuevas": "Solo las que no estaban en los datos abiertos",
+      "cuenta": "{cantidad} votaciones",
+      "una": "1 votación",
+      "ninguna": "Ninguna votación coincide.",
+      "mas": "Mostrar más",
+      "cargando": "Cargando…",
+      "error": "No se pudieron cargar los datos. Probá de nuevo en un momento.",
+      "sinJavascript": "El explorador necesita JavaScript. También podés descargar los datos al final de la página.",
+      "si": "Sí",
+      "no": "No",
+      "blanco": "En blanco",
+      "votos": "votos",
+      "noFigura": "{nombre} no figura en la planilla",
+      "voto": "{nombre}: {voto}",
+      "significa": "Qué se votaba",
+      "resultado": "Resultado",
+      "nueva": "No está en los datos abiertos",
+      "yaEstaba": "También está en los datos abiertos",
+      "planilla": "Planilla oficial",
+      "expediente": "Expediente {numero}",
+      "cerrar": "Cerrar",
+      "sinResultado": "Sin resultado publicado",
+      "presentes": "La planilla solo nombra a quienes votaron. No dice por qué faltan los demás.",
+      "tipoDe": {
+        "proyecto": "Proyecto",
+        "mocion": "Moción",
+        "quorum": "Control de quórum"
+      }
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "**Fuente:** las planillas de [Sesión Digital]({fuente}), de la Cámara de Diputados. Prevalece siempre el documento oficial.",
+        "**Control de cada planilla:** se usa solo si la cantidad de nombres coincide con el total que declara y si cada nombre corresponde a un único diputado. De {planillas} planillas se usaron {usadas}. Las otras {excluidas} figuran abajo, con el motivo.",
+        "**Comparación:** {coinciden} votaciones están en las dos fuentes. En {identicas} el voto de cada diputado es el mismo; en las otras {distintas} cambia al menos uno, y acá se muestra el de la planilla. Otras {sinPlanilla} de los datos abiertos no encontraron una planilla que se pueda usar.",
+        "**Sí y No:** significan lo que dice cada planilla. En algunas, “Sí” es rechazar.",
+        "**Resultado:** es el que declara la planilla. Puede no coincidir con el grupo más votado, porque algunas decisiones exigen una mayoría especial.",
+        "**Tipos:** proyecto, moción o control de quórum es una clasificación propia, según el texto de la planilla.",
+        "**Ausentes:** no se deducen. Quien no figura pudo no estar o no haber votado.",
+        "**Período:** la Cámara publica estas planillas desde enero de 2025. Para 2023 y 2024 no encontramos planillas."
+      ],
+      "excluidas": "Planillas que no se usaron ({cantidad})",
+      "descargar": "Descargar las votaciones (JSON)"
+    }
   }
 }

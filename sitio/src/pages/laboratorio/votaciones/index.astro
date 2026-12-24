@@ -1,0 +1,156 @@
+---
+// Votaciones de Diputados que no están en los datos abiertos (#195): cuánto se suma por mes y un explorador con
+// un hemiciclo por votación. Versión de prueba: no se indexa.
+import Base from "../../../layouts/Base.astro";
+import Aviso from "../../../laboratorio/Aviso.astro";
+import Explorador from "../../../laboratorio/ExploradorVotaciones.astro";
+import textos from "../../../laboratorio/textos.json";
+import { TIPOS, votacionesLaboratorio } from "../../../laboratorio/votaciones.js";
+import { crudo, fill, md } from "../../../lib/contenido.js";
+import * as rutas from "../../../lib/rutas.js";
+const tx = textos.votaciones;
+const v = votacionesLaboratorio();
+const numero = (n: number) => n.toLocaleString("es-PY");
+const fecha = (iso: string) => iso.split("-").reverse().join("/");
+const nombreMes = (id: string) => new Date(`${id}-15T12:00:00Z`).toLocaleDateString("es-PY", { month: "long", year: "numeric", timeZone: "UTC" });
+const mayor = Math.max(...v.meses.map((m: any) => m.abiertas + m.nuevas));
+const alto = (n: number) => `height:${((n / mayor) * 100).toFixed(2)}%`;
+const anios = [...new Set(v.meses.map((m: any) => m.id.slice(0, 4)))] as string[];
+const valores = {
+  fuente: crudo(v.datos.fuente),
+  planillas: numero(v.datos.planillas),
+  usadas: numero(v.datos.votaciones.length),
+  excluidas: numero(v.datos.excluidas.length),
+  coinciden: numero(v.coinciden),
+  distintas: numero(v.datos.diferencias.length),
+  sinPlanilla: numero(v.datos.apiSinPlanilla.length),
+  identicas: numero(v.coinciden - v.datos.diferencias.length),
+};
+---
+
+<Base titulo={tx.titulo} descripcion={tx.descripcion} indexar={false}>
+  <Aviso />
+  <p class="chico"><a href={rutas.laboratorio()}>← {textos.portada.titulo}</a></p>
+  <h1>{tx.titulo}</h1>
+  <p class="lectura" set:html={md(tx.intro, { desde: fecha(v.desde), hasta: fecha(v.hasta), nuevas: numero(v.nuevas) })} />
+  <ul class="cifras">
+    {TIPOS.map((t) => <li><strong>{numero(v.porTipo[t])}</strong> {tx.cifras[t as keyof typeof tx.cifras]}</li>)}
+  </ul>
+
+  <Explorador />
+
+  <section aria-labelledby="que-se-suma">
+    <h2 id="que-se-suma">{tx.meses.titulo}</h2>
+    <p class="lectura">{fill(tx.meses.intro, { ultima: fecha(v.ultimaAbierta) })}</p>
+    <ul class="referencias chico">
+      <li><span class="muestra nuevas"></span>{tx.meses.nuevas}</li>
+      <li><span class="muestra abiertas"></span>{tx.meses.abiertas}</li>
+    </ul>
+    <div class="meses" aria-hidden="true">
+      {anios.map((a) => {
+        const suyos = v.meses.filter((m: any) => m.id.startsWith(a));
+        return (
+          <div class="anio" style={`flex:${suyos.length}`}>
+            <div class="columnas">
+              {suyos.map((m: any) => (
+                <div class="columna" title={fill(tx.meses.detalle, { mes: nombreMes(m.id), abiertas: m.abiertas, nuevas: m.nuevas })}>
+                  <span class="nuevas" style={alto(m.nuevas)}></span>
+                  <span class="abiertas" style={alto(m.abiertas)}></span>
+                </div>
+              ))}
+            </div>
+            <span class="chico">{a}</span>
+          </div>
+        );
+      })}
+    </div>
+    <details class="chico">
+      <summary>{tx.meses.tabla}</summary>
+      <table>
+        <thead><tr><th scope="col">{tx.meses.mes}</th><th scope="col">{tx.meses.nuevas}</th><th scope="col">{tx.meses.abiertas}</th></tr></thead>
+        <tbody>{v.meses.map((m: any) => <tr><th scope="row">{nombreMes(m.id)}</th><td>{m.nuevas}</td><td>{m.abiertas}</td></tr>)}</tbody>
+      </table>
+    </details>
+  </section>
+
+  <section aria-labelledby="como-se-hizo">
+    <h2 id="como-se-hizo">{tx.metodo.titulo}</h2>
+    <ul class="lectura chico metodo">
+      {tx.metodo.puntos.map((x) => <li set:html={md(x, valores)} />)}
+    </ul>
+    <details class="chico">
+      <summary>{fill(tx.metodo.excluidas, { cantidad: v.datos.excluidas.length })}</summary>
+      <ul>{v.datos.excluidas.map((x: any) => <li>{fecha(x.fecha)} · <a href={x.url}>{x.rotulo ?? x.url.split("/").at(-1)}</a>: {x.motivo}</li>)}</ul>
+    </details>
+    <p class="chico"><a href={rutas.votacionesLaboratorioDatos()} download="votaciones-diputados.json">{tx.metodo.descargar}</a></p>
+  </section>
+</Base>
+
+<style>
+  section {
+    margin-bottom: var(--espacio-7);
+  }
+  .cifras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-3) var(--espacio-6);
+    padding: 0;
+    list-style: none;
+  }
+  .cifras strong {
+    display: block;
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-1);
+    font-weight: var(--peso-titulo);
+    line-height: var(--interlineado-titulo);
+  }
+  .referencias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2) var(--espacio-5);
+    padding: 0;
+    list-style: none;
+  }
+  .muestra {
+    display: inline-block;
+    width: var(--tamano-pip);
+    height: var(--tamano-pip);
+    margin-right: var(--espacio-2);
+    border-radius: 2px;
+  }
+  .nuevas {
+    background: var(--color-acento);
+  }
+  .abiertas {
+    background: var(--color-borde-fuerte);
+  }
+  .meses {
+    display: flex;
+    gap: var(--espacio-4);
+    margin-bottom: var(--espacio-3);
+    text-align: center;
+  }
+  .columnas {
+    display: flex;
+    gap: 2px;
+    height: 12rem;
+    border-bottom: var(--borde-ancho) solid var(--color-borde-fuerte);
+  }
+  .columna {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+  .columna:hover {
+    background: var(--color-superficie);
+  }
+  .columna span:first-child {
+    border-radius: 4px 4px 0 0;
+  }
+  .metodo li {
+    margin-bottom: var(--espacio-2);
+  }
+</style>
