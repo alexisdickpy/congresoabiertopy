@@ -1,4 +1,4 @@
-# Resultados del 24/12/2026
+# Primera medición, 24/12/2026
 
 Salida de `medir.mjs resumir` con el intérprete congelado en `e0581c8`. Explicación en [../README.md](../README.md).
 

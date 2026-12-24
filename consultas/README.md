@@ -11,34 +11,40 @@ El modelo solo elige el tipo de consulta y, según el modelo, propone el tema. E
 | [`interprete.js`](interprete.js) | El pedido a cada modelo, la lectura de su salida y las comprobaciones. |
 | [`medicion/`](medicion/) | Preguntas de prueba, calificación y resultados. |
 
-## Medición del 24/12/2026
+## Resultado
 
-**Ningún modelo alcanza el mínimo acordado de 9 aciertos de cada 10.** 118 preguntas reservadas, una pasada por modelo ([detalle](medicion/resultados-2026-12-24.md)):
+**`glm-4.7-flash` acertó 116 de 122 preguntas reservadas (95 %) y supera el mínimo acordado de 9 de cada 10.** Medición del 24/12/2026, en una sola pasada ([detalle](medicion/resultados-2.md)).
 
-| Modelo | Aciertos | Errores leves | Errores graves | Neuronas por pregunta | Preguntas por día | Tiempo mediano / 95 % |
-|---|---|---|---|---|---|---|
-| `glm-4.7-flash` | **105 (89 %)** | 7 | 6 | 5,95 | 1.680 | 0,5 s / 5,1 s |
-| `clef-2` | 98 (83 %) | 10 | 10 | 22,15 | 451 | 0,1 s / 0,1 s |
-| `clef-flash` | 96 (81 %) | 8 | 14 | 3,51 | 2.851 | 0,1 s / 0,4 s |
-| `granite-4.0-h-micro` | 90 (76 %) | 15 | 13 | 1,70 | 5.889 | 1,6 s / 10 s |
+| | |
+|---|---|
+| Errores graves (mostraría datos que no corresponden) | 4 |
+| Errores leves (pide aclarar o dice que no hay datos sin necesidad) | 2 |
+| Neuronas por pregunta | 7,63 |
+| Preguntas por día sin gasto | 1.310: 10.000 neuronas gratuitas entre el consumo medio, según la [lista de precios](https://developers.cloudflare.com/workers-ai/platform/pricing/). La cuota es de toda la cuenta |
+| Tiempo del modelo | 0,5 s la mitad de las veces; 95 % en menos de 3,4 s |
+| Procesamiento del programa | 0,2 ms de mediana en una computadora, no medido en Cloudflare. El plan gratuito de Workers da 10 ms |
 
-- **Acierto:** el tipo y todos los datos son los esperados. **Error grave:** mostraría datos que no corresponden. **Error leve:** pide aclarar o dice que no hay datos sin necesidad.
-- De los 13 errores de `glm-4.7-flash`, 7 son del programa y 6 del modelo. Los del programa: confunde palabras con apellidos ("cámara" con "Gamarra") y deja palabras de más en el tema. Con el tipo siempre bien elegido, el programa solo llega a 108 de 118.
-- "Preguntas por día" es el cálculo de 10.000 neuronas gratuitas entre el consumo medio, según la [lista de precios](https://developers.cloudflare.com/workers-ai/platform/pricing/). La cuota es de toda la cuenta.
-- Cloudflare declara que [no guarda las preguntas ni entrena con ellas](https://developers.cloudflare.com/workers-ai/platform/data-usage/).
+Un acierto exige que coincidan el tipo de consulta y todos los datos. Cloudflare declara que [no guarda las preguntas ni entrena con ellas](https://developers.cloudflare.com/workers-ai/platform/data-usage/).
 
-### Límites de esta medición
+### Cómo se llegó
 
-- Las preguntas las escribió un asistente de IA, no son de usuarios reales. Las reservadas se registraron antes de programar el intérprete, pero son del mismo autor.
-- Con 118 preguntas, el 89 % tiene un margen de unos 6 puntos hacia cada lado.
+1. **Primera medición**, 118 preguntas reservadas ([detalle](medicion/resultados-1.md)): `glm-4.7-flash` 105 (89 %), `clef-2` 98 (83 %), `clef-flash` 96 (81 %) y `granite-4.0-h-micro` 90 (76 %). Ninguno alcanzó. De los 13 errores del mejor, 7 eran del programa.
+2. **Preguntas nuevas**, registradas antes de corregir. Las 118 anteriores pasaron a ser de ajuste.
+3. **Correcciones:** los nombres se comprueban palabra por palabra, el tema se corrige con las palabras de los títulos oficiales, y las instrucciones llevan más ejemplos.
+4. **Segunda medición**, la de arriba. Los otros modelos no se volvieron a medir.
+
+### Límites
+
+- Las preguntas las escribió un asistente de IA, no son de usuarios reales, y el mismo autor escribió el intérprete.
+- Con 122 preguntas, el resultado real estaría entre el 90 % y el 98 %, aproximadamente.
 - Mide la interpretación, no la respuesta final. Las herramientas de búsqueda todavía no filtran leyes ni proyectos por fecha, y algunas preguntas lo piden.
-- Falta reducir el procesamiento: reconocer los datos de una pregunta tarda unos 9 ms (mediana en una computadora, no en Cloudflare) y el plan gratuito de Workers da 10 ms. Casi todo es comparar nombres, que se puede preparar de antemano o hacer en el navegador.
+- Los 6 errores de la segunda medición quedan sin corregir. Para que un error grave se note, la respuesta tiene que decir qué se entendió ("Votos de… en 2025").
 
 ## Repetirla
 
-El flujo "Medición de las consultas en lenguaje natural" (a mano desde *Actions*) publica una copia temporal protegida con una clave, hace las preguntas y la borra. Usa el token de Cloudflare que ya tiene el proyecto. Las 118 preguntas con `glm-4.7-flash` gastan unas 700 neuronas.
+El flujo "Medición de las consultas en lenguaje natural" (a mano desde *Actions*) publica una copia temporal protegida con una clave, hace las preguntas y la borra. Usa el token de Cloudflare que ya tiene el proyecto. Las 122 preguntas con `glm-4.7-flash` gastan unas 900 neuronas.
 
-**Las preguntas reservadas ya se usaron.** Si se corrige el intérprete a partir de sus errores, pasan a ser de ajuste y hay que escribir otras nuevas, antes de corregir, para volver a medir.
+**Las preguntas de los dos grupos reservados ya se usaron.** Si se corrige el intérprete a partir de sus errores, pasan a ser de ajuste y hay que escribir otras nuevas, antes de corregir, para volver a medir.
 
 ## Pruebas
 
