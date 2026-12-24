@@ -50,7 +50,7 @@ Alexis no programa: explicarle en español simple y decirle exactamente qué hac
 | `bot/` | Bot de Telegram (Cloudflare Workers) | [bot/README.md](bot/README.md) |
 | `contacto/` | Formulario de contacto (Cloudflare Workers) | [contacto/README.md](contacto/README.md) |
 | `mcp/` | Servidor MCP para asistentes de IA (Cloudflare Workers) | [mcp/README.md](mcp/README.md) |
-| `consultas/` | Servicio de preguntas en lenguaje natural, sin desplegar | [consultas/README.md](consultas/README.md) |
+| `consultas/` | Servicio de preguntas en lenguaje natural, solo para el Laboratorio | [consultas/README.md](consultas/README.md) |
 | `docs/` | [Arquitectura y decisiones](docs/decisiones/0001-arquitectura.md), [metodología](docs/metodologia.md), [API pública](docs/api.md), [edición de textos](docs/edicion-de-textos.md), [SEO](docs/seo.md) | |
 
 En el sitio:

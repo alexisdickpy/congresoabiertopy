@@ -55,7 +55,7 @@ npm test --prefix consultas
 
 ## Servicio
 
-**No está desplegado.** Desplegarlo necesita la autorización del responsable del proyecto.
+Desplegado el 24/12/2026, solo para la versión de prueba del Laboratorio. Volver a desplegarlo o abrirlo al sitio público necesita la autorización del responsable del proyecto (`.github/workflows/consultas.yml`, a mano).
 
 `worker.js` recibe el pedido, `servicio.js` lo atiende, `interprete.js` interpreta la pregunta y `respuestas.js` arma la respuesta con la API pública. El modelo no escribe ningún texto ni cifra de la respuesta.
 
@@ -302,8 +302,10 @@ Son respuestas del servicio local, con las listas recortadas a un elemento y las
 }
 ```
 
-### Falta comprobar
+### Comprobado en Cloudflare (24/12/2026)
 
-- El tiempo de procesador en Cloudflare: el plan gratuito da 10 ms por consulta y solo se puede medir con el servicio desplegado.
-- El modelo real funcionando junto con las respuestas.
-- El límite por visitante en Cloudflare.
+Con `probar.mjs`: ocho preguntas de tipos distintos, todas bien, y rechazo de las que llegan desde el sitio público.
+
+- **Procesador:** la mitad de los pedidos usó 7 ms o menos, y los más pesados, entre 12 y 33 ms. El plan gratuito da 10 ms por pedido. Ninguno se cortó, pero con mucho uso podría pasar; en ese caso la respuesta de Cloudflare no es JSON y la página tiene que mostrar un error.
+- **Demora:** entre 0,7 y 8,4 segundos, casi todo por el modelo.
+- **Límite por visitante:** es aproximado. De ocho preguntas seguidas, frenó entre una y tres.
