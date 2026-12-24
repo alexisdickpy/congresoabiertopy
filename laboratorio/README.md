@@ -113,6 +113,23 @@ Escribe `datos/viajes.json`. El sitio del Senado falla a ratos: si se detiene, v
 - **Fechas:** la de Diputados es a veces la del viaje y a veces la de entrada del informe. Las que no pueden ser se conservan y llevan `fechaDudosa`.
 - **Viáticos:** solo los publica el Senado. Devolver todo no prueba que el viaje no se hizo: eso se muestra únicamente si la lista lo dice.
 
+## Salarios de los legisladores (#52)
+
+```bash
+python -m laboratorio.salarios CARPETA   # CARPETA fuera del repositorio: guarda ahí las listas y los PDF ya leídos
+python -m laboratorio.salarios CARPETA --camara senado --recientes   # con una carpeta vacía: solo lo nuevo y los últimos 2 meses
+```
+
+Escribe `datos/salarios.json`. Necesita el `pdftotext` de Xpdf. Todavía se corre a mano.
+
+- **Fuentes:** las nóminas mensuales de la Ley 5189/2014 de [Diputados](https://diputados.gov.py/transparencia/ley-5189) y del [Senado](https://www.senado.gov.py/index.php/enlaces-adicionales/menu-transparencia-activa/sub-menu-nominas-y-listados.html), desde julio de 2023. Van por separado: no se suman ni se comparan.
+- **Datos personales:** los PDF traen a todo el personal, con su cédula. Quedan fuera del repositorio y solo se guarda, de cada legislador, el mes, el concepto y los montos. No copiar filas de los PDF en commits, Issues ni pruebas.
+- **No es el sueldo neto.** Se muestra lo presupuestado y lo devengado, como los llama la nómina. En Diputados, lo devengado es menor en un porcentaje igual para todos; en el Senado casi siempre es igual.
+- **Meses que faltan (comprobado el 24/12/2026):** Diputados no publicó marzo, mayo ni julio de 2024, y la nómina de julio de 2026 nombra a 38 de los 80 (`INCOMPLETAS`). No se completan.
+- **Pagos de otro mes:** quedan con el mes que indica la nómina y no cuentan para el monto general.
+- **Nombres:** si uno no se reconoce, no se guarda nada de esa cámara. Las erratas conocidas están en `EQUIVALENCIAS` y `MEZCLADOS`.
+- **Si una cámara falla**, se conserva su última copia y el programa termina con error.
+
 ## Diario de Sesiones y actas del Senado (#204 y #201)
 
 En preparación: `laboratorio/debates_senado.py` interpreta los documentos, pero todavía no los descarga ni hay página.

@@ -1492,6 +1492,16 @@ test("los viajes van en dos listas separadas y enlazan a fichas que existen (#19
   assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.viajes()}"`));
 });
 
+test("los salarios van por cámara, enlazan a fichas que existen y no traen cédulas (#52)", () => {
+  const html = leer(rutas.salarios());
+  assert.match(html, /<meta name="robots" content="[^"]*noindex/);
+  for (const camara of ["senado", "diputados"]) assert.ok(html.includes(`data-seccion="${camara}"`), camara);
+  for (const [, url] of html.matchAll(/href="(\/legisladores\/[^"]+\/)"/g)) assert.ok(existsSync(pagina(url)), url);
+  assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.salarios()}"`));
+  const datos = JSON.parse(readFileSync(join(dist, rutas.salariosDatos()), "utf-8"));
+  for (const c of Object.values(datos)) for (const p of Object.values(c.personas)) assert.deepEqual(Object.keys(p).sort(), ["filas", "foto", "nombre", "sigla", "url"]);
+});
+
 test("la página de consultas apunta al servicio y no se indexa (#169)", () => {
   const html = leer(rutas.consultas());
   assert.ok(html.includes(`data-servicio="${rutas.apiConsultas()}"`));

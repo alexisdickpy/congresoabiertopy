@@ -55,6 +55,11 @@
   --color-viaje-parlamentos: #007fa0;
   --color-viaje-exterior: #7c5ce0;
   --color-viaje-interior: #5e6b1f;
+  /* Conceptos de la nómina (#52): los mismos tonos, ya validados para daltonismo */
+  --color-salario-dieta: var(--color-viaje-parlamentos);
+  --color-salario-representacion: var(--color-viaje-parlasur);
+  --color-salario-aguinaldo: var(--color-viaje-exterior);
+  --color-salario-otros: var(--color-viaje-interior);
 
   /* Color de cada partido */
   --color-partido-anr: #ef4444;

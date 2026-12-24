@@ -51,9 +51,10 @@
         "clave": "viajes"
       },
       {
-        "titulo": "Remuneración mensual",
-        "texto": "Cuánto figura en la nómina oficial para cada legislador.",
-        "issue": 52
+        "titulo": "Salarios de los legisladores",
+        "texto": "Cuánto figura cada mes para cada senador y diputado en la nómina oficial de su cámara.",
+        "issue": 52,
+        "clave": "salarios"
       },
       {
         "titulo": "Asistencia de los diputados",
@@ -536,6 +537,85 @@
           "diputados": "El mes con más viajes fue {mes}: {n}. Es la fecha que figura en la lista: a veces es la del viaje y a veces la de entrega del informe."
         }
       }
+    }
+  },
+  "salarios": {
+    "titulo": "Salarios de los legisladores",
+    "descripcion": "Dieta y gastos de representación de cada senador y diputado de Paraguay, mes a mes, según la nómina que publica cada cámara.",
+    "intro": "Cuánto figura cada mes para cada legislador en la nómina oficial de su cámara.",
+    "separadas": "**No es el sueldo neto.** Son los montos de la nómina, que cada cámara arma a su manera: por eso van por separado y no se pueden comparar.",
+    "elegirCamara": "Elegir cámara",
+    "camaras": {
+      "senado": "Senado",
+      "diputados": "Diputados"
+    },
+    "leido": "Nóminas leídas el {fecha}.",
+    "verNomina": "Ver la nómina oficial",
+    "mes": {
+      "titulo": "En {mes}",
+      "cuantos": "por mes para {n} de los {total} {quienes}",
+      "quienes": {
+        "senado": "senadores",
+        "diputados": "diputados"
+      }
+    },
+    "conceptos": {
+      "dieta": "Dieta",
+      "representacion": "Gastos de representación",
+      "responsabilidad": "Bonificación por responsabilidad",
+      "otros": "Otros gastos del personal",
+      "aguinaldo": "Aguinaldo",
+      "viaticos": "Pasajes y viáticos"
+    },
+    "devengado": {
+      "diputados": "Presupuestado, como figura en la nómina. El monto “devengado” es de {devengado}: un {porcentaje} % menos, igual para todos.",
+      "senado": "La nómina pone el mismo monto como presupuestado y como devengado."
+    },
+    "distintos": {
+      "titulo": "Quiénes figuran con otro monto",
+      "nota": "Las presidencias y las vicepresidencias de cada cámara tienen gastos de representación más altos. Quien asume durante el mes puede figurar sin ellos.",
+      "iguales": "Los otros {n} figuran con {monto} cada uno",
+      "desglose": "Dieta {dieta} · Gastos de representación {representacion}",
+      "devengado": "Devengado: {monto}"
+    },
+    "general": {
+      "titulo": "Cómo cambió",
+      "nota": "El monto que más se repite cada mes: {cambios}.",
+      "cambio": "{monto} desde {mes}",
+      "sinNomina": "La cámara no publicó la nómina de {meses}.",
+      "incompleta": "La de {mes} está publicada incompleta: nombra a {n} de los {total}."
+    },
+    "persona": {
+      "titulo": "Buscar un legislador",
+      "etiqueta": "Legislador",
+      "elegir": "Elegí un nombre",
+      "nota": "Montos presupuestados de cada mes. Los pasajes y viáticos figuran solo en el detalle.",
+      "sinDatos": "Sin datos en la nómina",
+      "sinNomina": "Sin nómina publicada",
+      "incompleta": "Nómina incompleta",
+      "palido": "En tono claro: montos que la nómina pone sin devengar (devengado: 0).",
+      "deOtroMes": "corresponde a {mes}",
+      "detalle": "Ver los montos mes por mes",
+      "columnas": {
+        "mes": "Nómina",
+        "concepto": "Concepto",
+        "presupuestado": "Presupuestado",
+        "devengado": "Devengado"
+      },
+      "ficha": "Ver su ficha",
+      "error": "No se pudieron cargar los datos. Probá de nuevo en un rato."
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "**Fuentes:** las nóminas mensuales que cada cámara publica por la Ley 5189/2014: [Senado]({senado}) y [Diputados]({diputados}), desde julio de 2023.",
+        "**Solo legisladores.** Las nóminas incluyen a todo el personal. De ahí tomamos únicamente el nombre del legislador, el mes, el concepto y los montos.",
+        "**Presupuestado y devengado** son los nombres de las columnas de la nómina, que no explica su diferencia. En Diputados, el devengado de la dieta y de los gastos de representación es siempre menor en el mismo porcentaje para todos: {descuentos}. La [Ley 7714/2026]({ley}), promulgada el 8 de octubre de 2026, fija en 24 % el aporte jubilatorio de los legisladores, el mismo porcentaje que se ve desde ese mes.",
+        "**En el Senado**, los dos montos son iguales, salvo en pocos casos en que el devengado es menor o es 0. La nómina no explica por qué. Que sean iguales no quiere decir que no haya descuentos.",
+        "**Pagos de otro mes:** cuando la nómina del Senado aclara que un pago corresponde a un mes anterior, lo indicamos. No es un aumento.",
+        "**Aguinaldo:** la nómina de Diputados lo incluye en diciembre, sin monto devengado. La del Senado no lo incluye en las filas de los senadores.",
+        "**Los huecos quedan como huecos:** no estimamos los meses que faltan ni los montos que no figuran."
+      ]
     }
   },
   "consultas": {

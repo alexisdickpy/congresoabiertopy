@@ -1,0 +1,410 @@
+---
+// Salarios de los legisladores (#52), según la nómina mensual de cada cámara: cuánto figura para todos, quiénes tienen
+// otro monto, cómo cambió y el detalle de cada persona. Las cámaras no se suman ni se comparan. No se indexa.
+import Base from "../../../layouts/Base.astro";
+import Aviso from "../../../laboratorio/Aviso.astro";
+import textos from "../../../laboratorio/textos.json";
+import { guaranies, salarios } from "../../../laboratorio/salarios.js";
+import { crudo, fill, md } from "../../../lib/contenido.js";
+import * as rutas from "../../../lib/rutas.js";
+const tx = textos.salarios;
+const { camaras } = salarios();
+type Id = "senado" | "diputados";
+const fecha = (iso: string) => iso.split("-").reverse().join("/");
+const mesLargo = (id: string) => new Date(`${id}-15T12:00:00Z`).toLocaleDateString("es-PY", { month: "long", year: "numeric", timeZone: "UTC" });
+const lista = (partes: string[]) => new Intl.ListFormat("es", { type: "conjunction" }).format(partes);
+const decimal = (n: number) => String(n).replace(".", ",");
+const diputados = camaras.find((c: any) => c.id === "diputados");
+const metodo = {
+  senado: crudo(camaras.find((c: any) => c.id === "senado")?.fuente),
+  diputados: crudo(diputados!.fuente),
+  ley: crudo(rutas.ley("7714")),
+  descuentos: lista(diputados!.descuentos.map((d: any, i: number, todos: any[]) =>
+    `${decimal(d.porcentaje)} % ${i === todos.length - 1 ? `desde ${mesLargo(d.desde)}` : `de ${mesLargo(d.desde)} a ${mesLargo(d.hasta)}`}`)),
+};
+---
+
+<Base titulo={tx.titulo} descripcion={tx.descripcion} indexar={false}>
+  <Aviso />
+  <p class="chico"><a href={rutas.laboratorio()}>← {textos.portada.titulo}</a></p>
+  <h1>{tx.titulo}</h1>
+  <p class="lectura">{tx.intro}</p>
+  <p class="lectura" set:html={md(tx.separadas)} />
+
+  <div class="salarios" data-datos={rutas.salariosDatos()} data-camara={rutas.parametroCamaraViajes} data-quien={rutas.parametroQuien} data-textos={JSON.stringify({ ...tx.persona, conceptos: tx.conceptos })}>
+    <div class="selector" role="group" aria-label={tx.elegirCamara} hidden>
+      {camaras.map((c: any, i: number) => <button type="button" data-ver={c.id} aria-pressed={i === 0 ? "true" : "false"}>{tx.camaras[c.id as Id]}</button>)}
+    </div>
+
+    {camaras.map((c: any) => {
+      const total = c.distintos.length + c.iguales.length;
+      const mayor = Math.max(...c.serie.map((m: any) => m.general?.presupuestado ?? 0));
+      return (
+        <section data-seccion={c.id} aria-labelledby={`salarios-${c.id}`}>
+          <h2 id={`salarios-${c.id}`}>{tx.camaras[c.id as Id]}</h2>
+          <h3>{fill(tx.mes.titulo, { mes: mesLargo(c.ultima.mes) })}</h3>
+          <p class="cifra-principal"><strong>{guaranies(c.general.presupuestado)}</strong> {fill(tx.mes.cuantos, { n: c.general.cantidad, total, quienes: tx.mes.quienes[c.id as Id] })}</p>
+          <div class="franja" aria-hidden="true">
+            <span class="c-dieta" style={`flex-grow:${c.general.dieta}`}></span>
+            <span class="c-representacion" style={`flex-grow:${c.general.representacion}`}></span>
+          </div>
+          <ul class="leyenda">
+            <li><i class="c-dieta"></i>{tx.conceptos.dieta} <strong>{guaranies(c.general.dieta)}</strong></li>
+            <li><i class="c-representacion"></i>{tx.conceptos.representacion} <strong>{guaranies(c.general.representacion)}</strong></li>
+          </ul>
+          <p class="chico texto-suave lectura">{fill(tx.devengado[c.id as Id], { devengado: guaranies(c.general.devengado), porcentaje: decimal(c.descuentos.at(-1).porcentaje) })}</p>
+          <p class="chico"><a href={c.ultima.nomina}>{tx.verNomina}</a> <span class="texto-suave">· {fill(tx.leido, { fecha: fecha(c.leido) })}</span></p>
+
+          <h3>{tx.distintos.titulo}</h3>
+          <p class="chico texto-suave lectura">{tx.distintos.nota}</p>
+          <ul class="personas">
+            {c.distintos.map((p: any) => (
+              <li>
+                <span class="foto">{p.foto ? <img src={p.foto} alt="" width="48" height="48" loading="lazy" /> : <span class="sin-foto" aria-hidden="true"></span>}</span>
+                <span class="persona"><a href={p.url}>{p.nombre}</a> <span class="chico texto-suave"><span class={`pip ${p.clase}`}></span> {p.sigla}</span>
+                  <span class="desglose chico texto-suave">{fill(tx.distintos.desglose, { dieta: guaranies(p.dieta), representacion: guaranies(p.representacion) })}</span></span>
+                <span class="monto"><strong>{guaranies(p.presupuestado)}</strong>
+                  {p.devengado !== p.presupuestado && <span class="chico texto-suave">{fill(tx.distintos.devengado, { monto: guaranies(p.devengado) })}</span>}</span>
+              </li>
+            ))}
+          </ul>
+          <details>
+            <summary>{fill(tx.distintos.iguales, { n: c.iguales.length, monto: guaranies(c.general.presupuestado) })}</summary>
+            <ul class="nombres chico">{c.iguales.map((p: any) => <li><span class={`pip ${p.clase}`}></span> <a href={p.url}>{p.nombre}</a> <span class="texto-suave">{p.sigla}</span></li>)}</ul>
+          </details>
+
+          <h3>{tx.general.titulo}</h3>
+          <p class="chico texto-suave lectura">
+            {fill(tx.general.nota, { cambios: lista(c.cambios.map((x: any) => fill(tx.general.cambio, { monto: guaranies(x.presupuestado), mes: mesLargo(x.mes) }))) })}
+            {c.sinNomina.length > 0 && ` ${fill(tx.general.sinNomina, { meses: lista(c.sinNomina.map(mesLargo)) })}`}
+            {c.incompletas.map((m: any) => ` ${fill(tx.general.incompleta, { mes: mesLargo(m.mes), n: m.cantidad, total })}`)}
+          </p>
+          <ol class="meses">
+            {c.serie.map((m: any, i: number) => (
+              <li class:list={{ vacio: !m.general }} data-globo={m.general ? `${mesLargo(m.mes)}: ${guaranies(m.general.presupuestado)}\n${tx.conceptos.dieta}: ${guaranies(m.general.dieta)}\n${tx.conceptos.representacion}: ${guaranies(m.general.representacion)}` : `${mesLargo(m.mes)}\n${tx.persona.sinNomina}`}>
+                <span class="solo-lectores">{mesLargo(m.mes)}: {m.general ? guaranies(m.general.presupuestado) : tx.persona.sinNomina}</span>
+                {m.general && <span class="columna" aria-hidden="true" style={`height:${((m.general.presupuestado / mayor) * 100).toFixed(1)}%`}>
+                  <i class="c-representacion" style={`flex-grow:${m.general.representacion}`}></i><i class="c-dieta" style={`flex-grow:${m.general.dieta}`}></i></span>}
+                {(m.mes.endsWith("-01") || i === 0) && <span class="anio" aria-hidden="true">{m.mes.slice(0, 4)}</span>}
+              </li>
+            ))}
+          </ol>
+
+          <form class="buscar-persona" hidden>
+            <h3>{tx.persona.titulo}</h3>
+            <p>
+              <label for={`quien-${c.id}`}>{tx.persona.etiqueta}</label>
+              <select id={`quien-${c.id}`}>
+                <option value="">{tx.persona.elegir}</option>
+                {c.personas.map((p: any) => <option value={p.id}>{p.nombre} ({p.sigla})</option>)}
+              </select>
+            </p>
+            <div data-persona aria-live="polite"></div>
+          </form>
+        </section>
+      );
+    })}
+  </div>
+
+  <section aria-labelledby="como-se-hizo">
+    <h2 id="como-se-hizo">{tx.metodo.titulo}</h2>
+    <ul class="lectura chico metodo">
+      {tx.metodo.puntos.map((x) => <li set:html={md(x, metodo)} />)}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  import { dibujar } from "../../../laboratorio/personaSalarios.js";
+
+  const raiz = document.querySelector<HTMLElement>(".salarios")!;
+  const tx = JSON.parse(raiz.dataset.textos!);
+  const eleccion = raiz.querySelector<HTMLElement>(".selector")!;
+  const botones = [...eleccion.querySelectorAll<HTMLButtonElement>("[data-ver]")];
+  const secciones = [...raiz.querySelectorAll<HTMLElement>("[data-seccion]")];
+  const elegida = () => botones.find((b) => b.getAttribute("aria-pressed") === "true")!.dataset.ver!;
+  const selectDe = (id: string) => secciones.find((s) => s.dataset.seccion === id)!.querySelector("select")!;
+  let pedido: Promise<any> | undefined;
+  const datos = () => (pedido ??= fetch(raiz.dataset.datos!).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch((e) => { pedido = undefined; throw e; }));
+
+  function elegir(id: string | null) {
+    const boton = botones.find((b) => b.dataset.ver === id) ?? botones[0];
+    for (const b of botones) b.setAttribute("aria-pressed", String(b === boton));
+    for (const s of secciones) s.hidden = s.dataset.seccion !== boton.dataset.ver;
+  }
+  async function mostrar(id: string) {
+    const select = selectDe(id);
+    const lugar = select.form!.querySelector<HTMLElement>("[data-persona]")!;
+    const quien = select.value;
+    if (!quien) return lugar.replaceChildren();
+    try {
+      const camara = (await datos())[id];
+      if (select.value === quien) lugar.replaceChildren(dibujar(camara, quien, tx));
+    } catch {
+      lugar.textContent = tx.error;
+    }
+  }
+  function direccion() {
+    const p = new URLSearchParams();
+    if (elegida() !== botones[0].dataset.ver) p.set(raiz.dataset.camara!, elegida());
+    if (selectDe(elegida()).value) p.set(raiz.dataset.quien!, selectDe(elegida()).value);
+    history.replaceState(null, "", String(p) ? `?${p}` : location.pathname);
+  }
+
+  const p = new URLSearchParams(location.search);
+  elegir(p.get(raiz.dataset.camara!));
+  eleccion.hidden = false;
+  for (const f of raiz.querySelectorAll<HTMLFormElement>(".buscar-persona")) {
+    f.hidden = false;
+    f.addEventListener("submit", (e) => e.preventDefault());
+  }
+  for (const b of botones) b.addEventListener("click", () => { elegir(b.dataset.ver!); direccion(); });
+  for (const s of secciones) s.querySelector("select")!.addEventListener("change", () => { mostrar(s.dataset.seccion!); direccion(); });
+  const quien = p.get(raiz.dataset.quien!);
+  if (quien) {
+    const select = selectDe(elegida());
+    if ([...select.options].some((o) => o.value === quien)) {
+      select.value = quien;
+      mostrar(elegida()).then(() => select.form!.scrollIntoView());
+    }
+  }
+
+  // Detalle de cada mes, con el mouse o al tocarlo.
+  const globo = Object.assign(document.createElement("div"), { className: "globo-salarios", hidden: true });
+  document.body.append(globo);
+  document.addEventListener("pointerover", (e) => {
+    const marca = (e.target as Element).closest<HTMLElement>(".salarios [data-globo]");
+    globo.hidden = !marca;
+    if (!marca) return;
+    const [titulo, ...resto] = marca.dataset.globo!.split("\n");
+    globo.replaceChildren(Object.assign(document.createElement("strong"), { textContent: titulo }), ...resto.map((x) => Object.assign(document.createElement("span"), { textContent: x })));
+    const m = marca.getBoundingClientRect();
+    const { width, height } = globo.getBoundingClientRect();
+    globo.style.left = `${Math.max(8, Math.min(m.left + m.width / 2 - width / 2, document.documentElement.clientWidth - width - 8))}px`;
+    globo.style.top = `${m.top - height - 8 > 0 ? m.top - height - 8 : m.bottom + 8}px`;
+  });
+  addEventListener("scroll", () => (globo.hidden = true), { passive: true });
+</script>
+
+<style is:global>
+  /* Global porque la ficha de cada persona la arma el navegador. */
+  .salarios .c-dieta { --concepto: var(--color-salario-dieta); }
+  .salarios .c-representacion { --concepto: var(--color-salario-representacion); }
+  .salarios .c-aguinaldo { --concepto: var(--color-salario-aguinaldo); }
+  .salarios :is(.c-responsabilidad, .c-otros) { --concepto: var(--color-salario-otros); }
+  .salarios :is(i, .franja span) {
+    background: var(--concepto);
+  }
+  .salarios :is(p, ol, ul) {
+    margin: 0;
+  }
+  .salarios :is(ol, ul) {
+    padding: 0;
+    list-style: none;
+  }
+  .salarios h3 {
+    margin: var(--espacio-6) 0 var(--espacio-2);
+  }
+  .salarios h2 + h3 {
+    margin-top: var(--espacio-4);
+  }
+  .salarios [hidden] {
+    display: none;
+  }
+  .salarios .selector {
+    display: flex;
+    margin: var(--espacio-5) 0;
+  }
+  .salarios .selector[hidden] {
+    display: none;
+  }
+  .salarios .selector button {
+    border-color: var(--color-borde-fuerte);
+    border-radius: 0;
+    color: var(--color-texto);
+  }
+  .salarios .selector button + button {
+    border-left: 0;
+  }
+  .salarios .selector button[aria-pressed="true"] {
+    border-color: var(--color-acento);
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  .salarios .cifra-principal strong {
+    display: block;
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-1);
+    line-height: 1.1;
+  }
+  .salarios .franja {
+    display: flex;
+    gap: 2px;
+    max-width: 60rem;
+    height: 1.75rem;
+    margin-top: var(--espacio-3);
+  }
+  .salarios .franja span {
+    border-radius: var(--radio);
+  }
+  .salarios .leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2) var(--espacio-5);
+    margin: var(--espacio-3) 0;
+  }
+  .salarios .leyenda i {
+    display: inline-block;
+    width: var(--tamano-pip);
+    height: var(--tamano-pip);
+    margin-right: var(--espacio-2);
+    border-radius: 50%;
+  }
+  .salarios .personas {
+    max-width: 52rem;
+    margin-top: var(--espacio-3);
+  }
+  .salarios .personas li {
+    display: grid;
+    grid-template-columns: var(--tamano-foto-lista) 1fr auto;
+    gap: var(--espacio-3);
+    align-items: center;
+    padding: var(--espacio-3) 0;
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
+  }
+  .salarios :is(.foto img, .sin-foto) {
+    display: block;
+    width: var(--tamano-foto-lista);
+    height: var(--tamano-foto-lista);
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--color-superficie);
+  }
+  .salarios .desglose,
+  .salarios .monto > span {
+    display: block;
+  }
+  .salarios .monto {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .salarios .monto strong {
+    font-size: var(--tamano-titulo-3);
+  }
+  .salarios details {
+    margin-top: var(--espacio-3);
+  }
+  .salarios .nombres {
+    columns: 17rem;
+    max-width: 60rem;
+    margin-top: var(--espacio-3);
+  }
+  .salarios .nombres li {
+    padding: var(--espacio-1) 0;
+    break-inside: avoid;
+  }
+  .salarios .meses {
+    display: flex;
+    max-width: 60rem;
+    height: 10rem;
+    margin: var(--espacio-4) 0 var(--espacio-6);
+    border-bottom: var(--borde-ancho) solid var(--color-borde-fuerte);
+  }
+  .salarios .meses li {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    min-width: 0;
+    padding: 0 1px;
+  }
+  .salarios .meses li:hover {
+    background: var(--color-superficie);
+  }
+  .salarios .meses .vacio {
+    background: repeating-linear-gradient(135deg, var(--color-borde) 0 1px, transparent 1px 6px);
+  }
+  .salarios .columna {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 3px 3px 0 0;
+  }
+  .salarios .columna .palido {
+    opacity: 0.35;
+  }
+  .salarios .anio {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: var(--espacio-1);
+    color: var(--color-texto-suave);
+    font-size: var(--tamano-minimo);
+  }
+  .salarios .buscar-persona {
+    padding-top: var(--espacio-2);
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  .salarios .buscar-persona h3 {
+    margin-top: var(--espacio-4);
+  }
+  .salarios .buscar-persona select {
+    width: 100%;
+    max-width: 30rem;
+  }
+  .salarios .quien {
+    display: flex;
+    gap: var(--espacio-3);
+    align-items: center;
+    margin: var(--espacio-5) 0 var(--espacio-2);
+  }
+  .salarios .desplazable {
+    max-width: 52rem;
+    max-height: 26rem;
+    margin-top: var(--espacio-3);
+    overflow: auto;
+  }
+  .salarios table {
+    width: 100%;
+    font-size: var(--tamano-chico);
+  }
+  .salarios :is(td, th):nth-child(n + 3) {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .globo-salarios {
+    position: fixed;
+    z-index: 10;
+    max-width: min(20rem, calc(100vw - 1rem));
+    padding: var(--espacio-2) var(--espacio-3);
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-radius: var(--radio);
+    background: var(--color-superficie);
+    color: var(--color-texto);
+    font-size: var(--tamano-minimo);
+    line-height: 1.4;
+    pointer-events: none;
+  }
+  .globo-salarios[hidden] {
+    display: none;
+  }
+  .globo-salarios > * {
+    display: block;
+  }
+  @media (max-width: 48rem) {
+    .salarios .personas li {
+      grid-template-columns: var(--tamano-foto-lista) 1fr;
+      row-gap: var(--espacio-1);
+    }
+    .salarios .foto {
+      grid-row: span 2;
+    }
+    .salarios .monto {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+</style>

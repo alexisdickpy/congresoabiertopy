@@ -137,6 +137,9 @@ export const parametroAnio = "anio";
 /** Viajes oficiales de los legisladores (#199). Cámara elegida: ?camara=senado o ?camara=diputados. */
 export const viajes = () => `${laboratorio()}viajes/`;
 export const parametroCamaraViajes = "camara";
+/** Salarios de los legisladores (#52) y sus datos. Cámara: ?camara=…; legislador elegido: ?quien=… */
+export const salarios = () => `${laboratorio()}salarios/`;
+export const salariosDatos = () => `${salarios()}datos.json`;
 /** Consultas en lenguaje natural (#169): página, servicio que responde y servicio local para probarla. */
 export const consultas = () => `${laboratorio()}consultas/`;
 export const apiConsultas = () => "https://congresoabiertopy.com/api/consultas";
