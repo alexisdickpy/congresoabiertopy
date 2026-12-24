@@ -322,6 +322,24 @@ Se publica en `propios/partidos.json`.
 | `nombreConocido` | propio | texto | Nombre por el que se conoce al partido, cuando difiere del oficial. Solo en algunas entradas. |
 | `fundamentoNombreConocido` | propio | texto | De dónde sale el nombre conocido. Solo en las entradas con `nombreConocido`. |
 
+## afiliaciones
+
+Capa propia con los cambios de partido conocidos que la API todavía no registra. No cambia el texto oficial y no se aplica a los votos. Se edita a mano.
+
+Se publica en `propios/afiliaciones.json`.
+
+| Campo | Origen | Tipo | Descripción |
+|---|---|---|---|
+| `idLegislador` | oficial | entero | Identificador oficial del legislador en el período. |
+| `periodoLegislativo` | oficial | texto | Período legislativo del registro. |
+| `slug` | propio | texto | Identificador estable de la persona, como en `propios/personas.json`. |
+| `partidoOficial` | oficial | texto | Texto oficial de `partidoPolitico` que el cambio corrige. Si la API publica otro, el cambio deja de aplicarse. |
+| `partidoActual` | propio | texto | Partido actual, escrito como un `partidoPolitico` de `propios/partidos.json`. |
+| `desde` | propio | fecha (aaaa-mm-dd) | Fecha en que se anunció o confirmó el cambio. |
+| `detalle` | propio | texto | Qué pasó, en una frase. |
+| `fuentes[].medio` | propio | texto | Medio que lo publicó. |
+| `fuentes[].url` | propio | URL | Dirección de la nota. |
+
 ## temas
 
 Capa propia con la lista de temas con que este proyecto clasifica los proyectos de ley, la definición de cada uno y las palabras clave de sus reglas. Se edita a mano.

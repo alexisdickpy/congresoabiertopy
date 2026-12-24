@@ -45,6 +45,8 @@
     "yaNoEjerce": "Ya no ejerce",
     "yaNoFiguraEntreLos": "Ya no figura entre los legisladores en ejercicio que publica la API. Esta ficha conserva sus votos y sus leyes del período.",
     "partidoYBancadaSonLos": "Partido y bancada son los que la API registra en el período {periodo}; no necesariamente eran los vigentes en la fecha de cada votación.",
+    "partidoActualizado": "Es un dato de este sitio, del {fecha}: la API del Congreso todavía registra \"{oficial}\". La bancada es la oficial, y las cifras de votos por partido usan el registro de la API.",
+    "fuentes": "Fuentes:",
     "losSenadoresSeEligenEn": " Los senadores se eligen en una circunscripción nacional, por eso la API registra su departamento como NACIONAL.",
     "elNombreEntreParentesisEs": " El nombre entre paréntesis es el nombre por el que se conoce a su partido, un agregado de este sitio. El que va antes es el oficial.",
     "masInformacion": "Más información",

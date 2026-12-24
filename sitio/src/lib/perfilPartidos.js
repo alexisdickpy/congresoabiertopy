@@ -8,7 +8,8 @@
 // - Una cámara sin votos del partido en un tema no aparece en ese tema; un tema sin votos del partido en
 //   ninguna cámara queda con la lista de cámaras vacía.
 // - Legisladores por cámara: los de la composición actual de la portada (en ejercicio, sin vitalicios).
-// - Partido: el que la API registra para el período, no por fecha.
+// - Partido: en los votos, el que la API registra para el período, no por fecha. La cantidad de legisladores
+//   usa el partido actual, con los cambios que la API todavía no registra (`cambios`, #180).
 // - Orden: de más a menos legisladores en ejercicio en el Congreso y, a igualdad, por nombre. Es solo un
 //   orden; ninguna cifra suma cámaras.
 // - Tabla compacta (#99): una tabla por cámara con una fila por tema y una columna por categoría oficial
@@ -17,7 +18,7 @@
 //   una columna "Otras opciones", cuya cifra es su suma y cuyo detalle nombra cada una con su cifra.
 
 import { claseDeCategoria, ordenarCategorias, posicionCamara, proporcion } from "./ficha.js";
-import { listado } from "./legisladores.js";
+import { cambiosDePartido, listado } from "./legisladores.js";
 import { clasePartido, nombreConocido, partidoUnificado, siglaDe } from "./partidos.js";
 import { composicion } from "./portada.js";
 import * as rutas from "./rutas.js";
@@ -72,7 +73,7 @@ const porPeriodo = new Map();
 /**
  * Perfiles de los partidos de un período:
  * { id, nombre, sigla, nombreConocido, clase, url, textos: [{ camara, texto }], camaras: [{ camara,
- * nombre, legisladores }], legisladores, temas: [{ id, nombre, nombreCorto, url, camaras: [{ camara,
+ * nombre, legisladores }], conMiembros, cambios, legisladores, temas: [{ id, nombre, nombreCorto, url, camaras: [{ camara,
  * votaciones, votos, categorias, celdas, barra }] }], tablas (ver tablasDe), leyenda }.
  */
 export function perfilesDePartidos(periodo) {
@@ -86,6 +87,8 @@ export function perfilesDePartidos(periodo) {
     const g = grupos.get(p.id);
     if (!g.textos.has(f.camara)) g.textos.set(f.camara, f.partido);
   }
+  const conMiembros = new Set([...enEjercicio, ...noEjercen].map((f) => f.partidoUnificado?.id));
+  const cambios = cambiosDePartido(periodo).map((f) => ({ nombre: f.nombre, url: f.url, oficial: f.partido, actual: f.partidoActual }));
 
   const camarasActuales = composicion(periodo);
   const lista = votosPorTema(periodo);
@@ -123,6 +126,8 @@ export function perfilesDePartidos(periodo) {
       url: rutas.partidos(g.id),
       textos,
       camaras,
+      conMiembros: conMiembros.has(g.id),
+      cambios: cambios.filter((c) => [c.oficial, c.actual].some((t) => partidoUnificado(t).id === g.id)),
       legisladores: camaras.reduce((n, c) => n + c.legisladores, 0),
       temas,
       tablas: tablasDe(camaras, temas),

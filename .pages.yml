@@ -409,6 +409,10 @@ content:
           - name: unPuntoPorBancaAgrupados
             label: "Un punto por banca, agrupados por partido, sin los senadores…"
             type: text
+          - name: conCambiosDePartido
+            label: "Incluye [cambios de partido]({url1}) que la API del Congreso toda…"
+            type: text
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
       - name: ultimaVotacion
         label: "Última votación"
         type: object
@@ -990,6 +994,13 @@ content:
             label: "Partido y bancada son los que la API registra en el período…"
             type: text
             description: "Partes automáticas, no las borres ni les cambies el nombre: {periodo}."
+          - name: partidoActualizado
+            label: "Es un dato de este sitio, del {fecha}: la API del Congreso todaví…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {fecha}, {oficial}."
+          - name: fuentes
+            label: "Fuentes:"
+            type: string
           - name: losSenadoresSeEligenEn
             label: "Los senadores se eligen en una circunscripción nacional, por eso…"
             type: text
@@ -2568,6 +2579,10 @@ content:
           - name: textoOficial
             label: "Texto oficial del partido"
             type: string
+          - name: cambioDePartido
+            label: "[{nombre}]({url1}) figura hoy en {actual}, según un dato de este …"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {nombre}, {actual}, {oficial}. Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
           - name: votosPorTema
             label: "Votos por tema"
             type: string

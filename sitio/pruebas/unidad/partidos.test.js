@@ -3,8 +3,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { fuente, partidosConocidos, periodos } from "../../src/lib/datos.js";
+import { afiliaciones, fuente, partidosConocidos, periodos } from "../../src/lib/datos.js";
 import { ficha, legisladores, listado, opcionesDelListado } from "../../src/lib/legisladores.js";
+import { cambioDePartido, partidoActual } from "../../src/lib/afiliaciones.js";
+import { mayoriasDelPeriodo } from "../../src/lib/legisladores.js";
 import { partidoUnificado, tablaDePartidos, textosSinIdentificador } from "../../src/lib/partidos.js";
 
 const PERIODO = "2023-2028";
@@ -71,7 +73,8 @@ test("filtro de partido: Cruzada Nacional una sola vez, con las dos cámaras", (
   const { partidos } = opcionesDelListado(PERIODO);
   const cruzada = partidos.filter((p) => p.etiqueta.includes("ruzada") || p.etiqueta.includes("RUZADA"));
   assert.deepEqual(cruzada, [{ valor: "partido-cruzada-nacional", etiqueta: CRUZADA_SEN }]);
-  assert.equal(partidos.length, 11);
+  // Una opción por partido actual (#180): los que ya no tienen a nadie no figuran.
+  assert.equal(partidos.length, new Set(fuente(PERIODO, "legisladores.json").map((l) => partidoUnificado(partidoActual(l))?.id).filter(Boolean)).size);
   const { enEjercicio, noEjercen } = listado(PERIODO);
   const camaras = new Set([...enEjercicio, ...noEjercen].filter((l) => l.filtro.partido === "partido-cruzada-nacional").map((l) => l.camara));
   assert.deepEqual([...camaras].sort(), ["CAMARA DE DIPUTADOS", "CAMARA DE SENADORES"]);
@@ -84,4 +87,24 @@ test("ficha: muestra solo el texto oficial del partido", () => {
   const dip = bloques.filter((b) => b.partidoUnificado?.id === "partido-cruzada-nacional" && b.camara === "CAMARA DE DIPUTADOS");
   assert.ok(dip.length > 0);
   assert.ok(dip.every((b) => b.partido === CRUZADA_DIP));
+});
+
+test("cambios de partido: datos completos, valor oficial a la vista y votos sin tocar (#180)", () => {
+  const oficiales = new Map(fuente(PERIODO, "legisladores.json").map((l) => [l.idLegislador, l]));
+  const filas = new Map([...listado(PERIODO).enEjercicio, ...listado(PERIODO).noEjercen].map((r) => [r.id, r]));
+  for (const a of afiliaciones()) {
+    const l = oficiales.get(a.idLegislador);
+    assert.equal(l._propio.slug, a.slug);
+    for (const t of [a.partidoOficial, a.partidoActual]) assert.ok(partidoUnificado(t).enTabla, t);
+    assert.match(a.desde, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(a.detalle && a.fuentes.length >= 2 && a.fuentes.every((f) => f.medio && f.url.startsWith("https://")), a.slug);
+    // Si la API ya publica otro texto, vale el oficial.
+    const vale = l.partidoPolitico === a.partidoOficial;
+    assert.equal(filas.get(a.idLegislador).partidoActual, vale ? a.partidoActual : l.partidoPolitico);
+    assert.equal(filas.get(a.idLegislador).partido, l.partidoPolitico);
+    assert.equal(cambioDePartido({ ...l, partidoPolitico: "Otro texto" }), null);
+    assert.equal(partidoActual({ ...l, partidoPolitico: "Otro texto" }), "Otro texto");
+    // Sus votos siguen en el grupo oficial.
+    if (vale) assert.ok([...mayoriasDelPeriodo(PERIODO).values()].some((m) => m.partido.has(a.partidoOficial)), a.slug);
+  }
 });

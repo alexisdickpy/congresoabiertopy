@@ -125,7 +125,9 @@ test("datos/ servido en /datos/ con las mismas rutas", () => {
 test("una ficha por legislador, con su historial enlazado a las fichas de ley", () => {
   for (const persona of legisladores()) {
     const html = leer(persona.url);
-    assert.ok(html.includes(fijo(textos.legisladores.ficha.partidoYBancadaSonLos)), `Falta el aviso de afiliación en ${persona.url}`);
+    const cambio = persona.registros[0].cambioDePartido;
+    assert.ok(html.includes(fijo(textos.legisladores.ficha[cambio ? "partidoActualizado" : "partidoYBancadaSonLos"])), `Falta el aviso de afiliación en ${persona.url}`);
+    for (const f of cambio?.fuentes ?? []) assert.ok(html.includes(`href="${f.url}"`), `Falta la fuente en ${persona.url}`);
     for (const b of ficha(persona).bloques) {
       if (b.urlSilpy) assert.ok(html.includes(`href="${b.urlSilpy}"`));
       if (b.correo) assert.ok(html.includes(`href="mailto:${b.correo}"`), `Falta el correo en ${persona.url}`);
@@ -1033,7 +1035,7 @@ test("partidos: composición, perfiles con las cifras de los votos por tema, enl
       }
     }
     assert.ok(!html.includes('class="votaciones-tema'), `${p.url} repite la lista de votaciones del tema`);
-    assert.ok(html.includes(`href="${rutas.legisladoresDePartido(p.id)}"`), `${p.url} no enlaza sus legisladores`);
+    assert.equal(html.includes(`href="${rutas.legisladoresDePartido(p.id)}"`), p.conMiembros, `${p.url}: enlace a sus legisladores`);
   }
   // Enlaces al perfil desde la portada, la coincidencia, cada tema y las fichas.
   const portada = leer(rutas.inicio());

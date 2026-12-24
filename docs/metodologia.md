@@ -56,6 +56,13 @@ Los votos distintos a la mayoría de su partido (#39) usan el texto oficial dent
 
 Partido y bancada siguen siendo un valor por período, sin fecha (ver las limitaciones).
 
+**Cambios de partido que la API no registra** (#180). Van a mano en [`datos/propios/afiliaciones.json`](../datos/propios/afiliaciones.json), con el texto oficial que corrigen, el partido actual, la fecha y las fuentes. Se aplican en `sitio/src/lib/afiliaciones.js`.
+
+- **Dónde se usa el partido actual.** Composición de las cámaras, listado y su filtro, ficha, mapa, estadísticas de autores, proyectos presentados por partido y la etiqueta de cada persona en las comparaciones. Siempre con el valor oficial a la vista en la ficha.
+- **Dónde no.** Todo lo que se calcula con votos por partido (mayorías, votos distintos, unidad de voto, coincidencia, votos por tema, test de afinidad) y las votaciones y fichas de ley. El cambio no describe los votos anteriores, y aplicarlo haría figurar a alguien votando distinto a un partido en el que no estaba.
+- **Cuándo deja de aplicarse.** Cuando la API publica un texto distinto del que la entrada corrige.
+- **Requisitos.** El hecho confirmado por la persona o por el partido y al menos dos fuentes públicas.
+
 **Textos nuevos.** Si la API publica un texto de partido que no está en la tabla, el sitio lo trata como un partido aparte, con el slug de su texto, para que la compilación no falle. La prueba `sitio/pruebas/unidad/partidos.test.js` falla hasta que se agregue a la tabla con su identificador y su fundamento.
 
 ## Votaciones tomadas de SILpy
@@ -396,7 +403,7 @@ Decisión de alcance (#178). La sección "¿En qué temas se concentra cada part
 - **Sin mínimo.** Las cantidades van siempre a la vista y la página avisa que con pocos proyectos uno solo mueve mucho el porcentaje.
 - **Sin calificar.** Los partidos van de más a menos legisladores en ejercicio en la cámara, no por cantidad de proyectos (#27), y no se habla de preferencias ni de motivos.
 - **A la vista.** Los tres temas de mayor porcentaje, sin "Otros asuntos", con la misma escala en todas las tarjetas. El desplegable tiene todos.
-- **Partido y tema.** El partido es el que la API registra para el período, sin fecha. El tema es la clasificación propia.
+- **Partido y tema.** El partido es el actual, con los cambios conocidos (#180). El tema es la clasificación propia.
 
 Comprobación. Las pruebas recalculan todas las cifras desde `expedientes.json`, `legisladores.json` y `clasificacion-temas.json`.
 

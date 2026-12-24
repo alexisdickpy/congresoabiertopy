@@ -12,10 +12,11 @@
 // - Firmantes: legisladores distintos del partido que firmaron alguno de esos proyectos. `deUnaPersona`: la
 //   mayor cantidad que una misma persona firmó sin otro legislador de su partido. Si es más de la mitad,
 //   la cifra depende de una persona (`concentrada`).
-// - Tema: clasificación propia (lib/temas.js). Partido: el que la API registra para el período, sin fecha.
+// - Tema: clasificación propia (lib/temas.js). Partido: el actual (lib/afiliaciones.js).
 // - Partidos de más a menos legisladores en ejercicio en la cámara, nunca por cantidad de proyectos: no es
 //   un ranking. Temas de más a menos proyectos en la cámara; el de reserva, al final.
 
+import { partidoActual } from "./afiliaciones.js";
 import { fuente } from "./datos.js";
 import { PROYECTO_DE_LEY } from "./expedientes.js";
 import { indice } from "./ficha.js";
@@ -60,7 +61,7 @@ export function proyectosPorPartido(periodo) {
   for (const e of fuente(periodo, "expedientes.json")) {
     if (e.tipoProyecto !== PROYECTO_DE_LEY) continue;
     const l = legisladores.get(Number(e.idLegislador));
-    const partido = partidoUnificado(l?.partidoPolitico)?.id;
+    const partido = partidoUnificado(partidoActual(l))?.id;
     if (!partido) continue;
     const deCamara = firmas.get(l.camaraParlamentario) ?? firmas.set(l.camaraParlamentario, new Map()).get(l.camaraParlamentario);
     const dePartido = deCamara.get(partido) ?? deCamara.set(partido, new Map()).get(partido);

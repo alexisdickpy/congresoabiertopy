@@ -1,6 +1,7 @@
 // Estadísticas generales del período (#80). Sin HTML. Todo sale de la copia de los datos abiertos, con
 // recuentos propios: no usa datos patrimoniales ni de uso del sitio, ni suma senadores y diputados.
 
+import { partidoActual } from "./afiliaciones.js";
 import { decisionesSinNominal } from "./decisiones.js";
 import { valor } from "./ficha.js";
 import { fuente } from "./datos.js";
@@ -40,7 +41,7 @@ export function estadisticas(periodo) {
   // Cada ley cuenta una sola vez por partido, aunque tenga varios autores de ese partido.
   const porPartido = new Map();
   for (const a of autoresDeLeyes) {
-    const texto = valor(a.legislador.partidoPolitico);
+    const texto = valor(partidoActual(a.legislador));
     if (!texto) continue;
     const id = partidoUnificado(texto).id;
     if (!porPartido.has(id)) porPartido.set(id, { sigla: siglaDe(texto), clase: clasePartido(texto), leyes: new Set() });
@@ -67,7 +68,7 @@ export function estadisticas(periodo) {
     iniciativas: contar(leyes.map((l) => valor(l.proyecto?.iniciativa) ?? txc.sinDato)),
     leyesPorPartido: [...porPartido.values()].map((p) => ({ texto: p.sigla, clase: p.clase, cantidad: p.leyes.size })).sort(deMayorAMenor),
     autores: [...porAutor.entries()]
-      .map(([slug, proyectos]) => ({ texto: fichas.get(slug)?.nombre ?? slug, url: fichas.get(slug)?.url, partido: fichas.get(slug)?.partido, clase: clasePartido(fichas.get(slug)?.partido), cantidad: proyectos.size }))
+      .map(([slug, proyectos]) => ({ texto: fichas.get(slug)?.nombre ?? slug, url: fichas.get(slug)?.url, partido: fichas.get(slug)?.partidoActual, clase: clasePartido(fichas.get(slug)?.partidoActual), cantidad: proyectos.size }))
       .sort(deMayorAMenor)
       .slice(0, CANTIDAD_AUTORES),
     votacionesPorAnio: [...anios].reverse(),

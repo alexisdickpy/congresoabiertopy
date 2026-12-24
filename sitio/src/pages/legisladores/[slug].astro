@@ -32,6 +32,8 @@ const f = ficha(persona);
 const varios = f.bloques.length > 1;
 const Titulo = varios ? "h3" : "h2";
 const sinDato = txc.sinDato;
+/** "2026-07-21" → "21/07/2026", como las fechas de la API. */
+const fechaCorta = (iso: string) => iso.split("-").reverse().join("/");
 const actual = f.bloques[0];
 const descripcion = descripcionDeLegislador(f, sinDato);
 ---
@@ -63,7 +65,7 @@ const descripcion = descripcionDeLegislador(f, sinDato);
               <div><dt>{txc.camara}</dt><dd>{b.camara ?? sinDato}</dd></div>
               <div><dt>{tx.tipo}</dt><dd>{b.tipo ?? sinDato}</dd></div>
               <div><dt>{txc.departamento}</dt><dd>{b.departamento ?? sinDato}</dd></div>
-              <div><dt>{txc.partido}</dt><dd>{b.partido && <span class={`pip ${clasePartido(b.partido)}`}></span>} {b.periodoVigente && b.partido && urlDePerfil(b.periodo, b.partido) ? <a href={urlDePerfil(b.periodo, b.partido)}>{legible(b.partido)}</a> : (legible(b.partido) ?? sinDato)}{b.partidoConocido && ` (${b.partidoConocido})`}</dd></div>              <div><dt>{txc.bancada}</dt><dd>{legible(b.bancada) ?? sinDato}</dd></div>
+              <div><dt>{txc.partido}</dt><dd>{b.partidoActual && <span class={`pip ${clasePartido(b.partidoActual)}`}></span>} {b.periodoVigente && b.partidoActual && urlDePerfil(b.periodo, b.partidoActual) ? <a href={urlDePerfil(b.periodo, b.partidoActual)}>{legible(b.partidoActual)}</a> : (legible(b.partidoActual) ?? sinDato)}{b.partidoConocido && ` (${b.partidoConocido})`}</dd></div>              <div><dt>{txc.bancada}</dt><dd>{legible(b.bancada) ?? sinDato}</dd></div>
               <div><dt>{tx.cargoEnLaBancada}</dt><dd class={b.cargoBancada ? undefined : "texto-suave"}>{b.cargoBancada ?? sinDato}</dd></div>
               <div><dt>{tx.correo}</dt><dd class={b.correo ? "contacto" : "texto-suave"}>{b.correo ? <a href={`mailto:${b.correo}`}>{b.correo}</a> : sinDato}</dd></div>
               <div><dt>{tx.telefono}</dt><dd class={b.telefono ? undefined : "texto-suave"}>{b.telefono ?? sinDato}</dd></div>
@@ -78,7 +80,12 @@ const descripcion = descripcionDeLegislador(f, sinDato);
             )
           }
           <p class="aviso chico lectura">
-            {fill(tx.partidoYBancadaSonLos, { periodo: b.periodo })}
+            {b.cambioDePartido ? (
+              <Fragment>
+                {b.cambioDePartido.detalle}{" "}{fill(tx.partidoActualizado, { fecha: fechaCorta(b.cambioDePartido.desde), oficial: legible(b.partido) })}
+                {" "}{tx.fuentes}{" "}{b.cambioDePartido.fuentes.map((f: any, n: number) => <Fragment>{n > 0 && " · "}<a href={f.url}>{f.medio}</a></Fragment>)}.
+              </Fragment>
+            ) : fill(tx.partidoYBancadaSonLos, { periodo: b.periodo })}
             {b.camara === "CAMARA DE SENADORES" && tx.losSenadoresSeEligenEn}
             {b.partidoConocido && tx.elNombreEntreParentesisEs}            {" "}<a href={rutas.metodologia(rutas.anclasMetodologia.afiliacion)}>{tx.masInformacion}</a>
           </p>

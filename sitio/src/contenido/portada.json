@@ -33,7 +33,8 @@
     "composicionActual": "Composición actual",
     "elegirCamara": "Elegir cámara",
     "laListaOficialMarcaA": "La lista oficial marca a {total} como vigentes y la cámara tiene {bancas} bancas. Se muestra tal como se publica.",
-    "unPuntoPorBancaAgrupados": "Un punto por legislador en ejercicio, agrupados por partido, sin los senadores vitalicios."
+    "unPuntoPorBancaAgrupados": "Un punto por legislador en ejercicio, agrupados por partido, sin los senadores vitalicios.",
+    "conCambiosDePartido": "Incluye [cambios de partido]({url1}) que la API del Congreso todavía no registra."
   },
   "ultimaVotacion": {
     "ultimaVotacionNominal": "Última votación nominal ·",

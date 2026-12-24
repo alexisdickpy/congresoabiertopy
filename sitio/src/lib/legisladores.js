@@ -37,6 +37,7 @@
 // - Correo y teléfono: los que la API publica para el legislador, sin cambios.
 // - Orden: primero la Cámara de Senadores y luego la de Diputados; dentro, por apellido.
 
+import { cambioDePartido, partidoActual } from "./afiliaciones.js";
 import { existeEnDatos, fuente, periodos, personas } from "./datos.js";
 import {
   barra,
@@ -335,7 +336,8 @@ function leyesDeSuAutoria(idLegislador, periodo, i) {
 /** Datos oficiales de un legislador en un período, para el listado y el encabezado de la ficha. */
 function prepararRegistro(l, periodo) {
   const foto = `fotos/${periodo}/${l.idLegislador}.jpg`;
-  const partido = valor(l.partidoPolitico);
+  // `partido` es siempre el texto oficial; `partidoActual`, el mismo o el del cambio conocido (#180).
+  const actual = valor(partidoActual(l));
   return {
     periodo,
     id: l.idLegislador,
@@ -344,9 +346,11 @@ function prepararRegistro(l, periodo) {
     camara: valor(l.camaraParlamentario),
     tipo: valor(l.tipoParlamentario),
     departamento: valor(l.departamento),
-    partido,
-    partidoConocido: nombreConocido(partido),
-    partidoUnificado: partidoUnificado(partido),
+    partido: valor(l.partidoPolitico),
+    partidoActual: actual,
+    cambioDePartido: cambioDePartido(l),
+    partidoConocido: nombreConocido(actual),
+    partidoUnificado: partidoUnificado(actual),
     bancada: valor(l.bancada),
     cargoBancada: valor(l.cargoBancada),
     correo: valor(l.emailParlamentario),
@@ -380,6 +384,8 @@ export function legisladores() {
 }
 
 const CAMPOS_FILTRO = ["camara", "partido", "bancada", "departamento"];
+/** Texto de una fila para un filtro: el partido es el actual. */
+const deFiltro = (r, campo) => r[campo === "partido" ? "partidoActual" : campo];
 
 /**
  * Valor de URL de cada texto oficial (su slug). Si dos textos distintos dan el mismo slug
@@ -429,18 +435,24 @@ export function listado(periodo) {
     .filter(Boolean)
     .sort(porCamaraYApellido);
   const valores = Object.fromEntries(
-    CAMPOS_FILTRO.map((c) => [c, (c === "partido" ? valoresDePartido : valoresUnicos)(filas.map((r) => r[c]))]),
+    CAMPOS_FILTRO.map((c) => [c, (c === "partido" ? valoresDePartido : valoresUnicos)(filas.map((r) => deFiltro(r, c)))]),
   );
   for (const r of filas) {
     r.filtro = {
       slug: r.slug,
       textoBusqueda: normalizar(r.nombre),
-      ...Object.fromEntries(CAMPOS_FILTRO.map((c) => [c, valores[c].get(r[c]) ?? ""])),
+      ...Object.fromEntries(CAMPOS_FILTRO.map((c) => [c, valores[c].get(deFiltro(r, c)) ?? ""])),
     };
   }
   const resultado = { enEjercicio: filas.filter((r) => r.vigente), noEjercen: filas.filter((r) => !r.vigente), valores };
   listados.set(periodo, resultado);
   return resultado;
+}
+
+/** Legisladores de un período con un cambio de partido que la API todavía no registra (#180). */
+export function cambiosDePartido(periodo) {
+  const { enEjercicio, noEjercen } = listado(periodo);
+  return [...enEjercicio, ...noEjercen].filter((r) => r.cambioDePartido);
 }
 
 /** Opciones de los filtros del listado: valor de URL y texto oficial (el partido, unificado y con su nombre conocido). */
@@ -555,7 +567,7 @@ export function comparativa(periodo) {
       const cifras = Object.fromEntries(CIFRAS_COMPARATIVAS.map((c) => [c.campo, cifraDe(todas, c.categoria)]));
       const mayoria = votosDistintosDe(r.id, todas, periodo);
       for (const c of CIFRAS_MAYORIA) cifras[c.campo] = mayoria[c.grupo];
-      return { id: r.id, slug: r.slug, url: r.url, nombre: r.nombre, apellidos: r.apellidos, camara: r.camara, vigente: r.vigente, foto: r.foto, ...cifras };
+      return { id: r.id, slug: r.slug, url: r.url, nombre: r.nombre, apellidos: r.apellidos, camara: r.camara, vigente: r.vigente, foto: r.foto, partidoActual: r.partidoActual, ...cifras };
     })
     .filter((f) => f.ausencias.total > 0)
     .sort(porCamaraYApellido);

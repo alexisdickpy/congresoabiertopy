@@ -1,0 +1,30 @@
+{
+  "afiliaciones": [
+    {
+      "idLegislador": 101358,
+      "periodoLegislativo": "2023-2028",
+      "slug": "eduardo-hirohito-nakayama-rojas",
+      "partidoOficial": "Independiente A",
+      "partidoActual": "Partido Liberal Radical Auténtico PLRA",
+      "desde": "2026-07-21",
+      "detalle": "Confirmó públicamente su regreso al PLRA.",
+      "fuentes": [
+        { "medio": "ABC Color", "url": "https://www.abc.com.py/politica/2026/07/21/nakayama-confirma-regreso-al-plra-y-su-candidatura-presidencial-2028/" },
+        { "medio": "Última Hora", "url": "https://www.ultimahora.com/nakayama-vuelve-al-plra-y-explica-los-motivos-de-su-salida" }
+      ]
+    },
+    {
+      "idLegislador": 101594,
+      "periodoLegislativo": "2023-2028",
+      "slug": "walter-janusz-ricardo-kobylanski-brandhuber",
+      "partidoOficial": "Partido Cruzada Nacional",
+      "partidoActual": "INDEPENDIENTE",
+      "desde": "2026-07-01",
+      "detalle": "Anunció su renuncia a Cruzada Nacional y que seguirá como independiente.",
+      "fuentes": [
+        { "medio": "La Nación", "url": "https://www.lanacion.com.py/politica_edicion_impresa/2026/07/02/walter-kobylanski-renuncio-a-cruzada-nacional/" },
+        { "medio": "Hoy", "url": "https://www.hoy.com.py/politica/2026/07/01/otra-baja-en-cruzada-nacional-kobylanski-renuncia-por-diferencias-con-payo-cubas" }
+      ]
+    }
+  ]
+}

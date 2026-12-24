@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { fuente, partidosConocidos } from "../../src/lib/datos.js";
+import { afiliaciones, fuente, partidosConocidos } from "../../src/lib/datos.js";
 import { perfilesDePartidos } from "../../src/lib/perfilPartidos.js";
 import { TEMAS_PRINCIPALES, proyectosPorPartido } from "../../src/lib/proyectosPorPartido.js";
 import { proyectosDeLey } from "../../src/lib/proyectos.js";
@@ -15,12 +15,13 @@ const PERIODO = "2023-2028";
 function recuento() {
   const { proyectos } = JSON.parse(readFileSync(new URL("../../../datos/propios/clasificacion-temas.json", import.meta.url), "utf-8"));
   const temas = Object.fromEntries(proyectos.filter((p) => p.periodoLegislativo === PERIODO).map((p) => [p.idProyecto, p.temas.map((t) => t.tema)]));
+  const cambios = Object.fromEntries(afiliaciones().map((a) => [`${a.idLegislador}|${a.partidoOficial}`, a.partidoActual]));
   const legisladores = Object.fromEntries(fuente(PERIODO, "legisladores.json").map((l) => [l.idLegislador, l]));
   const unificado = Object.fromEntries(partidosConocidos().map((p) => [p.partidoPolitico, p.partidoUnificado]));
   const grupos = {};
   for (const e of fuente(PERIODO, "expedientes.json").filter((x) => x.tipoProyecto === "PROYECTO DE LEY")) {
     const l = legisladores[e.idLegislador];
-    for (const t of ["todos", ...temas[e.idProyecto]]) ((grupos[`${l.camaraParlamentario}|${unificado[l.partidoPolitico]}|${t}`] ??= {})[e.idProyecto] ??= []).push(e.idLegislador);
+    for (const t of ["todos", ...temas[e.idProyecto]]) ((grupos[`${l.camaraParlamentario}|${unificado[cambios[`${l.idLegislador}|${l.partidoPolitico}`] ?? l.partidoPolitico]}|${t}`] ??= {})[e.idProyecto] ??= []).push(e.idLegislador);
   }
   return grupos;
 }
