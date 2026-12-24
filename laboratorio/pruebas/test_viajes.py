@@ -1,5 +1,8 @@
 import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 from laboratorio import viajes as v
 from laboratorio.votaciones import Personas
@@ -62,12 +65,77 @@ class Senado(unittest.TestCase):
         self.assertEqual(v.leer_indice(pagina), [("9", "2026-11")])
 
 
+def lista(*nombres):
+    return "Detalle de Informes <h5> SENADO</h5> MISION AL EXTERIOR " + "".join(
+        fila("1.", n, "Lima (Perú)", "Foro", "01/03/2026 - 03/03/2026", "2", "0") for n in nombres)
+
+
+@mock.patch.object(v.time, "sleep")
+class Actualizar(unittest.TestCase):
+    """Lo que pasa cuando una cámara falla, y qué se vuelve a leer (#215)."""
+
+    def renovar(self, datos, paginas, camaras=("senado",), recientes=True):
+        """`paginas`: {final de la dirección: contenido}. Lo que no está, no responde."""
+        self.pedidas = []
+
+        def bajar(url, archivo):
+            self.pedidas.append(url)
+            contenido = next((c for fin, c in paginas.items() if url.endswith(fin)), None)
+            if contenido is None:
+                raise OSError("403")
+            archivo.write_text(contenido, "utf-8")
+            return archivo
+
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(v, "bajar", bajar):
+            return v.renovar(datos, camaras, Path(t), PERSONAS, recientes)
+
+    def indice(self, *meses):
+        return "".join(f'[ 01/{m:02}/2026 - 28/{m:02}/2026 ] <a href="?idMision={m}">x</a>' for m in meses)
+
+    def test_solo_lo_reciente(self, _):
+        paginas = {".html": self.indice(*range(1, 7)), **{f"idMision={m}": lista("Lilian Samaniego", "Ana Pérez") for m in range(1, 7)}}
+        datos, errores = self.renovar({}, paginas)
+        self.assertEqual((errores, len(self.pedidas)), ({}, 7))
+        self.assertEqual((len(datos["senado"]["viajes"]), datos["senado"]["otrasFilas"]), (6, 6))
+        # La segunda vez aparece un mes nuevo y se agrega una fila a uno reciente.
+        paginas[".html"] = self.indice(*range(1, 8))
+        paginas["idMision=7"] = lista("Rodrigo Gamarra")
+        paginas["idMision=6"] = lista("Lilian Samaniego", "Rodrigo Gamarra", "Ana Pérez")
+        datos, errores = self.renovar(datos, paginas)
+        self.assertEqual([u.split("=")[-1] for u in self.pedidas[1:]], ["4", "5", "6", "7"])
+        self.assertEqual((errores, len(datos["senado"]["viajes"]), datos["senado"]["otrasFilas"]), ({}, 8, 6))
+
+    def test_si_falla_queda_la_ultima_copia(self, _):
+        previo = {"senado": {"viajes": [{"lista": "x"}] * 40, "listas": {}}, "diputados": {"viajes": [{}] * 40}}
+        una = fila("01/12/26", "Dip. Rodrigo Gamarra", "Foro", "Lima")
+        casos = {
+            "no responden": {},
+            "páginas vacías": {".html": "", "parlamentarios": ""},
+            "cambió la página": {".html": self.indice(3), "idMision=3": "Detalle de Informes, otro formato", "parlamentarios": "<tbody></tbody>"},
+            "vienen incompletas": {".html": self.indice(3), "idMision=3": lista("Lilian Samaniego"), "parlamentarios": "<tbody>" + una},
+        }
+        for caso, paginas in casos.items():
+            with self.subTest(caso):
+                datos, errores = self.renovar(previo, paginas, ("diputados", "senado"))
+                self.assertEqual(datos, previo)
+                self.assertEqual(set(errores), {"diputados", "senado"})
+
+    def test_una_camara_no_frena_a_la_otra(self, _):
+        una = fila("01/12/26", "Dip. Rodrigo Gamarra", "Foro", "Lima")
+        datos, errores = self.renovar({"senado": {"viajes": [1]}}, {"parlamentarios": "<tbody>" + una}, ("diputados", "senado"))
+        self.assertEqual((len(datos["diputados"]["viajes"]), datos["senado"], set(errores)), (1, {"viajes": [1]}, {"senado"}))
+
+    def test_parecidos(self, _):
+        self.assertEqual(v.parecidos(["Rodrigo Gamarrra", "Ana Pérez", "Rodrigo Díaz"], Personas(PERSONAS, "")), ["Rodrigo Gamarrra"])
+
+
 class Publicado(unittest.TestCase):
     def test_solo_legisladores(self):
         d = json.loads(v.SALIDA.read_text("utf-8"))
         ids = {x["idLegislador"] for x in json.loads((v.DATOS / "legisladores.json").read_text("utf-8"))}
         for camara in ("diputados", "senado"):
             self.assertGreater(len(d[camara]["viajes"]), 100)
+            self.assertRegex(d[camara]["leido"], r"^20\d\d-\d\d-\d\d$")
             for x in d[camara]["viajes"]:
                 self.assertTrue(set(x["legisladores"]) <= ids and (x["legisladores"] or x["grupo"]))
 

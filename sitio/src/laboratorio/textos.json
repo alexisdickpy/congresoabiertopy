@@ -484,6 +484,7 @@
     },
     "lista": "Buscar en todos los viajes",
     "elegirCamara": "Elegir cámara",
+    "leido": "Lista oficial leída el {fecha}.",
     "graficos": {
       "unViaje": "1 viaje",
       "nViajes": "{n} viajes",

@@ -1,9 +1,13 @@
 """Viajes oficiales de los legisladores, según las listas de transparencia de cada cámara (#199).
 
-    python -m laboratorio.viajes CARPETA
+    python -m laboratorio.viajes CARPETA [--camara diputados|senado] [--recientes]
 
-CARPETA guarda, fuera del repositorio, las páginas ya leídas. Para renovar, borrar de ahí diputados.html, senado.html y
-las páginas de los meses recientes (senado-NNN.html). Escribe laboratorio/datos/viajes.json.
+CARPETA guarda, fuera del repositorio, las páginas ya leídas: con una carpeta vacía se lee todo de nuevo. Con --recientes,
+del Senado se leen solo las listas nuevas y las de los últimos meses; el resto queda como estaba. Escribe
+laboratorio/datos/viajes.json.
+
+Si una cámara no responde, cambia su página o devuelve muchos menos viajes que antes, se conserva su última copia y el
+programa termina con error (#215).
 
 Criterios:
 - Las cámaras publican distinto y van por separado: no se suman ni se comparan.
@@ -19,11 +23,13 @@ Criterios:
   y, en el Senado, el mes de la lista.
 """
 
+import argparse
 import json
 import re
 import sys
 import time
-from collections import Counter
+from datetime import datetime, timedelta, timezone
+from difflib import get_close_matches
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
@@ -34,6 +40,11 @@ DIPUTADOS = "https://diputados.gov.py/transparencia/viajes-parlamentarios"
 SENADO = ("https://www.senado.gov.py/index.php/enlaces-adicionales/menu-transparencia-activa/"
           "sub-menu-detalles-de-viajes-nacionales-e-internacionales.html")
 DESDE = "2023-07"
+# Con --recientes se vuelven a leer las listas de estos últimos meses: las cámaras agregan informes con demora.
+MESES_RECIENTES = 4
+# Menos viajes que esta parte de los que había es señal de una página incompleta.
+MINIMO = 0.95
+PAUSA = 2  # segundos entre páginas del Senado
 # Erratas de las listas: el nombre publicado y el que corresponde. Cada una, con una sola persona posible en su cámara.
 ERRATAS = {
     "Leonardo Sainz Arce": "Leonardo Saiz Arce",
@@ -185,33 +196,111 @@ def bajar_lista(url, archivo, marca):
         if marca in pagina:
             return pagina
         archivo.unlink()
-    raise SystemExit(f"No responde: {url}")
+    raise RuntimeError(f"No responde: {url}")
 
 
-def principal(carpeta):
-    carpeta = Path(carpeta)
-    legisladores = json.loads((DATOS / "legisladores.json").read_text("utf-8"))
+def leida(archivo):
+    """Día en que se leyó una página, en Paraguay."""
+    return datetime.fromtimestamp(archivo.stat().st_mtime, timezone(timedelta(hours=-3))).date().isoformat()
+
+
+def parecidos(nombres, personas):
+    """De los nombres sin identificar, los que podrían ser un legislador mal escrito. Son para revisar a mano."""
+    def cerca(partes, propias):
+        return any(get_close_matches(p, propias, 1, 0.85) for p in partes if len(p) > 2)
+    return sorted({
+        n for n in nombres if n not in HOMONIMOS
+        if any(cerca(personas.partes(n), apellidos[:1]) and cerca(personas.partes(n), nombres_) for _, nombres_, apellidos in personas.lista)
+    })
+
+
+def orden(v):
+    return (v.get("mesLista", v["fecha"]), v["legisladores"], v["destino"])
+
+
+def renovar_diputados(carpeta, legisladores, previo, recientes):
+    archivo = carpeta / "diputados.html"
     viajes, funcionarios, sin_unir = leer_diputados(
-        bajar_lista(DIPUTADOS, carpeta / "diputados.html", "<tbody"), Personas(legisladores), Personas(legisladores, ""))
-    print(f"Diputados: {len(viajes)} viajes; {funcionarios} de funcionarios; sin identificar: {sin_unir}")
-    todos, senado, total, otros = Personas(legisladores, ""), [], 0, Counter()
-    indice = leer_indice(bajar_lista(SENADO, carpeta / "senado.html", "idMision="))
-    for numero, mes in indice:
-        lista = f"{SENADO}?idMision={numero}"
-        suyos, filas_, ajenos = leer_senado(bajar_lista(lista, carpeta / f"senado-{numero}.html", "Detalle de Informes"), todos, mes)
-        senado += [{**v, "lista": lista} for v in suyos]
-        total += filas_
-        otros.update(ajenos)
-    print(f"Senado: {len(indice)} listas, {total} filas, {len(senado)} de legisladores")
-    print("Senado, sin identificar:", dict(otros.most_common()))
-    orden = lambda v: (v.get("mesLista", v["fecha"]), v["legisladores"], v["destino"])
-    salida = {
-        "diputados": {"fuente": DIPUTADOS, "funcionarios": funcionarios, "sinIdentificar": len(sin_unir), "viajes": sorted(viajes, key=orden, reverse=True)},
-        "senado": {"fuente": SENADO, "hastaMes": max(m for _, m in indice), "desdeMes": min(m for _, m in indice),
-                   "otrasFilas": total - len(senado), "viajes": sorted(senado, key=orden, reverse=True)},
-    }
-    SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
+        bajar_lista(DIPUTADOS, archivo, "<tbody"), Personas(legisladores), Personas(legisladores, ""))
+    print(f"Diputados: {len(viajes)} viajes; {funcionarios} de funcionarios")
+    if sin_unir:
+        print("REVISAR, Diputados sin identificar:", "; ".join(sin_unir))
+    return {"fuente": DIPUTADOS, "leido": leida(archivo), "funcionarios": funcionarios, "sinIdentificar": len(sin_unir),
+            "viajes": sorted(viajes, key=orden, reverse=True)}
+
+
+def por_leer(indice, listas, recientes):
+    """Las listas del índice que hay que leer: todas o, con `recientes`, las nuevas y las de los últimos meses."""
+    if not recientes:
+        return indice
+    ultimos = sorted({mes for _, mes in indice})[-MESES_RECIENTES:]
+    return [(n, mes) for n, mes in indice if n not in listas or mes in ultimos]
+
+
+def renovar_senado(carpeta, legisladores, previo, recientes):
+    archivo = carpeta / "senado.html"
+    indice = leer_indice(bajar_lista(SENADO, archivo, "idMision="))
+    if not indice:
+        raise ValueError("el índice del Senado no trae listas")
+    personas, ajenos = Personas(legisladores, ""), []
+    # Filas de cada lista que no son de legisladores: permite conservar las que no se vuelven a leer.
+    antes = previo.get("listas", {})
+    leer = dict(por_leer(indice, antes, recientes))
+    listas = {n: antes[n] for n, _ in indice if n not in leer}
+    direccion = lambda n: f"{SENADO}?idMision={n}"
+    quedan = {direccion(n) for n in listas}
+    viajes = [v for v in previo.get("viajes", []) if v["lista"] in quedan]
+    for numero, mes in leer.items():
+        pagina = carpeta / f"senado-{numero}.html"
+        if not pagina.exists():
+            time.sleep(PAUSA)
+        suyos, total, otros = leer_senado(bajar_lista(direccion(numero), pagina, "Detalle de Informes"), personas, mes)
+        viajes += [{**v, "lista": direccion(numero)} for v in suyos]
+        listas[numero] = total - len(suyos)
+        ajenos += otros
+    print(f"Senado: {len(indice)} listas, {len(leer)} leídas ahora; {len(viajes)} viajes de legisladores")
+    if parecidos(ajenos, personas):
+        print("REVISAR, Senado con nombres parecidos a los de un legislador:", "; ".join(parecidos(ajenos, personas)))
+    return {"fuente": SENADO, "leido": leida(archivo), "hastaMes": max(m for _, m in indice), "desdeMes": min(m for _, m in indice),
+            "otrasFilas": sum(listas.values()), "listas": dict(sorted(listas.items(), key=lambda x: int(x[0]))),
+            "viajes": sorted(viajes, key=orden, reverse=True)}
+
+
+RENOVAR = {"diputados": renovar_diputados, "senado": renovar_senado}
+
+
+def renovar(datos, camaras, carpeta, legisladores, recientes=False):
+    """(datos nuevos, {cámara: error}). La cámara que falla conserva su última copia."""
+    salida, errores = dict(datos), {}
+    for camara in camaras:
+        previo = datos.get(camara, {})
+        try:
+            nuevo = RENOVAR[camara](carpeta, legisladores, previo, recientes)
+            hay, habia = len(nuevo["viajes"]), len(previo.get("viajes", []))
+            if hay < habia * MINIMO or not hay:
+                raise ValueError(f"trae {hay} viajes y había {habia}")
+            salida[camara] = nuevo
+        except Exception as e:
+            errores[camara] = f"{type(e).__name__}: {e}"
+    return salida, errores
+
+
+def principal(argumentos=None):
+    p = argparse.ArgumentParser(prog="python -m laboratorio.viajes")
+    p.add_argument("carpeta", type=Path)
+    p.add_argument("--camara", choices=RENOVAR)
+    p.add_argument("--recientes", action="store_true")
+    a = p.parse_args(argumentos)
+    a.carpeta.mkdir(parents=True, exist_ok=True)
+    legisladores = json.loads((DATOS / "legisladores.json").read_text("utf-8"))
+    datos = json.loads(SALIDA.read_text("utf-8")) if SALIDA.exists() else {}
+    salida, errores = renovar(datos, [a.camara] if a.camara else list(RENOVAR), a.carpeta, legisladores, a.recientes)
+    if salida != datos:
+        SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
+    for camara, error in errores.items():
+        print(f"ERROR en {camara}, se conserva la última copia. {error}")
+    return 1 if errores else 0
 
 
 if __name__ == "__main__":
-    principal(sys.argv[1])
+    sys.exit(principal())

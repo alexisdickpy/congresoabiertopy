@@ -1426,6 +1426,7 @@ test("los viajes van en dos listas separadas y enlazan a fichas que existen (#19
   const html = leer(rutas.viajes());
   for (const camara of ["senado", "diputados"]) assert.ok(html.includes(`data-lista="${camara}"`), camara);
   assert.equal(html.match(/class="graficos-viajes"/g)?.length, 2);
+  assert.equal(html.match(/Lista oficial leída el \d\d\/\d\d\/20\d\d\./g)?.length, 2);
   for (const [, url] of html.matchAll(/href="(\/legisladores\/[^"]+\/)"/g)) assert.ok(existsSync(pagina(url)), url);
   assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.viajes()}"`));
 });

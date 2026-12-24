@@ -80,9 +80,13 @@ Escribe `datos/videos-senado.json`. La clave es gratuita, no se guarda en el rep
 
 ```bash
 python -m laboratorio.viajes CARPETA   # CARPETA fuera del repositorio: guarda ahí las listas ya leídas
+python -m laboratorio.viajes CARPETA --camara senado --recientes   # con una carpeta vacía: solo lo nuevo y los últimos 4 meses
 ```
 
 Escribe `datos/viajes.json`. El sitio del Senado falla a ratos: si se detiene, volver a correrlo sigue donde quedó.
+
+- **Actualización (#215):** `.github/workflows/viajes.yml` lee Diputados cada lunes y confirma en esta rama. El Senado rechaza los pedidos de GitHub (403, comprobado el 24/12/2026) y no se intenta evitarlo: se lee aparte. Con `--recientes`, un cambio en un mes más viejo no se ve hasta la próxima lectura completa.
+- **Si una cámara falla** o trae menos del 95 % de los viajes que había, se conserva su última copia y el programa termina con error.
 
 - **Fuentes:** las listas de transparencia de [Diputados](https://diputados.gov.py/transparencia/viajes-parlamentarios) y del [Senado](https://www.senado.gov.py/index.php/enlaces-adicionales/menu-transparencia-activa/sub-menu-detalles-de-viajes-nacionales-e-internacionales.html), esta desde julio de 2023. Van por separado: no se suman ni se comparan.
 - **Gráficos:** las cuentas salen de `sitio/src/laboratorio/viajesGraficos.js`. La unidad es un legislador en un viaje. No cuentan los no realizados, los repetidos ni los que no nombran a los legisladores. Un país nuevo en las listas hay que agregarlo a `PAISES`: una prueba avisa.

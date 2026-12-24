@@ -49,6 +49,7 @@ const metodo = {
       <section data-camara={c.id} aria-labelledby={`graficos-${c.id}`}>
         <h2 id={`graficos-${c.id}`}>{tx.camaras[c.id as keyof typeof tx.camaras]}</h2>
         <p class="lectura chico">{fill(tx.alcance[c.id as keyof typeof tx.alcance], alcance)}</p>
+        <p class="chico texto-suave">{fill(tx.leido, { fecha: fecha(datos[c.id].leido) })}</p>
         <GraficosViajes camara={c} />
       </section>
     ))}

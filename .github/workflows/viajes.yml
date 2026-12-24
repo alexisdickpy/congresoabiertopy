@@ -1,27 +1,72 @@
+# Actualización semanal de los viajes oficiales de Diputados para la versión de prueba (#199, #215).
+#
+# - Corre desde main, porque GitHub solo ejecuta las tareas programadas de la rama principal, pero lee y
+#   confirma en la rama laboratorio: no cambia nada del sitio publicado.
+# - Solo Diputados. El sitio del Senado rechaza los pedidos de GitHub (error 403) y no se intenta evitarlo.
+# - Si la lista no responde o viene incompleta, se conserva la última copia y la ejecución queda como fallida
+#   (GitHub avisa por correo). También avisa si hay un nombre o un país para revisar a mano.
 name: Viajes oficiales
 
 on:
-  push:
+  schedule:
+    - cron: "17 9 * * 1" # lunes, 06:17 en Paraguay (UTC-3)
+  workflow_dispatch:
+  push: # solo para probarla
     branches: [laboratorio]
     paths: [".github/workflows/viajes.yml"]
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: viajes
+  cancel-in-progress: false
 
 jobs:
-  probar:
+  actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Comprobar que las cámaras responden
+      - uses: actions/checkout@v7
+        with:
+          ref: laboratorio
+
+      - name: Leer la lista de Diputados
         run: |
-          S=https://www.senado.gov.py/index.php/enlaces-adicionales/menu-transparencia-activa/sub-menu-detalles-de-viajes-nacionales-e-internacionales.html
-          for u in https://diputados.gov.py/transparencia/viajes-parlamentarios "$S" "$S?idMision=651" "$S?idMision=650"; do
-            for i in 1 2 3 4; do
-              c=$(curl -sL -m 60 -o p.html -w "%{http_code} %{time_total}s %{size_download}" "$u" || true)
-              echo "$i $c idMision=$(grep -o 'idMision=' p.html | wc -l) filas=$(grep -o '<tr' p.html | wc -l) ${u: -20}"
-              case "$c" in 200*) break;; esac
-              sleep 15
-            done
-            sleep 3
+          set -o pipefail
+          python3 -m laboratorio.viajes "$RUNNER_TEMP/viajes" --camara diputados 2>&1 | tee "$RUNNER_TEMP/resumen.txt"
+          cat "$RUNNER_TEMP/resumen.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comprobar los datos
+        run: python3 -m unittest laboratorio.pruebas.test_viajes
+
+      - name: Confirmar en la rama laboratorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add laboratorio/datos/viajes.json
+          if git diff --cached --quiet; then
+            echo "Nada que confirmar."
+            exit 0
+          fi
+          git commit -q -m "Viajes oficiales: datos de Diputados actualizados"
+          for intento in 1 2 3; do
+            git push origin HEAD:laboratorio && exit 0
+            git pull --rebase origin laboratorio
           done
+          exit 1
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: sitio/.node-version
+
+      - name: Avisar si hay algo para revisar a mano
+        run: |
+          revisar=0
+          if grep '^REVISAR' "$RUNNER_TEMP/resumen.txt"; then
+            echo "::error::Hay nombres sin identificar en la lista de Diputados. El detalle está en el resumen."
+            revisar=1
+          fi
+          cd sitio
+          node pruebas/unidad/viajes.test.js || { echo "::error::Los datos nuevos no pasan las pruebas de la página: puede ser un país que falta en PAISES."; revisar=1; }
+          exit $revisar
