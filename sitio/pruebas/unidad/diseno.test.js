@@ -2,6 +2,7 @@
 // nombres legibles y estadísticas.
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { proyectosPorLegislador } from "../../src/lib/proyectosPorLegislador.js";
 import { leyes } from "../../src/lib/catalogo.js";
 import { fuente } from "../../src/lib/datos.js";
 import { decisionesSinNominal } from "../../src/lib/decisiones.js";
@@ -102,4 +103,8 @@ test("estadísticas: los recuentos coinciden con los totales", () => {
   assert.equal(e.resultados.reduce((a, x) => a + x.cantidad, 0), e.votaciones);
   assert.equal(e.votacionesPorAnio.reduce((a, x) => a + x.total, 0), e.votaciones);
   assert.ok(e.autores.length > 0 && e.autores.every((x) => x.url));
+  // Las cifras de cada autor son las de la tabla de Legisladores, y nadie con más leyes queda afuera (#184).
+  const filas = proyectosPorLegislador("2023-2028").flatMap((c) => c.filas);
+  for (const a of e.autores) assert.equal(a.cifras.total, filas.find((f) => f.slug === a.slug).total, a.slug);
+  assert.deepEqual(e.autores.map((a) => a.cantidad), filas.map((f) => f.ley).sort((x, y) => y - x).slice(0, e.autores.length));
 });

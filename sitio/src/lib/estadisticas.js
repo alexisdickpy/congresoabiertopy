@@ -8,6 +8,7 @@ import { fuente } from "./datos.js";
 import { listado } from "./legisladores.js";
 import { clasePartido, partidoUnificado, siglaDe } from "./partidos.js";
 import { composicion } from "./portada.js";
+import { proyectosPorLegislador } from "./proyectosPorLegislador.js";
 import { votacionesDelPeriodo } from "./votaciones.js";
 import { textos } from "./contenido.js";
 const tx = textos.estadisticas.textos;
@@ -48,15 +49,8 @@ export function estadisticas(periodo) {
     porPartido.get(id).leyes.add(a.idProyecto);
   }
 
-  // Autores del período con ficha, cada ley una vez.
-  const porAutor = new Map();
-  for (const a of autoresDeLeyes) {
-    const slug = a._propio?.slug;
-    if (!slug || !a._propio?.delPeriodo) continue;
-    if (!porAutor.has(slug)) porAutor.set(slug, new Set());
-    porAutor.get(slug).add(a.idProyecto);
-  }
-  const fichas = new Map([...enEjercicio, ...listado(periodo).noEjercen].map((f) => [f.slug, f]));
+  // Autores con más proyectos convertidos en ley, con las mismas cifras que la tabla de Legisladores (#184).
+  const autoresConLeyes = proyectosPorLegislador(periodo).flatMap((c) => c.filas).filter((f) => f.ley > 0);
 
   const resultados = contar(votaciones.map((v) => v.resultado ?? txc.sinDato));
 
@@ -67,8 +61,8 @@ export function estadisticas(periodo) {
     leyesPorAnio: contar(leyes.map((l) => (l._propio?.fechaSancion ?? "").slice(0, 4) || txc.sinDato)).sort((a, b) => a.texto.localeCompare(b.texto)),
     iniciativas: contar(leyes.map((l) => valor(l.proyecto?.iniciativa) ?? txc.sinDato)),
     leyesPorPartido: [...porPartido.values()].map((p) => ({ texto: p.sigla, clase: p.clase, cantidad: p.leyes.size })).sort(deMayorAMenor),
-    autores: [...porAutor.entries()]
-      .map(([slug, proyectos]) => ({ texto: fichas.get(slug)?.nombre ?? slug, url: fichas.get(slug)?.url, partido: fichas.get(slug)?.partidoActual, clase: clasePartido(fichas.get(slug)?.partidoActual), cantidad: proyectos.size }))
+    autores: autoresConLeyes
+      .map((f) => ({ slug: f.slug, texto: f.nombre, url: f.url, clase: f.clase, cantidad: f.ley, cifras: { total: f.total, ley: f.ley, tramite: f.tramite, archivados: f.archivados, otros: f.otros } }))
       .sort(deMayorAMenor)
       .slice(0, CANTIDAD_AUTORES),
     votacionesPorAnio: [...anios].reverse(),
