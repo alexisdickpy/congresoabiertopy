@@ -12,9 +12,6 @@
 name: Debates, votaciones y audios de Diputados
 
 on:
-  push: # temporal, para probarla
-    branches: [laboratorio]
-    paths: [".github/workflows/laboratorio-diputados.yml"]
   schedule:
     - cron: "47 9 * * 1" # lunes, 06:47 en Paraguay (UTC-3)
   workflow_dispatch:
