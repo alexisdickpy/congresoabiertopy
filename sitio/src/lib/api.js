@@ -71,6 +71,7 @@ export function conjuntos() {
         if (!t.archivos[n]) throw new Error(`Falta el texto de ${a.patron} en contenido/api.json`);
         return {
           patron: a.patron,
+          titulo: t.archivos[n].titulo,
           descripcion: t.archivos[n].descripcion,
           entradas: a.entradas(periodo).map((e) => ({ ...e, ruta: completar(a.patron, e.parametros) })),
         };
@@ -92,6 +93,7 @@ function datosDelIndice() {
       fuente: FUENTES[c.fuente]().cita,
       archivos: c.archivos.map((a) => ({
         direccion: rutas.archivoApi(a.patron),
+        titulo: a.titulo,
         descripcion: a.descripcion,
         cantidad: a.entradas.length,
         ejemplo: a.entradas.length ? rutas.archivoApi(a.entradas[0].ruta) : null,

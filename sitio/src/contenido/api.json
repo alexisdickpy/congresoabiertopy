@@ -5,12 +5,13 @@
     "bajada": "Una API permite que otro sitio, una aplicación o una planilla lean los datos de Congreso Abierto de forma automática. Es gratuita, de solo lectura y no pide registro ni clave.",
     "comoFunciona": "Cada dirección es un archivo JSON. Se puede abrir en el navegador o leer desde un programa. Los archivos se vuelven a generar cada vez que se actualizan los datos; la última comprobación con la fuente es del {fecha}.",
     "empezarTitulo": "Para empezar",
-    "empezar": "El [índice]({urlIndice}) tiene todas las direcciones disponibles, con un ejemplo de cada una. Lo que va entre llaves se reemplaza por el identificador del registro, que está en la lista de cada conjunto.",
+    "empezar": "El [índice]({urlIndice}) tiene todas las direcciones disponibles, con un ejemplo de cada una.",
     "direccionesTitulo": "Direcciones disponibles",
-    "direccion": "Dirección",
-    "contenido": "Contenido",
-    "cantidad": "Archivos",
+    "comoLeer": "Las listas traen todos los registros con sus datos principales. Para ver uno completo, reemplaza la parte de la dirección que está en color por su identificador, que figura en la lista. Por ejemplo:",
+    "disponibles": "{cantidad} disponibles",
+    "irA": "Ir a un conjunto de datos",
     "verEjemplo": "Ver un ejemplo",
+    "abrir": "Abrir",
     "respuestaTitulo": "Cómo es cada respuesta",
     "respuesta": "Todas tienen dos partes: `meta`, con la cita, la licencia, el período, la fecha de actualización y los avisos para leer bien los datos, y `datos`, con el contenido.",
     "oficialYPropio": "Los campos oficiales conservan el nombre y el valor que publica el Congreso, aunque tengan errores. Todo lo que agrega este proyecto, como los temas, los porcentajes o los títulos recortados, está dentro de `_propio`. El [diccionario de datos]({urlDiccionario}) describe los campos oficiales y la [documentación técnica]({urlTecnica}), los de la API.",
@@ -48,15 +49,19 @@
       "descripcion": "Senadores y diputados del período, en ejercicio o no.",
       "archivos": [
         {
+          "titulo": "Todos los legisladores",
           "descripcion": "Lista de legisladores, con su cámara, partido y bancada."
         },
         {
+          "titulo": "Un legislador",
           "descripcion": "Ficha de un legislador, con sus datos oficiales, comisiones y cifras de votos y proyectos."
         },
         {
+          "titulo": "Los votos de un legislador",
           "descripcion": "Todos los votos nominales de un legislador, del más reciente al más antiguo."
         },
         {
+          "titulo": "Los proyectos de un legislador",
           "descripcion": "Proyectos de ley en los que un legislador figura como autor."
         }
       ]
@@ -67,9 +72,11 @@
       "descripcion": "Leyes sancionadas en el período.",
       "archivos": [
         {
+          "titulo": "Todas las leyes",
           "descripcion": "Lista de leyes, de la más reciente a la más antigua."
         },
         {
+          "titulo": "Una ley",
           "descripcion": "Ficha de una ley, con sus autores, su tramitación y sus votaciones nominales."
         }
       ]
@@ -80,9 +87,11 @@
       "descripcion": "Proyectos de ley del período, hayan llegado a ser ley o no.",
       "archivos": [
         {
+          "titulo": "Todos los proyectos",
           "descripcion": "Lista de proyectos, del más reciente al más antiguo."
         },
         {
+          "titulo": "Un proyecto",
           "descripcion": "Ficha de un proyecto, con sus autores, su estado oficial y sus votaciones nominales."
         }
       ]
@@ -93,9 +102,11 @@
       "descripcion": "Votaciones en las que se publica el voto de cada legislador, sobre cualquier tipo de expediente.",
       "archivos": [
         {
+          "titulo": "Todas las votaciones",
           "descripcion": "Lista de votaciones, de la más reciente a la más antigua, con sus totales oficiales."
         },
         {
+          "titulo": "Una votación",
           "descripcion": "Una votación, con el voto de cada legislador y la posición de cada partido."
         }
       ]
@@ -106,9 +117,11 @@
       "descripcion": "Partidos con legisladores en el período. Un mismo partido puede tener textos oficiales distintos en cada cámara.",
       "archivos": [
         {
+          "titulo": "Todos los partidos",
           "descripcion": "Lista de partidos, con sus legisladores en ejercicio en cada cámara."
         },
         {
+          "titulo": "Un partido",
           "descripcion": "Un partido, con sus legisladores actuales y cómo votaron por tema en cada cámara."
         }
       ]
@@ -119,6 +132,7 @@
       "descripcion": "Cuántas veces figura cada legislador como AUSENTE, NO VOTA o ABSTENCIÓN/BLANCO, y cuántas votó distinto a la mayoría de su bancada y de su partido.",
       "archivos": [
         {
+          "titulo": "Tabla completa",
           "descripcion": "Una fila por legislador, con cantidades, totales y porcentajes."
         }
       ]
@@ -129,6 +143,7 @@
       "descripcion": "Cifras generales del período: leyes, proyectos, votaciones y composición de cada cámara.",
       "archivos": [
         {
+          "titulo": "Todas las estadísticas",
           "descripcion": "Todas las estadísticas en un solo archivo."
         }
       ]
@@ -139,6 +154,7 @@
       "descripcion": "Sesiones de la Cámara de Diputados desde el 22/01/2025, con el resultado de su control de quórum.",
       "archivos": [
         {
+          "titulo": "Todas las sesiones",
           "descripcion": "Todas las sesiones y su resumen por año."
         }
       ]
@@ -149,6 +165,7 @@
       "descripcion": "Temas con los que este proyecto clasifica las leyes y los proyectos.",
       "archivos": [
         {
+          "titulo": "Todos los temas",
           "descripcion": "Lista de temas, con su identificador y su definición."
         }
       ]
@@ -159,12 +176,15 @@
       "descripcion": "Archivos livianos para encontrar un registro por sus palabras, sin descargar los listados. Están en minúsculas y sin acentos, y cada palabra aparece una sola vez.",
       "archivos": [
         {
+          "titulo": "Buscar legisladores",
           "descripcion": "Palabras de cada legislador: nombre, cámara, departamento, partido y bancada."
         },
         {
+          "titulo": "Buscar leyes",
           "descripcion": "Palabras del título de cada ley y su número."
         },
         {
+          "titulo": "Buscar proyectos",
           "descripcion": "Palabras del título de cada proyecto y su número de expediente."
         }
       ]
