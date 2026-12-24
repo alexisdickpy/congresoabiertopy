@@ -3330,6 +3330,10 @@ content:
             label: "Enlace a la documentación de la API"
             type: text
             description: "Partes automáticas, no las borres ni les cambies el nombre: {urlApi}. Los enlaces van como [texto](dirección)."
+          - name: enlaceAsistentes
+            label: "Enlace a la página para conectar un asistente de IA"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlAsistentes}. Los enlaces van como [texto](dirección)."
           - name: archivo
             label: "Archivo"
             type: string
@@ -3585,6 +3589,93 @@ content:
             fields:
               - { name: titulo, label: "Título", type: string }
               - { name: descripcion, label: "Descripción", type: string }
+  - name: asistentes
+    label: "Conectar un asistente de IA"
+    type: file
+    path: sitio/src/contenido/asistentes.json
+    format: json
+    operations: { create: false, delete: false }
+    fields:
+      - name: pagina
+        label: "Página"
+        type: object
+        fields:
+          - name: titulo
+            label: "Conectar un asistente de IA"
+            type: string
+          - name: descripcion
+            label: "Cómo conectar Claude, ChatGPT u otro asistente de IA a los dato…"
+            type: text
+          - name: bajada
+            label: "Puedes hacerle preguntas sobre leyes, proyectos, legisladores y…"
+            type: text
+          - name: direccionTitulo
+            label: "La dirección"
+            type: string
+          - name: direccion
+            label: "Es lo único que hay que copiar. Se pega en la configuración del…"
+            type: text
+          - name: copiar
+            label: "Copiar"
+            type: string
+          - name: copiado
+            label: "Dirección copiada."
+            type: string
+          - name: noSePudoCopiar
+            label: "No se pudo copiar. Selecciona la dirección y cópiala a mano."
+            type: string
+          - name: claudeTitulo
+            label: "En Claude"
+            type: string
+          - name: claudePasos
+            label: "1. Entra a [Conectores]({urlClaude}) con tu cuenta. 2. Elige **…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlClaude}. Los enlaces van como [texto](dirección)."
+          - name: claudeNota
+            label: "Funciona también con la cuenta gratuita, que permite un solo co…"
+            type: text
+          - name: chatgptTitulo
+            label: "En ChatGPT"
+            type: string
+          - name: chatgptPasos
+            label: "1. Entra a [Plugins]({urlChatgpt}) desde la computadora. 2. Eli…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlChatgpt}. Los enlaces van como [texto](dirección)."
+          - name: chatgptNota
+            label: "Según OpenAI, está disponible en las cuentas Business, Enterpri…"
+            type: text
+          - name: otrosTitulo
+            label: "En otros asistentes"
+            type: string
+          - name: otros
+            label: "Sirve cualquier programa que acepte servidores MCP remotos por …"
+            type: text
+          - name: ejemplosTitulo
+            label: "Qué puedes preguntar"
+            type: string
+          - name: ejemplos
+            label: "- ¿Qué leyes sobre educación se sancionaron este año? - ¿Cómo v…"
+            type: text
+          - name: cuidadoTitulo
+            label: "Antes de usar una respuesta"
+            type: string
+          - name: cuidado
+            label: "**Un asistente de IA puede equivocarse**, aunque lea datos corr…"
+            type: text
+          - name: privacidadTitulo
+            label: "Privacidad"
+            type: string
+          - name: privacidad
+            label: "Congreso Abierto no guarda las consultas ni quién las hace. Lo …"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlPrivacidad}. Los enlaces van como [texto](dirección)."
+          - name: tecnicoTitulo
+            label: "Para programar"
+            type: string
+          - name: tecnico
+            label: "El servidor lee la [API pública]({urlApi}), que también se pued…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlApi}, {urlTecnica}. Los enlaces van como [texto](dirección)."
   - name: metodologia
     label: "Metodología"
     type: file

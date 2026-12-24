@@ -1,0 +1,28 @@
+{
+  "pagina": {
+    "titulo": "Conectar un asistente de IA",
+    "descripcion": "Cómo conectar Claude, ChatGPT u otro asistente de IA a los datos del Congreso Nacional del Paraguay que publica Congreso Abierto. Gratis y sin clave.",
+    "bajada": "Puedes hacerle preguntas sobre leyes, proyectos, legisladores y votaciones a un asistente de IA, y que responda con los datos de Congreso Abierto en lugar de usar su memoria. La conexión usa MCP, un estándar que aceptan varios asistentes. Es gratuita, de solo lectura y no pide clave.",
+    "direccionTitulo": "La dirección",
+    "direccion": "Es lo único que hay que copiar. Se pega en la configuración del asistente:",
+    "copiar": "Copiar",
+    "copiado": "Dirección copiada.",
+    "noSePudoCopiar": "No se pudo copiar. Selecciona la dirección y cópiala a mano.",
+    "claudeTitulo": "En Claude",
+    "claudePasos": "1. Entra a [Conectores]({urlClaude}) con tu cuenta.\n2. Elige **Add** y luego **Add custom connector**.\n3. Pega la dirección y continúa.\n4. Si pregunta cómo iniciar sesión, elige **No sign-in**. Después, **Add**.\n5. En una conversación, abre el botón **+**, entra a **Connectors** y activa Congreso Abierto.",
+    "claudeNota": "Funciona también con la cuenta gratuita, que permite un solo conector propio. En una cuenta de equipo lo agrega quien la administra.",
+    "chatgptTitulo": "En ChatGPT",
+    "chatgptPasos": "1. Entra a [Plugins]({urlChatgpt}) desde la computadora.\n2. Elige el botón **+** y luego **Add custom MCP server**.\n3. Escribe un nombre, pega la dirección y elige que no use autenticación.\n4. Acepta el aviso y crea el plugin.\n5. En una conversación nueva, escribe **@** y elige Congreso Abierto.",
+    "chatgptNota": "Según OpenAI, está disponible en las cuentas Business, Enterprise y Edu, y puede requerir el permiso de quien administra la cuenta.",
+    "otrosTitulo": "En otros asistentes",
+    "otros": "Sirve cualquier programa que acepte servidores MCP remotos por HTTP. Pide la misma dirección, sin usuario ni clave. Los nombres de los menús cambian seguido: si no coinciden, busca \"MCP\" o \"conectores\" en la ayuda del asistente.",
+    "ejemplosTitulo": "Qué puedes preguntar",
+    "ejemplos": "- ¿Qué leyes sobre educación se sancionaron este año?\n- ¿Cómo votó un senador o una diputada en una ley?\n- ¿En qué estado está un proyecto sobre el tabaco?\n- ¿Quiénes son los diputados de Itapúa?\n- ¿Cuáles fueron las últimas votaciones nominales del Senado?",
+    "cuidadoTitulo": "Antes de usar una respuesta",
+    "cuidado": "**Un asistente de IA puede equivocarse**, aunque lea datos correctos. Cada consulta le entrega el enlace a la ficha o a la fuente oficial, la fecha de los datos y la cita. Pídele esos enlaces y compruébalos antes de publicar algo.",
+    "privacidadTitulo": "Privacidad",
+    "privacidad": "Congreso Abierto no guarda las consultas ni quién las hace. Lo que escribes en el asistente lo trata la empresa que lo ofrece, según su propia política. Más detalles en [Privacidad]({urlPrivacidad}).",
+    "tecnicoTitulo": "Para programar",
+    "tecnico": "El servidor lee la [API pública]({urlApi}), que también se puede usar directamente. Hay más información en la [documentación técnica]({urlTecnica})."
+  }
+}

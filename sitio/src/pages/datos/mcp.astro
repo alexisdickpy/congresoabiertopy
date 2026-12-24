@@ -1,0 +1,75 @@
+---
+// Cómo conectar un asistente de IA a los datos (#206). El servidor es el Worker de mcp/. Textos en contenido/asistentes.json.
+import Base from "../../layouts/Base.astro";
+import * as rutas from "../../lib/rutas.js";
+import { crudo, md, mdBloque, textos } from "../../lib/contenido.js";
+const tx = textos.asistentes.pagina;
+const direccion = rutas.absoluta(rutas.servidorMcp());
+---
+
+<Base titulo={tx.titulo} descripcion={tx.descripcion}>
+  <h1>{tx.titulo}</h1>
+  <div class="lectura">
+    <p>{tx.bajada}</p>
+
+    <h2>{tx.direccionTitulo}</h2>
+    <p>{tx.direccion}</p>
+    <p class="direccion" data-copiar-direccion={direccion} data-copiada={tx.copiado} data-fallo={tx.noSePudoCopiar}>
+      <code>{direccion}</code>
+      <button type="button" class="chico" hidden>{tx.copiar}</button>
+      <span class="texto-suave chico" role="status"></span>
+    </p>
+
+    <h2>{tx.claudeTitulo}</h2>
+    <Fragment set:html={mdBloque(tx.claudePasos, { urlClaude: crudo("https://claude.ai/customize/connectors") })} />
+    <p class="texto-suave">{tx.claudeNota}</p>
+
+    <h2>{tx.chatgptTitulo}</h2>
+    <Fragment set:html={mdBloque(tx.chatgptPasos, { urlChatgpt: crudo("https://chatgpt.com/plugins") })} />
+    <p class="texto-suave">{tx.chatgptNota}</p>
+
+    <h2>{tx.otrosTitulo}</h2>
+    <p>{tx.otros}</p>
+
+    <h2>{tx.ejemplosTitulo}</h2>
+    <Fragment set:html={mdBloque(tx.ejemplos)} />
+
+    <h2>{tx.cuidadoTitulo}</h2>
+    <p set:html={md(tx.cuidado)} />
+
+    <h2>{tx.privacidadTitulo}</h2>
+    <p set:html={md(tx.privacidad, { urlPrivacidad: crudo(rutas.privacidad()) })} />
+
+    <h2>{tx.tecnicoTitulo}</h2>
+    <p set:html={md(tx.tecnico, { urlApi: crudo(rutas.documentacionApi()), urlTecnica: crudo(rutas.documentacionTecnicaMcp()) })} />
+  </div>
+</Base>
+
+<script>
+  import { copiarTexto } from "../../lib/copiar.js";
+
+  for (const caja of document.querySelectorAll<HTMLElement>("[data-copiar-direccion]")) {
+    const boton = caja.querySelector("button")!;
+    const aviso = caja.querySelector<HTMLElement>("[role=status]")!;
+    boton.hidden = false;
+    boton.addEventListener("click", async () => {
+      aviso.textContent = ((await copiarTexto(caja.dataset.copiarDireccion!)) ? caja.dataset.copiada : caja.dataset.fallo) ?? "";
+    });
+  }
+</script>
+
+<style>
+  .direccion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-2) var(--espacio-3);
+    padding: var(--espacio-3);
+    background: var(--color-superficie);
+    border-radius: var(--radio);
+  }
+  .direccion code {
+    font-size: var(--tamano-titulo-3);
+    overflow-wrap: anywhere;
+  }
+</style>

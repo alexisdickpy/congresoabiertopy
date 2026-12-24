@@ -744,6 +744,14 @@ test("API pública: cada archivo publicado, su documentación, CORS y su índice
   assert.ok(!existsSync(join(dist, rutas.apiContacto())));
 });
 
+test("página para conectar un asistente de IA: dirección completa y enlaces (#206)", () => {
+  assert.ok(leer(rutas.datosAbiertos()).includes(`href="${rutas.documentacionMcp()}"`), "La página de datos no la enlaza");
+  const html = leer(rutas.documentacionMcp());
+  assert.ok(html.includes(rutas.absoluta(rutas.servidorMcp())));
+  assert.ok(html.includes(`href="${rutas.privacidad()}"`) && html.includes(`href="${rutas.documentacionApi()}"`));
+  assert.ok(!existsSync(join(dist, rutas.servidorMcp())), "/mcp es del Worker");
+});
+
 // Cloudflare Pages gratuito: 20.000 archivos y 25 MiB por archivo. La prueba falla antes, para tener tiempo de
 // decidir qué sacar o agrupar (docs/api.md).
 test("cantidad y tamaño de los archivos con margen bajo los límites de Cloudflare Pages (#205)", () => {
@@ -766,7 +774,7 @@ test("ningún texto propio presenta AUSENTE como asistencia, faltas o inasistenc
   // sesiones)". Se toman de los textos editables, no se copian acá.
   const unEspacio = (t) => t.replace(/\s+/g, " ");
   const aclaraciones = [...new Set(todosLosTextos(textos.rankings).flatMap((t) => unEspacio(t).match(/\([^()]*\bno\b[^()]*\)/gi) ?? []))];
-  const urls = [rutas.inicio(), rutas.metodologia(), rutas.legisladores(), rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.partidos(), rutas.rankings(), rutas.documentacionApi(), ...paginasDeVotaciones(), ...algunasVotaciones(), ...legisladores().map((p) => p.url)];
+  const urls = [rutas.inicio(), rutas.metodologia(), rutas.legisladores(), rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.partidos(), rutas.rankings(), rutas.documentacionApi(), rutas.documentacionMcp(), ...paginasDeVotaciones(), ...algunasVotaciones(), ...legisladores().map((p) => p.url)];
   for (const url of urls) {
     let visible = unEspacio(
       decodificar(

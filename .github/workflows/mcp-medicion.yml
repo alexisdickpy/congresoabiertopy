@@ -5,9 +5,6 @@ name: Medición del servidor MCP
 
 on:
   workflow_dispatch:
-  push:
-    branches: [issue-206-servidor-mcp]
-    paths: ["mcp/**", ".github/workflows/mcp-medicion.yml"]
 
 permissions:
   contents: read
