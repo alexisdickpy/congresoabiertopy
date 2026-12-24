@@ -79,6 +79,7 @@ export const anclasMetodologia = {
   cuadroAusencias: "cuadro-de-ausencias",
   afiliacion: "partido-y-bancada",
   partidoUnificado: "partido-unificado",
+  bancadas: "composicion-por-bancada",
   coincidencia: "coincidencia-de-votos",
   parecidos: "quienes-votan-parecido",
   apoyo: "quienes-apoyaron-al-ejecutivo",
@@ -176,6 +177,8 @@ export const votosPorTema = (tema) => (tema ? `${carpetaVotosPorTema()}${encodeU
 export const carpetaVotosPorTema = () => "/votos-por-tema/";
 /** Ancla (id) de la sección de votos por tema en la página de partidos. */
 export const anclaVotosPorTema = "votos-por-tema";
+/** Sección de /partidos/ con la composición de cada cámara por bancada (#183). */
+export const anclaBancadas = "bancadas";
 /** Sección de /partidos/ con la unidad de voto en cada partido (#176). */
 export const anclaUnidadDeVoto = "unidad-de-voto";
 /** Sección de /partidos/ con los temas en que se concentran los proyectos de cada partido (#178). */

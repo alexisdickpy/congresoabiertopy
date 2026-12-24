@@ -2457,6 +2457,82 @@ content:
           - name: elegirTema
             label: "Por tema"
             type: string
+      - name: bancadas
+        label: "Bancadas de cada cámara"
+        type: object
+        fields:
+          - name: titulo
+            label: "¿Cómo se divide cada cámara en bancadas?"
+            type: string
+          - name: intro
+            label: "Cada punto es una persona y cada círculo, una bancada, que es el …"
+            type: text
+          - name: elegirCamara
+            label: "Elegir cámara"
+            type: string
+          - name: etiquetaGrafico
+            label: "{camara}: un círculo por bancada, con un punto por legislador"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {camara}."
+          - name: ayuda
+            label: "Toca un círculo para ver qué bancada es y quiénes la integran."
+            type: string
+          - name: unLegislador
+            label: "1 legislador"
+            type: string
+          - name: variosLegisladores
+            label: "{cantidad} legisladores"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: unaBancada
+            label: "1 bancada"
+            type: string
+          - name: variasBancadas
+            label: "{cantidad} bancadas"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: volver
+            label: "Ver todos los partidos"
+            type: string
+          - name: verLista
+            label: "Ver las {bancadas} bancadas en una lista"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {bancadas}."
+          - name: resumen
+            label: "{legisladores} legisladores y {bancadas} bancadas, {deUnaPersona}…"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {legisladores}, {bancadas}, {deUnaPersona}."
+          - name: unoSinBancada
+            label: "1 legislador no tiene bancada registrada."
+            type: string
+          - name: variosSinBancada
+            label: "{cantidad} legisladores no tienen bancada registrada."
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: detallePartido
+            label: "{legisladores} legisladores, {bancadas} bancadas"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {legisladores}, {bancadas}."
+          - name: detallePartidoUnaBancada
+            label: "{legisladores} legisladores, 1 bancada"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {legisladores}."
+          - name: variosPartidos
+            label: "Bancadas con integrantes de más de un partido"
+            type: string
+          - name: otros
+            label: "Otros partidos e independientes"
+            type: string
+          - name: sinBancada
+            label: "Sin bancada registrada"
+            type: string
+          - name: nota
+            label: "La bancada es la que la API del Congreso registra hoy, sin fecha …"
+            type: text
+          - name: enlaces
+            label: "[Qué bancadas votan igual]({url1}) · [Cómo se calcula]({url2})"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {url1}, {url2}."
       - name: unidad
         label: "Unidad de voto en cada partido"
         type: object
@@ -3289,8 +3365,8 @@ content:
         label: Secciones
         type: object
         list:
-          min: 36
-          max: 36
+          min: 37
+          max: 37
           collapsible:
             collapsed: true
             summary: "{titulo}"

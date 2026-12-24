@@ -25,6 +25,20 @@
         { "medio": "La Nación", "url": "https://www.lanacion.com.py/politica_edicion_impresa/2026/07/02/walter-kobylanski-renuncio-a-cruzada-nacional/" },
         { "medio": "Hoy", "url": "https://www.hoy.com.py/politica/2026/07/01/otra-baja-en-cruzada-nacional-kobylanski-renuncia-por-diferencias-con-payo-cubas" }
       ]
+    },
+    {
+      "idLegislador": 101417,
+      "periodoLegislativo": "2023-2028",
+      "slug": "raul-antonio-benitez-talavera",
+      "partidoOficial": "Partido Encuentro Nacional PEN",
+      "partidoActual": "INDEPENDIENTE",
+      "desde": "2024-09-21",
+      "detalle": "Confirmó públicamente su salida del PEN. La prensa lo identifica hoy como independiente.",
+      "fuentes": [
+        { "medio": "ABC Color", "url": "https://www.abc.com.py/politica/2024/09/23/el-diputado-raul-benitez-explica-por-que-abandona-el-pen/" },
+        { "medio": "La Nación", "url": "https://www.lanacion.com.py/politica/2024/09/23/pen-guerra-interna-por-fondos-electorales-motiva-la-salida-de-kattya-gonzalez-y-raul-benitez/" },
+        { "medio": "ABC Color", "url": "https://www.abc.com.py/politica/2026/10/05/pena-es-el-gran-derrotado-afirma-el-diputado-raul-benitez/" }
+      ]
     }
   ]
 }

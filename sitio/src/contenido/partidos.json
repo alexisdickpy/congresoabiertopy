@@ -1,7 +1,7 @@
 {
   "indice": {
     "partidos": "Partidos",
-    "descripcion": "Composición actual del Congreso Nacional del Paraguay por partido y perfil de cada partido: cómo votaron sus legisladores en cada tema, período legislativo {periodo}, cada cámara por separado.",
+    "descripcion": "Composición actual del Congreso Nacional del Paraguay por partido y por bancada, y perfil de cada partido: cómo votaron sus legisladores en cada tema, período legislativo {periodo}, cada cámara por separado.",
     "notaComposicion": "Un punto por banca, agrupados por partido.",
     "perfilDeCadaPartido": "Cómo votó cada partido en cada tema",
     "cadaPerfilMuestra": "Lo anterior son proyectos presentados; esto son votos. Elige un partido o un tema para ver cómo votaron sus legisladores en las votaciones nominales sobre proyectos de ley del período {periodo}, cámara por cámara.",
@@ -11,6 +11,29 @@
     "verQuienesVotanParecido": "[Quiénes votan parecido, legislador por legislador]({url1})",
     "elegirPartido": "Por partido",
     "elegirTema": "Por tema"
+  },
+  "bancadas": {
+    "titulo": "¿Cómo se divide cada cámara en bancadas?",
+    "intro": "Cada punto es una persona y cada círculo, una bancada, que es el grupo que forman los legisladores dentro de su cámara. El color es el partido. Un mismo partido puede tener varias bancadas.",
+    "elegirCamara": "Elegir cámara",
+    "etiquetaGrafico": "{camara}: un círculo por bancada, con un punto por legislador",
+    "ayuda": "Toca un círculo para ver qué bancada es y quiénes la integran.",
+    "unLegislador": "1 legislador",
+    "variosLegisladores": "{cantidad} legisladores",
+    "unaBancada": "1 bancada",
+    "variasBancadas": "{cantidad} bancadas",
+    "volver": "Ver todos los partidos",
+    "verLista": "Ver las {bancadas} bancadas en una lista",
+    "resumen": "{legisladores} legisladores y {bancadas} bancadas, {deUnaPersona} de una sola persona.",
+    "unoSinBancada": "1 legislador no tiene bancada registrada.",
+    "variosSinBancada": "{cantidad} legisladores no tienen bancada registrada.",
+    "detallePartido": "{legisladores} legisladores, {bancadas} bancadas",
+    "detallePartidoUnaBancada": "{legisladores} legisladores, 1 bancada",
+    "variosPartidos": "Bancadas con integrantes de más de un partido",
+    "otros": "Otros partidos e independientes",
+    "sinBancada": "Sin bancada registrada",
+    "nota": "La bancada es la que la API del Congreso registra hoy, sin fecha ni historial, así que un cambio reciente puede no figurar. Los nombres son los oficiales. El partido es el actual.",
+    "enlaces": "[Qué bancadas votan igual]({url1}) · [Cómo se calcula]({url2})"
   },
   "unidad": {
     "titulo": "Unidad de voto en cada partido",

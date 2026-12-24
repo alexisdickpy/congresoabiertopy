@@ -56,6 +56,16 @@ Los votos distintos a la mayoría de su partido (#39) usan el texto oficial dent
 
 Partido y bancada siguen siendo un valor por período, sin fecha (ver las limitaciones).
 
+**Composición por bancada** (#183). La sección "¿Cómo se divide cada cámara en bancadas?" de `/partidos/` muestra un círculo por bancada con un punto por legislador adentro, y la misma información en una lista. El cálculo está en `sitio/src/lib/bancadas.js` y la geometría, en `sitio/src/lib/burbujas.js`: la posición de los círculos no tiene significado, solo reúne a los de un mismo partido.
+
+- **Legisladores.** Los mismos de la composición por partido: en ejercicio (`_propio.vigente`), sin los senadores vitalicios. Cada cámara por separado.
+- **Bancadas.** Cada texto oficial distinto de `bancada` es una bancada, sin unir nombres parecidos. Quien la tiene vacía figura como "Sin bancada registrada", en una fila que no cuenta como bancada.
+- **Partido.** El actual (#180). Da el color del punto y el orden de la lista, y no cambia la bancada oficial. Las bancadas con integrantes de un solo partido van debajo de ese partido; las que reúnen a varios, en un grupo aparte con la cantidad de cada uno; los partidos con una sola fila y los independientes, juntos al final.
+- **Orden.** De más a menos legisladores, y a igualdad por nombre.
+- **Sin historial.** La bancada es la que la API registra hoy. La página lo avisa.
+
+Comprobación. Las pruebas recuentan las bancadas desde `legisladores.json` y verifican que sumen los legisladores de la composición por partido.
+
 **Cambios de partido que la API no registra** (#180). Van a mano en [`datos/propios/afiliaciones.json`](../datos/propios/afiliaciones.json), con el texto oficial que corrigen, el partido actual, la fecha y las fuentes. Se aplican en `sitio/src/lib/afiliaciones.js` y, para el bot, en `importador/avisos.py`.
 
 - **Dónde se usa el partido actual.** Composición de las cámaras, listado y su filtro, ficha, mapa, estadísticas de autores, proyectos presentados por partido la etiqueta de cada persona en las comparaciones y los autores en los avisos del bot de Telegram (#181). Siempre con el valor oficial a la vista en la ficha.
@@ -431,7 +441,7 @@ Comprobación. Las pruebas recalculan a mano, con un recuento aparte de `votacio
 
 Decisión de alcance (#93). Las mismas cifras de los votos por tema, ordenadas por partido en lugar de por tema. Se calculan en `sitio/src/lib/perfilPartidos.js` tomando, para cada tema y cámara, la fila del partido en `votosPorTema`, sin otro cálculo.
 
-- **Índice `/partidos/`.** Empieza con la composición actual de cada cámara (la misma de la portada), sigue con la coincidencia de votos, la unidad de voto y los temas en que se concentra cada partido, y termina con un enlace al perfil de cada partido y a la página de cada tema (#178). Orden de los partidos: de más a menos legisladores en ejercicio en el Congreso y, a igualdad, por nombre; es solo un orden.
+- **Índice `/partidos/`.** Empieza con la composición actual de cada cámara (la misma de la portada) y su división en bancadas (#183), sigue con la coincidencia de votos, la unidad de voto y los temas en que se concentra cada partido, y termina con un enlace al perfil de cada partido y a la página de cada tema (#178). Orden de los partidos: de más a menos legisladores en ejercicio en el Congreso y, a igualdad, por nombre; es solo un orden.
 - **Perfil `/partidos/{partidoUnificado}/`.** Uno por cada partido unificado con al menos un legislador registrado en el período (11 en 2023-2028). Muestra los legisladores en ejercicio por cámara (los de la composición, sin vitalicios), el texto oficial del partido en cada cámara y una tabla compacta por cámara (#99), con una fila por tema en el orden de `temas.json`: una mini barra con el reparto, el porcentaje y la cantidad de `SI`, `NO`, `ABSTENCIÓN/BLANCO`, `NO VOTA` (solo si el partido tiene alguno en esa cámara) y `AUSENTE` sobre todos sus votos registrados en el tema, los votos registrados y las votaciones, y el nombre del tema enlazado a `/votos-por-tema/{tema}/`. Las mociones y otras opciones van juntas en la columna "Otras opciones", cuya cifra es su suma; el detalle de la celda nombra cada una con su cifra. Un tema sin votos del partido en esa cámara queda con la fila sin cifras.
 - **Sin repetir la página del tema.** El perfil no lista las votaciones; la lista con la etapa de cada una está en la página del tema, que enlaza a cada perfil desde el nombre del partido.
 - **Reglas.** Las de los votos por tema: cámaras por separado, sin cifra única de apoyo, sin umbral y con la cantidad de votaciones a la vista, partido según el registro del período. Si el partido no tuvo votos en un tema en una cámara, esa cámara no aparece; si no tuvo en ninguna, el tema lo dice. "Pendiente de clasificación" va al final si tiene votaciones.

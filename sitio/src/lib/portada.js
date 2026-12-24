@@ -61,6 +61,12 @@ const CAMARAS = [
   { camara: "CAMARA DE DIPUTADOS", nombre: tx.diputados, bancas: 80 },
 ];
 
+/** Legisladores en ejercicio de cada cámara según el dato oficial, sin los senadores vitalicios. */
+export function enEjercicioPorCamara(periodo) {
+  const { enEjercicio } = listado(periodo);
+  return CAMARAS.map((c) => ({ ...c, miembros: enEjercicio.filter((x) => x.camara === c.camara && x.tipo !== VITALICIO) }));
+}
+
 /**
  * Composición actual de cada cámara (#80): legisladores en ejercicio según el dato oficial, sin los
  * senadores vitalicios, por
@@ -68,10 +74,9 @@ const CAMARAS = [
  * publica el Congreso aunque no coincida con las bancas (`bancas` queda para avisarlo).
  */
 export function composicion(periodo) {
-  const { enEjercicio } = listado(periodo);
-  return CAMARAS.map(({ camara, nombre, bancas }) => {
+  return enEjercicioPorCamara(periodo).map(({ camara, nombre, bancas, miembros: enLaCamara }) => {
     const grupos = new Map();
-    for (const f of enEjercicio.filter((x) => x.camara === camara && x.tipo !== VITALICIO)) {
+    for (const f of enLaCamara) {
       const clave = f.partidoActual ?? txc.sinPartidoRegistrado;
       if (!grupos.has(clave)) grupos.set(clave, []);
       grupos.get(clave).push(f);
