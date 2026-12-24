@@ -1,0 +1,47 @@
+---
+// Legisladores con más proyectos convertidos en ley (lib/estadisticas.js), con lo que pasó con el resto de sus
+// proyectos (#184). Las barras usan la misma escala: el largo es la cantidad de proyectos presentados.
+import BarraProyectos from "./BarraProyectos.astro";
+import { textos, fill } from "../lib/contenido.js";
+const tx = textos.estadisticas.pagina;
+
+interface Props {
+  filas: any[];
+}
+const { filas } = Astro.props;
+const mayor = Math.max(...filas.map((f) => f.cifras.total), 1);
+---
+
+<ul class="autores-leyes">
+  {
+    filas.map((f) => (
+      <li data-autor={f.slug}>
+        <span class="fila">
+          <span class={f.clase}><span class="pip"></span> <a href={f.url}>{f.texto}</a></span>
+          <span class="texto-suave">{fill(tx.presentados, { cantidad: f.cifras.total.toLocaleString("es-PY") })}</span>
+        </span>
+        <BarraProyectos cifras={f.cifras} sobre={mayor} leyenda compacta />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .autores-leyes {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: var(--tamano-chico);
+  }
+  li {
+    padding: var(--espacio-2) 0;
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--espacio-3);
+    margin-bottom: var(--espacio-1);
+  }
+</style>

@@ -27,6 +27,8 @@ import { MINIMO_VOTACIONES_AUSENCIAS, masAusentes, masPresentes } from "../../sr
 import { votosDistintosAlPartido } from "../../src/lib/votosDistintos.js";
 import { votosPorTema } from "../../src/lib/votosPorTema.js";
 import { perfilesDePartidos } from "../../src/lib/perfilPartidos.js";
+import { ORDENES as ORDENES_PROYECTOS } from "../../src/lib/ordenProyectos.js";
+import { proyectosPorLegislador } from "../../src/lib/proyectosPorLegislador.js";
 import { proyectosPorPartido } from "../../src/lib/proyectosPorPartido.js";
 import { proyectosPorTema } from "../../src/lib/resumenTemas.js";
 import { MINIMO_VOTANTES, unidadDeVoto } from "../../src/lib/unidadDeVoto.js";
@@ -259,6 +261,38 @@ test("vista comparativa: una fila por legislador con sus cinco cifras, fórmulas
   const calificativo = visible.match(/.{0,30}\b(mejor|peor|ranking|puesto|campe[oó]n|faltador|vago)\b.{0,20}/i);
   assert.ok(!calificativo, `"${calificativo?.[0]}"`);
   assert.ok(texto(rutas.legisladores()).includes(`href="${rutas.votacionesNominales()}"`));
+});
+
+test("proyectos de cada legislador: una fila por persona con sus cifras, enlaces que existen y sin ranking (#184)", () => {
+  const periodo = periodos().find((p) => p.vigente).id;
+  const html = texto(rutas.legisladores());
+  assert.ok(html.includes(`id="${rutas.anclaProyectosPresentados}"`));
+  for (const c of proyectosPorLegislador(periodo)) {
+    const panel = html.split(`data-camara="${c.camara}"`)[1].split("data-camara=")[0];
+    const filas = panel.split('<tr data-legislador="').slice(1);
+    assert.deepEqual(filas.map((f) => f.split('"')[0]), c.filas.map((f) => f.slug), c.camara);
+    c.filas.forEach((f, n) => {
+      assert.ok(filas[n].includes(`href="${f.url}"`), f.slug);
+      const cifras = [...filas[n].matchAll(/<td class="cifra [^>]*>([^]*?)<\/td>/g)].map((x) => Number(x[1].replace(/<[^>]+>/g, "")));
+      assert.deepEqual(cifras, [f.total, f.ley, f.tramite, f.archivados], f.slug);
+      if (f.total) assert.ok(existsSync(join(dist, f.enlaces.total)), f.enlaces.total);
+      for (const e of Object.values(f.enlaces)) if (e) assert.ok(filas[n].includes(`href="${e}"`), e);
+    });
+  }
+  for (const o of ORDENES_PROYECTOS.filter((x) => x.valor)) assert.ok(html.includes(`data-orden="${o.valor}"`), o.valor);
+  assert.ok(html.includes(fijo(textos.legisladores.proyectosPorLegislador.aviso)), "Falta el aviso");
+  assert.ok(html.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.proyectosPorLegislador)}"`));
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.proyectosPorLegislador}"`), "Falta la sección en la metodología");
+  assert.match(texto(rutas.estadisticas()).split('class="autores-leyes"')[1] ?? "", new RegExp(`href="${rutas.proyectosPresentados()}"[^>]*>${textos.estadisticas.pagina.verAnalisisCompleto}`));
+  // El resumen por cámara, en Estadísticas, y sus diez legisladores con más proyectos convertidos en ley.
+  for (const url of [rutas.estadisticas()]) {
+    const resumen = texto(url).split('class="resumen-proyectos"')[1] ?? "";
+    assert.ok(resumen.includes(`href="${rutas.proyectosPresentados()}"`), url);
+    for (const c of proyectosPorLegislador(periodo)) {
+      const panel = resumen.split(`data-resumen="${c.camara}"`)[1] ?? "";
+      for (const k of ["total", "ley", "tramite", "archivados"]) assert.match(panel, new RegExp(`<strong[^>]*>${c.total[k].toLocaleString("es-PY")}</strong>`), `${url} ${c.camara} ${k}`);
+    }
+  }
 });
 
 test("coincidencia de votos: un bloque por grupo, cifras con su denominador, fórmula y títulos neutrales", () => {
@@ -1288,7 +1322,7 @@ test("ajustes de páginas (#98): tarjetas de enlace, 5 votaciones ajustadas por 
   const periodo = periodos().find((p) => p.vigente).id;
   const tarjetas = (html) => [...html.matchAll(/<a class="tarjeta-enlace" href="([^"]+)"/g)].map((m) => m[1]);
   const legis = texto(rutas.legisladores());
-  assert.deepEqual(tarjetas(legis), [rutas.parecidos(), rutas.apoyo(), rutas.coincidencia(), rutas.votacionesNominales(), rutas.mapaDiputados()]);
+  assert.deepEqual(tarjetas(legis), [rutas.parecidos(), rutas.apoyo(), rutas.coincidencia(), rutas.proyectosPresentados(), rutas.votacionesNominales(), rutas.mapaDiputados()]);
   assert.ok(legis.includes(fijo(textos.legisladores.listado.vistaCoincidenciaDescripcion)));
 
   const vot = texto(rutas.votaciones());

@@ -1,0 +1,50 @@
+---
+// Resumen de los proyectos de ley presentados en cada cámara (#184), con enlace a la tabla por legislador.
+// Está en Estadísticas.
+import BarraProyectos from "./BarraProyectos.astro";
+import { proyectosPorLegislador } from "../lib/proyectosPorLegislador.js";
+import * as rutas from "../lib/rutas.js";
+import { textos } from "../lib/contenido.js";
+const tx = textos.legisladores.proyectosPorLegislador;
+
+interface Props {
+  periodo: string;
+}
+const camaras = proyectosPorLegislador(Astro.props.periodo);
+---
+
+<section class="resumen-proyectos" aria-labelledby="titulo-resumen-proyectos">
+  <h2 id="titulo-resumen-proyectos">{tx.resumenTitulo}</h2>
+  <p class="lectura">{tx.resumenBajada}</p>
+  <div class="camaras">
+    {
+      camaras.map((c: any) => (
+        <div data-resumen={c.camara}>
+          <h3>{c.nombre}</h3>
+          <p class="total"><strong>{c.total.total.toLocaleString("es-PY")}</strong> {tx.resumenProyectos}</p>
+          <BarraProyectos cifras={c.total} sobre={c.total.total} leyenda />
+        </div>
+      ))
+    }
+  </div>
+  <p class="chico texto-suave lectura">{tx.resumenNota}</p>
+  <p><a href={rutas.proyectosPresentados()}>{tx.resumenEnlace}</a></p>
+</section>
+
+<style>
+  .resumen-proyectos {
+    margin: var(--espacio-6) 0;
+  }
+  .camaras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--espacio-4) var(--espacio-6);
+  }
+  h3,
+  .total {
+    margin: 0 0 var(--espacio-2);
+  }
+  .total strong {
+    font-size: var(--tamano-titulo-2);
+  }
+</style>

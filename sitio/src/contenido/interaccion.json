@@ -25,6 +25,13 @@
     "votosDistintosALaMayoria": "Votos distintos a la mayoría de su bancada (de mayor a menor %)",
     "votosDistintosALaMayoria2": "Votos distintos a la mayoría de su partido (de mayor a menor %)"
   },
+  "ordenProyectos": {
+    "apellido": "Apellido",
+    "presentados": "Más presentados primero",
+    "ley": "Más leyes primero",
+    "tramite": "Más en trámite primero",
+    "archivados": "Más archivados o retirados primero"
+  },
   "compartir": {
     "enlaceCopiado": "Enlace copiado",
     "noSePudoCopiar": "No se pudo copiar el enlace"

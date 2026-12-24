@@ -53,10 +53,10 @@ export function barrasDeReferencia(cuadro, id = cuadro.filas[0]?.id) {
 }
 
 /** Tipo oficial de los senadores vitalicios, que no ocupan una de las 45 bancas. */
-const VITALICIO = "VITALICIO";
+export const VITALICIO = "VITALICIO";
 
 /** Las dos cámaras en su orden, con sus bancas según la Constitución. */
-const CAMARAS = [
+export const CAMARAS = [
   { camara: "CAMARA DE SENADORES", nombre: tx.senadores, bancas: 45 },
   { camara: "CAMARA DE DIPUTADOS", nombre: tx.diputados, bancas: 80 },
 ];
