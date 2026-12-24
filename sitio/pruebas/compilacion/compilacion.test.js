@@ -560,8 +560,8 @@ test("mapa de diputados: una zona por departamento, la lista con cada diputado, 
   assert.equal((portada.match(/class="zona"/g) ?? []).length, m.zonas.length);
   assert.ok(portada.includes(`href="${rutas.mapaDiputados()}#${m.zonas[0].ancla}"`));
   assert.ok(portada.includes('class="mapa-lista" hidden') && portada.includes('id="mapa-detalle"'), "En la portada, la lista oculta alimenta el detalle");
-  // Orden de la portada (#92): más "rebeldes", coincidencia, test, leyes por tema, mapa, MCP y API (#218) y votaciones.
-  const orden = ['data-analisis="rankings"', 'data-analisis="coincidencia"', 'id="test-portada"', 'id="titulo-cuadro-temas"', 'id="mapa-portada"', 'class="usar-datos"', 'data-analisis="votaciones"'].map((m) => portada.indexOf(m));
+  // Orden de la portada (#92): más "rebeldes", coincidencia, test, MCP y API (#218), leyes por tema, mapa y votaciones.
+  const orden = ['data-analisis="rankings"', 'data-analisis="coincidencia"', 'id="test-portada"', 'class="usar-datos"', 'id="titulo-cuadro-temas"', 'id="mapa-portada"', 'data-analisis="votaciones"'].map((m) => portada.indexOf(m));
   assert.ok(orden.every((n, i) => n >= 0 && (i === 0 || n > orden[i - 1])), `Orden de la portada ${orden}`);
   assert.ok(texto(rutas.mapaDiputados()).includes(fijo(textos.legisladores.mapa.diputadosEnEjercicioEnEl)));
   assert.ok(html.includes("Natural Earth"));

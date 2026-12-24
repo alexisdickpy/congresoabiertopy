@@ -61,13 +61,13 @@ const mapa = mapaDeDiputados(vigente.id);
       <p><a class="boton" href={rutas.botTelegram()}>{tx.abrirElBot}</a></p>
     </section>
   </div>
+  <UsarDatosPortada />
   <CuadroTemas periodo={vigente.id} portada />
   <section aria-labelledby="mapa-portada">
     <h2 id="mapa-portada">{tx.diputadosPorDepartamento}</h2>
     <p class="lectura" set:html={md(tx.diputadosEnEjercicioElegiUn, { total: mapa.total, url1: crudo(rutas.mapaDiputados()) })} />
     <MapaDepartamentos mapa={mapa} sinLista />
   </section>
-  <UsarDatosPortada />
   <AnalisisPortada periodo={vigente.id} parte="votaciones" />
   <ColaborarPortada />
 </Base>
