@@ -13,15 +13,21 @@ import { esVotoEmitido, mayoriaDe } from "../lib/mayoria.js";
 import { clasePartido, partidoUnificado } from "../lib/partidos.js";
 import { perfilesDePartidos } from "../lib/perfilPartidos.js";
 import { datosDelTest, letraDe } from "../lib/testAfinidad.js";
+import textos from "./textos.json" with { type: "json" };
+
+const { cortas } = textos.preguntale;
 
 const OPUESTO = { SI: "NO", NO: "SI" };
 /** Clase del color de un partido sin color propio: los independientes. */
 const SIN_PARTIDO = "partido-otro";
 
-/** "¿Crear un registro?" → título "Crear un registro" y frase "crear un registro". */
-export function titulosDe(pregunta) {
-  const titulo = pregunta.trim().replace(/^¿\s*/, "").replace(/\s*\?$/, "");
-  return { titulo, frase: titulo.charAt(0).toLocaleLowerCase("es") + titulo.slice(1) };
+/** "¿Crear un registro?" → "Crear un registro". */
+export const tituloDe = (pregunta) => pregunta.trim().replace(/^¿\s*/, "").replace(/\s*\?$/, "");
+
+/** Versión corta de una propuesta, para que la frase se lea entera (textos.json). La completa va debajo. */
+function corta(id) {
+  if (!cortas[id]) throw new Error(`Falta la versión corta de la propuesta ${id} en Preguntale a un partido`);
+  return cortas[id];
 }
 
 /**
@@ -37,7 +43,8 @@ export function datosPreguntaPartido(periodo) {
 
   const propuestas = datosDelTest(periodo).preguntas.map((p) => ({
     id: p.id,
-    ...titulosDe(p.pregunta),
+    titulo: tituloDe(p.pregunta),
+    frase: corta(p.id),
     explicacion: p.explicacion,
     numeroLey: p.numeroLey,
     ley: p.ley,

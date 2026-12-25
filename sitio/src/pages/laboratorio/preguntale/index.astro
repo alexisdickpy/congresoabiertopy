@@ -28,7 +28,7 @@ const json = JSON.stringify({ datos, tx: tx.respuestas }).replace(/</g, "\\u003c
     <form class="frase" hidden>
       <span>{tx.antes}</span>
       <label class="solo-lectores" for="preguntale-partido">{tx.partido}</label>
-      <select id="preguntale-partido">
+      <select id="preguntale-partido" class={partido.clase}>
         {datos.partidos.map((p: any) => <option value={p.id}>{p.sigla}</option>)}
       </select>
       <span>{tx.aFavorDe}</span>
@@ -65,7 +65,10 @@ const json = JSON.stringify({ datos, tx: tx.respuestas }).replace(/</g, "\\u003c
   const partido = raiz.querySelector<HTMLSelectElement>("#preguntale-partido")!;
   const propuesta = raiz.querySelector<HTMLSelectElement>("#preguntale-propuesta")!;
 
-  const mostrar = () => (respuesta.innerHTML = htmlRespuesta(datos, tx, partido.value, propuesta.value));
+  function mostrar() {
+    partido.className = datos.partidos[partido.selectedIndex].clase;
+    respuesta.innerHTML = htmlRespuesta(datos, tx, partido.value, propuesta.value);
+  }
   /** Muestra la respuesta y deja la elección en la dirección, para compartirla. */
   function elegir() {
     mostrar();
@@ -97,6 +100,21 @@ const json = JSON.stringify({ datos, tx: tx.respuestas }).replace(/</g, "\\u003c
 </script>
 
 <style is:global>
+  /* El nombre de cada partido va en su color. En modo claro se oscurece, para que se lea. */
+  .preguntale {
+    --mezcla-partido: 100%;
+  }
+  :root[data-modo="claro"] .preguntale {
+    --mezcla-partido: 55%;
+  }
+  .preguntale #preguntale-partido,
+  .preguntale .ficha {
+    color: color-mix(in srgb, var(--borde-partido, var(--color-partido)) var(--mezcla-partido), var(--color-texto));
+  }
+  .preguntale .frase #preguntale-partido {
+    border-bottom-color: currentcolor;
+    font-weight: var(--peso-fuerte);
+  }
   .preguntale .frase:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
@@ -104,7 +122,7 @@ const json = JSON.stringify({ datos, tx: tx.respuestas }).replace(/</g, "\\u003c
     gap: var(--espacio-1) var(--espacio-2);
     margin: var(--espacio-5) 0;
     font-family: var(--fuente-titulo);
-    font-size: var(--tamano-titulo-1);
+    font-size: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
     line-height: var(--interlineado-titulo);
   }
   .preguntale .frase select {
@@ -117,10 +135,12 @@ const json = JSON.stringify({ datos, tx: tx.respuestas }).replace(/</g, "\\u003c
     border-bottom: var(--borde-grueso) solid var(--color-acento);
     border-radius: 0;
     background: transparent;
-    color: var(--color-acento);
     font: inherit;
     text-overflow: ellipsis;
     cursor: pointer;
+  }
+  .preguntale .frase #preguntale-propuesta {
+    color: var(--color-acento);
   }
   .preguntale .frase option {
     background: var(--color-fondo);
@@ -227,7 +247,6 @@ const json = JSON.stringify({ datos, tx: tx.respuestas }).replace(/</g, "\\u003c
     border: var(--borde-ancho) solid var(--color-borde);
     border-radius: var(--radio);
     background: transparent;
-    color: var(--color-texto);
     font: inherit;
     cursor: pointer;
   }

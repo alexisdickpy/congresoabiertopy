@@ -4,7 +4,7 @@ import { test } from "node:test";
 
 import textos from "../../src/laboratorio/textos.json" with { type: "json" };
 import { htmlRespuesta, porPosicion, posicion, TODAS } from "../../src/laboratorio/preguntaPartido.js";
-import { datosPreguntaPartido, titulosDe } from "../../src/laboratorio/preguntaPartidoDatos.js";
+import { datosPreguntaPartido, tituloDe } from "../../src/laboratorio/preguntaPartidoDatos.js";
 import { fuente } from "../../src/lib/datos.js";
 import { datosDelTest, posicionCombinada } from "../../src/lib/testAfinidad.js";
 
@@ -16,7 +16,10 @@ test("mismas propuestas y votaciones que el test de afinidad, sin signos de preg
   const { preguntas } = datosDelTest(PERIODO);
   assert.deepEqual(datos.propuestas.map((p) => [p.id, p.votaciones.map((v) => v.id)]), preguntas.map((p) => [p.id, p.votaciones.map((v) => v.id)]));
   for (const p of datos.propuestas) assert.ok(!/[¿?]/.test(p.titulo + p.frase), p.id);
-  assert.deepEqual(titulosDe("¿Dar almuerzo escolar?"), { titulo: "Dar almuerzo escolar", frase: "dar almuerzo escolar" });
+  assert.equal(tituloDe("¿Dar almuerzo escolar?"), "Dar almuerzo escolar");
+  // Cada propuesta tiene su versión corta, y no sobra ninguna. Más larga no entra en un celular.
+  assert.deepEqual(Object.keys(textos.preguntale.cortas), datos.propuestas.map((p) => p.id));
+  for (const p of datos.propuestas) assert.ok(p.frase.length <= 36, p.frase);
 });
 
 test("la posición de cada partido es la misma del test, y entran todos menos los independientes", () => {

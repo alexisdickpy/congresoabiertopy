@@ -43,7 +43,7 @@ function unaPropuesta(datos, tx, k, propuesta) {
         : `<p class="texto-suave">${escapar(fill(tx.sinLegisladores, { partido: partido.sigla }))}</p>`;
       const otros = GRUPOS.filter((g) => grupos[g].length)
         .map((g) => `<div class="grupo"><dt><i class="es-${g}"></i>${escapar(tx.grupos[g])}</dt><dd>${grupos[g]
-          .map((p) => `<button type="button" class="ficha" data-partido="${escapar(p.id)}"${p === partido ? ' aria-current="true"' : ""} title="${escapar(p.nombre)}"><span class="pip ${escapar(p.clase)}"></span> ${escapar(p.sigla)}</button>`)
+          .map((p) => `<button type="button" class="ficha ${escapar(p.clase)}" data-partido="${escapar(p.id)}"${p === partido ? ' aria-current="true"' : ""} title="${escapar(p.nombre)}"><span class="pip ${escapar(p.clase)}"></span> ${escapar(p.sigla)}</button>`)
           .join("")}</dd></div>`)
         .join("");
       return `<section class="camara" data-votacion="${v.id}">
