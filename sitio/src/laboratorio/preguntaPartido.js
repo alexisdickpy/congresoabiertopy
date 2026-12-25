@@ -8,17 +8,18 @@ import { fill } from "../lib/rellenar.js";
 export const TODAS = "todas";
 
 const escapar = (t) => String(t).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-const GRUPOS = ["favor", "contra", "sin", "nadie"];
+const GRUPOS = ["favor", "contra", "otros", "sin", "nadie"];
 
-/** "favor", "contra", "sin" (sin mayoría), "nadie" (ningún voto emitido) o null (sin legisladores en esa votación). */
+/** "favor", "contra", "otros" (más abstenciones o blancos que cualquier otra opción), "sin" (sin mayoría), "nadie" (ningún voto emitido) o null (sin legisladores en esa votación). */
 export function posicion(votos) {
   if (!votos) return null;
   const [letra, favor, contra, otros] = votos;
   if (favor + contra + otros === 0) return "nadie";
+  if (otros > favor && otros > contra) return "otros";
   return letra === POSICION.favor ? "favor" : letra === POSICION.contra ? "contra" : "sin";
 }
 
-/** Partidos de una votación según su posición, en el orden de los datos: { favor, contra, sin, nadie }. */
+/** Partidos de una votación según su posición, en el orden de los datos: { favor, contra, otros, sin, nadie }. */
 export function porPosicion(datos, votacion) {
   const grupos = Object.fromEntries(GRUPOS.map((g) => [g, []]));
   datos.partidos.forEach((p, k) => {
@@ -32,6 +33,13 @@ function unaPropuesta(datos, tx, k, propuesta) {
   const partido = datos.partidos[k];
   const camaras = propuesta.votaciones
     .map((v) => {
+      if (v.sinDatos) {
+        return `<section class="camara">
+  <h3>${escapar(tx.camaras[v.camara])}</h3>
+  <p class="veredicto sin-datos">${escapar(tx.sinDatos.titulo)}</p>
+  <p>${escapar(tx.sinDatos.texto)}</p>
+</section>`;
+      }
       const votos = v.votos[k];
       const cual = posicion(votos);
       const partes = votos ? ["favor", "contra", "otros", "nadie"].map((clave, n) => ({ clave, cantidad: votos[n + 1] })).filter((x) => x.cantidad) : [];
@@ -63,9 +71,9 @@ function unaPropuesta(datos, tx, k, propuesta) {
 function todasLasPropuestas(datos, tx, k) {
   const filas = datos.propuestas
     .map((p) => `<li><button type="button" data-propuesta="${escapar(p.id)}">${escapar(p.titulo)}</button><span class="marcas">${p.votaciones
-      .map((v) => ({ v, cual: posicion(v.votos[k]) }))
+      .map((v) => ({ v, cual: v.sinDatos ? "sinDatos" : posicion(v.votos[k]) }))
       .filter((x) => x.cual)
-      .map((x) => `<span class="marca es-${x.cual}"><i class="es-${x.cual}"></i>${escapar(tx.camaras[x.v.camara])}: <b>${escapar(tx.corta[x.cual])}</b></span>`)
+      .map((x) => `<span class="marca${x.cual === "sinDatos" ? " texto-suave" : ""}"><i class="es-${x.cual}"></i>${escapar(tx.camaras[x.v.camara])}: <b>${escapar(tx.corta[x.cual])}</b></span>`)
       .join("") || `<span class="marca texto-suave">${escapar(tx.corta.ninguno)}</span>`}</span></li>`)
     .join("");
   return `<h2>${escapar(fill(tx.todasTitulo, { partido: datos.partidos[k].nombre }))}</h2>

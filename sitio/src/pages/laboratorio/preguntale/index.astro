@@ -196,6 +196,12 @@ const json = JSON.stringify({ datos, tx: tx.respuestas }).replace(/</g, "\\u003c
     padding-bottom: 0.1em;
     border-bottom: var(--foco-ancho) solid var(--color-posicion);
   }
+  .preguntale .sin-datos {
+    color: var(--color-texto-suave);
+  }
+  .preguntale .es-sinDatos {
+    border: var(--borde-ancho) dashed var(--color-borde-fuerte);
+  }
   .preguntale .barra {
     display: flex;
     gap: 2px;

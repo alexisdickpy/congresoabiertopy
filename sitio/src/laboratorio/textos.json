@@ -678,27 +678,35 @@
       "respuesta": {
         "favor": "Sí, a favor",
         "contra": "No, en contra",
+        "otros": "Abstención o blanco",
         "sin": "Sin una mayoría",
         "nadie": "Sin votos emitidos"
       },
       "corta": {
         "favor": "a favor",
         "contra": "en contra",
+        "otros": "abstención o blanco",
         "sin": "sin mayoría",
         "nadie": "sin votos",
+        "sinDatos": "no se puede saber",
         "ninguno": "Sin legisladores en esa votación"
       },
       "votos": {
         "favor": "A favor",
         "contra": "En contra",
-        "otros": "Abstención u otro",
+        "otros": "Abstención o blanco",
         "nadie": "No emitió voto"
       },
       "grupos": {
         "favor": "A favor",
         "contra": "En contra",
+        "otros": "Abstención o blanco",
         "sin": "Sin mayoría",
         "nadie": "Sin votos"
+      },
+      "sinDatos": {
+        "titulo": "No se puede saber",
+        "texto": "Los datos oficiales no traen el voto de cada legislador en esta cámara. Por eso no se puede calcular cómo votó cada partido."
       },
       "sinLegisladores": "{partido} no tuvo legisladores en esta votación.",
       "todos": "Todos los partidos",
@@ -712,7 +720,8 @@
       "puntos": [
         "La respuesta es la opción con más votos entre los legisladores del partido que emitieron su voto. En algunos partidos es una sola persona. Es la misma regla del test de afinidad. [Cómo se calcula]({metodologia})",
         "\"No emitió voto\" reúne a quienes figuran como AUSENTE o NO VOTA en esa votación. No dice si estuvieron en la sesión ni por qué.",
-        "Cada cámara va por separado. En algunas propuestas solo hay votación nominal de una.",
+        "Cada cámara va por separado. Si los datos oficiales no traen el voto de cada legislador, no se puede calcular cómo votó cada partido.",
+        "En cuatro propuestas se suma la votación de Diputados, que el test no usa porque fue casi unánime.",
         "El partido es el que registran los datos del Congreso para el período. Los independientes no entran, porque no son un partido.",
         "Son solo las propuestas del test, no todo lo que se votó. No alcanzan para describir a un partido."
       ]

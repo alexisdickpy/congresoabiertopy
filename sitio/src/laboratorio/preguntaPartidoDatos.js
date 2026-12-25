@@ -3,6 +3,10 @@
 // Criterios:
 // - Propuestas y votaciones: las del test de afinidad (lib/testAfinidad.js), con su misma regla de posición: la opción
 //   con más votos entre los votos emitidos del partido. "A favor" es el voto que la pregunta indica en votoAFavor.
+// - El test deja afuera las votaciones casi unánimes, porque no sirven para comparar. Acá sí responden la pregunta: van
+//   en CASI_UNANIMES, todas de aprobación en general, donde SI es a favor.
+// - Cada propuesta lleva siempre las dos cámaras. Sin votación nominal en los datos no hay posición de ningún partido, y
+//   la página lo dice (sinDatos).
 // - Partido: el partido unificado que la API registra para cada legislador en el período, no por fecha. Los
 //   independientes no entran: no son un partido y no tienen una posición común.
 // - Orden de los partidos: el de sus perfiles, de más a menos legisladores en ejercicio. No es un ranking.
@@ -13,9 +17,19 @@ import { esVotoEmitido, mayoriaDe } from "../lib/mayoria.js";
 import { clasePartido, partidoUnificado } from "../lib/partidos.js";
 import { perfilesDePartidos } from "../lib/perfilPartidos.js";
 import { datosDelTest, letraDe } from "../lib/testAfinidad.js";
+import * as rutas from "../lib/rutas.js";
 import textos from "./textos.json" with { type: "json" };
 
 const { cortas } = textos.preguntale;
+
+/** Votaciones que el test no usa por ser casi unánimes: { propuesta: idVotacion }. */
+export const CASI_UNANIMES = {
+  "inscripcion-en-el-padron-electoral": 106355,
+  "creditos-de-carbono": 104376,
+  "himno-nacional-semanal": 105026,
+  "horario-oficial": 105815,
+};
+const CAMARAS = ["CAMARA DE SENADORES", "CAMARA DE DIPUTADOS"];
 
 const OPUESTO = { SI: "NO", NO: "SI" };
 /** Clase del color de un partido sin color propio: los independientes. */
@@ -32,11 +46,25 @@ function corta(id) {
 
 /**
  * { partidos: [{ id, sigla, nombre, clase }], propuestas: [{ id, titulo, frase, explicacion, numeroLey, ley,
- * votaciones: [{ id, camara, fecha, url, votos }] }] }. `votos` va en el orden de `partidos`: null si el partido no
+ * votaciones: [{ id, camara, fecha, url, votos }] }] }, con las dos cámaras en cada propuesta. Una cámara sin votación
+ * nominal en los datos va como { camara, sinDatos: true }. `votos` va en el orden de `partidos`: null si el partido no
  * tuvo legisladores en la votación, o [posición (letra), a favor, en contra, otros votos emitidos, sin voto emitido].
  */
 export function datosPreguntaPartido(periodo) {
-  const { legisladores, votos } = indice(periodo);
+  const { legisladores, votos, votaciones, leyes } = indice(periodo);
+  const casiUnanime = (p) => {
+    const id = CASI_UNANIMES[p.id];
+    if (!id) return [];
+    const v = votaciones.get(id);
+    const suLey = (v?._propio?.idLeyes ?? []).some((idLey) => leyes.get(idLey)?.numeroLey === p.numeroLey);
+    if (!suLey || p.votoAFavor !== "SI") throw new Error(`La votación ${id} no corresponde a la propuesta ${p.id}`);
+    return [{ id, camara: valor(v.tramitacion.camaraTramite), fecha: v.tramitacion._propio.fechaTramite, url: rutas.votacion(id) }];
+  };
+  /** Las dos cámaras de una propuesta, siempre en el mismo orden. */
+  const porCamara = (p) => {
+    const todas = [...p.votaciones, ...casiUnanime(p)];
+    return CAMARAS.map((camara) => todas.find((v) => v.camara === camara) ?? { camara, sinDatos: true });
+  };
   const partidos = perfilesDePartidos(periodo)
     .filter((p) => p.clase !== SIN_PARTIDO)
     .map((p) => ({ id: p.id, sigla: p.sigla, nombre: p.nombre, clase: p.clase }));
@@ -48,7 +76,8 @@ export function datosPreguntaPartido(periodo) {
     explicacion: p.explicacion,
     numeroLey: p.numeroLey,
     ley: p.ley,
-    votaciones: p.votaciones.map((v) => {
+    votaciones: porCamara(p).map((v) => {
+      if (v.sinDatos) return v;
       const porPartido = new Map();
       for (const voto of votos.get(v.id) ?? []) {
         const texto = valor(legisladores.get(Number(voto.idLegislador))?.partidoPolitico);
