@@ -39,6 +39,16 @@ test("una ley que reúne varios proyectos cuenta una vez por cada partido con au
   assert.equal(leyes["7751"].partidos.size, 2);
 });
 
+test("una ley con proyectos de distinta iniciativa va en una fila propia (#191)", () => {
+  const leyes = {};
+  for (const l of fuente(PERIODO, "leyes.json")) (leyes[l.numeroLey] ??= []).push(l.proyecto?.iniciativa);
+  const mixtas = Object.keys(leyes).filter((n) => leyes[n].includes("PODER EJECUTIVO") && leyes[n].includes("PARLAMENTARIA"));
+  for (const n of ["7300", "7519", "7544", "7572", "7617", "7751"]) assert.ok(mixtas.includes(n), n);
+  const cifras = Object.fromEntries(estadisticas(PERIODO).iniciativas.map((x) => [x.texto, x.cantidad]));
+  assert.equal(cifras["PARLAMENTARIA y PODER EJECUTIVO"], mixtas.length);
+  for (const una of ["PARLAMENTARIA", "PODER EJECUTIVO"]) assert.equal(cifras[una], Object.values(leyes).filter((x) => x.every((i) => i === una)).length, una);
+});
+
 test("el total de leyes es uno por número, y ningún partido lo supera", () => {
   const e = estadisticas(PERIODO);
   const total = new Set(fuente(PERIODO, "leyes.json").map((l) => l.numeroLey)).size;

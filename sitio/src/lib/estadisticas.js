@@ -28,6 +28,16 @@ function contar(textos) {
   return [...cuenta.entries()].map(([texto, cantidad]) => ({ texto, cantidad })).sort(deMayorAMenor);
 }
 
+/** Iniciativa de cada ley, según todos sus registros: las distintas van juntas, para que cada ley cuente una sola vez (#191). */
+function iniciativas(registros) {
+  const porLey = new Map(registros.map((l) => [l.numeroLey, new Set()]));
+  for (const l of registros) {
+    const iniciativa = valor(l.proyecto?.iniciativa);
+    if (iniciativa) porLey.get(l.numeroLey).add(iniciativa);
+  }
+  return contar([...porLey.values()].map((s) => [...s].sort().join(" y ") || txc.sinDato));
+}
+
 /** Estadísticas de un período. */
 export function estadisticas(periodo) {
   // Una ley por número: el Congreso publica a veces más de un registro con el mismo número.
@@ -61,7 +71,7 @@ export function estadisticas(periodo) {
     votaciones: votaciones.length,
     decisiones: decisionesSinNominal(periodo),
     leyesPorAnio: contar(leyes.map((l) => (l._propio?.fechaSancion ?? "").slice(0, 4) || txc.sinDato)).sort((a, b) => a.texto.localeCompare(b.texto)),
-    iniciativas: contar(leyes.map((l) => valor(l.proyecto?.iniciativa) ?? txc.sinDato)),
+    iniciativas: iniciativas(registros),
     leyesPorPartido: [...porPartido.values()].map((p) => ({ texto: p.sigla, clase: p.clase, cantidad: p.leyes.size })).sort(deMayorAMenor),
     autores: autoresConLeyes
       .map((f) => ({ slug: f.slug, texto: f.nombre, url: f.url, clase: f.clase, cantidad: f.ley, cifras: { total: f.total, ley: f.ley, tramite: f.tramite, archivados: f.archivados, otros: f.otros } }))

@@ -7,6 +7,7 @@
     "aparteSenadoresVitaliciosSinBanca": " Aparte, {vitalicios} senadores vitalicios, sin banca.",
     "porAnoDeSancion": "Por año de sanción",
     "porIniciativa": "Por iniciativa",
+    "segunElDatoOficialDe": "Las leyes que reúnen proyectos de distinta iniciativa van aparte.",
     "porPartidoDeSusAutores": "Por partido de sus autores",
     "unaLeyCuentaUnaVez": "Si una ley tiene autores de varios partidos, cuenta una vez para cada uno. Si reúne varios proyectos, se cuentan los autores de todos. Por eso la suma de todos los partidos es mayor que el total de leyes.",
     "legisladoresConMasLeyesDe": "Legisladores con más proyectos convertidos en ley",
