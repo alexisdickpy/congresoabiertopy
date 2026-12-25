@@ -1,0 +1,281 @@
+---
+// "Preguntale a un partido" (#100): "¿Votó [partido] a favor de [propuesta]?", con las votaciones del test de afinidad.
+// La respuesta inicial sale al compilar y se lee sin JavaScript. No se indexa.
+import Base from "../../../layouts/Base.astro";
+import Aviso from "../../../laboratorio/Aviso.astro";
+import textos from "../../../laboratorio/textos.json";
+import { htmlRespuesta, TODAS } from "../../../laboratorio/preguntaPartido.js";
+import { datosPreguntaPartido } from "../../../laboratorio/preguntaPartidoDatos.js";
+import { crudo, fill, md } from "../../../lib/contenido.js";
+import { periodos } from "../../../lib/datos.js";
+import * as rutas from "../../../lib/rutas.js";
+const tx = textos.preguntale;
+const datos = datosPreguntaPartido(periodos().find((p) => p.vigente).id);
+const [partido] = datos.partidos;
+const [propuesta] = datos.propuestas;
+// "<" escapado para que ningún texto pueda cerrar la etiqueta <script>.
+const json = JSON.stringify({ datos, tx: tx.respuestas }).replace(/</g, "\\u003c");
+---
+
+<Base titulo={tx.titulo} descripcion={tx.descripcion} indexar={false}>
+  <Aviso />
+  <p class="chico"><a href={rutas.laboratorio()}>← {textos.portada.titulo}</a></p>
+  <h1>{tx.titulo}</h1>
+  <p class="lectura">{tx.intro}</p>
+
+  <div class="preguntale" data-param-partido={rutas.parametroPartidoPregunta} data-param-propuesta={rutas.parametroPropuesta}>
+    <script type="application/json" class="datos-preguntale" set:html={json} />
+    <form class="frase" hidden>
+      <span>{tx.antes}</span>
+      <label class="solo-lectores" for="preguntale-partido">{tx.partido}</label>
+      <select id="preguntale-partido">
+        {datos.partidos.map((p: any) => <option value={p.id}>{p.sigla}</option>)}
+      </select>
+      <span>{tx.aFavorDe}</span>
+      <label class="solo-lectores" for="preguntale-propuesta">{tx.propuesta}</label>
+      <span class="con-cierre">
+        <select id="preguntale-propuesta">
+          {datos.propuestas.map((p: any) => <option value={p.id}>{p.frase}</option>)}
+          <option value={TODAS}>{fill(tx.todas, { cantidad: datos.propuestas.length })}</option>
+        </select><span>{tx.cierre}</span>
+      </span>
+    </form>
+    <noscript><p><strong>{fill(tx.sinJavascript, { partido: partido.sigla, propuesta: propuesta.frase })}</strong></p></noscript>
+    <div class="respuesta" aria-live="polite" set:html={htmlRespuesta(datos, tx.respuestas, partido.id, propuesta.id)} />
+  </div>
+
+  <p class="invitacion"><span>{tx.invitacion}</span> <a class="boton" href={rutas.testAfinidad()}>{tx.hacerTest}</a></p>
+
+  <section aria-labelledby="como-se-hizo">
+    <h2 id="como-se-hizo">{tx.metodo.titulo}</h2>
+    <ul class="lectura chico">
+      {tx.metodo.puntos.map((x) => <li set:html={md(x, { metodologia: crudo(rutas.metodologia(rutas.anclasMetodologia.testAfinidad)) })} />)}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  import { htmlRespuesta } from "../../../laboratorio/preguntaPartido.js";
+
+  const raiz = document.querySelector<HTMLElement>(".preguntale")!;
+  const { datos, tx } = JSON.parse(raiz.querySelector(".datos-preguntale")!.textContent!);
+  const { paramPartido, paramPropuesta } = raiz.dataset as Record<string, string>;
+  const frase = raiz.querySelector<HTMLFormElement>(".frase")!;
+  const respuesta = raiz.querySelector<HTMLElement>(".respuesta")!;
+  const partido = raiz.querySelector<HTMLSelectElement>("#preguntale-partido")!;
+  const propuesta = raiz.querySelector<HTMLSelectElement>("#preguntale-propuesta")!;
+
+  const mostrar = () => (respuesta.innerHTML = htmlRespuesta(datos, tx, partido.value, propuesta.value));
+  /** Muestra la respuesta y deja la elección en la dirección, para compartirla. */
+  function elegir() {
+    mostrar();
+    const url = new URL(location.href);
+    url.searchParams.set(paramPartido, partido.value);
+    url.searchParams.set(paramPropuesta, propuesta.value);
+    history.replaceState(null, "", url);
+  }
+  const buscados = new URLSearchParams(location.search);
+  for (const [select, parametro] of [[partido, paramPartido], [propuesta, paramPropuesta]] as const) {
+    const pedido = buscados.get(parametro);
+    select.selectedIndex = Math.max(0, [...select.options].findIndex((o) => o.value === pedido));
+    select.addEventListener("change", elegir);
+  }
+  frase.addEventListener("submit", (e) => e.preventDefault());
+  // Un partido de las listas, o una propuesta de la lista completa, cambia la pregunta.
+  respuesta.addEventListener("click", (e) => {
+    const boton = (e.target as HTMLElement).closest<HTMLElement>("button[data-partido], button[data-propuesta]");
+    if (!boton) return;
+    const { partido: p, propuesta: q } = boton.dataset;
+    if (p) partido.value = p;
+    if (q) propuesta.value = q;
+    elegir();
+    (p ? partido : propuesta).focus({ preventScroll: true });
+    frase.scrollIntoView({ block: "nearest" });
+  });
+  mostrar();
+  frase.hidden = false;
+</script>
+
+<style is:global>
+  .preguntale .frase:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--espacio-1) var(--espacio-2);
+    margin: var(--espacio-5) 0;
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-1);
+    line-height: var(--interlineado-titulo);
+  }
+  .preguntale .frase select {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    field-sizing: content;
+    padding: 0 var(--espacio-1);
+    border: 0;
+    border-bottom: var(--borde-grueso) solid var(--color-acento);
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-acento);
+    font: inherit;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  .preguntale .frase option {
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--fuente-texto);
+    font-size: var(--tamano-base);
+  }
+  .preguntale .con-cierre {
+    display: inline-flex;
+    align-items: baseline;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .preguntale .respuesta h2 {
+    margin: 0 0 var(--espacio-2);
+    font-size: var(--tamano-titulo-3);
+  }
+  .preguntale .camaras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--espacio-5) var(--espacio-6);
+    margin: var(--espacio-5) 0;
+  }
+  .preguntale .camara {
+    min-width: 0;
+    max-width: 36rem;
+    padding-top: var(--espacio-3);
+    border-top: var(--borde-grueso) solid var(--color-borde-fuerte);
+  }
+  .preguntale .camara h3,
+  .preguntale .camara h4 {
+    margin: 0;
+    font-family: var(--fuente-texto);
+    font-size: var(--tamano-base);
+  }
+  .preguntale .camara h4 {
+    margin: var(--espacio-4) 0 var(--espacio-2);
+    font-size: var(--tamano-chico);
+    color: var(--color-texto-suave);
+  }
+  .preguntale .es-favor { --color-posicion: var(--color-voto-si); }
+  .preguntale .es-contra { --color-posicion: var(--color-voto-no); }
+  .preguntale .es-otros { --color-posicion: var(--color-voto-abstencion); }
+  .preguntale .es-sin,
+  .preguntale .es-nadie { --color-posicion: var(--color-borde-fuerte); }
+  .preguntale .veredicto {
+    margin: var(--espacio-1) 0 var(--espacio-2);
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-1);
+    line-height: 1.1;
+  }
+  .preguntale .veredicto strong {
+    padding-bottom: 0.1em;
+    border-bottom: var(--foco-ancho) solid var(--color-posicion);
+  }
+  .preguntale .barra {
+    display: flex;
+    gap: 2px;
+    height: var(--espacio-3);
+    margin: var(--espacio-4) 0 var(--espacio-2);
+    border-radius: var(--radio);
+    overflow: hidden;
+  }
+  .preguntale .barra span {
+    flex: 1 1 0;
+    background: var(--color-posicion);
+  }
+  .preguntale .barra .es-nadie {
+    opacity: 0.4;
+  }
+  .preguntale .cuenta {
+    display: inline-block;
+    margin-right: var(--espacio-3);
+    white-space: nowrap;
+  }
+  .preguntale .camara i,
+  .preguntale .marca i {
+    display: inline-block;
+    width: var(--tamano-pip);
+    height: var(--tamano-pip);
+    margin-right: var(--espacio-1);
+    border-radius: 2px;
+    background: var(--color-posicion);
+  }
+  .preguntale dl {
+    margin: 0 0 var(--espacio-3);
+  }
+  .preguntale .grupo {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: var(--espacio-2);
+    padding: var(--espacio-2) 0;
+    border-top: var(--borde-ancho) solid var(--color-borde);
+    font-size: var(--tamano-chico);
+  }
+  .preguntale dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-1);
+    margin: 0;
+  }
+  .preguntale .ficha {
+    padding: var(--espacio-1) var(--espacio-2);
+    border: var(--borde-ancho) solid var(--color-borde);
+    border-radius: var(--radio);
+    background: transparent;
+    color: var(--color-texto);
+    font: inherit;
+    cursor: pointer;
+  }
+  .preguntale .ficha:hover,
+  .preguntale .ficha[aria-current] {
+    border-color: var(--color-acento);
+  }
+  .preguntale .ficha[aria-current] {
+    font-weight: var(--peso-fuerte);
+  }
+  .preguntale .propuestas {
+    max-width: 52rem;
+    margin: var(--espacio-3) 0 var(--espacio-5);
+    padding: 0;
+    list-style: none;
+  }
+  .preguntale .propuestas li {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--espacio-1) var(--espacio-4);
+    padding: var(--espacio-3) 0;
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  .preguntale .propuestas button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-enlace);
+    font: inherit;
+    text-align: left;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .preguntale .marcas {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: var(--espacio-1) var(--espacio-4);
+    font-size: var(--tamano-chico);
+  }
+  .invitacion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-3);
+    margin: var(--espacio-5) 0 var(--espacio-6);
+    padding: var(--espacio-4);
+    border-left: var(--foco-ancho) solid var(--color-acento);
+    background: var(--color-superficie);
+  }
+</style>

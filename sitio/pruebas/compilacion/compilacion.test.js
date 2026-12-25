@@ -1476,6 +1476,17 @@ test("la página de audios ofrece las mismas sesiones que sus datos (#196)", () 
   }
 });
 
+test("Preguntale a un partido se lee sin JavaScript y enlaza páginas que existen (#100)", () => {
+  const html = leer(rutas.preguntale());
+  const respuesta = html.split('class="respuesta"')[1].split('class="invitacion"')[0];
+  const enlaces = [...respuesta.matchAll(/href="(\/(?:votacion|leyes)\/[^"]+)"/g)].map(([, url]) => url);
+  assert.ok(enlaces.length >= 2);
+  for (const [, url] of html.matchAll(/"(?:url|ley)":"(\/[^"]+)"/g)) enlaces.push(url);
+  for (const url of enlaces) assert.ok(existsSync(pagina(url)), url);
+  assert.ok(html.includes(`href="${rutas.testAfinidad()}"`));
+  assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.preguntale()}"`));
+});
+
 test("los videos del Senado se enlazan sin cargar nada de YouTube (#197)", () => {
   const html = leer(rutas.videos());
   assert.ok(html.includes("https://www.youtube.com/watch?v="));

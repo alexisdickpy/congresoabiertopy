@@ -144,6 +144,10 @@ export const salariosDatos = () => `${salarios()}datos.json`;
 export const consultas = () => `${laboratorio()}consultas/`;
 export const apiConsultas = () => "https://congresoabiertopy.com/api/consultas";
 export const apiConsultasLocal = () => "http://localhost:8790/api/consultas";
+/** Preguntale a un partido (#100). Lo elegido: ?partido=…&propuesta=… */
+export const preguntale = () => `${laboratorio()}preguntale/`;
+export const parametroPartidoPregunta = "partido";
+export const parametroPropuesta = "propuesta";
 export const youtube = (idVideo) => `https://www.youtube.com/watch?v=${idVideo}`;
 export const issue = (numero) => `${repositorio}/issues/${numero}`;
 
