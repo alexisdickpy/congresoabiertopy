@@ -1,5 +1,5 @@
-# Actualización semanal de los debates, las palabras, las votaciones, los audios y los salarios de Diputados para la versión
-# de prueba (#194, #195, #196, #198, #217, #225).
+# Actualización semanal de los debates, las palabras, las votaciones, los audios, la asistencia y los salarios de Diputados
+# para la versión de prueba (#194, #195, #196, #198, #200, #217, #225).
 #
 # - Corre desde main, porque GitHub solo ejecuta las tareas programadas de la rama principal, pero confirma en la rama
 #   laboratorio: no cambia nada del sitio publicado.
@@ -46,7 +46,7 @@ jobs:
           cache-dependency-path: sitio/package-lock.json
 
       # El de Ubuntu (Poppler) pega palabras y nombres en estos PDF. Este es el oficial de Xpdf, siempre la misma versión.
-      # Si no se puede instalar, los debates y los salarios quedan con su última copia y lo demás sigue.
+      # Si no se puede instalar, los debates, la asistencia y los salarios quedan con su última copia y lo demás sigue.
       - name: Instalar el pdftotext de Xpdf
         continue-on-error: true
         env:
@@ -72,17 +72,19 @@ jobs:
           leer palabras
           leer votaciones "$RUNNER_TEMP/sesiones" $RECIENTES
           leer audios "$RUNNER_TEMP/sesiones" $RECIENTES
+          leer asistencia "$RUNNER_TEMP/sesiones" $RECIENTES
           leer salarios "$RUNNER_TEMP/nominas" --camara diputados $RECIENTES
           cat "$RUNNER_TEMP/resumen.txt" >> "$GITHUB_STEP_SUMMARY"
           git restore datos/fuente
 
       - name: Comprobar los datos
         run: |
-          python3 -m unittest laboratorio.pruebas.test_debates laboratorio.pruebas.test_votaciones laboratorio.pruebas.test_audios laboratorio.pruebas.test_salarios
+          python3 -m unittest laboratorio.pruebas.test_debates laboratorio.pruebas.test_votaciones laboratorio.pruebas.test_audios laboratorio.pruebas.test_asistencia laboratorio.pruebas.test_salarios
           cd sitio
           npm ci --silent
           node pruebas/unidad/laboratorio.test.js
           node pruebas/unidad/audios.test.js
+          node pruebas/unidad/asistencia.test.js
           node pruebas/unidad/debates.test.js
           node pruebas/unidad/salarios.test.js
 
