@@ -519,7 +519,7 @@ El bot de Telegram del proyecto avisa de la actividad del Congreso. Al empezar, 
 - **Composición.** Los hemiciclos de composición muestran a los legisladores en ejercicio según la API, sin los senadores vitalicios, que no ocupan ninguna de las 45 bancas. Los puntos no están en la ubicación real de las bancas.
 - **Colores de partidos.** Identifican a cada partido y siempre van junto a su sigla o nombre. No implican valoración. Los partidos sin color propio llevan un color neutro.
 - **Votos por tema.** La página muestra solo el reparto por partido. La tabla descargable conserva también el de bancadas.
-- **Estadísticas.** Son recuentos propios sobre los datos abiertos. Una ley cuenta una vez por número. La API no publica el género de los legisladores, por lo que no hay cifras por género.
+- **Estadísticas.** Son recuentos propios sobre los datos abiertos. Una ley cuenta una vez por número. En "Por partido de sus autores", una ley que reúne varios proyectos cuenta una vez para cada partido con algún autor en cualquiera de ellos (#191). La API no publica el género de los legisladores, por lo que no hay cifras por género.
 
 ## Listado de proyectos de ley
 

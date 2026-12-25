@@ -68,8 +68,9 @@
       },
       {
         "titulo": "Autores de leyes con varios proyectos",
-        "texto": "Contar a los autores de todos los proyectos que terminaron en una misma ley.",
-        "issue": 191
+        "texto": "Algunas leyes reúnen varios proyectos. En esta versión de Estadísticas, \"Por partido de sus autores\" cuenta a los autores de todos.",
+        "issue": 191,
+        "clave": "estadisticas"
       },
       {
         "titulo": "Preguntale a los datos",
