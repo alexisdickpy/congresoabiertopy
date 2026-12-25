@@ -1,15 +1,17 @@
-# Actualización semanal de los debates, las palabras, las votaciones y los audios de Diputados para la versión de prueba
-# (#194, #195, #196, #198, #217).
+# Actualización semanal de los debates, las palabras, las votaciones, los audios y los salarios de Diputados para la versión
+# de prueba (#194, #195, #196, #198, #217, #225).
 #
 # - Corre desde main, porque GitHub solo ejecuta las tareas programadas de la rama principal, pero confirma en la rama
 #   laboratorio: no cambia nada del sitio publicado.
 # - La lista de sesiones, los legisladores y las votaciones oficiales son los de main, que se sincronizan a diario. Se usan
 #   para leer y comparar, y no se confirman en laboratorio.
-# - Lee las sesiones y los diarios nuevos y los de los últimos 60 días. Lanzada a mano con "completa", vuelve a leer todo.
+# - Lee las sesiones y los diarios nuevos y los de los últimos 60 días, y las nóminas nuevas y las de los últimos 2 meses.
+#   Lanzada a mano con "completa", vuelve a leer todo.
+# - Las nóminas traen datos de todo el personal: los PDF quedan en la carpeta temporal, que se borra con la máquina.
 # - Si una fuente falla o viene incompleta, se conserva su última copia y se confirma lo demás. Si los datos nuevos no
 #   pasan las pruebas, no se confirma nada. En los dos casos la ejecución queda como fallida y GitHub avisa por correo.
 #   También avisa si hay algo para revisar a mano.
-name: Debates, votaciones y audios de Diputados
+name: Debates, votaciones, audios y salarios de Diputados
 
 on:
   schedule:
@@ -17,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       completa:
-        description: "Volver a leer todas las sesiones y todos los diarios"
+        description: "Volver a leer todas las sesiones, los diarios y las nóminas"
         type: boolean
         default: false
 
@@ -44,7 +46,7 @@ jobs:
           cache-dependency-path: sitio/package-lock.json
 
       # El de Ubuntu (Poppler) pega palabras y nombres en estos PDF. Este es el oficial de Xpdf, siempre la misma versión.
-      # Si no se puede instalar, los debates quedan con su última copia y lo demás sigue.
+      # Si no se puede instalar, los debates y los salarios quedan con su última copia y lo demás sigue.
       - name: Instalar el pdftotext de Xpdf
         continue-on-error: true
         env:
@@ -58,7 +60,7 @@ jobs:
           tar -xzf xpdf.tar.gz "$ARCHIVO/bin64/pdftotext"
           echo "$RUNNER_TEMP/$ARCHIVO/bin64" >> "$GITHUB_PATH"
 
-      - name: Leer los debates, las votaciones y los audios
+      - name: Leer los debates, las votaciones, los audios y los salarios
         env:
           RECIENTES: ${{ !inputs.completa && '--recientes' || '' }}
         run: |
@@ -70,28 +72,30 @@ jobs:
           leer palabras
           leer votaciones "$RUNNER_TEMP/sesiones" $RECIENTES
           leer audios "$RUNNER_TEMP/sesiones" $RECIENTES
+          leer salarios "$RUNNER_TEMP/nominas" --camara diputados $RECIENTES
           cat "$RUNNER_TEMP/resumen.txt" >> "$GITHUB_STEP_SUMMARY"
           git restore datos/fuente
 
       - name: Comprobar los datos
         run: |
-          python3 -m unittest laboratorio.pruebas.test_debates laboratorio.pruebas.test_votaciones laboratorio.pruebas.test_audios
+          python3 -m unittest laboratorio.pruebas.test_debates laboratorio.pruebas.test_votaciones laboratorio.pruebas.test_audios laboratorio.pruebas.test_salarios
           cd sitio
           npm ci --silent
           node pruebas/unidad/laboratorio.test.js
           node pruebas/unidad/audios.test.js
           node pruebas/unidad/debates.test.js
+          node pruebas/unidad/salarios.test.js
 
       - name: Confirmar en la rama laboratorio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add laboratorio/datos/debates laboratorio/datos/debates-lectura.json laboratorio/datos/*-diputados.json
+          git add laboratorio/datos/debates laboratorio/datos/debates-lectura.json laboratorio/datos/*-diputados.json laboratorio/datos/salarios.json
           if git diff --cached --quiet; then
             echo "Nada que confirmar."
             exit 0
           fi
-          git commit -q -m "Debates, votaciones y audios de Diputados actualizados"
+          git commit -q -m "Debates, votaciones, audios y salarios de Diputados actualizados"
           for intento in 1 2 3; do
             git push origin HEAD:laboratorio && exit 0
             git pull --rebase origin laboratorio
