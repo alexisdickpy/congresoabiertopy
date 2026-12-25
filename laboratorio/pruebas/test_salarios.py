@@ -1,5 +1,6 @@
 """Nóminas de los legisladores (#52). Los nombres del personal y todos los números de cédula son inventados."""
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -104,6 +105,33 @@ class Renovar(unittest.TestCase):
         with tempfile.TemporaryDirectory() as c, mock.patch.object(s, "leer_indice", lambda *_: ({"2025-03": ("u", None)}, "2025-04-01")):
             with self.assertRaisesRegex(ValueError, "2025-02"):
                 s.renovar_camara("senado", Path(c), LEGISLADORES, {"nominas": [{"mes": "2025-02", "nomina": "u"}]}, True)
+
+    def test_nomina_nueva_con_un_nombre_o_un_concepto_desconocido(self):
+        previo = {"nominas": [{"mes": "2025-02", "nomina": "a", "filas": []}]}
+        indice = {"2025-02": ("a", None), "2025-03": ("b", None)}
+        def renovar(*filas):
+            with mock.patch.object(s, "leer_indice", lambda *_: (indice, "2025-04-01")), mock.patch.object(s, "bajar_pdf"), \
+                 mock.patch.object(s, "texto_de", lambda _: "\n".join(filas)), mock.patch.object(s, "por_leer", lambda *_: ["2025-03"]), \
+                 mock.patch.object(s, "comprobar"), mock.patch("builtins.print"):
+                return s.renovar_camara("senado", Path("."), LEGISLADORES, previo, True)
+        nominas = renovar(fila(LILIAN, DIETA), fila(LILIAN, "145 10 S01 100 100 OTRA COSA"))["nominas"]
+        self.assertEqual([(n["mes"], n.get("sinReconocer")) for n in nominas], [("2025-02", None), ("2025-03", [145])])
+        with self.assertRaisesRegex(ValueError, "ANA PEREZ"):
+            renovar(fila(LILIAN, DIETA), fila("3333 ANA PEREZ PERMANENTE", DIETA))
+
+
+class Archivo(unittest.TestCase):
+    def test_solo_legislador_concepto_y_montos(self):
+        datos = json.loads(s.SALIDA.read_text("utf-8"))
+        personas = {x["idLegislador"] for x in json.loads((s.DATOS / "legisladores.json").read_text("utf-8"))}
+        self.assertEqual(set(datos), set(s.BANCAS))
+        for camara, d in datos.items():
+            self.assertRegex(d["leido"], r"^20\d\d-\d\d-\d\d$")
+            for n in d["nominas"]:
+                self.assertLessEqual(set(n), {"mes", "nomina", "publicada", "incompleta", "sinReconocer", "filas"})
+                for id_, objeto, presupuestado, devengado, *otro in n["filas"]:
+                    self.assertTrue(id_ in personas and objeto in s.CONCEPTOS and presupuestado >= devengado >= 0, (camara, n["mes"], id_))
+                    self.assertTrue(not otro or otro[0] < n["mes"])
 
 
 if __name__ == "__main__":

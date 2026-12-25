@@ -40,10 +40,10 @@ Necesita `curl` y el `pdftotext` de [Xpdf](https://www.xpdfreader.com/download.h
 
 | Prueba | Quién la renueva | Cuándo |
 |---|---|---|
-| Debates, palabras, votaciones y audios de Diputados | `.github/workflows/laboratorio-diputados.yml` | Lunes |
+| Debates, palabras, votaciones, audios y salarios de Diputados | `.github/workflows/laboratorio-diputados.yml` | Lunes |
 | Datos oficiales y resto de la rama principal (#222) | `.github/workflows/laboratorio-datos.yml` | Lunes, antes que las demás |
 | Viajes de Diputados | `.github/workflows/viajes.yml` | Lunes |
-| Viajes y videos del Senado | `laboratorio.tarea_senado`, desde una computadora | Domingos |
+| Viajes, videos y salarios del Senado | `laboratorio.tarea_senado`, desde una computadora | Domingos |
 
 La tarea de los datos oficiales une `main` a `laboratorio` y sube la unión solo si pasan todas las pruebas. Ante un conflicto o una prueba que falla no cambia nada y GitHub avisa por correo: la unión se hace a mano. También avisa si en `main` cambió alguna tarea de `.github/workflows`, porque GitHub no deja que otra tarea suba esos archivos: conviene unir `main` a mano al integrar un PR así.
 
@@ -120,7 +120,9 @@ python -m laboratorio.salarios CARPETA   # CARPETA fuera del repositorio: guarda
 python -m laboratorio.salarios CARPETA --camara senado --recientes   # con una carpeta vacía: solo lo nuevo y los últimos 2 meses
 ```
 
-Escribe `datos/salarios.json`. Necesita el `pdftotext` de Xpdf. Todavía se corre a mano.
+Escribe `datos/salarios.json`. Necesita el `pdftotext` de Xpdf, que en Windows viene con Git.
+
+- **Actualización (#225):** las tareas semanales leen las nóminas nuevas, las que cambiaron de enlace y las de los últimos 2 meses. Los PDF van a una carpeta temporal y no se guardan. Si los salarios del Senado llevan más de 15 días sin leerse, falla la tarea del lunes de los viajes y GitHub avisa por correo.
 
 - **Fuentes:** las nóminas mensuales de la Ley 5189/2014 de [Diputados](https://diputados.gov.py/transparencia/ley-5189) y del [Senado](https://www.senado.gov.py/index.php/enlaces-adicionales/menu-transparencia-activa/sub-menu-nominas-y-listados.html), desde julio de 2023. Van por separado: no se suman ni se comparan.
 - **Datos personales:** los PDF traen a todo el personal, con su cédula. Quedan fuera del repositorio y solo se guarda, de cada legislador, el mes, el concepto y los montos. No copiar filas de los PDF en commits, Issues ni pruebas.

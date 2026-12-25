@@ -15,7 +15,8 @@ Criterios:
 - Es legislador quien cobra dieta (objeto del gasto 112), que es solo de ellos. Su nombre tiene que corresponder a una
   única persona del período: si uno no se identifica, no se guarda nada de esa cámara.
 - El concepto es el objeto del gasto de la nómina (CONCEPTOS). El sueldo (111) no se guarda: es de otro cargo público, con
-  permiso. Un objeto nuevo tampoco, y se avisa con REVISAR.
+  permiso. Un objeto nuevo tampoco: queda su número en
+  sinReconocer y se avisa con REVISAR.
 - Los montos van como figuran, también los que están en 0. Si la nómina dice que un pago corresponde a otro mes, queda
   anotado. Un mes sin nómina publicada queda sin datos.
 - Las cámaras van por separado: el "devengado" no es lo mismo en las dos. En Diputados es siempre el presupuestado menos un
@@ -252,7 +253,7 @@ def renovar_camara(camara, carpeta, legisladores, previo, recientes):
         if nuevos:
             print(f"REVISAR, {camara} {mes}: conceptos que no se conocen, objeto del gasto {sorted(nuevos)}")
         nominas[mes] = {"mes": mes, "nomina": url, **({"publicada": publicada} if publicada else {}),
-                        **({"incompleta": True} if incompleta else {}), "filas": filas}
+                        **({"incompleta": True} if incompleta else {}), **({"sinReconocer": sorted(nuevos)} if nuevos else {}), "filas": filas}
     print(f"{camara}: {len(nominas)} nóminas, de {min(nominas)} a {max(nominas)}; {len(leer)} leídas ahora")
     return {"fuente": SENADO if camara == "senado" else DIPUTADOS, "leido": dia, "nominas": [nominas[m] for m in sorted(nominas)]}
 

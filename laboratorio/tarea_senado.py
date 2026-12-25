@@ -1,14 +1,16 @@
-"""Actualización semanal de los viajes (#215) y los videos (#217) del Senado desde una computadora.
+"""Actualización semanal de los viajes (#215), los videos (#217) y los salarios (#225) del Senado desde una computadora.
 
     python -m laboratorio.tarea_senado
 
 La corre el Programador de tareas de Windows, porque el sitio del Senado rechaza los pedidos de GitHub. Usa una copia del
 repositorio solo para esto, nunca una donde se trabaja. Trae la última versión de la rama, lee lo nuevo,
-comprueba los datos y los sube. Si una de las dos lecturas falla, queda su última copia y la otra se sube igual. Los videos
-necesitan la variable de entorno YOUTUBE_CLAVE. Deja el detalle en tmp/tarea-senado.log.
+comprueba los datos y los sube. Si una de las lecturas falla, queda su última copia y las demás se suben igual. Los videos
+necesitan la variable de entorno YOUTUBE_CLAVE; los salarios, el pdftotext de Xpdf, que viene con Git para Windows. Los PDF se
+borran al terminar. Deja el detalle en tmp/tarea-senado.log.
 """
 
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -21,14 +23,22 @@ REGISTRO = RAIZ / "tmp" / "tarea-senado.log"
 LECTURAS = [
     ("laboratorio/datos/viajes.json", ("viajes", "--camara", "senado", "--recientes"), "test_viajes", "Viajes oficiales: datos del Senado actualizados"),
     ("laboratorio/datos/videos-senado.json", ("videos",), "test_videos", "Videos del Senado actualizados"),
+    ("laboratorio/datos/salarios.json", ("salarios", "--camara", "senado", "--recientes"), "test_salarios", "Salarios: datos del Senado actualizados"),
 ]
 RAMA = "laboratorio"
 MARCA = "tarea.senado"  # configuración de git que identifica la copia propia de esta tarea
 
 
+def ruta_con_pdftotext():
+    """El PATH y, al final, la carpeta de programas de Git para Windows: fuera de su consola, su pdftotext no se encuentra."""
+    git = shutil.which("git")
+    carpeta = Path(git).resolve().parents[1] / "mingw64" / "bin" if git else None
+    return os.pathsep.join([os.environ.get("PATH", ""), *([str(carpeta)] if carpeta and carpeta.is_dir() else [])])
+
+
 def correr(*orden):
     r = subprocess.run(orden, cwd=RAIZ, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                       env={**os.environ, "PYTHONUTF8": "1", "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"})
+                       env={**os.environ, "PATH": ruta_con_pdftotext(), "PYTHONUTF8": "1", "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"})
     texto = (r.stdout + r.stderr).strip()
     if r.returncode:
         raise RuntimeError(f"{' '.join(orden[:4])}: {texto}")

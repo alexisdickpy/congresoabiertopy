@@ -307,8 +307,13 @@ def principal(argumentos=None):
         print(f"ERROR en {camara}, se conserva la última copia. {error}")
     # Los videos los lee la misma tarea que los viajes del Senado, y YouTube pide renovarlos o borrarlos a los 30 días (#217).
     videos = json.loads(SALIDA.with_name("videos-senado.json").read_text("utf-8"))
-    for camara, dia in atrasadas({**salida, "videos del Senado": videos}, date.today()):
+    # Los salarios del Senado, también (#225). Lo que esa tarea encuentra solo se ve en su computadora: se avisa desde acá.
+    salarios = json.loads(SALIDA.with_name("salarios.json").read_text("utf-8"))["senado"]
+    for camara, dia in atrasadas({**salida, "videos del Senado": videos, "salarios del Senado": salarios}, date.today()):
         print(f"REVISAR, {camara} sin leer desde el {dia}: su tarea semanal puede no estar corriendo")
+    for n in salarios["nominas"]:
+        if n.get("sinReconocer"):
+            print(f"REVISAR, salarios del Senado, {n['mes']}: conceptos que no se conocen, objeto del gasto {n['sinReconocer']}")
     return 1 if errores else 0
 
 
