@@ -1513,6 +1513,16 @@ test("los salarios van por cámara, enlazan a fichas que existen y no traen céd
   for (const c of Object.values(datos)) for (const p of Object.values(c.personas)) assert.deepEqual(Object.keys(p).sort(), ["filas", "foto", "nombre", "sigla", "url"]);
 });
 
+test("la asistencia separa las sesiones sin quórum y enlaza a fichas que existen (#200)", () => {
+  const html = leer(rutas.asistencia());
+  assert.match(html, /<meta name="robots" content="[^"]*noindex/);
+  for (const grupo of ["comenzaron", "sinQuorum"]) assert.ok(html.includes(`data-grupo="${grupo}"`), grupo);
+  for (const [, url] of html.matchAll(/href="(\/legisladores\/[^"]+\/)"/g)) assert.ok(existsSync(pagina(url)), url);
+  const datos = JSON.parse(readFileSync(join(dist, rutas.asistenciaDatos()), "utf-8"));
+  for (const p of Object.values(datos.personas)) assert.equal(p.marcas.length, datos.sesiones.length);
+  assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.asistencia()}"`));
+});
+
 test("la página de consultas apunta al servicio y no se indexa (#169)", () => {
   const html = leer(rutas.consultas());
   assert.ok(html.includes(`data-servicio="${rutas.apiConsultas()}"`));

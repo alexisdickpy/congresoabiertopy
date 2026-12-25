@@ -80,6 +80,20 @@ Escribe `datos/audios-diputados.json`. No descarga los audios: pide los primeros
 - **Nombres:** se unen a un diputado si hay una sola opción. Una errata se acepta solo si las iniciales del nombre del archivo la confirman. Si las iniciales contradicen al orador anunciado, el audio lleva `dudoso`, queda sin unir y la página lo avisa.
 - **Reproducción:** desde el servidor de la Cámara y solo cuando alguien toca un audio.
 
+## Asistencia a las sesiones de Diputados (#200)
+
+```bash
+python -m laboratorio.asistencia CARPETA   # la misma CARPETA que las votaciones, y después de ellas
+python -m laboratorio.asistencia CARPETA --recientes
+```
+
+Necesita el `pdftotext` de Xpdf. Escribe `datos/asistencia-diputados.json`: presentes y ausentes de cada sesión, y en `excluidas` las sesiones que no se cuentan, con su motivo.
+
+- **Fuente:** la planilla de asistencia que enlaza cada página de [Sesión Digital](https://diputados.gov.py/sesiones/sesion-digital), desde marzo de 2025. Hay dos formatos: una con casillas y el registro electrónico.
+- **Qué se usa:** la planilla de esa sesión que nombra a los 80 diputados, con totales que coinciden y nombres que corresponden, cada uno, a un único diputado. Si da por ausente a alguien que votó ese día en esa sesión, no se usa.
+- **Límites:** no hay motivos ni permisos. "Presente" es quien se registró, aunque se haya retirado. No es lo mismo que las ausencias en votaciones nominales.
+- **La página** separa las sesiones que comenzaron de las que no, por falta de quórum.
+
 ## Videos del Senado (#197)
 
 ```bash
