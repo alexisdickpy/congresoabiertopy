@@ -28,25 +28,37 @@ function contar(textos) {
   return [...cuenta.entries()].map(([texto, cantidad]) => ({ texto, cantidad })).sort(deMayorAMenor);
 }
 
+/** Iniciativa de cada ley, según todos sus registros: las distintas van juntas, para que cada ley cuente una sola vez (#191). */
+function iniciativas(registros) {
+  const porLey = new Map(registros.map((l) => [l.numeroLey, new Set()]));
+  for (const l of registros) {
+    const iniciativa = valor(l.proyecto?.iniciativa);
+    if (iniciativa) porLey.get(l.numeroLey).add(iniciativa);
+  }
+  return contar([...porLey.values()].map((s) => [...s].sort().join(" y ") || txc.sinDato));
+}
+
 /** Estadísticas de un período. */
 export function estadisticas(periodo) {
   // Una ley por número: el Congreso publica a veces más de un registro con el mismo número.
-  const leyes = [...new Map(fuente(periodo, "leyes.json").map((l) => [l.numeroLey, l])).values()];
+  const registros = fuente(periodo, "leyes.json");
+  const leyes = [...new Map(registros.map((l) => [l.numeroLey, l])).values()];
   const autores = fuente(periodo, "autores.json");
   const { votaciones, anios } = votacionesDelPeriodo(periodo);
   const { enEjercicio } = listado(periodo);
 
-  const proyectosDeLeyes = new Set(leyes.map((l) => l.proyecto?.idProyecto));
-  const autoresDeLeyes = autores.filter((a) => proyectosDeLeyes.has(a.idProyecto) && a.legislador);
+  // Una ley puede reunir varios proyectos, uno por registro: cuentan los autores de todos (#191).
+  const leyDeProyecto = new Map(registros.filter((l) => l.proyecto).map((l) => [l.proyecto.idProyecto, l.numeroLey]));
+  const autoresDeLeyes = autores.filter((a) => leyDeProyecto.has(a.idProyecto) && a.legislador);
 
-  // Cada ley cuenta una sola vez por partido, aunque tenga varios autores de ese partido.
+  // Cada ley cuenta una sola vez por partido, aunque tenga varios autores o proyectos de ese partido.
   const porPartido = new Map();
   for (const a of autoresDeLeyes) {
     const texto = valor(partidoActual(a.legislador));
     if (!texto) continue;
     const id = partidoUnificado(texto).id;
     if (!porPartido.has(id)) porPartido.set(id, { sigla: siglaDe(texto), clase: clasePartido(texto), leyes: new Set() });
-    porPartido.get(id).leyes.add(a.idProyecto);
+    porPartido.get(id).leyes.add(leyDeProyecto.get(a.idProyecto));
   }
 
   // Autores con más proyectos convertidos en ley, con las mismas cifras que la tabla de Legisladores (#184).
@@ -59,7 +71,7 @@ export function estadisticas(periodo) {
     votaciones: votaciones.length,
     decisiones: decisionesSinNominal(periodo),
     leyesPorAnio: contar(leyes.map((l) => (l._propio?.fechaSancion ?? "").slice(0, 4) || txc.sinDato)).sort((a, b) => a.texto.localeCompare(b.texto)),
-    iniciativas: contar(leyes.map((l) => valor(l.proyecto?.iniciativa) ?? txc.sinDato)),
+    iniciativas: iniciativas(registros),
     leyesPorPartido: [...porPartido.values()].map((p) => ({ texto: p.sigla, clase: p.clase, cantidad: p.leyes.size })).sort(deMayorAMenor),
     autores: autoresConLeyes
       .map((f) => ({ slug: f.slug, texto: f.nombre, url: f.url, clase: f.clase, cantidad: f.ley, cifras: { total: f.total, ley: f.ley, tramite: f.tramite, archivados: f.archivados, otros: f.otros } }))
