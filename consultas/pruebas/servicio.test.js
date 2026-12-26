@@ -127,6 +127,13 @@ test("los proyectos aprobados no se confunden con los presentados", async () => 
   assert.equal(await tipo("¿Cuántos proyectos se aprobaron en 2025?", { asunto: "cuantos_proyectos" }), "buscar_leyes");
   assert.equal(await tipo("¿Cuántos proyectos se aprobaron?", { asunto: "cuantos_proyectos" }), "asunto cuantas_leyes");
   assert.equal(await tipo("¿Quién tiene más proyectos rechazados?", { tipo: "ranking_de_legisladores", texto: "rechazados", metrica: "distinto", asunto: "" }), "sin_datos");
+  // El modelo confunde estas preguntas con la comparación de votos.
+  const comoRanking = { tipo: "ranking_de_legisladores", metrica: "distinto", asunto: "" };
+  assert.equal(await tipo("¿Quién tiene más proyectos aprobados sobre salud?", comoRanking), "autores_por_tema true");
+  assert.equal(await tipo("¿Qué senador es más efectivo con sus proyectos?", comoRanking), "asunto mas_leyes");
+  assert.equal(await tipo("¿Qué senadores apoyan menos al Poder Ejecutivo?", comoRanking), "asunto apoyo_ejecutivo");
+  assert.equal(await tipo("quien presento mas proyectos en total", { asunto: "mas_proyectos", texto: "total" }), "asunto mas_proyectos");
+  assert.equal(await tipo("¿Quién presentó menos proyectos?", { asunto: "mas_proyectos", texto: "menos" }), "asunto mas_proyectos");
   const calculos = JSON.parse(fs.readFileSync(new URL("../calculos.json", import.meta.url)));
   for (const t of Object.values(calculos.temas)) assert.ok(t.aprobados.proyectos <= t.proyectos);
 });

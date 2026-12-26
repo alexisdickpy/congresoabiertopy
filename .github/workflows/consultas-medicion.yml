@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       conjunto:
-        description: Preguntas que se usan (ajuste, reservadas, reservadas-2, conversacion-1 a conversacion-7; varias, separadas por comas)
+        description: Preguntas que se usan (ajuste, reservadas, reservadas-2, conversacion-1 a conversacion-8; varias, separadas por comas)
         default: reservadas-2
       modelos:
         description: Modelos, separados por comas

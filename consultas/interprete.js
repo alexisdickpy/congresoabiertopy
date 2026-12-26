@@ -130,6 +130,7 @@ const POR_PALABRAS = [
   ["cuantos_legisladores", /cuant[ao]s (legisladores|parlamentarios|senadores|diputados)( \w+)? hay|cuant[ao]s (legisladores|parlamentarios|senadores|diputados)$/],
   ["mas_proyectos", /(presento|presentaron|tiene|tienen) (mas|menos) proyectos( en total)?$|(mas|menos) proyectos (presento|tiene)/],
   ["mas_leyes", /\b(mas|menos) leyes (tiene|presento|logro|hizo)|(senador|diputad|legislador|quien)\w* .*(tiene|autor|logro|hizo) .*\b(mas|menos) leyes/],
+  ["mas_leyes", /\b(mas|menos) (efectiv|eficaz|eficient|exitos)\w* .*(proyect|ley)/],
   ["temas_de_proyectos", /tema.*proyectos/],
   ["temas_de_leyes", /tema.*(mas|menos) (leyes|sancion)/],
   ["cuantos_proyectos", /cuant[ao]s proyectos/],
@@ -157,6 +158,7 @@ const PIDE_QUIEN = /\bquien(es)?\b|\b(que|cual|cuales) (legislador|senador|diput
 const APROBADOS = /\bproyect\w*\b.*\b(sancion|promulg)(o|aron)\b|\bconv(ert|irt)\w* .*\bley(es)?\b.*\bproyect|\bproyect\w*\b.*\b(aprobad[oa]s?|aprob(o|aron)|sancionad[oa]s?|promulgad[oa]s?|convertid[oa]s?|convirtieron|convirtio|(son|fueron|es|volvieron|hicieron) ley(es)?)\b|\baprob(o|aron)\b.*\bproyect/;
 const NO_ES_LEY = /\bmedia sancion\b|\b(no|sin) (\w+ )?(aprob|sancion|promulg|convert|convirti|son ley)/;
 const OTRO_ESTADO = /\bproyect\w*\b.*\b(rechazad|archivad|retirad|vetad|pendiente|en tramite|sin aprobar|media sancion|no aprobad)/;
+const DE_VOTOS = /\b([vb]ot\w*|ausen\w*|abst\w*|falt\w*|asist\w*|rebeld\w*|distint\w*|diferente\w*|contra|disciplin\w*|leal\w*|bancada|linea)\b/;
 const COMPARA = /\b(mas|menos|mayor|menor)\b/;
 
 const FALTA_A_SESIONES = /\b(falt|ausent|asist)\w*\b.*\bsesion(es)?\b/;
@@ -188,6 +190,12 @@ function corregir(tipo, d, pregunta) {
   // Lo que preguntan sobre el sitio, y los que más o menos presentaron, cuando no se nombra a nadie ni un tema.
   const claro = asuntoPorPalabras(pregunta);
   const deLegisladores = /\b(senador|diputad|legislador|parlamentari|partidos)/.test(n);
+  // La comparación de legisladores solo mide ausencias, abstenciones y votos distintos: si no preguntan por eso, no va.
+  if (tipo === "ranking_de_legisladores" && !d.persona && !DE_VOTOS.test(n)) {
+    if (/\b(ejecutivo|gobierno|presidente|pena|alliana)\b/.test(n)) d.asunto = "apoyo_ejecutivo";
+    else if (/\bproyect|\bley(es)?\b/.test(n)) d.asunto = /\bproyect/.test(n) ? "mas_proyectos" : "mas_leyes";
+    if (d.asunto) tipo = "asunto";
+  }
   if (APROBADOS.test(n) && !NO_ES_LEY.test(n)) d.aprobados = true;
   // Quién tiene más proyectos aprobados, no quién presentó más. De los rechazados o archivados no hay un ranking.
   if (!d.persona && !d.personaAmbigua && !d.texto && COMPARA.test(n) && (PIDE_QUIEN.test(n) || d.asunto === "mas_proyectos" || d.asunto === "mas_leyes") && (d.aprobados || OTRO_ESTADO.test(n))) {
@@ -271,7 +279,7 @@ export function interpretar(pregunta, elegido, legisladores, hoy, { minimo = MIN
     const propio = d.texto;
     d.texto = temaDelModelo(elegido.texto ?? "", pregunta, d.persona);
     // El modelo a veces se olvida del tema al elegir un total: "más proyectos aprobados sobre salud".
-    if (!d.texto && !d.persona && ["mas_proyectos", "mas_leyes"].includes(d.asunto) && /\b(sobre|acerca)\b/.test(normalizar(pregunta))) d.texto = propio;
+    if (!d.texto && !d.persona && (tipo === "ranking_de_legisladores" || ["mas_proyectos", "mas_leyes"].includes(d.asunto)) && /\b(sobre|acerca)\b/.test(normalizar(pregunta))) d.texto = propio;
   }
   if (["buscar_leyes", "buscar_proyectos"].includes(tipo) && d.texto && !d.persona && !d.personaAmbigua) {
     const quien = autor(d.texto, pregunta, legisladores, d.camara);
