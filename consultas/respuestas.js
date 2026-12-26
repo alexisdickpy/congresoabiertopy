@@ -200,7 +200,7 @@ async function relacionadosDe(ctx, conjunto, d, relacionadas, elemento) {
   const { total, registros } = enPeriodo(await leerTexto(ctx, `${conjunto}.json`), clave, d, ids, (id) => `/api/v1/${conjunto}/${id}.json`);
   if (!total) return null;
   const que = conjunto === "leyes" ? plural(total, "ley", "leyes") : plural(total, "proyecto de ley", "proyectos de ley");
-  return { fija: !exactos.length, resumen: exactos.length ? `${que} sobre “${d.texto}”.` : `Ningún título dice “${d.texto}”, pero encontré ${que} que podrían estar relacionados. Es una búsqueda aproximada.`, listas: [lista(exactos.length ? "Resultados" : "Podrían estar relacionados", total, registros.map(elemento))], avisos: [AVISO_APROXIMADO] };
+  return { fija: !exactos.length, resumen: exactos.length ? `${que} sobre “${d.texto}”.` : `Ningún título dice “${d.texto}”, pero encontré ${que} que ${total === 1 ? "podría" : "podrían"} tener relación. Es una búsqueda aproximada.`, listas: [lista(exactos.length ? "Resultados" : "Podrían estar relacionados", total, registros.map(elemento))], avisos: [AVISO_APROXIMADO] };
 }
 
 async function buscarLeyesOProyectos(ctx, conjunto, d) {
@@ -305,7 +305,7 @@ const RESPUESTAS = {
     const ids = aproximado ? [...exactos, ...relacionados] : exactos;
     const crudo = await leerTexto(ctx, "proyectos.json");
     const meta = metaDe(crudo);
-    if (!ids.length) return { meta, ...vacio(`No encontré ningún proyecto ${cuales || "de ley "}con “${d.texto}” ni palabras parecidas en el título.`, enlace) };
+    if (!ids.length) return { meta, ...vacio(`No encontré ningún proyecto ${d.aprobados ? "que ya sea ley " : "de ley "}con “${d.texto}” ni palabras parecidas en el título.`, enlace) };
     const cuenta = {};
     for (const p of ids) for (const i of calculos.autores[p] ?? []) cuenta[i] = (cuenta[i] ?? 0) + 1;
     const orden = Object.entries(cuenta).sort((a, b) => b[1] - a[1]);

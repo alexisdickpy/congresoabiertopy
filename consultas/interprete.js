@@ -198,7 +198,7 @@ function corregir(tipo, d, pregunta) {
     else if (/\bproyect|\bley(es)?\b/.test(n)) d.asunto = /\bproyect/.test(n) ? "mas_proyectos" : "mas_leyes";
     if (d.asunto) tipo = "asunto";
   }
-  if (APROBADOS.test(n) && !NO_ES_LEY.test(n)) d.aprobados = true;
+  if ((APROBADOS.test(n) || (/\b(mas|menos) leyes\b/.test(n) && !/\b(present|propus)/.test(n))) && !NO_ES_LEY.test(n)) d.aprobados = true;
   // Quién tiene más proyectos aprobados, no quién presentó más. De los rechazados o archivados no hay un ranking.
   if (!d.persona && !d.personaAmbigua && !d.texto && COMPARA.test(n) && (PIDE_QUIEN.test(n) || d.asunto === "mas_proyectos" || d.asunto === "mas_leyes") && (d.aprobados || OTRO_ESTADO.test(n))) {
     if (!d.aprobados || /\bpartidos?\b/.test(n)) return "sin_datos";
