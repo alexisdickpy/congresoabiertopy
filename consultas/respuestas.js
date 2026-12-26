@@ -37,6 +37,7 @@ const conBarras = (elementos, valor) => {
 };
 /** Siglas que en los títulos oficiales suelen ir con el nombre completo. */
 const SIGLAS = { ips: "instituto prevision social", ande: "administracion nacional electricidad", mec: "ministerio educacion", mopc: "ministerio obras publicas", iva: "impuesto valor agregado", essap: "empresa servicios sanitarios", inan: "instituto alimentacion nutricion" };
+const MAXIMO_RELACIONADOS = 40;
 const AVISO_APROXIMADO = "Se busca en los títulos oficiales, no en el texto completo: puede faltar o sobrar alguno.";
 const deLaCamara = (i) => calculos.camaras[i];
 const nombresDeAutores = (id) => {
@@ -67,8 +68,12 @@ async function buscarPorTitulo(ctx, conjunto, texto, relacionadas = []) {
   };
   const exactos = [...new Set([...con(texto), ...(SIGLAS[normalizar(texto)] ? con(SIGLAS[normalizar(texto)]) : [])])];
   const cuenta = new Map();
-  for (const t of relacionadas) for (const id of con(t)) if (!exactos.includes(id)) cuenta.set(id, (cuenta.get(id) ?? 0) + 1);
-  return { exactos, relacionados: [...cuenta].sort((a, b) => b[1] - a[1]).map(([id]) => id).slice(0, 60) };
+  for (const t of relacionadas) {
+    const ids = con(t);
+    // Una expresión que está en muchos títulos ("presupuesto") no dice nada sobre lo que se preguntó.
+    if (ids.length <= MAXIMO_RELACIONADOS) for (const id of ids) if (!exactos.includes(id)) cuenta.set(id, (cuenta.get(id) ?? 0) + 1);
+  }
+  return { exactos, relacionados: [...cuenta].sort((a, b) => b[1] - a[1]).map(([id]) => id) };
 }
 const fecha = (iso) => iso.split("-").reverse().join("/");
 /** "en 2025", "entre el 01/03/2025 y el 31/03/2025". */
@@ -210,8 +215,8 @@ const RESPUESTAS = {
     const url = (e) => (e ? ctx.web(e) : null);
     return {
       meta: a.fuente ? { ...meta, cita: `Origen de los datos: ${a.fuente}`, actualizado: calculos.actualizado } : meta,
-      hechos: a.datos,
-      frase: a.datos.slice(0, a.listas.length ? 2 : 3).join(" "),
+      hechos: a.frase ? [a.frase, ...a.datos] : a.datos,
+      frase: a.frase ?? a.datos.slice(0, a.listas.length ? 1 : 3).join(" "),
       listas: a.listas.map((l) => ({ ...l, elementos: l.elementos.map((x) => ({ ...x, enlace: url(x.enlace) })) })),
       enlace: url(a.enlace),
       avisos: a.avisos,

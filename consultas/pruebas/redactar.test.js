@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { comprobar, hechos } from "../redactar.js";
+import { comprobar, hechos, textoDe } from "../redactar.js";
 
 const DATOS = ["En Senadores, quienes más viajaron: José Daniel Oviedo Antúnez (Yo Creo), 27; Norma Beatriz Aquino Luraghi (ANR), 26.", "Hay 1.406 viajes realizados.", "Coinciden en 94,2 % de las votaciones."];
 const P = "¿Quién viajó más?";
@@ -32,4 +32,16 @@ test("los datos que recibe el modelo son cortos y llevan las aclaraciones", () =
   const largo = { resumen: "Resumen", listas: [{ titulo: "Lista", total: 50, elementos: Array.from({ length: 10 }, (_, i) => ({ titulo: `Ley ${i}`, detalle: "x".repeat(900) })) }], avisos: ["Aviso"] };
   assert.ok(hechos(largo).join("\n").length < 1500);
   assert.equal(hechos(largo).at(-1), "Aclaración: Aviso");
+});
+
+test("un nombre suelto que no es de nadie no confunde una cifra correcta", () => {
+  const datos = ["En Senadores, Esperanza Martínez de Portillo es quien figura en más: 13 proyectos sobre Salud (8,1 % de los 161)", "En Diputados, Miguel Angel del Puerto Silva: 24 proyectos"];
+  assert.ok(comprobar("Esperanza Martínez presentó más proyectos sobre Salud en el Senado, con 13, y Miguel Angel del Puerto Silva en Diputados, con 24.", datos, "¿quién?").bien);
+  assert.ok(!comprobar("Esperanza Martínez presentó más proyectos sobre Salud en el Senado, con 24.", datos, "¿quién?").bien);
+});
+
+test("quita el sí que no responde a nada, y lo deja en las preguntas de sí o no", () => {
+  const salida = (t) => ({ choices: [{ message: { content: t } }] });
+  assert.equal(textoDe(salida("Sí, hay 45 senadores."), "¿Cuántos senadores hay?"), "Hay 45 senadores.");
+  assert.equal(textoDe(salida("Sí, presentó 3."), "¿Presentó alguno?"), "Sí, presentó 3.");
 });

@@ -19,7 +19,7 @@ const fila = (titulo, cifras, valor, x = {}) => ({ titulo, cifras, valor, ...x }
 const orden = (l, f) => [...l].sort((a, b) => f(b) - f(a) || a.nombre?.localeCompare(b.nombre, "es"));
 
 const asuntos = {};
-/** `que`: lo que lee el modelo para elegir. `datos`: frases con las cifras. `listas`: lo que se dibuja. */
+/** `que`: lo que lee el modelo para elegir. `frase`: la respuesta del programa. `datos`: las cifras. `listas`: lo que se dibuja. */
 const asunto = (id, a) => (asuntos[id] = { listas: [], avisos: [], seguir: [], ...a });
 const NO_SUMAR = "Cada cámara se cuenta por separado.";
 
@@ -29,12 +29,14 @@ const nombres = (l) => l.map((x) => x.nombre).join(", ");
 const partidosTodos = new Map(comp.flatMap((c) => c.partidos.map((p) => [p.id, p])));
 const politicos = [...partidosTodos.values()].filter((p) => !/^(independiente|sin-)/.test(p.id));
 asunto("cuantos_legisladores", {
+  frase: `Hay ${comp[0].total} senadores y ${comp[1].total} diputados en ejercicio.`,
   que: "cuántos legisladores, senadores o diputados hay",
   datos: comp.map((c) => `${c.nombre} en ejercicio: ${c.total}. Bancas de esa cámara según la Constitución: ${c.bancas}.`),
   listas: [{ titulo: "En ejercicio", elementos: comp.map((c) => fila(c.nombre, `${c.total} de ${c.bancas} bancas`, c.total)) }],
   enlace: rutas.legisladores(), avisos: ["No incluye a los senadores vitalicios, que no ocupan una banca."], seguir: ["¿Cuántos partidos hay?", "¿Qué diputados son de Itapúa?"],
 });
 asunto("cuantos_partidos", {
+  frase: `Hay ${politicos.length} partidos y movimientos políticos con legisladores en ejercicio${politicos.length < partidosTodos.size ? ", además de los independientes" : ""}. En las dos cámaras, el que tiene más es ${comp[0].partidos[0].nombre}, con ${comp[0].partidos[0].cantidad} senadores y ${comp[1].partidos[0].cantidad} diputados.`,
   que: "cuántos partidos políticos hay en el Congreso y cuántas bancas tiene cada uno",
   datos: [`Partidos y movimientos con legisladores en ejercicio en el Congreso: ${politicos.length}${politicos.length < partidosTodos.size ? ", sin contar a los independientes" : ""}.`, ...comp.map((c) => `En ${c.nombre}: ${c.partidos.map((p) => `${p.nombre} ${p.cantidad}`).join("; ")}.`)],
   listas: comp.map((c) => ({ titulo: c.nombre, elementos: c.partidos.map((p) => fila(p.nombre, `${p.cantidad} de ${c.total} (${pct(p.cantidad, c.total)})`, p.cantidad, { enlace: p.url })) })),
@@ -42,6 +44,7 @@ asunto("cuantos_partidos", {
 });
 const banc = bancadas.composicionPorBancada(P);
 asunto("cuantas_bancadas", {
+  frase: `Hay ${banc[0].bancadas} bancadas en la Cámara de Senadores y ${banc[1].bancadas} en la de Diputados.`,
   que: "cuántas bancadas hay",
   datos: banc.map((c) => `Bancadas en ${c.nombre}: ${c.bancadas}; de ellas, ${c.deUnaPersona} tienen un solo integrante.`),
   listas: [{ titulo: "Bancadas registradas", elementos: banc.map((c) => fila(c.nombre, `${c.bancadas}; ${c.deUnaPersona} de una sola persona (${pct(c.deUnaPersona, c.bancadas)})`, c.bancadas)) }],
@@ -52,6 +55,7 @@ asunto("cuantas_bancadas", {
 const e = est.estadisticas(P);
 const temasR = resumen.resumenPorTema(P, { conPendiente: false });
 asunto("cuantas_leyes", {
+  frase: `Se sancionaron ${num(e.leyes)} leyes desde el 01/07/2023.`,
   que: "cuántas leyes se sancionaron, por año o por iniciativa",
   datos: [`Leyes sancionadas desde el 01/07/2023: ${num(e.leyes)}.`, `Por año: ${e.leyesPorAnio.map((a) => `${a.texto}, ${a.cantidad}`).join("; ")}.`, `Por iniciativa: ${e.iniciativas.map((a) => `${a.texto.toLowerCase()}, ${a.cantidad}`).join("; ")}.`],
   listas: [{ titulo: "Leyes por año", elementos: e.leyesPorAnio.map((a) => fila(a.texto, `${a.cantidad} (${pct(a.cantidad, e.leyes)})`, a.cantidad)) }],
@@ -60,6 +64,7 @@ asunto("cuantas_leyes", {
 const proy = (await lib("proyectos")).proyectosDeLey(P);
 const estados = Object.entries(Object.groupBy(proy, (x) => x.estado ?? "Sin dato")).map(([k, v]) => [k, v.length]).sort((a, b) => b[1] - a[1]);
 asunto("cuantos_proyectos", {
+  frase: `Ingresaron ${num(proy.length)} proyectos de ley en el período. De ellos, ${num(estados.find(([k]) => k === "EN TRAMITE")[1])} siguen en trámite.`,
   que: "cuántos proyectos de ley hay, cuántos están en trámite, archivados o publicados",
   datos: [`Proyectos de ley ingresados en el período: ${num(proy.length)}.`, `Por estado: ${estados.map(([k, n]) => `${k.toLowerCase()}, ${num(n)}`).join("; ")}.`],
   listas: [{ titulo: "Proyectos por estado", elementos: estados.map(([k, n]) => fila(k, `${num(n)} (${pct(n, proy.length)})`, n)) }],
@@ -67,6 +72,7 @@ asunto("cuantos_proyectos", {
 });
 const totalVot = [0, 1].map((i) => e.votacionesPorAnio.reduce((s, a) => s + (a.porCamara[i]?.total ?? 0), 0));
 asunto("cuantas_votaciones", {
+  frase: `Desde julio de 2023 figuran ${num(totalVot[0])} votaciones nominales sobre proyectos de ley en Senadores y ${num(totalVot[1])} en Diputados.`,
   que: "cuántas votaciones hubo",
   datos: [...comp.map((c, i) => `Votaciones nominales sobre proyectos de ley en ${c.nombre}: ${num(totalVot[i])}.`), ...e.votacionesPorAnio.map((a) => `En ${a.anio}: ${a.porCamara.map((c, i) => `${comp[i].nombre} ${c.total}`).join(", ")}.`)],
   listas: comp.map((c, i) => ({ titulo: `${c.nombre}, por año`, elementos: e.votacionesPorAnio.map((a) => fila(a.anio, `${a.porCamara[i].total} (${pct(a.porCamara[i].total, totalVot[i])})`, a.porCamara[i].total, { enlace: a.url })) })),
@@ -88,12 +94,14 @@ asunto("temas_de_proyectos", {
 });
 const pl = porLeg.proyectosPorLegislador(P);
 asunto("mas_proyectos", {
+  frase: pl.map((c) => { const f = orden(c.filas, (x) => x.total)[0]; return `En ${c.nombre}, quien figura como autor de más proyectos de ley es ${f.nombre} (${f.sigla}), con ${f.total}.`; }).join(" "),
   que: "qué legislador presentó más o menos proyectos de ley en total, sin decir un tema",
   datos: pl.map((c) => `En ${c.nombre}, quienes figuran como autores de más proyectos de ley: ${orden(c.filas, (f) => f.total).slice(0, 5).map((f) => `${f.nombre} (${f.sigla}), ${f.total}, de los que ${f.ley} son ley`).join("; ")}. Sin ningún proyecto: ${c.filas.filter((f) => !f.total && f.vigente).length} en ejercicio.`),
   listas: pl.map((c) => ({ titulo: c.nombre, elementos: orden(c.filas, (f) => f.total).slice(0, 10).map((f) => fila(f.nombre, `${plural(f.total, "proyecto", "proyectos")}; ${f.ley} son ley (${pct(f.ley, f.total)})`, f.total, { detalle: f.sigla, enlace: f.url })) })),
   enlace: rutas.proyectosPresentados(), avisos: ["Un proyecto con varios autores cuenta para cada uno. Presentar más no significa trabajar mejor.", NO_SUMAR], seguir: ["¿Quién tiene más leyes de su autoría?", "¿Qué legislador presentó más proyectos sobre Salud?"],
 });
 asunto("mas_leyes", {
+  frase: pl.map((c) => { const f = orden(c.filas, (x) => x.ley)[0]; return `En ${c.nombre}, quien figura como autor de más leyes es ${f.nombre} (${f.sigla}), con ${f.ley}.`; }).join(" "),
   que: "qué legislador es autor de más leyes sancionadas",
   datos: pl.map((c) => `En ${c.nombre}, quienes figuran como autores de más proyectos que ya son ley: ${orden(c.filas, (f) => f.ley).slice(0, 5).map((f) => `${f.nombre} (${f.sigla}), ${f.ley}`).join("; ")}.`),
   listas: pl.map((c) => ({ titulo: c.nombre, elementos: orden(c.filas, (f) => f.ley).slice(0, 10).map((f) => fila(f.nombre, `${f.ley} de ${f.total} proyectos (${pct(f.ley, f.total)})`, f.ley, { detalle: f.sigla, enlace: f.url })) })),
@@ -103,6 +111,7 @@ asunto("mas_leyes", {
 // Parecidos
 const cuadros = coin.coincidencia(P).cuadros;
 asunto("partidos_parecidos", {
+  frase: cuadros.map((c, i) => { const x = portada.paresConPorcentaje(c)[0]; return `En ${comp[i].nombre}, los que más coinciden al votar son ${x.a} y ${x.b}: ${x.porcentajeTexto}.`; }).join(" "),
   que: "qué partidos votan más parecido o más distinto entre sí",
   datos: cuadros.map((c, i) => {
     const l = portada.paresConPorcentaje(c);
@@ -159,6 +168,7 @@ const v = vj.viajes();
 const gv = v.camaras.map((c) => ({ id: c.id, nombre: c.id === "senado" ? "Senadores" : "Diputados", ...vg.graficos(c) }));
 for (const g of gv) for (const p of g.personas) if (!p.otraCamara) de(slugDe(p.url)).viajes = p.total;
 asunto("viajes", {
+  frase: gv.map((g) => `En ${g.nombre}, quien más viajó es ${g.personas[0].nombre} (${g.personas[0].sigla}), con ${g.personas[0].total} viajes.`).join(" "),
   que: "quién viajó más, viajes oficiales, a qué países viajan",
   datos: gv.map((g) => `Según la lista de ${g.id === "senado" ? "la Cámara de Senadores (desde julio de 2023)" : "la Cámara de Diputados"}, hay ${g.total} viajes realizados. Quienes más viajaron: ${g.personas.slice(0, 5).map((p) => `${p.nombre} (${p.sigla}), ${p.total}`).join("; ")}. Los países más visitados: ${g.paises.slice(0, 3).map((p) => `${p.nombre}, ${p.total}`).join("; ")}.`),
   listas: gv.map((g) => ({ titulo: `${g.nombre} con más viajes`, elementos: g.personas.slice(0, 8).map((p) => fila(p.nombre, `${p.total} de ${g.total} viajes (${pct(p.total, g.total)})`, p.total, { detalle: p.sigla, enlace: p.url })) })),
@@ -167,6 +177,7 @@ asunto("viajes", {
 const w = pal.palabras();
 for (const d of w.diputados) if (d.compara && d.distintivas.length) de(slugDe(d.url)).palabras = d.distintivas.slice(0, 6).map((x) => x.texto);
 asunto("palabras", {
+  frase: `En las sesiones de Diputados, la palabra que más se dijo es “${w.masUsadas[0].texto}”, ${num(w.masUsadas[0].usos)} veces. Le sigue “${w.masUsadas[1].texto}”, ${num(w.masUsadas[1].usos)} veces.`,
   que: "qué palabras se dijeron más en los debates o sesiones",
   datos: [`Palabras más usadas en las sesiones de Diputados: ${w.masUsadas.slice(0, 10).map((x) => `${x.texto}, ${num(x.usos)} veces`).join("; ")}.`, `Se contaron ${num(w.totalTodos)} palabras de ${w.sesiones.length} sesiones.`, "De Senadores todavía no hay datos de palabras."],
   listas: [{ titulo: "Palabras más usadas en Diputados", elementos: w.masUsadas.slice(0, 10).map((x) => fila(x.texto, `${num(x.usos)} veces (${pct(x.usos, w.masUsadas[0].usos)} de la primera)`, x.usos)) }],
@@ -177,6 +188,7 @@ const com = asist.grupos.find((g) => g.id === "comenzaron");
 for (const g of asist.grupos) for (const f of [...g.porAusencias, ...(g.bajoMinimo ?? [])]) if (g.id === "comenzaron") de(slugDe(f.url)).asistencia = [f.presentes, f.total];
 const ulti = (l) => l.filter((f) => f.vigente);
 asunto("asistencia_diputados", {
+  frase: (() => { const f = ulti(com.porAusencias)[0]; return `Entre los diputados en ejercicio, quien más faltó es ${f.nombre} (${f.sigla}): estuvo ausente en ${f.ausentes} de ${f.total} sesiones (${pct(f.ausentes, f.total)}).`; })(),
   que: "qué diputados faltan más o asisten más a las SESIONES, asistencia, presencia (no es ausencia al votar)",
   datos: [`Asistencia a las ${com.cantidad} sesiones de Diputados que comenzaron y tienen planilla publicada. Con más ausencias, en ejercicio: ${ulti(com.porAusencias).slice(0, 5).map((f) => `${f.nombre} (${f.sigla}), ausente en ${f.ausentes} de ${f.total} (${pct(f.ausentes, f.total)})`).join("; ")}.`, `Con más presencias, en ejercicio: ${ulti(com.porPresencias).slice(0, 5).map((f) => `${f.nombre} (${f.sigla}), presente en ${f.presentes} de ${f.total} (${pct(f.presentes, f.total)})`).join("; ")}.`, "De Senadores no hay planillas de asistencia."],
   listas: [["Con más ausencias", "porAusencias", "ausentes"], ["Con más presencias", "porPresencias", "presentes"]].map(([titulo, l, k]) => ({ titulo, elementos: ulti(com[l]).slice(0, 6).map((f) => fila(f.nombre, `${f[k]} de ${f.total} sesiones (${pct(f[k], f.total)})`, f[k] / f.total, { detalle: f.sigla, enlace: f.url })) })),

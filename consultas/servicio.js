@@ -88,7 +88,7 @@ async function entender(ctx, pregunta, legisladores, anterior) {
 async function conversar(ctx, pregunta, entendido, r) {
   const datos = hechos(r);
   try {
-    const texto = textoDe(await ctx.modelo(pedidoRedaccion(pregunta, entendido, datos), { espera: ESPERA_REDACCION }));
+    const texto = textoDe(await ctx.modelo(pedidoRedaccion(pregunta, entendido, datos), { espera: ESPERA_REDACCION }), pregunta);
     const { bien, motivo } = comprobar(texto, datos, pregunta);
     if (bien) return { mensaje: texto, redaccion: "modelo" };
     ctx.anotar?.({ motivo, texto });

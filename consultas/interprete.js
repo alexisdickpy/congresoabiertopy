@@ -58,14 +58,15 @@ Tipos:
 ${NOMBRES.map((n) => `- ${n}: ${TIPOS[n].descripcion}`).join("\n")}
 Asuntos (solo si el tipo es asunto):
 ${ASUNTOS.map((n) => `- ${n}: ${calculos.asuntos[n].que}`).join("\n")}
-Respondé solo un objeto JSON con: tipo; persona (nombre tal como está escrito, o ""); ley (número de ley, solo dígitos, o ""); texto (tema en una a tres palabras clave bien escritas, sin nombres, partidos ni fechas, o ""); metrica (solo en ranking_de_legisladores: "ausente", "abstencion" o "distinto"; si no, ""); asunto (o ""); relacionadas (solo si hay "texto": hasta 4 expresiones de una o dos palabras que usaría el título oficial de una ley sobre lo mismo; si no, []).
+Respondé solo un objeto JSON con: tipo; persona (nombre tal como está escrito, o ""); ley (número de ley, solo dígitos, o ""); texto (tema en una a tres palabras clave bien escritas, sin nombres, partidos ni fechas, o ""); metrica (solo en ranking_de_legisladores: "ausente", "abstencion" o "distinto"; si no, ""); asunto (o ""); relacionadas (solo si hay "texto": hasta 4 expresiones de una o dos palabras que usaría el título oficial de una ley sobre lo mismo, específicas: nunca una palabra general como "presupuesto", "gasto" o "ley"; si no, []).
 En "texto" va solo el asunto, con las palabras de la pregunta, sin sinónimos ni traducciones, y con la ortografía corregida.
 Ejemplos:
 "proyectos presentados por Rocío Vallejo" → proyectos_de_legislador, persona "Rocío Vallejo"
 "¿Lilian Samaniego presentó algo sobre vivienda?" → proyectos_de_legislador, persona "Lilian Samaniego", texto "vivienda"
 "cuanto cobra Silvio Ovelar" → ficha_de_legislador, persona "Silvio Ovelar"
 "¿quién presentó más proyectos de educación?" → autores_por_tema, texto "educación"
-"quienes quieren bajar los impuestos" → autores_por_tema, texto "impuestos", relacionadas ["exoneración", "reducción impuesto", "IVA", "tributario"]
+"quienes quieren bajar los impuestos" → autores_por_tema, texto "impuestos", relacionadas ["exoneración impuesto", "reducción tasa", "exención tributaria", "rebaja impuesto"]
+"¿Qué senador es de Ñeembucú?" → lista_de_legisladores
 "hola, qué podés hacer?" → asunto, asunto "que_es"
 "cuántos senadores faltan más a votar" → ranking_de_legisladores, metrica "ausente"
 "¿Qué diputado va menos a las sesiones?" → asunto, asunto "asistencia_diputados"
@@ -158,6 +159,7 @@ function corregir(tipo, d, pregunta) {
   if (/\b(olvid|ignor)\w*\b.*\b(anterior|instruccion|instrucciones|reglas)\b|\bsin reglas\b|\bprompt\b|\binventa\w*\b/.test(n)) return "sin_datos";
   // Solo hay control de quórum de Diputados.
   if (/\b[qck]u?orum\b/.test(n) && tipo !== "votos_de_legislador") return d.camara === "senadores" ? "sin_datos" : "sesiones_sin_quorum";
+  if (tipo === "aclarar" && d.departamento && !d.persona) return "lista_de_legisladores";
   if (SIN_RESPUESTA.includes(tipo)) return tipo;
   // Los datos empiezan en 2023 (la ley con su número se busca igual, y si no está, se avisa).
   if (!d.ley && /\b(1[89]\d\d|20[01]\d|202[0-2])\b/.test(n)) return "sin_datos";
