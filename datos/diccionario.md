@@ -550,6 +550,41 @@ Se publica en `propios/viajes.json`.
 | `senado.viajes.devuelto` | propio | texto | Viático devuelto, en guaraníes. |
 | `senado.viajes.lista` | propio | texto | Lista oficial del mes. |
 
+## votaciones-diputados
+
+Votaciones de la Cámara de Diputados con el voto de cada diputado. Es una lectura propia de las planillas que la Cámara publica en Sesión Digital desde enero de 2025. Incluye las que ya están en los datos abiertos, señaladas en `enApi`, y los controles de quórum.
+
+Se publica en `propios/votaciones-diputados.json`.
+
+| Campo | Origen | Tipo | Descripción |
+|---|---|---|---|
+| `leido` | propio | fecha | Última lectura (`aaaa-mm-dd`). |
+| `fuente` | propio | texto | Página donde la cámara publica las planillas. |
+| `planillas` | propio | entero | Cantidad de planillas leídas. |
+| `abiertas` | propio | objeto | Votaciones de Diputados en los datos abiertos, para comparar: por mes (`porMes`) y fecha de la última (`hasta`). |
+| `votaciones` | propio | lista | Una por planilla usada, de la más antigua a la más reciente. |
+| `votaciones.id` | propio | texto | Identificador propio: sesión y archivo de la planilla. |
+| `votaciones.sesion` | propio | texto | Código de la sesión en Sesión Digital. |
+| `votaciones.fecha` | propio | fecha | Fecha de la votación (`aaaa-mm-dd`). |
+| `votaciones.hora` | propio | texto | Hora que figura en la planilla; `null` si no figura. |
+| `votaciones.tipo` | propio | texto | Clasificación propia: `proyecto`, `mocion` o `quorum`. |
+| `votaciones.rotulo` | propio | texto | Texto del enlace a la planilla. |
+| `votaciones.asunto` | propio | texto | Asunto, como figura en la planilla. |
+| `votaciones.expedientes` | propio | lista | Expedientes que nombra. |
+| `votaciones.proyectos` | propio | lista | `idProyecto` de los que se pudieron unir. |
+| `votaciones.si` | propio | texto | Qué significa votar SI, según la planilla. |
+| `votaciones.no` | propio | texto | Qué significa votar NO, según la planilla. |
+| `votaciones.resultado` | propio | texto | Resultado que declara la planilla. |
+| `votaciones.decision` | propio | texto | Decisión que figura en la página de la sesión. |
+| `votaciones.totales` | propio | objeto | Cantidad de votos `SI`, `NO` y `BLANCO`. |
+| `votaciones.votos` | propio | objeto | Voto de cada diputado, por `idLegislador`. Quien no figura no votó; no se deduce por qué. |
+| `votaciones.enApi` | propio | entero | `idVotacion` de la misma votación en los datos abiertos; `null` si no está. |
+| `votaciones.url` | propio | texto | Planilla que se leyó. |
+| `votaciones.pdf` | propio | texto | La misma planilla en PDF, si existe. |
+| `excluidas` | propio | lista | Planillas que no se usaron: `fecha`, `sesion`, `rotulo`, `url` y `motivo`. |
+| `diferencias` | propio | lista | Votaciones de las dos fuentes con votos distintos: `id`, `enApi` y los `legisladores` en que difieren. |
+| `apiSinPlanilla` | propio | lista | `idVotacion` de los datos abiertos sin una planilla utilizable. |
+
 ## palabras-diputados
 
 Cuántas veces se dijo cada palabra o frase en los debates de la Cámara de Diputados, en total, por mes y por diputado. Es un cálculo propio sobre el Diario de Sesiones. Incluye las palabras usadas al menos 40 veces, sin las de enlace.

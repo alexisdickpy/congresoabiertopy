@@ -1,12 +1,15 @@
 ---
 // Votaciones nominales del período vigente sobre proyectos de ley (lib/votaciones.js, alcance acordado
 // en #44). Explica la posición de cada partido, enlaza a la página de cada año y muestra, por cámara,
-// las votaciones más ajustadas.
+// las votaciones más ajustadas. Al final, en una sección aparte porque son de otra fuente, las votaciones que publica solo la
+// Cámara de Diputados (lib/masVotaciones.js, #195).
 import Base from "../../layouts/Base.astro";
+import ExploradorVotaciones from "../../components/ExploradorVotaciones.astro";
 import ListaVotaciones from "../../components/ListaVotaciones.astro";
 import TarjetasEnlace from "../../components/TarjetasEnlace.astro";
 import { periodos } from "../../lib/datos.js";
 import { decisionesSinNominal } from "../../lib/decisiones.js";
+import { masVotaciones } from "../../lib/masVotaciones.js";
 import * as rutas from "../../lib/rutas.js";
 import { CANTIDAD_AJUSTADAS, masAjustadas, votacionesDelPeriodo } from "../../lib/votaciones.js";
 import { textos, fill, md, crudo } from "../../lib/contenido.js";
@@ -17,6 +20,10 @@ const periodo = periodos().find((p) => p.vigente).id;
 const { votaciones, anios, porCamara } = votacionesDelPeriodo(periodo);
 const ajustadas = masAjustadas(periodo);
 const decisiones = decisionesSinNominal(periodo);
+const mas = masVotaciones();
+const txm = textos.votaciones.masDiputados;
+const fecha = (iso: string) => iso.split("-").reverse().join("/");
+const cifra = (n: number, total: number) => fill(txm.cifra, { cantidad: numero(n), porcentaje: (n / total).toLocaleString("es-PY", { style: "percent", maximumFractionDigits: 1 }) });
 const numero = (n: number) => n.toLocaleString("es-PY");
 const plural = (n: number, singular: string, varios: string) => `${numero(n)} ${n === 1 ? singular : varios}`;
 const porCamaraTexto = (lista: any[]) => lista.map((c) => `${c.camara} ${numero(c.total)}`).join(" · ");
@@ -31,6 +38,8 @@ const porCamaraTexto = (lista: any[]) => lista.map((c) => `${c.camara} ${numero(
     <p>
       {tx.las} {plural(votaciones.length, txc.votacionNominal, txc.votacionesNominales)} {fill(tx.sobreProyectosDeLeyDel, { periodo: periodo, porCamara: porCamaraTexto(porCamara) })}
     </p>
+    <p class="origen" set:html={md(tx.deDondeVienen, { url1: crudo(rutas.masVotaciones()) })} />
+    <p><a class="boton secundario" href={rutas.masVotaciones()}>{fill(txm.verMas, { nuevas: numero(mas.votaciones.length) })}</a></p>
     <p class="formula">
       {tx.posicionDeUnPartidoLa}
     </p>
@@ -79,6 +88,47 @@ const porCamaraTexto = (lista: any[]) => lista.map((c) => `${c.camara} ${numero(
       ))
     }
   </section>
+
+  <section class="mas-votaciones" id={rutas.anclaMasVotaciones} aria-labelledby="titulo-mas-votaciones">
+    <h2 id="titulo-mas-votaciones">{txm.titulo}</h2>
+    <div class="lectura">
+      <p class="origen" set:html={md(txm.origen, { nuevas: numero(mas.votaciones.length), desde: fecha(mas.desde), hasta: fecha(mas.hasta) })} />
+      <p>{txm.separadas}</p>
+    </div>
+
+    <figure class="fuentes">
+      <figcaption>{txm.cuantas}</figcaption>
+      <ul class="referencias chico">
+        <li><span class="muestra abiertas"></span>{txm.enAbiertos}</li>
+        <li><span class="muestra nuevas"></span>{txm.soloCamara}</li>
+      </ul>
+      {mas.anios.map((a: any) => (
+        <div class="fila">
+          <strong>{a.anio}</strong>
+          <div class="partes">
+            <span class="abiertas" style={`flex:${a.abiertas}`}>{cifra(a.abiertas, a.total)}</span>
+            <span class="nuevas" style={`flex:${a.nuevas}`}>{cifra(a.nuevas, a.total)}</span>
+          </div>
+        </div>
+      ))}
+      <p class="chico texto-suave">{txm.sinControles}</p>
+    </figure>
+
+    <ExploradorVotaciones />
+
+    <div class="preguntas">
+      <div><h3>{txm.senado.titulo}</h3><p>{txm.senado.texto}</p></div>
+      <div><h3>{fill(txm.periodo.titulo, { desde: new Date(`${mas.desde}T12:00:00Z`).toLocaleDateString("es-PY", { month: "long", year: "numeric", timeZone: "UTC" }) })}</h3><p>{txm.periodo.texto}</p></div>
+      <div>
+        <h3>{txm.metodo.titulo}</h3>
+        <p set:html={md(txm.metodo.texto, { usadas: numero(mas.datos.votaciones.length), planillas: numero(mas.datos.planillas), leido: fecha(mas.datos.leido), url1: crudo(rutas.metodologia(rutas.anclasMetodologia.masVotaciones)) })} />
+      </div>
+    </div>
+    <details class="chico">
+      <summary>{fill(txm.metodo.excluidas, { cantidad: mas.datos.excluidas.length })}</summary>
+      <ul>{mas.datos.excluidas.map((x: any) => <li>{fecha(x.fecha)} · <a href={x.url}>{x.rotulo ?? x.url.split("/").at(-1)}</a>: {x.motivo}</li>)}</ul>
+    </details>
+  </section>
 </Base>
 
 <style>
@@ -86,5 +136,67 @@ const porCamaraTexto = (lista: any[]) => lista.map((c) => `${c.camara} ${numero(
     padding: var(--espacio-3) var(--espacio-4);
     background: var(--color-superficie);
     border-left: var(--foco-ancho) solid var(--color-acento);
+  }
+  .origen {
+    padding: var(--espacio-3) var(--espacio-4);
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-radius: var(--radio);
+  }
+  .mas-votaciones {
+    margin-top: var(--espacio-7);
+    padding-top: var(--espacio-5);
+    border-top: var(--foco-ancho) solid var(--color-acento);
+  }
+  .fuentes {
+    margin: var(--espacio-5) 0 var(--espacio-6);
+  }
+  .fuentes figcaption {
+    margin-bottom: var(--espacio-2);
+    font-weight: var(--peso-fuerte);
+  }
+  .referencias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2) var(--espacio-5);
+    margin: 0 0 var(--espacio-3);
+    padding: 0;
+    list-style: none;
+  }
+  .muestra {
+    display: inline-block;
+    width: var(--tamano-pip);
+    height: var(--tamano-pip);
+    margin-right: var(--espacio-2);
+    border-radius: 2px;
+  }
+  .fila {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    align-items: center;
+    margin-bottom: var(--espacio-2);
+  }
+  .partes {
+    display: flex;
+    gap: 2px;
+  }
+  .partes span {
+    padding: var(--espacio-2) var(--espacio-3);
+    font-size: var(--tamano-chico);
+    font-weight: var(--peso-fuerte);
+    white-space: nowrap;
+  }
+  .nuevas {
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+  }
+  .abiertas {
+    background: var(--color-borde-fuerte);
+    color: var(--color-fondo);
+  }
+  .preguntas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+    gap: var(--espacio-3) var(--espacio-5);
+    margin-top: var(--espacio-6);
   }
 </style>

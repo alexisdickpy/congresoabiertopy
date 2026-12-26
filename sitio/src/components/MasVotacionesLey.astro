@@ -1,0 +1,67 @@
+---
+// En la ficha de una ley, las votaciones que publica solo la Cámara de Diputados sobre su proyecto (#195). Van aparte de
+// las oficiales de los datos abiertos, con su fuente, y enlazan a /votaciones/ para ver quién votó qué.
+import BarraVotos from "./BarraVotos.astro";
+import { fill, textos } from "../lib/contenido.js";
+import { VOTOS } from "../lib/masVotaciones.js";
+import * as rutas from "../lib/rutas.js";
+interface Props {
+  votaciones: any[];
+  nivel: number;
+}
+const { votaciones, nivel } = Astro.props;
+const Subtitulo = `h${nivel}`;
+const tx = textos.votaciones.masDiputados;
+const txe = tx.explorador;
+const GRUPOS: Record<string, { clase: string; nombre: string }> = {
+  SI: { clase: "voto-si", nombre: txe.si },
+  BLANCO: { clase: "voto-abstencion", nombre: txe.blanco },
+  NO: { clase: "voto-no", nombre: txe.no },
+};
+const barra = (v: any) => {
+  const total = VOTOS.reduce((a, k) => a + v.totales[k], 0);
+  const segmentos = VOTOS.filter((k) => v.totales[k]).map((k) => ({
+    clase: GRUPOS[k].clase,
+    ancho: ((v.totales[k] / total) * 100).toFixed(2),
+    texto: fill(txe.grupo, { nombre: GRUPOS[k].nombre, cantidad: v.totales[k], porcentaje: (v.totales[k] / total).toLocaleString("es-PY", { style: "percent", maximumFractionDigits: 1 }) }),
+  }));
+  return { segmentos, etiqueta: segmentos.map((s) => s.texto).join(", ") };
+};
+---
+
+<div class="mas-votaciones-ley" data-mas-votaciones>
+  <Subtitulo>{tx.enLey.titulo} ({votaciones.length})</Subtitulo>
+  <p class="chico texto-suave">{tx.enLey.nota}</p>
+  <ul>
+    {votaciones.map((v) => {
+      const b = barra(v);
+      return (
+        <li>
+          <p><span class="chico texto-suave">{v.fecha.split("-").reverse().join("/")} · {txe.tipoDe[v.tipo as keyof typeof txe.tipoDe]}</span><br /><strong>{v.resultado ?? txe.sinResultado}</strong></p>
+          <BarraVotos barra={b} />
+          <p class="chico">{b.segmentos.map((s) => s.texto).join(" · ")}</p>
+          {v.si && <p class="chico texto-suave">{fill(txe.siEs, { si: v.si })}</p>}
+          <p class="chico"><a href={rutas.masVotaciones(v.id)}>{tx.enLey.ver}</a></p>
+        </li>
+      );
+    })}
+  </ul>
+</div>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+    gap: var(--espacio-4);
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: var(--espacio-4);
+    border-radius: var(--radio);
+    background: var(--color-superficie);
+  }
+  p {
+    margin: 0 0 var(--espacio-2);
+  }
+</style>

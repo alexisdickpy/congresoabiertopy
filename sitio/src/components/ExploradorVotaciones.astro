@@ -1,0 +1,420 @@
+---
+// Explorador de "Más votaciones de Diputados" (#195): un hemiciclo por votación y, al abrirla, las caras de quienes
+// votaron cada cosa. Los datos (lib/masVotaciones.js) se descargan al acercarse. El título lo pone la página.
+import "./FotoLegislador.astro";
+import { fill, textos } from "../lib/contenido.js";
+import { masVotaciones, TIPOS } from "../lib/masVotaciones.js";
+import { masVotacionesDatos, parametroVotacion } from "../lib/rutas.js";
+const tx = textos.votaciones.masDiputados.explorador;
+const cifra = textos.votaciones.masDiputados.cifra;
+const { votaciones, porTipo } = masVotaciones();
+const cuenta = (n: number) => fill(cifra, { cantidad: n.toLocaleString("es-PY"), porcentaje: (n / votaciones.length).toLocaleString("es-PY", { style: "percent", maximumFractionDigits: 0 }) });
+---
+
+<div class="explorador" data-explorador data-url={masVotacionesDatos()} data-parametro={parametroVotacion} data-textos={JSON.stringify(tx)}>
+  <p class="lectura">{tx.ayuda}</p>
+  <noscript><p>{tx.sinJavascript}</p></noscript>
+  <form data-filtros hidden>
+    <div class="selector" role="group" aria-label={tx.tipo}>
+      <button type="button" data-tipo="" aria-pressed="true">{tx.todas}<small>{votaciones.length}</small></button>
+      {TIPOS.map((id) => <button type="button" data-tipo={id} aria-pressed="false">{tx.tipos[id as keyof typeof tx.tipos]}<small>{cuenta(porTipo[id])}</small></button>)}
+    </div>
+    <p class="chico texto-suave">{tx.mocionNota}</p>
+    <div class="campos">
+      <p><label for="buscar-votacion">{tx.buscar}</label><input type="search" id="buscar-votacion" autocomplete="off" data-texto /></p>
+      <p><label for="ver-diputado">{tx.diputado}</label><select id="ver-diputado" data-diputado><option value="">{tx.cualquiera}</option></select></p>
+    </div>
+  </form>
+  <p class="chico texto-suave" role="status" data-estado></p>
+  <ul class="votaciones" data-lista></ul>
+  <p><button type="button" data-mas hidden>{tx.mas}</button></p>
+  <dialog data-detalle aria-labelledby="titulo-votacion"></dialog>
+</div>
+
+<script>
+  import { ALTO, ANCHO, asientos } from "../lib/hemiciclo.js";
+  import { fill } from "../lib/rellenar.js";
+  import { filtrar, votoDe } from "../lib/filtroMasVotaciones.js";
+
+  const caja = document.querySelector<HTMLElement>("[data-explorador]")!;
+  const tx = JSON.parse(caja.dataset.textos!);
+  const uno = <T extends Element>(s: string) => caja.querySelector<T>(s)!;
+  const filtros = uno<HTMLFormElement>("[data-filtros]");
+  const texto = uno<HTMLInputElement>("[data-texto]");
+  const diputado = uno<HTMLSelectElement>("[data-diputado]");
+  const tipos = [...caja.querySelectorAll<HTMLButtonElement>("[data-tipo]")];
+  const lista = uno<HTMLElement>("[data-lista]");
+  const estado = uno<HTMLElement>("[data-estado]");
+  const mas = uno<HTMLButtonElement>("[data-mas]");
+  const detalle = uno<HTMLDialogElement>("[data-detalle]");
+  const parametro = caja.dataset.parametro!;
+  const ancla = `#${caja.closest("section")!.id}`;
+  const POR_TANDA = 12;
+  const GRUPOS = [
+    { clave: "SI", clase: "voto-si", nombre: tx.si },
+    { clave: "BLANCO", clase: "voto-abstencion", nombre: tx.blanco },
+    { clave: "NO", clase: "voto-no", nombre: tx.no },
+  ];
+  let datos: any;
+  let tipo = "";
+  let visibles = POR_TANDA;
+
+  /** Elemento con texto seguro: nada de los datos se interpreta como HTML. */
+  function el(etiqueta: string, { clase, texto: t, ...atributos }: Record<string, string> = {}, ...hijos: (Node | string)[]) {
+    const e = document.createElement(etiqueta);
+    if (clase) e.className = clase;
+    if (t !== undefined) e.textContent = t;
+    for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, v);
+    e.append(...hijos);
+    return e;
+  }
+  const svg = (etiqueta: string, atributos: Record<string, string | number>) => {
+    const e = document.createElementNS("http://www.w3.org/2000/svg", etiqueta);
+    for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, String(v));
+    return e;
+  };
+  const porcentaje = new Intl.NumberFormat("es-PY", { style: "percent", maximumFractionDigits: 1 });
+  const conPorcentaje = (v: any, i: number) => fill(tx.grupo, { nombre: GRUPOS[i].nombre, cantidad: v.votos[i].length, porcentaje: porcentaje.format(v.votos[i].length / v.votos.flat().length) });
+  const fecha = (iso: string) => iso.split("-").reverse().join("/");
+
+  function hemiciclo(v: any, elegido: number | null) {
+    const todos = v.votos.flatMap((g: number[], i: number) => g.map((k) => ({ k, grupo: GRUPOS[i] })));
+    const { r, puntos: sueltos } = asientos(todos.length);
+    // Los puntos de la base comparten ángulo: de afuera hacia adentro a la izquierda, y al revés a la derecha.
+    const angulo = (p: any) => Math.round(Math.atan2(ALTO - 22 - p.y, p.x - ANCHO / 2) * 1000);
+    const puntos = [...sueltos].sort((a, b) => angulo(b) - angulo(a) || a.x - b.x);
+    const cuentas = GRUPOS.map((_, i) => conPorcentaje(v, i)).join(", ");
+    const dibujo = svg("svg", { viewBox: `0 0 ${ANCHO} ${ALTO}`, role: "img", "aria-label": cuentas });
+    todos.forEach((x: any, i: number) => {
+      const c = svg("circle", { class: `punto ${x.grupo.clase}${x.k === elegido ? " elegido" : ""}`, cx: puntos[i].x, cy: puntos[i].y, r: x.k === elegido ? r * 1.35 : r });
+      const t = svg("title", {});
+      const d = datos.diputados[x.k];
+      t.textContent = `${d.nombre} (${d.sigla}): ${x.grupo.nombre}`;
+      c.append(t);
+      dibujo.append(c);
+    });
+    const centro = svg("text", { x: ANCHO / 2, y: ALTO - 24, "text-anchor": "middle", class: "cuenta" });
+    centro.textContent = `${v.votos[0].length} – ${v.votos[2].length}`;
+    dibujo.append(centro);
+    return dibujo;
+  }
+
+  const leyenda = (v: any) => el("p", { clase: "leyenda chico" }, ...GRUPOS.flatMap((g, i) => (v.votos[i].length ? [el("span", {}, el("span", { clase: `muestra ${g.clase}` }), conPorcentaje(v, i))] : [])));
+
+  function votoElegido(v: any) {
+    if (diputado.value === "") return [];
+    const k = Number(diputado.value);
+    const nombre = datos.diputados[k].nombre;
+    const voto = votoDe(v, k);
+    const grupo = GRUPOS.find((g) => g.clave === voto);
+    return [el("p", { clase: "voto-elegido chico" }, ...(grupo ? [el("span", { clase: `muestra ${grupo.clase}` }), fill(tx.voto, { nombre, voto: grupo.nombre })] : [fill(tx.noFigura, { nombre })]))];
+  }
+
+  function tarjeta(v: any) {
+    const k = diputado.value === "" ? null : Number(diputado.value);
+    const abrir = el("a", { href: `?${parametro}=${encodeURIComponent(v.id)}${ancla}`, texto: v.asunto ?? v.rotulo ?? v.id });
+    abrir.addEventListener("click", (e) => {
+      if ((e as MouseEvent).ctrlKey || (e as MouseEvent).metaKey || (e as MouseEvent).shiftKey) return;
+      e.preventDefault();
+      history.pushState(null, "", abrir.getAttribute("href"));
+      mostrar(v);
+    });
+    return el("li", {},
+      el("p", { clase: "chico texto-suave", texto: `${fecha(v.fecha)} · ${tx.tipoDe[v.tipo]}` }),
+      hemiciclo(v, k),
+      leyenda(v),
+      el("h3", {}, abrir),
+      el("p", { clase: "chico" }, el("strong", { texto: v.resultado ?? tx.sinResultado })),
+      ...(v.si ? [el("p", { clase: "chico texto-suave significa", texto: fill(tx.siEs, { si: v.si }) })] : []),
+      ...votoElegido(v));
+  }
+
+  function mostrar(v: any) {
+    const cerrar = el("button", { type: "button", clase: "cerrar", texto: tx.cerrar });
+    cerrar.addEventListener("click", () => detalle.close());
+    const dato = (nombre: string, valor: string | null) => (valor ? [el("p", {}, el("strong", { texto: `${nombre}: ` }), valor)] : []);
+    const enlaces = el("p", { clase: "chico enlaces" }, el("a", { href: v.url, texto: tx.planilla }));
+    if (v.ley) enlaces.append(el("a", { href: v.ley.url, texto: fill(tx.ley, { numero: v.ley.numero }) }));
+    if (v.expedientes[0]) {
+      const rotulo = fill(tx.expediente, { numero: v.expedientes.join(", ") });
+      enlaces.append(v.silpy ? el("a", { href: v.silpy, texto: rotulo }) : el("span", { texto: rotulo }));
+    }
+    const k = diputado.value === "" ? null : Number(diputado.value);
+    detalle.replaceChildren(
+      el("div", { clase: "arriba" }, el("p", { clase: "chico texto-suave", texto: [fecha(v.fecha), v.hora, tx.tipoDe[v.tipo]].filter(Boolean).join(" · ") }), cerrar),
+      el("h3", { id: "titulo-votacion", texto: v.asunto ?? v.rotulo ?? v.id }),
+      el("div", { clase: "grande" }, hemiciclo(v, k), leyenda(v)),
+      ...dato(tx.resultado, v.resultado),
+      ...(v.si ? [el("p", { texto: fill(tx.siEs, { si: v.si }) })] : []),
+      ...(v.no ? [el("p", { texto: fill(tx.noEs, { no: v.no }) })] : []),
+      ...votoElegido(v),
+      ...GRUPOS.flatMap((g, i) => {
+        if (!v.votos[i].length) return [];
+        const caras = el("ul", { clase: "caras" });
+        for (const p of v.votos[i]) {
+          const d = datos.diputados[p];
+          const foto = el("span", { clase: "foto-legislador" }, d.foto ? el("img", { src: d.foto, alt: "", loading: "lazy", width: "128", height: "128" }) : el("span", { clase: "iniciales", "aria-hidden": "true", texto: d.nombre.split(" ").map((x: string) => x[0]).join("").slice(0, 2) }));
+          caras.append(el("li", { clase: d.clase }, el("a", { href: d.url, title: `${d.nombre} (${d.sigla})` }, foto, el("span", { texto: d.nombre }))));
+        }
+        return [el("h4", {}, el("span", { clase: `muestra ${g.clase}` }), conPorcentaje(v, i)), caras];
+      }),
+      el("p", { clase: "chico texto-suave", texto: tx.presentes }),
+      enlaces,
+    );
+    if (!detalle.open) detalle.showModal();
+    detalle.scrollTop = 0;
+  }
+
+  function dibujar() {
+    const elegidas = filtrar(datos.votaciones, { tipo, texto: texto.value });
+    estado.textContent = elegidas.length === 0 ? tx.ninguna : elegidas.length === 1 ? tx.una : fill(tx.cuenta, { cantidad: elegidas.length.toLocaleString("es-PY") });
+    lista.replaceChildren(...elegidas.slice(0, visibles).map(tarjeta));
+    mas.hidden = elegidas.length <= visibles;
+  }
+  const desdeCero = () => {
+    visibles = POR_TANDA;
+    dibujar();
+  };
+  function segunDireccion() {
+    const id = new URLSearchParams(location.search).get(parametro);
+    const v = id && datos.votaciones.find((x: any) => x.id === id);
+    if (v) mostrar(v);
+    else if (detalle.open) detalle.close();
+  }
+
+  detalle.addEventListener("close", () => {
+    if (new URLSearchParams(location.search).has(parametro)) history.pushState(null, "", location.pathname + ancla);
+  });
+  // Tocar fuera del cuadro lo cierra.
+  detalle.addEventListener("click", (e) => e.target === detalle && detalle.close());
+  filtros.addEventListener("submit", (e) => e.preventDefault());
+  for (const b of tipos)
+    b.addEventListener("click", () => {
+      tipo = b.dataset.tipo!;
+      for (const x of tipos) x.setAttribute("aria-pressed", String(x === b));
+      desdeCero();
+    });
+  texto.addEventListener("input", desdeCero);
+  diputado.addEventListener("change", dibujar);
+  mas.addEventListener("click", () => {
+    const antes = visibles;
+    visibles += POR_TANDA;
+    dibujar();
+    lista.children[antes]?.querySelector("a")?.focus();
+  });
+
+  const cargar = () => fetch(caja.dataset.url!)
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((d) => {
+      datos = d;
+      const orden = d.diputados.map((x: any, k: number) => ({ k, x })).sort((a: any, b: any) => a.x.nombre.localeCompare(b.x.nombre, "es"));
+      for (const { k, x } of orden) diputado.append(el("option", { value: String(k), texto: `${x.nombre} (${x.sigla})` }));
+      filtros.hidden = false;
+      dibujar();
+      segunDireccion();
+      addEventListener("popstate", segunDireccion);
+    })
+    .catch(() => (estado.textContent = tx.error));
+
+  // Se descarga al acercarse a la sección, o de entrada si la dirección ya pide una votación.
+  estado.textContent = tx.cargando;
+  if (new URLSearchParams(location.search).has(parametro)) cargar();
+  else {
+    const vista = new IntersectionObserver((entradas) => {
+      if (!entradas.some((e) => e.isIntersecting)) return;
+      vista.disconnect();
+      cargar();
+    }, { rootMargin: "800px" });
+    vista.observe(caja);
+  }
+</script>
+
+<style is:global>
+  .explorador [hidden] {
+    display: none !important;
+  }
+  .explorador .selector {
+    display: flex;
+    margin-bottom: var(--espacio-4);
+  }
+  .explorador .selector button {
+    padding-inline: var(--espacio-3);
+    border-color: var(--color-borde-fuerte);
+    border-radius: 0;
+    color: var(--color-texto);
+  }
+  .explorador .selector button + button {
+    border-left: 0;
+  }
+  .explorador .selector small {
+    display: block;
+    font-size: var(--tamano-minimo);
+    font-weight: var(--peso-normal);
+  }
+  .explorador .significa {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+  .explorador .selector button[aria-pressed="true"] {
+    border-color: var(--color-acento);
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  .explorador .campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: 0 var(--espacio-4);
+  }
+  .explorador .votaciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+    gap: var(--espacio-4);
+    padding: 0;
+    list-style: none;
+  }
+  .explorador .votaciones > li {
+    position: relative;
+    padding: var(--espacio-4);
+    border-radius: var(--radio);
+    background: var(--color-superficie);
+  }
+  .explorador .votaciones > li:hover {
+    box-shadow: 0 0 0 var(--borde-ancho) var(--color-borde-fuerte);
+  }
+  .explorador .votaciones p,
+  .explorador .votaciones h3 {
+    margin: 0 0 var(--espacio-2);
+  }
+  .explorador .votaciones h3 {
+    font-family: var(--fuente-texto);
+    font-size: var(--tamano-chico);
+    font-weight: var(--peso-normal);
+    letter-spacing: normal;
+    line-height: 1.4;
+  }
+  .explorador .votaciones h3 a {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+  /* Toda la tarjeta abre la votación. */
+  .explorador .votaciones h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .explorador svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .explorador .punto.voto-si {
+    fill: var(--color-voto-si);
+  }
+  .explorador .punto.voto-no {
+    fill: var(--color-voto-no);
+  }
+  .explorador .punto.voto-abstencion {
+    fill: var(--color-voto-abstencion);
+  }
+  .explorador .punto.elegido {
+    stroke: var(--color-texto);
+    stroke-width: 6;
+  }
+  .explorador .cuenta {
+    fill: var(--color-texto);
+    font-family: var(--fuente-titulo);
+    font-size: 46px;
+  }
+  .explorador .leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espacio-1) var(--espacio-3);
+  }
+  .explorador .muestra {
+    display: inline-block;
+    width: var(--tamano-pip);
+    height: var(--tamano-pip);
+    margin-right: var(--espacio-1);
+    border-radius: 50%;
+    vertical-align: -0.05em;
+  }
+  .explorador .muestra.voto-si {
+    background: var(--color-voto-si);
+  }
+  .explorador .muestra.voto-no {
+    background: var(--color-voto-no);
+  }
+  .explorador .muestra.voto-abstencion {
+    background: var(--color-voto-abstencion);
+  }
+  .explorador .voto-elegido {
+    padding: var(--espacio-1) var(--espacio-2);
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-radius: var(--radio);
+  }
+  .explorador dialog {
+    width: min(48rem, 100% - 2 * var(--espacio-3));
+    max-height: 92vh;
+    padding: var(--espacio-4) var(--espacio-5) var(--espacio-5);
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-radius: var(--radio);
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    overflow-x: hidden;
+  }
+  .explorador dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+  .explorador .arriba {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--espacio-3);
+  }
+  .explorador dialog h3 {
+    margin-top: 0;
+    overflow-wrap: anywhere;
+  }
+  .explorador dialog h4 {
+    margin: var(--espacio-4) 0 var(--espacio-3);
+  }
+  .explorador dialog p {
+    margin-bottom: var(--espacio-2);
+  }
+  .explorador .grande {
+    max-width: 26rem;
+    margin: 0 auto var(--espacio-4);
+  }
+  .explorador .caras {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr));
+    gap: var(--espacio-3) var(--espacio-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .explorador .caras a {
+    display: grid;
+    justify-items: center;
+    gap: var(--espacio-1);
+    color: var(--color-texto);
+    font-size: var(--tamano-minimo);
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+  }
+  .explorador .enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-4);
+  }
+</style>

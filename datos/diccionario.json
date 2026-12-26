@@ -2169,6 +2169,170 @@
         }
       ]
     },
+    "votaciones-diputados": {
+      "descripcion": "Votaciones de la Cámara de Diputados con el voto de cada diputado. Es una lectura propia de las planillas que la Cámara publica en Sesión Digital desde enero de 2025. Incluye las que ya están en los datos abiertos, señaladas en `enApi`, y los controles de quórum.",
+      "archivos": [
+        "propios/votaciones-diputados.json"
+      ],
+      "campos": [
+        {
+          "campo": "leido",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Última lectura (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "fuente",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Página donde la cámara publica las planillas."
+        },
+        {
+          "campo": "planillas",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "Cantidad de planillas leídas."
+        },
+        {
+          "campo": "abiertas",
+          "origen": "propio",
+          "tipo": "objeto",
+          "descripcion": "Votaciones de Diputados en los datos abiertos, para comparar: por mes (`porMes`) y fecha de la última (`hasta`)."
+        },
+        {
+          "campo": "votaciones",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Una por planilla usada, de la más antigua a la más reciente."
+        },
+        {
+          "campo": "votaciones.id",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Identificador propio: sesión y archivo de la planilla."
+        },
+        {
+          "campo": "votaciones.sesion",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Código de la sesión en Sesión Digital."
+        },
+        {
+          "campo": "votaciones.fecha",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Fecha de la votación (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "votaciones.hora",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Hora que figura en la planilla; `null` si no figura."
+        },
+        {
+          "campo": "votaciones.tipo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Clasificación propia: `proyecto`, `mocion` o `quorum`."
+        },
+        {
+          "campo": "votaciones.rotulo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Texto del enlace a la planilla."
+        },
+        {
+          "campo": "votaciones.asunto",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Asunto, como figura en la planilla."
+        },
+        {
+          "campo": "votaciones.expedientes",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Expedientes que nombra."
+        },
+        {
+          "campo": "votaciones.proyectos",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "`idProyecto` de los que se pudieron unir."
+        },
+        {
+          "campo": "votaciones.si",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Qué significa votar SI, según la planilla."
+        },
+        {
+          "campo": "votaciones.no",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Qué significa votar NO, según la planilla."
+        },
+        {
+          "campo": "votaciones.resultado",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Resultado que declara la planilla."
+        },
+        {
+          "campo": "votaciones.decision",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Decisión que figura en la página de la sesión."
+        },
+        {
+          "campo": "votaciones.totales",
+          "origen": "propio",
+          "tipo": "objeto",
+          "descripcion": "Cantidad de votos `SI`, `NO` y `BLANCO`."
+        },
+        {
+          "campo": "votaciones.votos",
+          "origen": "propio",
+          "tipo": "objeto",
+          "descripcion": "Voto de cada diputado, por `idLegislador`. Quien no figura no votó; no se deduce por qué."
+        },
+        {
+          "campo": "votaciones.enApi",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "`idVotacion` de la misma votación en los datos abiertos; `null` si no está."
+        },
+        {
+          "campo": "votaciones.url",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Planilla que se leyó."
+        },
+        {
+          "campo": "votaciones.pdf",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "La misma planilla en PDF, si existe."
+        },
+        {
+          "campo": "excluidas",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Planillas que no se usaron: `fecha`, `sesion`, `rotulo`, `url` y `motivo`."
+        },
+        {
+          "campo": "diferencias",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Votaciones de las dos fuentes con votos distintos: `id`, `enApi` y los `legisladores` en que difieren."
+        },
+        {
+          "campo": "apiSinPlanilla",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "`idVotacion` de los datos abiertos sin una planilla utilizable."
+        }
+      ]
+    },
     "palabras-diputados": {
       "descripcion": "Cuántas veces se dijo cada palabra o frase en los debates de la Cámara de Diputados, en total, por mes y por diputado. Es un cálculo propio sobre el Diario de Sesiones. Incluye las palabras usadas al menos 40 veces, sin las de enlace.",
       "archivos": [

@@ -1837,6 +1837,10 @@ content:
             label: "Por cámara, las {cantidad} votaciones del período con menor…"
             type: text
             description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}. Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+          - name: deDondeVienen
+            label: "**De dónde vienen:** de los datos abiertos del Congreso y, las …"
+            type: text
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
       - name: anio
         label: "Votaciones de un año"
         type: object
@@ -2132,6 +2136,208 @@ content:
           - name: sinVotosEmitidos2
             label: "Sin votos emitidos"
             type: string
+      - name: masDiputados
+        label: "Más votaciones de Diputados"
+        type: object
+        fields:
+          - name: titulo
+            label: "Más votaciones de Diputados"
+            type: string
+          - name: origen
+            label: "**Estas {nuevas} votaciones vienen directo de la Cámara de Dipu…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {nuevas}, {desde}, {hasta}."
+          - name: separadas
+            label: "Van aparte: no se suman a los rankings, los porcentajes ni los …"
+            type: text
+          - name: verMas
+            label: "Ver más votaciones de Diputados ({nuevas})"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {nuevas}."
+          - name: cuantas
+            label: "Cuántas votaciones de Diputados hay en cada fuente"
+            type: text
+          - name: enAbiertos
+            label: "En los datos abiertos"
+            type: string
+          - name: soloCamara
+            label: "Solo en la Cámara de Diputados"
+            type: string
+          - name: cifra
+            label: "{cantidad} ({porcentaje})"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}, {porcentaje}."
+          - name: sinControles
+            label: "Sin contar los controles de quórum."
+            type: string
+          - name: senado
+            label: "senado"
+            type: object
+            fields:
+              - name: titulo
+                label: "¿Por qué no está el Senado?"
+                type: string
+              - name: texto
+                label: "En la página de sesiones del Senado no encontramos planillas de…"
+                type: text
+          - name: periodo
+            label: "periodo"
+            type: object
+            fields:
+              - name: titulo
+                label: "¿Por qué empieza en {desde}?"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}."
+              - name: texto
+                label: "Es la sesión más antigua que lista la Cámara de Diputados en su…"
+                type: text
+          - name: metodo
+            label: "metodo"
+            type: object
+            fields:
+              - name: titulo
+                label: "Cómo se hizo"
+                type: string
+              - name: texto
+                label: "Se usan {usadas} de las {planillas} planillas leídas: las que n…"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {usadas}, {planillas}, {leido}. Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+              - name: excluidas
+                label: "Planillas que no se usaron ({cantidad})"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: explorador
+            label: "explorador"
+            type: object
+            fields:
+              - name: ayuda
+                label: "Cada punto es un diputado. Toca una votación para ver quién vot…"
+                type: text
+              - name: tipo
+                label: "Tipo de votación"
+                type: string
+              - name: todas
+                label: "Todas"
+                type: string
+              - name: tipos
+                label: "tipos"
+                type: object
+                fields:
+                  - name: proyecto
+                    label: "Proyectos"
+                    type: string
+                  - name: mocion
+                    label: "Mociones"
+                    type: string
+              - name: mocionNota
+                label: "Una moción es un pedido durante la sesión, por ejemplo posterga…"
+                type: text
+              - name: buscar
+                label: "Buscar por tema, expediente o resultado"
+                type: string
+              - name: diputado
+                label: "Ver el voto de"
+                type: string
+              - name: cualquiera
+                label: "Elegir un diputado"
+                type: string
+              - name: cuenta
+                label: "{cantidad} votaciones"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+              - name: una
+                label: "1 votación"
+                type: string
+              - name: ninguna
+                label: "Ninguna votación coincide."
+                type: string
+              - name: mas
+                label: "Mostrar más"
+                type: string
+              - name: cargando
+                label: "Cargando…"
+                type: string
+              - name: error
+                label: "No se pudieron cargar las votaciones. Prueba de nuevo en un mom…"
+                type: text
+              - name: sinJavascript
+                label: "Esta lista necesita JavaScript. También puedes descargar los da…"
+                type: text
+              - name: si
+                label: "Sí"
+                type: string
+              - name: no
+                label: "No"
+                type: string
+              - name: blanco
+                label: "En blanco"
+                type: string
+              - name: grupo
+                label: "{nombre}: {cantidad} ({porcentaje})"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {nombre}, {cantidad}, {porcentaje}."
+              - name: siEs
+                label: "Votar “Sí” era: {si}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {si}."
+              - name: noEs
+                label: "Votar “No” era: {no}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {no}."
+              - name: noFigura
+                label: "{nombre} no figura en la planilla"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {nombre}."
+              - name: voto
+                label: "{nombre}: {voto}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {nombre}, {voto}."
+              - name: resultado
+                label: "Resultado"
+                type: string
+              - name: planilla
+                label: "Planilla oficial"
+                type: string
+              - name: expediente
+                label: "Expediente {numero}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {numero}."
+              - name: ley
+                label: "Ver la ley {numero}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {numero}."
+              - name: cerrar
+                label: "Cerrar"
+                type: string
+              - name: sinResultado
+                label: "Sin resultado publicado"
+                type: string
+              - name: presentes
+                label: "Los porcentajes son sobre quienes votaron. La planilla no dice …"
+                type: text
+              - name: tipoDe
+                label: "tipoDe"
+                type: object
+                fields:
+                  - name: proyecto
+                    label: "Proyecto"
+                    type: string
+                  - name: mocion
+                    label: "Moción"
+                    type: string
+          - name: enLey
+            label: "enLey"
+            type: object
+            fields:
+              - name: titulo
+                label: "Más votaciones de Diputados"
+                type: string
+              - name: nota
+                label: "Vienen directo de la Cámara de Diputados y no están en los dato…"
+                type: text
+              - name: ver
+                label: "Ver quién votó qué"
+                type: string
   - name: coincidencia
     label: "Coincidencia de votos"
     type: file
@@ -4765,6 +4971,9 @@ content:
           - name: asistenciaDeDiputados
             label: "Quiénes figuran presentes o ausentes en cada sesión de la Cámar…"
             type: text
+          - name: masVotacionesDeDiputados
+            label: "Votaciones de la Cámara de Diputados leídas de las planillas qu…"
+            type: text
           - name: palabrasDeDebates
             label: "Cuántas veces dijo cada palabra cada diputado en los debates de…"
             type: text
@@ -5256,8 +5465,8 @@ content:
         label: Secciones
         type: object
         list:
-          min: 43
-          max: 43
+          min: 44
+          max: 44
           collapsible:
             collapsed: true
             summary: "{titulo}"
