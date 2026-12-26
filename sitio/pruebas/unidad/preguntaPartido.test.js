@@ -1,18 +1,18 @@
-// Pruebas de "Preguntale a un partido" (#100) con los datos reales de datos/.
+// Pruebas de "Pregúntale a un partido" (#100) con los datos reales de datos/.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import textos from "../../src/laboratorio/textos.json" with { type: "json" };
-import { htmlRespuesta, porPosicion, posicion, TODAS } from "../../src/laboratorio/preguntaPartido.js";
-import { CASI_UNANIMES, datosPreguntaPartido, tituloDe } from "../../src/laboratorio/preguntaPartidoDatos.js";
+import { htmlRespuesta, porPosicion, posicion, TODAS } from "../../src/lib/preguntaPartido.js";
+import { CASI_UNANIMES, datosPreguntaPartido, tituloDe } from "../../src/lib/preguntaPartidoDatos.js";
 import { fuente } from "../../src/lib/datos.js";
 import { datosDelTest, posicionCombinada } from "../../src/lib/testAfinidad.js";
+import { textos } from "../textos.js";
 
 const PERIODO = "2023-2028";
 const datos = datosPreguntaPartido(PERIODO);
 const conDatos = (p) => p.votaciones.filter((v) => !v.sinDatos);
 const delTestSolo = (p) => conDatos(p).filter((v) => v.id !== CASI_UNANIMES[p.id]);
-const tx = textos.preguntale.respuestas;
+const tx = textos.partidos.pregunta.respuestas;
 
 test("mismas propuestas y votaciones que el test de afinidad, sin signos de pregunta", () => {
   const { preguntas } = datosDelTest(PERIODO);
@@ -20,7 +20,7 @@ test("mismas propuestas y votaciones que el test de afinidad, sin signos de preg
   for (const p of datos.propuestas) assert.ok(!/[¿?]/.test(p.titulo + p.frase), p.id);
   assert.equal(tituloDe("¿Dar almuerzo escolar?"), "Dar almuerzo escolar");
   // Cada propuesta tiene su versión corta, y no sobra ninguna. Más larga no entra en un celular.
-  assert.deepEqual(Object.keys(textos.preguntale.cortas), datos.propuestas.map((p) => p.id));
+  assert.deepEqual(Object.keys(textos.partidos.pregunta.cortas), datos.propuestas.map((p) => p.id));
   for (const p of datos.propuestas) assert.ok(p.frase.length <= 36, p.frase);
 });
 

@@ -155,8 +155,6 @@ export const apiConsultas = () => "https://congresoabiertopy.com/api/consultas";
 export const apiConsultasLocal = () => "http://localhost:8790/api/consultas";
 /** Preguntale a un partido (#100). Lo elegido: ?partido=…&propuesta=… */
 export const preguntale = () => `${laboratorio()}preguntale/`;
-export const parametroPartidoPregunta = "partido";
-export const parametroPropuesta = "propuesta";
 export const youtube = (idVideo) => `https://www.youtube.com/watch?v=${idVideo}`;
 export const issue = (numero) => `${repositorio}/issues/${numero}`;
 
@@ -259,6 +257,10 @@ export const carpetaVotosPorTema = () => "/votos-por-tema/";
 export const anclaVotosPorTema = "votos-por-tema";
 /** Sección de /partidos/ con la composición de cada cámara por bancada (#183). */
 export const anclaBancadas = "bancadas";
+/** Sección de /partidos/ "Pregúntale a un partido" (#100). Lo elegido: ?partido=…&propuesta=… */
+export const anclaPreguntaPartido = "preguntale-a-un-partido";
+export const parametroPartidoPregunta = "partido";
+export const parametroPropuesta = "propuesta";
 /** Sección de /partidos/ con la unidad de voto en cada partido (#176). */
 export const anclaUnidadDeVoto = "unidad-de-voto";
 /** Sección de /partidos/ con los temas en que se concentran los proyectos de cada partido (#178). */

@@ -1,6 +1,6 @@
 ---
 // Partidos (#93): empieza con la composición actual de cada cámara (la misma de la portada) y su
-// división en bancadas (lib/bancadas.js, #183), sigue con
+// división en bancadas (lib/bancadas.js, #183), sigue con "Pregúntale a un partido" (#100), con
 // los cuadros de coincidencia entre todos los pares de partidos de cada cámara (#108, los mismos de
 // /coincidencia-de-votos/), con la unidad de voto en cada partido (lib/unidadDeVoto.js, #176) y con los
 // temas en que se concentran los proyectos de cada partido (lib/proyectosPorPartido.js, #178). Termina con los enlaces a cómo votó cada
@@ -10,6 +10,7 @@ import Base from "../../layouts/Base.astro";
 import BancadasPorCamara from "../../components/BancadasPorCamara.astro";
 import ComposicionCongreso from "../../components/ComposicionCongreso.astro";
 import CuadroCoincidencia from "../../components/CuadroCoincidencia.astro";
+import PreguntaPartido from "../../components/PreguntaPartido.astro";
 import ProyectosPorPartido from "../../components/ProyectosPorPartido.astro";
 import UnidadDeVoto from "../../components/UnidadDeVoto.astro";
 import { NOMBRE_VOTOS_POR_TEMA } from "../../lib/calculados.js";
@@ -28,6 +29,7 @@ const { cuadros, umbral } = coincidencia(periodo);
 const txc = textos.coincidencia.pagina;
 const txt = textos.temas.indice;
 const txb = textos.partidos.bancadas;
+const txg = textos.partidos.pregunta;
 const txu = textos.partidos.unidad;
 const txp = textos.partidos.proyectos;
 const temas = votosPorTema(periodo);
@@ -43,6 +45,12 @@ const temas = votosPorTema(periodo);
     <BancadasPorCamara periodo={periodo} />
     <p class="chico texto-suave lectura">{txb.nota}</p>
     <p class="chico" set:html={md(txb.enlaces, { url1: crudo(rutas.coincidencia()), url2: crudo(rutas.metodologia(rutas.anclasMetodologia.bancadas)) })} />
+  </section>
+
+  <section class="pregunta" id={rutas.anclaPreguntaPartido} aria-labelledby="titulo-pregunta">
+    <h2 id="titulo-pregunta">{txg.titulo}</h2>
+    <p class="lectura">{txg.intro}</p>
+    <PreguntaPartido periodo={periodo} />
   </section>
 
   <section class="coincidencia" data-coincidencia>
@@ -103,6 +111,7 @@ const temas = votosPorTema(periodo);
 
 <style>
   .bancadas,
+  .pregunta,
   .unidad,
   .proyectos {
     margin-bottom: var(--espacio-6);

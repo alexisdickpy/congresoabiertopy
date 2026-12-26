@@ -1563,3 +1563,16 @@ test("la página de consultas apunta al servicio y no se indexa (#169)", () => {
   assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.consultas()}"`));
   assert.match(html, /<meta name="robots" content="[^"]*noindex/);
 });
+
+test("Pregúntale a un partido va debajo de las bancadas, se lee sin JavaScript y enlaza páginas que existen (#100)", () => {
+  const html = leer(rutas.partidos());
+  const [antes, resto] = html.split(`id="${rutas.anclaPreguntaPartido}"`);
+  assert.ok(antes.includes(`id="${rutas.anclaBancadas}"`) && resto.includes("data-coincidencia"));
+  const seccion = resto.split("data-coincidencia")[0];
+  const [respuesta, invitacion] = seccion.split('class="respuesta"')[1].split('class="invitacion"');
+  const enlaces = [...respuesta.matchAll(/href="(\/(?:votacion|leyes)\/[^"]+)"/g)].map(([, url]) => url);
+  assert.ok(enlaces.length >= 2 && /\d+ de \d+ \([\d,]+\s?%\)/.test(respuesta));
+  for (const [, url] of seccion.matchAll(/"(?:url|ley)":"(\/[^"]+)"/g)) enlaces.push(url);
+  for (const url of enlaces) assert.ok(existsSync(pagina(url)), url);
+  assert.ok(invitacion.includes(`href="${rutas.testAfinidad()}"`));
+});
