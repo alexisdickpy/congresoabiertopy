@@ -38,12 +38,13 @@ const cifras = [
   [p.diputados.length, tx.cifras.diputados],
   [p.totalTodos, tx.cifras.palabras],
 ] as const;
+// Accesos a cada parte de la página: ancla, nombre y dibujo del botón.
 const secciones = [
-  ["mas-usadas", tx.masUsadas.titulo],
-  [rutas.anclaPalabrasPartidos, tx.partidos.titulo],
-  ["por-trimestre", tx.tiempo.titulo],
-  ["por-diputado", tx.diputados.titulo],
-  [rutas.anclaBuscadorDebate, tx.buscador.titulo],
+  ["mas-usadas", tx.masUsadas.titulo, "M3 6h10M16 6h5M3 12h5M11 12h10M3 18h12M18 18h3"],
+  [rutas.anclaPalabrasPartidos, tx.partidos.titulo, "M5 21V4M5 4h13l-3 4.5L18 13H5"],
+  ["por-trimestre", tx.tiempo.titulo, "M4 20h16M6 20v-6M11 20V6M16 20v-9"],
+  ["por-diputado", tx.diputados.titulo, "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c.5-4 3.5-6 8-6s7.5 2 8 6"],
+  [rutas.anclaBuscadorDebate, tx.buscador.titulo, "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M16 16l5 5"],
 ] as const;
 ---
 
@@ -56,8 +57,12 @@ const secciones = [
     {cifras.map(([n, nombre]) => <div><dt>{nombre}</dt><dd>{numero(n)}</dd></div>)}
   </dl>
   <p class="lectura chico texto-suave">{tx.lectura}</p>
-  <nav class="chico secciones" aria-label={tx.secciones}>
-    <ul>{secciones.map(([id, nombre]) => <li><a href={`#${id}`}>{nombre}</a></li>)}</ul>
+  <nav class="secciones" aria-label={tx.secciones}>
+    <ul>
+      {secciones.map(([id, nombre, dibujo]) => (
+        <li><a class:list={{ principal: id === rutas.anclaBuscadorDebate }} href={`#${id}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={dibujo} /></svg>{nombre}</a></li>
+      ))}
+    </ul>
   </nav>
 
   <section aria-labelledby="mas-usadas" data-elector data-inicial="palabras">
@@ -243,12 +248,60 @@ const secciones = [
     line-height: 1.1;
   }
   .secciones ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacio-2) var(--espacio-4);
-    margin: var(--espacio-4) 0 var(--espacio-6);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: var(--espacio-3);
+    margin: var(--espacio-5) 0 var(--espacio-6);
     padding: 0;
     list-style: none;
+  }
+  .secciones a {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-3);
+    height: 100%;
+    padding: var(--espacio-3) var(--espacio-4);
+    border: var(--borde-ancho) solid var(--color-borde);
+    border-radius: var(--radio);
+    background: var(--color-superficie);
+    color: var(--color-texto);
+    font-size: var(--tamano-chico);
+    font-weight: var(--peso-fuerte);
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .secciones a:hover {
+    border-color: var(--color-acento);
+  }
+  .secciones svg {
+    flex: none;
+    width: 1.6rem;
+    fill: none;
+    stroke: var(--color-acento);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .secciones .principal {
+    border-color: var(--color-acento);
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+  }
+  .secciones .principal svg {
+    stroke: currentColor;
+  }
+  @media (max-width: 40rem) {
+    .secciones ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--espacio-2);
+    }
+    .secciones li:last-child {
+      grid-column: 1 / -1;
+    }
+    .secciones a {
+      gap: var(--espacio-2);
+      padding: var(--espacio-3);
+    }
   }
   [hidden] {
     display: none !important;
