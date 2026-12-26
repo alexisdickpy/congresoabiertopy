@@ -31,6 +31,10 @@ content:
         label: "Palabras que se repiten en todo el sitio"
         type: object
         fields:
+          - name: pestanaNueva
+            label: "(se abre en una pestaña nueva)"
+            type: string
+            description: "Solo lo escuchan quienes usan un lector de pantalla."
           - name: bancada
             label: "Bancada"
             type: string
@@ -231,9 +235,6 @@ content:
             type: text
           - name: leyes
             label: "Leyes"
-            type: string
-          - name: proyectos
-            label: "Proyectos"
             type: string
           - name: legisladores
             label: "Legisladores"
@@ -625,6 +626,27 @@ content:
             label: "{lista} leyes del período legislativo {nombresPeriodos}. El título…"
             type: text
             description: "Partes automáticas, no las borres ni les cambies el nombre: {lista}, {nombresPeriodos}. Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+      - name: proyectos
+        label: "Proyectos de ley, al final de la página"
+        type: object
+        fields:
+          - name: titulo
+            label: "Proyectos de ley"
+            type: string
+          - name: introduccion
+            label: "{proyectos} proyectos de ley ingresados en el período…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {proyectos}, {periodo}."
+          - name: verTodos
+            label: "Ver y filtrar los {proyectos} proyectos"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {proyectos}."
+          - name: recientes
+            label: "Los más recientes"
+            type: string
+          - name: irAProyectos
+            label: "Ir a los proyectos de ley"
+            type: string
       - name: ficha
         label: "Ficha"
         type: object

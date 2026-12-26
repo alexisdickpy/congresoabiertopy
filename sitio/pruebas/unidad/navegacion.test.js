@@ -25,7 +25,7 @@ test("el menú tiene una entrada por cada vista de análisis, con direcciones de
   assert.ok(!urls.includes(rutas.votosPorTema()) && !urls.includes(rutas.datosAbiertos()));
   assert.deepEqual(
     menuPrincipal().map((e) => e.texto),
-    ["Leyes", "Proyectos", "Legisladores", "Votaciones", "Partidos", "Rankings", "Estadísticas", "Viajes", "Debate", "Test de afinidad", "Bot de Telegram", "API", "MCP", "Contacto", textos.general.menu.buscarLeyes],
+    ["Leyes", "Partidos", "Legisladores", "Rankings", "Viajes", "Debate", "Votaciones", "Estadísticas", "Test de afinidad", "Bot de Telegram", "API", "MCP", "Contacto", textos.general.menu.buscarLeyes],
   );
   // "Partidos" lleva al índice de partidos (#93); la coincidencia la sigue marcando (siguiente prueba).
   assert.ok(urls.includes(rutas.partidos()) && !urls.includes(rutas.coincidencia()) && urls.includes(rutas.rankings()));
@@ -43,6 +43,8 @@ test("el menú tiene una entrada por cada vista de análisis, con direcciones de
 
 test("la entrada actual es la de ruta más larga que contiene la dirección", () => {
   const menu = menuPrincipal();
+  assert.equal(entradaActual(menu, rutas.leyes()).texto, "Leyes");
+  assert.equal(entradaActual(menu, rutas.proyectos()).texto, "Leyes");
   assert.equal(entradaActual(menu, rutas.votacionesNominales()).texto, "Rankings");
   assert.equal(entradaActual(menu, rutas.legisladores()).texto, "Legisladores");
   assert.equal(entradaActual(menu, rutas.legislador("alguien")).texto, "Legisladores");

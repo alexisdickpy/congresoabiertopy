@@ -21,6 +21,8 @@ interface Props {
 }
 const { periodo, nivel = 2, portada = false, proyectos = false } = Astro.props;
 const Titulo = `h${nivel}`;
+// La página de leyes lleva los dos cuadros (#243).
+const idTitulo = proyectos ? "titulo-cuadro-temas-proyectos" : "titulo-cuadro-temas";
 // `cantidad` da el tamaño de cada rectángulo: proyectos o leyes, según la página.
 const cuadros: any[] = proyectos ? proyectosPorTema(periodo) : resumenPorTema(periodo, { conPendiente: !portada }).map((c) => ({ ...c, cantidad: c.leyes }));
 const t = proyectos
@@ -57,8 +59,8 @@ const estilo = (r: any, c: any) =>
   `--x: ${pct(r.x / ANCHO)}; --y: ${pct(r.y / ALTO)}; --ancho: ${pct(r.ancho / ANCHO)}; --alto: ${pct(r.alto / ALTO)}; --proporcion: ${pct(c.cantidad / mayor)}`;
 ---
 
-<section class="cuadro-temas" aria-labelledby="titulo-cuadro-temas">
-  <Titulo id="titulo-cuadro-temas">{t.titulo}</Titulo>
+<section class="cuadro-temas" aria-labelledby={idTitulo}>
+  <Titulo id={idTitulo}>{t.titulo}</Titulo>
   <p class="chico texto-suave" set:html={md(t.nota, { url1: crudo(rutas.metodologia(rutas.anclasMetodologia.temas)) })} />
   <div class="marco">
     <ul class="mosaico" style={`--proporcion-mosaico: ${ANCHO} / ${ALTO}`}>

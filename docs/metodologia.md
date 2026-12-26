@@ -597,7 +597,7 @@ El bot de Telegram del proyecto avisa de la actividad del Congreso. Al empezar, 
 
 `/proyectos/` (`lib/proyectos.js`) parte de `proyectos.json`, con todos los proyectos de ley ingresados en el período según el listado general de la API, de cualquier iniciativa y estado. Suma los ingresados antes que figuran en `expedientes.json`, `votaciones.json`, `leyes.json`, `proyectos-recientes.json` y `decisiones-plenario.json`. Los textos son los oficiales. Los que no tienen votación nominal no entran en los cálculos de votos por partido.
 
-La página empieza con el cuadro de temas de la portada, que aquí cuenta los proyectos de la lista en lugar de las leyes (`proyectosPorTema` en `lib/resumenTemas.js`, #178). Cada tema filtra la lista (`/proyectos/?tema=…`).
+La página empieza con el cuadro de temas de la portada, que aquí cuenta los proyectos de la lista en lugar de las leyes (`proyectosPorTema` en `lib/resumenTemas.js`, #178). Cada tema filtra la lista (`/proyectos/?tema=…`). La página de leyes termina con ese mismo cuadro y los cinco proyectos más recientes, y desde ahí se llega a la lista completa (#243).
 
 ### Búsqueda
 
