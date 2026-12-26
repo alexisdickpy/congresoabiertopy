@@ -234,6 +234,17 @@ Decisión de alcance (#199). `/viajes/` (`lib/viajes.js`, `lib/viajesGraficos.js
 - **Fechas.** Las que no pueden ser se conservan, señaladas con `fechaDudosa`.
 - **Nombres.** El que no se puede unir con seguridad a un legislador no se cuenta (#215).
 
+## Más votaciones de Diputados
+
+Decisión de alcance (#195). `/votaciones/` y las fichas de las leyes muestran, aparte, las votaciones de las planillas de Sesión Digital que no están en los datos abiertos. El lector es `laboratorio/votaciones.py`, en la rama `laboratorio`; el resultado se copia a `main` cada lunes si pasa las pruebas: `datos/propios/votaciones-diputados.json`.
+
+- **Otra fuente.** No entra en rankings, porcentajes, gráficos ni en la API pública, porque no nombra a los ausentes y no siempre coincide con los datos abiertos.
+- **Planillas.** Se usan las que cuadran con los totales que declaran y cuyos nombres corresponden, cada uno, a un único diputado. Las demás quedan en `excluidas`, con su motivo.
+- **Cuáles se muestran** (`lib/masVotaciones.js`). Sin `enApi`, sin controles de quórum y sin las que ya llegaron a `votaciones.json` o a `votaciones-silpy.json`: misma fecha y votos idénticos, o el mismo proyecto con hasta un 25 % de votos distintos. Se compara también al compilar, porque la copia oficial se actualiza todos los días y esta lectura, cada semana.
+- **En la ficha de una ley.** Solo las votaciones que tratan de ese proyecto y de ningún otro.
+- **Porcentajes.** Sobre quienes votaron según la planilla.
+- **Senado.** Su página de sesiones no enlaza planillas de votación (revisado el 26/12/2026).
+
 ## Palabras de los debates
 
 Decisión de alcance (#194, #198). `/debate/`, la portada y `/partidos/` usan el Diario de Sesiones de la Cámara de Diputados. Los lectores son `laboratorio/debates.py` y `laboratorio/palabras.py`, en la rama `laboratorio`. El resultado se copia a `main` cada lunes (`.github/workflows/laboratorio-diputados.yml`) si pasa las pruebas, siempre los dos juntos: `datos/propios/debates/` y `datos/propios/palabras-diputados.json`.

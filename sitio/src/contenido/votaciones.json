@@ -28,7 +28,8 @@
     "votacionesPorAno": "Votaciones por año",
     "elAnoEsElDe": "El año es el de la fecha del trámite en que se votó. En cada año se puede filtrar por cámara, estado del proyecto y resultado.",
     "votacionesMasAjustadas": "Votaciones más ajustadas",
-    "porCamaraLasVotacionesDel": "Por cámara, las {cantidad} votaciones del período con menor diferencia entre los totales oficiales de SI y de NO. A igual diferencia, primero la más reciente. No se cuentan las votaciones sin votos SI ni NO. [Cómo se eligen]({url1})"
+    "porCamaraLasVotacionesDel": "Por cámara, las {cantidad} votaciones del período con menor diferencia entre los totales oficiales de SI y de NO. A igual diferencia, primero la más reciente. No se cuentan las votaciones sin votos SI ni NO. [Cómo se eligen]({url1})",
+    "deDondeVienen": "**De dónde vienen:** de los datos abiertos del Congreso y, las más nuevas, de SILpy, su sistema de información legislativa. Ahí no están todas las votaciones de Diputados: las otras, que publica directo la Cámara, van en una [sección aparte]({url1})."
   },
   "anio": {
     "votacionesDe": "Votaciones de {anio}",
@@ -121,5 +122,73 @@
     "sinVotosEmitidos": "sin votos emitidos",
     "empate": "Empate",
     "sinVotosEmitidos2": "Sin votos emitidos"
+  },
+  "masDiputados": {
+    "titulo": "Más votaciones de Diputados",
+    "origen": "**Estas {nuevas} votaciones vienen directo de la Cámara de Diputados.** No están en los datos abiertos del Congreso, de donde sale el resto de esta página. La Cámara publica una planilla por cada votación, y leímos las de {desde} a {hasta}.",
+    "separadas": "Van aparte: no se suman a los rankings, los porcentajes ni los gráficos del resto del sitio.",
+    "verMas": "Ver más votaciones de Diputados ({nuevas})",
+    "cuantas": "Cuántas votaciones de Diputados hay en cada fuente",
+    "enAbiertos": "En los datos abiertos",
+    "soloCamara": "Solo en la Cámara de Diputados",
+    "cifra": "{cantidad} ({porcentaje})",
+    "sinControles": "Sin contar los controles de quórum.",
+    "senado": {
+      "titulo": "¿Por qué no está el Senado?",
+      "texto": "En la página de sesiones del Senado no encontramos planillas de votación para leer. Del Senado se muestran, más arriba, las votaciones de los datos abiertos y de SILpy."
+    },
+    "periodo": {
+      "titulo": "¿Por qué empieza en {desde}?",
+      "texto": "Es la sesión más antigua que lista la Cámara de Diputados en su página. Las votaciones de antes que se conocen son las de los datos abiertos."
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "texto": "Se usan {usadas} de las {planillas} planillas leídas: las que nombran a tantos diputados como votos declaran. Última lectura: {leido}. [Cómo se leen y se comparan]({url1})",
+      "excluidas": "Planillas que no se usaron ({cantidad})"
+    },
+    "explorador": {
+      "ayuda": "Cada punto es un diputado. Toca una votación para ver quién votó qué.",
+      "tipo": "Tipo de votación",
+      "todas": "Todas",
+      "tipos": {
+        "proyecto": "Proyectos",
+        "mocion": "Mociones"
+      },
+      "mocionNota": "Una moción es un pedido durante la sesión, por ejemplo postergar un tema o cerrar el debate.",
+      "buscar": "Buscar por tema, expediente o resultado",
+      "diputado": "Ver el voto de",
+      "cualquiera": "Elegir un diputado",
+      "cuenta": "{cantidad} votaciones",
+      "una": "1 votación",
+      "ninguna": "Ninguna votación coincide.",
+      "mas": "Mostrar más",
+      "cargando": "Cargando…",
+      "error": "No se pudieron cargar las votaciones. Prueba de nuevo en un momento.",
+      "sinJavascript": "Esta lista necesita JavaScript. También puedes descargar los datos en la página Datos.",
+      "si": "Sí",
+      "no": "No",
+      "blanco": "En blanco",
+      "grupo": "{nombre}: {cantidad} ({porcentaje})",
+      "siEs": "Votar “Sí” era: {si}",
+      "noEs": "Votar “No” era: {no}",
+      "noFigura": "{nombre} no figura en la planilla",
+      "voto": "{nombre}: {voto}",
+      "resultado": "Resultado",
+      "planilla": "Planilla oficial",
+      "expediente": "Expediente {numero}",
+      "ley": "Ver la ley {numero}",
+      "cerrar": "Cerrar",
+      "sinResultado": "Sin resultado publicado",
+      "presentes": "Los porcentajes son sobre quienes votaron. La planilla no dice por qué faltan los demás.",
+      "tipoDe": {
+        "proyecto": "Proyecto",
+        "mocion": "Moción"
+      }
+    },
+    "enLey": {
+      "titulo": "Más votaciones de Diputados",
+      "nota": "Vienen directo de la Cámara de Diputados y no están en los datos abiertos del Congreso.",
+      "ver": "Ver quién votó qué"
+    }
   }
 }

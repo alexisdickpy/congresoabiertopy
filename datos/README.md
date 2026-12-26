@@ -34,6 +34,7 @@ No editar estos archivos a mano, salvo las notas manuales de `propios/notas.json
 | `propios/personas.json` | Identificador estable (slug) de cada persona y sus `idLegislador` por período. |
 | `propios/notas.json` | Problemas detectados en la fuente, como fechas mal formadas, totales que no coinciden o votos faltantes. |
 | `propios/partidos.json` | Una entrada por cada texto oficial de partido (`partidoPolitico`), con su partido unificado (los textos que corresponden al mismo partido comparten identificador) y el fundamento de la agrupación. Cada entrada lleva también una sigla corta y algunas, el nombre por el que se conoce al partido. Son agregados propios; el texto oficial no cambia. |
+| `propios/votaciones-diputados.json` | Votaciones de la Cámara de Diputados según sus planillas, con el voto de cada diputado, y las planillas que no se usaron. Lo actualiza cada lunes `.github/workflows/laboratorio-diputados.yml`. |
 | `propios/palabras-diputados.json` | Cuántas veces se dijo cada palabra en los debates de la Cámara de Diputados. Lo actualiza cada lunes `.github/workflows/laboratorio-diputados.yml`. |
 | `propios/debates/` | Lo que dijo cada diputado, según el Diario de Sesiones, un archivo por diario. Se actualiza junto con el anterior. En el sitio se consulta en `/debate/`. |
 | `propios/viajes.json` | Viajes oficiales de los legisladores, según la lista de cada cámara. Lo actualiza cada lunes `.github/workflows/viajes.yml`. |

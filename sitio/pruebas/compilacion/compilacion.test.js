@@ -21,6 +21,7 @@ import { parecidos } from "../../src/lib/parecidos.js";
 import { asistencia, asistenciaDe } from "../../src/lib/asistencia.js";
 import { guaranies, salarioDe } from "../../src/lib/salarios.js";
 import { viajes, viajesDe } from "../../src/lib/viajes.js";
+import { masVotaciones } from "../../src/lib/masVotaciones.js";
 import { palabras } from "../../src/lib/palabras.js";
 import { sesionesDiputados } from "../../src/lib/sesiones.js";
 import { composicionPorBancada } from "../../src/lib/bancadas.js";
@@ -1572,4 +1573,22 @@ test("las nubes de cada partido están en Debate y en Partidos, lo que más se r
   const html = leer(rutas.partidos());
   const [unidad, nubes, temas] = [rutas.anclaUnidadDeVoto, rutas.anclaPalabrasPartidos, rutas.anclaProyectosPorPartido].map((x) => html.indexOf(`id="${x}"`));
   assert.ok(unidad < nubes && nubes < temas);
+});
+
+test("más votaciones de Diputados: sección aparte con su fuente, el motivo de que no esté el Senado y enlaces desde las leyes (#195)", () => {
+  const tx = textos.votaciones.masDiputados;
+  const html = leer(rutas.votaciones());
+  const [antes, seccion] = html.split(`<section class="mas-votaciones" id="${rutas.anclaMasVotaciones}"`);
+  assert.ok(antes.includes(fijo(textos.votaciones.pagina.deDondeVienen)) && antes.includes(`href="${rutas.masVotaciones()}"`));
+  for (const t of [tx.origen, tx.separadas, tx.senado.texto, tx.periodo.texto]) assert.ok(seccion.includes(fijo(t)), t);
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.masVotaciones}"`));
+  const { diputados, votaciones } = JSON.parse(readFileSync(join(dist, rutas.masVotacionesDatos()), "utf-8"));
+  assert.equal(votaciones.length, masVotaciones().votaciones.length);
+  for (const d of diputados) {
+    assert.ok(existsSync(pagina(d.url)), d.url);
+    assert.ok(!d.foto || existsSync(join(dist, d.foto)), d.foto);
+  }
+  const conLey = votaciones.filter((v) => v.ley);
+  assert.ok(conLey.length > 50);
+  for (const v of conLey) assert.ok(leer(v.ley.url).includes(`href="${rutas.masVotaciones(v.id)}"`), v.id);
 });
