@@ -2708,7 +2708,7 @@ content:
         label: "Viajes oficiales de los legisladores de Paraguay publicados por…"
         type: text
       - name: intro
-        label: "Para qué viajan los legisladores, a dónde y quiénes, según las …"
+        label: "Para qué viajan los legisladores y a dónde, según las listas qu…"
         type: text
       - name: separadas
         label: "**Cada cámara publica cosas distintas,** así que sus viajes van…"
