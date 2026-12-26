@@ -33,6 +33,7 @@ const TABLAS = {
   "proyectos-recientes": tx.proyectosDeLeyDeCualquier,
   "sesiones-diputados": tx.sesionesDeDiputados,
   "asistencia-diputados": tx.asistenciaDeDiputados,
+  salarios: tx.salariosDeLegisladores,
 };
 
 const sinMarcas = (texto) => texto.replaceAll("`", "");

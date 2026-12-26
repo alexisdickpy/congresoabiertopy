@@ -229,5 +229,45 @@
   },
   "textosMapa": {
     "oMas": "{desde} o más"
+  },
+  "salario": {
+    "titulo": "Salario según la nómina oficial",
+    "intro": "Dieta y gastos de representación que figuran a su nombre en la nómina de su cámara. **No es el sueldo neto.**",
+    "porMes": "Por mes, en la nómina de {mes}",
+    "porMesUltima": "Por mes, en su última nómina con un monto devengado: {mes}",
+    "acumulado": "Acumulado de {desde} a {hasta}, en {nominas} nóminas publicadas",
+    "acumuladoUna": "Acumulado: figura en una sola nómina, la de {desde}",
+    "devengado": "Devengado: {monto}",
+    "conceptos": {
+      "dieta": "Dieta",
+      "representacion": "Gastos de representación",
+      "responsabilidad": "Bonificación por responsabilidad",
+      "otros": "Otros gastos del personal",
+      "aguinaldo": "Aguinaldo",
+      "viaticos": "Pasajes y viáticos"
+    },
+    "deOtroMes": "corresponde a {mes}",
+    "mesAMes": "Mes a mes, montos presupuestados",
+    "estados": {
+      "sinNomina": "La cámara no publicó la nómina",
+      "incompleta": "Nómina publicada incompleta, sin su nombre",
+      "sinDatos": "No figura en la nómina"
+    },
+    "sinNomina": "La cámara no publicó la nómina de {meses}: esos montos no están en la suma.",
+    "incompleta": "La nómina de {meses} está incompleta y no lleva su nombre.",
+    "palido": "En tono más suave, los montos que la nómina pone sin devengar (devengado: 0).",
+    "aparte": "Aparte del acumulado, las nóminas registran a su nombre:",
+    "nota": "Los montos grandes son los \"presupuestados\" de la nómina, que no explica su diferencia con los \"devengados\". Las cámaras arman la nómina de manera distinta: no se comparan. Leída el {fecha}. [Última nómina]({nomina}) · [Todas las nóminas]({fuente}) · [Cómo se calcula]({metodologia})",
+    "verMesPorMes": "Ver los montos mes por mes",
+    "columnas": {
+      "nomina": "Nómina",
+      "concepto": "Concepto",
+      "presupuestado": "Presupuestado",
+      "devengado": "Devengado"
+    },
+    "declaracion": {
+      "titulo": "Declaración jurada de bienes: en preparación.",
+      "texto": "Se va a sumar a esta ficha cuando se pueda leer de la fuente oficial."
+    }
   }
 }

@@ -1,8 +1,8 @@
 ---
 // Ficha de un legislador: datos oficiales del cargo, comisiones, resumen de sus votos en las votaciones
 // nominales sobre proyectos de ley, ausencias, leyes de su autoría, asistencia a las sesiones, NO VOTA y
-// abstenciones, votos distintos a la mayoría de su bancada y de su partido, expedientes presentados e
-// historial de votos (preparado por lib/legisladores.js).
+// abstenciones, votos distintos a la mayoría de su bancada y de su partido, salario, expedientes
+// presentados e historial de votos (preparado por lib/legisladores.js).
 import { TIPOS_BUSQUEDA } from "../../lib/busqueda.js";
 import Base from "../../layouts/Base.astro";
 import { clasePartido } from "../../lib/partidos.js";
@@ -16,6 +16,7 @@ import FiltroVotos from "../../components/FiltroVotos.astro";
 import HistorialVotos from "../../components/HistorialVotos.astro";
 import NoVotaAbstencion from "../../components/NoVotaAbstencion.astro";
 import ResumenVotos from "../../components/ResumenVotos.astro";
+import SalarioLegislador from "../../components/SalarioLegislador.astro";
 import VotosDistintos from "../../components/VotosDistintos.astro";
 import { ficha, legisladores } from "../../lib/legisladores.js";
 import * as rutas from "../../lib/rutas.js";
@@ -154,6 +155,8 @@ const descripcion = descripcionDeLegislador(f, sinDato);
                 </Fragment>
               )
             }
+
+            {b.periodoVigente && <SalarioLegislador id={b.id} Titulo={Titulo} />}
 
             <Titulo>{fill(tx.expedientesPresentadosEnElPeriodo, { total: b.expedientes.total })}</Titulo>
             <ExpedientesPresentados expedientes={b.expedientes} periodo={b.periodo} urlLista={rutas.expedientesLegislador(persona.slug)} />

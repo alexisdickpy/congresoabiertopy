@@ -111,6 +111,7 @@ export const anclasMetodologia = {
   comisiones: "comisiones",
   sesiones: "sesiones-y-quorum",
   asistencia: "asistencia-a-las-sesiones",
+  salarios: "salarios",
   avisos: "avisos-del-bot-de-telegram",
   glosario: "glosario",
 };

@@ -1,0 +1,209 @@
+---
+// Salario de un legislador según la nómina oficial de su cámara (#52): cuánto por mes, cuánto acumulado y un gráfico mes a
+// mes, con el detalle plegado. Los cálculos y sus criterios están en lib/salarios.js.
+import * as rutas from "../lib/rutas.js";
+import { guaranies, mesLargo, salarioDe } from "../lib/salarios.js";
+import { fechaCorta } from "../lib/sesiones.js";
+import { crudo, fill, md, textos } from "../lib/contenido.js";
+interface Props { id: number; Titulo: any }
+const { id, Titulo } = Astro.props;
+const tx = textos.legisladores.salario;
+const conceptos = tx.conceptos as Record<string, string>;
+const estados = tx.estados as Record<string, string>;
+const s = salarioDe(id);
+const lista = new Intl.ListFormat("es");
+const mayor = Math.max(1, ...(s?.meses ?? []).map((m: any) => m.total));
+const nombre = (f: any) => conceptos[f.concepto] + (f.otroMes ? ` (${fill(tx.deOtroMes, { mes: mesLargo(f.otroMes) })})` : "");
+const globo = (m: any) => [`${mesLargo(m.mes)}: ${m.estado === "con" ? guaranies(m.total) : estados[m.estado]}`, ...m.partes.map((f: any) => `${nombre(f)}: ${guaranies(f.presupuestado)}`)].join("\n");
+const usados = s ? Object.keys(conceptos).filter((c) => s.meses.some((m: any) => m.partes.some((f: any) => f.concepto === c))) : [];
+const huecos = s ? [
+  s.sinNomina.length > 0 && fill(tx.sinNomina, { meses: lista.format(s.sinNomina.map(mesLargo)) }),
+  s.incompletas.length > 0 && fill(tx.incompleta, { meses: lista.format(s.incompletas.map(mesLargo)) }),
+  s.meses.some((m: any) => m.partes.some((f: any) => f.devengado === 0)) && tx.palido,
+].filter(Boolean).join(" ") : "";
+const cifras = s ? [
+  { id: "mensual", etiqueta: fill(s.mensual.esLaUltima ? tx.porMes : tx.porMesUltima, { mes: mesLargo(s.mensual.mes) }), ...s.mensual },
+  { id: "acumulado", etiqueta: fill(s.acumulado.nominas === 1 ? tx.acumuladoUna : tx.acumulado, { desde: mesLargo(s.acumulado.desde), hasta: mesLargo(s.acumulado.hasta), nominas: s.acumulado.nominas }), ...s.acumulado },
+] : [];
+---
+
+{s && (
+  <section class="salario" data-salario>
+    <Titulo>{tx.titulo}</Titulo>
+    <p class="lectura" set:html={md(tx.intro)} />
+    <div class="cifras">
+      {cifras.map((c: any) => (
+        <div data-cifra={c.id}>
+          <p class="chico texto-suave">{c.etiqueta}</p>
+          <p class="monto">{guaranies(c.presupuestado)}</p>
+          <div class="franja" aria-hidden="true">{c.partes.map((p: any) => <span class={`c-${p.concepto}`} style={`flex-grow:${p.presupuestado}`} />)}</div>
+          <ul class="chico">
+            {c.partes.map((p: any) => <li><i class={`c-${p.concepto}`} />{conceptos[p.concepto]} <strong>{guaranies(p.presupuestado)}</strong> ({p.porcentajeTexto})</li>)}
+          </ul>
+          <p class="chico texto-suave">{fill(tx.devengado, { monto: guaranies(c.devengado) })}</p>
+        </div>
+      ))}
+    </div>
+
+    <p class="chico texto-suave titulo-grafico">{tx.mesAMes}</p>
+    <ul class="leyenda chico">
+      {usados.map((c) => <li><i class={`c-${c}`} />{conceptos[c]}</li>)}
+    </ul>
+    <div class="meses" aria-hidden="true">
+      {s.meses.map((m: any, n: number) => (
+        <span class:list={["mes", { vacio: m.estado !== "con" }]} title={globo(m)}>
+          {m.total > 0 && <span class="columna" style={`height:${((m.total / mayor) * 100).toFixed(1)}%`}>{[...m.partes].reverse().map((f: any) => <i class:list={[`c-${f.concepto}`, { palido: f.devengado === 0 }]} style={`flex-grow:${f.presupuestado}`} />)}</span>}
+          {(n === 0 || m.mes.endsWith("-01")) && <span class="anio">{m.mes.slice(0, 4)}</span>}
+        </span>
+      ))}
+    </div>
+    {huecos && <p class="chico texto-suave lectura">{huecos}</p>}
+    {s.otros.length > 0 && <p class="chico texto-suave lectura">{tx.aparte} {lista.format(s.otros.map((o: any) => `${conceptos[o.concepto].toLowerCase()} (${guaranies(o.presupuestado)})`))}.</p>}
+    <p class="chico texto-suave lectura" set:html={md(tx.nota, { fecha: fechaCorta(s.leido), nomina: crudo(s.mensual.nomina), fuente: crudo(s.fuente), metodologia: crudo(rutas.metodologia(rutas.anclasMetodologia.salarios)) })} />
+    <details class="chico">
+      <summary>{tx.verMesPorMes}</summary>
+      <div class="desplazable" tabindex="0" role="region" aria-label={tx.mesAMes}>
+        <table>
+          <thead><tr><th scope="col">{tx.columnas.nomina}</th><th scope="col">{tx.columnas.concepto}</th><th scope="col" class="n">{tx.columnas.presupuestado}</th><th scope="col" class="n">{tx.columnas.devengado}</th></tr></thead>
+          <tbody>
+            {[...s.meses].reverse().flatMap((m: any) => m.estado !== "con"
+              ? [<tr><td>{mesLargo(m.mes)}</td><td colspan="3" class="texto-suave">{estados[m.estado]}</td></tr>]
+              : m.filas.map((f: any, n: number) => <tr>{n === 0 && <td rowspan={m.filas.length}><a href={m.nomina}>{mesLargo(m.mes)}</a></td>}<td>{nombre(f)}</td><td class="n">{guaranies(f.presupuestado)}</td><td class="n">{guaranies(f.devengado)}</td></tr>))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p class="proximamente chico"><strong>{tx.declaracion.titulo}</strong> {tx.declaracion.texto}</p>
+  </section>
+)}
+
+<style is:global>
+  /* Global bajo .salario: con estilos propios de Astro, cada celda lleva un atributo más y la ficha pesa 10 kB más. */
+  .salario .c-dieta { --concepto: var(--color-salario-dieta); }
+  .salario .c-representacion { --concepto: var(--color-salario-representacion); }
+  .salario .c-aguinaldo { --concepto: var(--color-salario-aguinaldo); }
+  .salario .c-responsabilidad,
+  .salario .c-otros { --concepto: var(--color-salario-otros); }
+  .salario i,
+  .salario .franja span {
+    background: var(--concepto);
+  }
+  .salario .cifras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: var(--espacio-4) var(--espacio-6);
+    align-items: end;
+    max-width: 60rem;
+    margin: var(--espacio-4) 0 var(--espacio-5);
+  }
+  .salario .cifras p,
+  .salario .cifras ul,
+  .salario .leyenda {
+    margin: 0;
+  }
+  .salario .cifras ul,
+  .salario .leyenda {
+    padding: 0;
+    list-style: none;
+  }
+  .salario .monto {
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-1);
+    line-height: 1.2;
+  }
+  .salario .franja {
+    display: flex;
+    gap: 2px;
+    height: var(--espacio-3);
+    margin: var(--espacio-2) 0;
+    border-radius: var(--radio);
+    overflow: hidden;
+  }
+  .salario li i {
+    display: inline-block;
+    width: var(--tamano-pip);
+    height: var(--tamano-pip);
+    margin-right: var(--espacio-2);
+    border-radius: 50%;
+  }
+  .salario .titulo-grafico {
+    margin-bottom: var(--espacio-1);
+  }
+  .salario .leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-1) var(--espacio-4);
+  }
+  .salario .meses {
+    display: flex;
+    max-width: 60rem;
+    height: 9rem;
+    margin: var(--espacio-3) 0 var(--espacio-6);
+    border-bottom: var(--borde-ancho) solid var(--color-borde-fuerte);
+  }
+  .salario .mes {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    min-width: 0;
+    max-width: 2.5rem;
+    padding: 0 1px;
+  }
+  .salario .mes:hover {
+    background: var(--color-superficie);
+  }
+  .salario .vacio {
+    background: repeating-linear-gradient(135deg, var(--color-borde) 0 1px, transparent 1px 6px);
+  }
+  .salario .columna {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 3px 3px 0 0;
+  }
+  .salario .palido {
+    opacity: 0.35;
+  }
+  .salario .anio {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: var(--espacio-1);
+    color: var(--color-texto-suave);
+    font-size: var(--tamano-minimo);
+  }
+  .salario summary {
+    cursor: pointer;
+  }
+  .salario .desplazable {
+    max-width: 52rem;
+    max-height: 26rem;
+    margin-top: var(--espacio-2);
+    overflow: auto;
+  }
+  .salario table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .salario th,
+  .salario td {
+    padding: var(--espacio-1) var(--espacio-2);
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
+    text-align: left;
+    vertical-align: top;
+  }
+  .salario .n {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .salario .proximamente {
+    max-width: 60rem;
+    margin-top: var(--espacio-4);
+    padding: var(--espacio-3) var(--espacio-4);
+    border-left: var(--foco-ancho) solid var(--color-borde-fuerte);
+    background: var(--color-superficie);
+  }
+</style>

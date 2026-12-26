@@ -1597,6 +1597,125 @@ content:
             label: "{desde} o más"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}."
+      - name: salario
+        label: "Salario, en la ficha"
+        type: object
+        fields:
+          - name: titulo
+            label: "Salario según la nómina oficial"
+            type: string
+          - name: intro
+            label: "Dieta y gastos de representación que figuran a su nombre en la …"
+            type: text
+          - name: porMes
+            label: "Por mes, en la nómina de {mes}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {mes}."
+          - name: porMesUltima
+            label: "Por mes, en su última nómina con un monto devengado: {mes}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {mes}."
+          - name: acumulado
+            label: "Acumulado de {desde} a {hasta}, en {nominas} nóminas publicadas"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}, {hasta}, {nominas}."
+          - name: acumuladoUna
+            label: "Acumulado: figura en una sola nómina, la de {desde}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}."
+          - name: devengado
+            label: "Devengado: {monto}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {monto}."
+          - name: conceptos
+            label: "conceptos"
+            type: object
+            fields:
+              - name: dieta
+                label: "Dieta"
+                type: string
+              - name: representacion
+                label: "Gastos de representación"
+                type: string
+              - name: responsabilidad
+                label: "Bonificación por responsabilidad"
+                type: string
+              - name: otros
+                label: "Otros gastos del personal"
+                type: string
+              - name: aguinaldo
+                label: "Aguinaldo"
+                type: string
+              - name: viaticos
+                label: "Pasajes y viáticos"
+                type: string
+          - name: deOtroMes
+            label: "corresponde a {mes}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {mes}."
+          - name: mesAMes
+            label: "Mes a mes, montos presupuestados"
+            type: string
+          - name: estados
+            label: "estados"
+            type: object
+            fields:
+              - name: sinNomina
+                label: "La cámara no publicó la nómina"
+                type: string
+              - name: incompleta
+                label: "Nómina publicada incompleta, sin su nombre"
+                type: string
+              - name: sinDatos
+                label: "No figura en la nómina"
+                type: string
+          - name: sinNomina
+            label: "La cámara no publicó la nómina de {meses}: esos montos no están en la suma."
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {meses}."
+          - name: incompleta
+            label: "La nómina de {meses} está incompleta y no lleva su nombre."
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {meses}."
+          - name: palido
+            label: "En tono más suave, los montos que la nómina pone sin devengar (…"
+            type: text
+          - name: aparte
+            label: "Aparte del acumulado, las nóminas registran a su nombre:"
+            type: string
+          - name: nota
+            label: "Los montos grandes son los \"presupuestados\" de la nómina, que n…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {fecha}. Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+          - name: verMesPorMes
+            label: "Ver los montos mes por mes"
+            type: string
+          - name: columnas
+            label: "columnas"
+            type: object
+            fields:
+              - name: nomina
+                label: "Nómina"
+                type: string
+              - name: concepto
+                label: "Concepto"
+                type: string
+              - name: presupuestado
+                label: "Presupuestado"
+                type: string
+              - name: devengado
+                label: "Devengado"
+                type: string
+          - name: declaracion
+            label: "declaracion"
+            type: object
+            fields:
+              - name: titulo
+                label: "Declaración jurada de bienes: en preparación."
+                type: string
+              - name: texto
+                label: "Se va a sumar a esta ficha cuando se pueda leer de la fuente of…"
+                type: text
   - name: votaciones
     label: "Votaciones"
     type: file
@@ -3949,6 +4068,9 @@ content:
           - name: asistenciaDeDiputados
             label: "Quiénes figuran presentes o ausentes en cada sesión de la Cámar…"
             type: text
+          - name: salariosDeLegisladores
+            label: "Montos que figuran cada mes a nombre de cada legislador en la n…"
+            type: text
           - name: problemasQueEsteProyectoDetecto
             label: "Problemas que este proyecto detectó en los datos oficiales (fechas…"
             type: text
@@ -4431,8 +4553,8 @@ content:
         label: Secciones
         type: object
         list:
-          min: 40
-          max: 40
+          min: 41
+          max: 41
           collapsible:
             collapsed: true
             summary: "{titulo}"
