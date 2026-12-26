@@ -1313,6 +1313,9 @@ content:
           - name: votacionesNominalesEnQueFigura
             label: "Votaciones nominales en que figura como AUSENTE"
             type: string
+          - name: figuraComoAusente
+            label: "Figura como AUSENTE"
+            type: string
           - name: sesion
             label: "Sesión"
             type: string
@@ -2816,17 +2819,15 @@ content:
                 label: "Asistencia a las sesiones"
                 type: string
               - name: comenzaron
-                label: "Presente en {presentes} de {total} sesiones"
+                label: "Presente en las que comenzaron"
                 type: string
-                description: "Partes automáticas, no las borres ni les cambies el nombre: {presentes}, {total}."
-              - name: comenzaronNota
-                label: "Sesiones que comenzaron, con una planilla oficial que se puede …"
+              - name: sinQuorum
+                label: "Presente en las que no comenzaron por falta de quórum"
+                type: string
+              - name: nota
+                label: "Sesiones con una planilla oficial que se puede usar, desde el {…"
                 type: text
                 description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}."
-              - name: sinQuorum
-                label: "De las que no comenzaron por falta de quórum, figura presente e…"
-                type: text
-                description: "Partes automáticas, no las borres ni les cambies el nombre: {presentes}, {total}."
               - name: enlace
                 label: "Ver sesión por sesión"
                 type: string

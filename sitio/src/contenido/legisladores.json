@@ -134,6 +134,7 @@
     "elSenadoPublicaMuchasMenos": " El Senado publica muchas menos votaciones nominales que Diputados.",
     "verLasVotacionesEnQue": "Ver las {lista} votaciones en que figura como AUSENTE",
     "votacionesNominalesEnQueFigura": "Votaciones nominales en que figura como AUSENTE",
+    "figuraComoAusente": "Figura como AUSENTE",
     "sesion": "Sesión"
   },
   "comisiones": {

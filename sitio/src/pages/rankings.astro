@@ -48,8 +48,6 @@ const tabla = rutas.votacionesNominales();
     <p class="chico texto-suave" set:html={md(tx.lasCamarasSeMuestranPor, { url1: crudo(tabla) })} />
   </div>
 
-  <EnlaceAsistencia />
-
   <section id={anclas.rebeldes} class="una-lista" aria-labelledby="titulo-rebeldes">
     <h2 id="titulo-rebeldes">{tx.masRebeldes}</h2>
     <div class="columnas explicacion">
@@ -141,6 +139,7 @@ const tabla = rutas.votacionesNominales();
       ))
     }
     </div>
+    <EnlaceAsistencia />
   </section>
 
   <section id={anclas.presentes} class="una-lista" aria-labelledby="titulo-presentes">

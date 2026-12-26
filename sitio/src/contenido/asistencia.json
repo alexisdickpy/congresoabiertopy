@@ -93,9 +93,9 @@
     },
     "ficha": {
       "titulo": "Asistencia a las sesiones",
-      "comenzaron": "Presente en {presentes} de {total} sesiones",
-      "comenzaronNota": "Sesiones que comenzaron, con una planilla oficial que se puede usar, desde el {desde}. La planilla no dice por qué alguien no estuvo.",
-      "sinQuorum": "De las que no comenzaron por falta de quórum, figura presente en {presentes} de {total}.",
+      "comenzaron": "Presente en las que comenzaron",
+      "sinQuorum": "Presente en las que no comenzaron por falta de quórum",
+      "nota": "Sesiones con una planilla oficial que se puede usar, desde el {desde}. La planilla no dice por qué alguien no estuvo.",
       "enlace": "Ver sesión por sesión"
     }
   }

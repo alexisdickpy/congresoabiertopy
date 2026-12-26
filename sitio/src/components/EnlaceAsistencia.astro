@@ -15,7 +15,7 @@ const g = asistencia().grupos.find((x: any) => x.id === "comenzaron")!;
   </p>
   <div>
     <p class="etiqueta">{tx.rankingsEtiqueta}</p>
-    <h2 id="titulo-enlace-asistencia">{tx.titulo}</h2>
+    <h3 id="titulo-enlace-asistencia">{tx.titulo}</h3>
     <p set:html={md(tx.rankingsTexto)} />
     <p class="acciones"><a class="boton" href={rutas.asistenciaDiputados()}>{tx.boton}</a> <span class="chico texto-suave">{tx.rankingsSenado}</span></p>
   </div>
@@ -50,7 +50,7 @@ const g = asistencia().grupos.find((x: any) => x.id === "comenzaron")!;
     font-size: var(--tamano-titulo-2);
   }
   .enlace-asistencia p,
-  h2 {
+  h3 {
     margin: 0;
   }
   .etiqueta {
@@ -58,7 +58,7 @@ const g = asistencia().grupos.find((x: any) => x.id === "comenzaron")!;
     font-size: var(--tamano-chico);
     font-weight: var(--peso-fuerte);
   }
-  h2 {
+  h3 {
     margin-bottom: var(--espacio-2);
     font-size: var(--tamano-titulo-3);
   }

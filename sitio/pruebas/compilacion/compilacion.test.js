@@ -336,13 +336,16 @@ test("asistencia de Diputados (#200): una columna por sesión, listas, aviso del
   assert.ok(!/<meta name="robots"[^>]*noindex/.test(html) && !html.includes("Versión de prueba"));
   for (const g of a.grupos) assert.ok(html.includes(`data-grupo="${g.id}"`), g.id);
   assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.asistencia}"`), "Falta la sección en la metodología");
+  const listas = leer(rutas.rankings());
+  const tarjeta = listas.indexOf(`<aside class="enlace-asistencia"`);
+  assert.ok(tarjeta > listas.indexOf(`id="${rutas.anclasRankings.ausentes}"`) && tarjeta < listas.indexOf(`id="${rutas.anclasRankings.presentes}"`), "La tarjeta va debajo de la lista de ausentes");
   for (const desde of [rutas.rankings(), rutas.estadisticas(), rutas.sesionesSinQuorum()]) assert.ok(leer(desde).includes(`href="${url}"`), `${desde} no enlaza la página`);
   for (const p of legisladores()) {
     const bloque = ficha(p).bloques.find((b) => b.periodoVigente);
     const cifra = bloque && asistenciaDe(bloque.id).find((c) => c.id === "comenzaron");
     const pagina = leer(p.url);
     assert.equal(pagina.includes("data-asistencia"), Boolean(cifra), p.url);
-    if (cifra) assert.ok(pagina.includes(`Presente en ${cifra.presentes} de ${cifra.total} sesiones`) && pagina.includes(rutas.asistenciaDeDiputado(bloque.id)), p.url);
+    if (cifra) assert.ok(pagina.includes(`>${cifra.presentes} de ${cifra.total} (`) && pagina.includes(rutas.asistenciaDeDiputado(bloque.id)), p.url);
   }
 });
 

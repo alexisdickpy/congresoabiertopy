@@ -3,6 +3,7 @@
 // votaciones en que figura como AUSENTE, con fecha y sesión, de la más reciente a la más antigua.
 // Cada una enlaza a la votación oficial en SILpy. Recibe los valores de lib/legisladores.js.
 // Filas en una sola línea y estilos globales con prefijo de clase (ver TablaLegisladores).
+import AnilloCifra from "./AnilloCifra.astro";
 import * as rutas from "../lib/rutas.js";
 import { textos, fill } from "../lib/contenido.js";
 const tx = textos.legisladores.ausencias;
@@ -19,7 +20,7 @@ const sesion = (s: any) => [s.numero && `N.º ${s.numero}`, s.tipo].filter(Boole
 ---
 
 <div class="ausencias-votaciones">
-  <p class="cifra"><strong>{a.texto}</strong></p>
+  <ul class="anillos"><AnilloCifra etiqueta={tx.figuraComoAusente} cifra={a} /></ul>
   <p class="chico texto-suave lectura">
     {fill(tx.votacionesNominalesDelPeriodoEn, { periodo: periodo })}
     {camara === "CAMARA DE SENADORES" && tx.elSenadoPublicaMuchasMenos}{" "}
@@ -50,10 +51,6 @@ const sesion = (s: any) => [s.numero && `N.º ${s.numero}`, s.tipo].filter(Boole
 </div>
 
 <style is:global>
-  .ausencias-votaciones .cifra {
-    font-size: var(--tamano-titulo-3);
-    margin-bottom: var(--espacio-1);
-  }
   .ausencias-votaciones summary {
     cursor: pointer;
   }
