@@ -480,3 +480,28 @@ Se publica en `propios/asistencia-diputados.json`.
 | `sesiones.ausentes` | propio | lista de enteros | `idLegislador` de quienes figuran ausentes. La planilla no dice el motivo. |
 | `excluidas` | propio | lista | Sesiones sin una planilla que se pueda usar, con los campos `sesion`, `fecha` y `url`. No se completan. |
 | `excluidas.motivo` | propio | texto | Por qué no se usa. |
+
+## salarios
+
+Montos que figuran cada mes a nombre de cada legislador en la nómina que publica su cámara (Ley 5189/2014). Es una lectura propia de esos PDF, desde julio de 2023. No es el sueldo neto. Las cámaras no se comparan. Las nóminas incluyen a todo el personal: aquí solo están los legisladores.
+
+Se publica en `propios/salarios.json`.
+
+| Campo | Origen | Tipo | Descripción |
+|---|---|---|---|
+| `diputados` | propio | objeto | Nóminas de la Cámara de Diputados. |
+| `diputados.fuente` | propio | texto | Página donde la cámara publica las nóminas. |
+| `diputados.leido` | propio | fecha | Última lectura (`aaaa-mm-dd`). |
+| `diputados.nominas` | propio | lista | Una por mes publicado, desde julio de 2023. Los meses que la cámara no publicó no están. |
+| `diputados.nominas.mes` | propio | texto | Mes de la nómina (`aaaa-mm`). |
+| `diputados.nominas.nomina` | propio | texto | Enlace a la nómina oficial en PDF. |
+| `diputados.nominas.publicada` | propio | fecha | Fecha de publicación que indica la cámara. |
+| `diputados.nominas.incompleta` | propio | booleano | `true` si la nómina publicada no nombra a todos los diputados. |
+| `diputados.nominas.filas` | propio | lista | Cada fila: `idLegislador`, objeto del gasto, monto presupuestado, monto devengado y, si el pago corresponde a otro mes, ese mes. Montos en guaraníes. Objetos: 112 dieta, 113 gastos de representación, 114 aguinaldo, 133 bonificación por responsabilidad, 199 otros gastos del personal, 232 pasajes y viáticos. |
+| `senado` | propio | objeto | Nóminas de la Cámara de Senadores. |
+| `senado.fuente` | propio | texto | Página donde la cámara publica las nóminas. |
+| `senado.leido` | propio | fecha | Última lectura (`aaaa-mm-dd`). |
+| `senado.nominas` | propio | lista | Una por mes publicado, desde julio de 2023. Los meses que la cámara no publicó no están. |
+| `senado.nominas.mes` | propio | texto | Mes de la nómina (`aaaa-mm`). |
+| `senado.nominas.nomina` | propio | texto | Enlace a la nómina oficial en PDF. |
+| `senado.nominas.filas` | propio | lista | Cada fila: `idLegislador`, objeto del gasto, monto presupuestado, monto devengado y, si el pago corresponde a otro mes, ese mes. Montos en guaraníes. Objetos: 112 dieta, 113 gastos de representación, 114 aguinaldo, 133 bonificación por responsabilidad, 199 otros gastos del personal, 232 pasajes y viáticos. |

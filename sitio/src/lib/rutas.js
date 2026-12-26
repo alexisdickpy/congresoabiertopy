@@ -79,6 +79,8 @@ export const imagenCompartir = () => "/compartir.png";
 /** Metodología; con sección, el ancla de esa parte (anclasMetodologia). */
 export const metodologia = (seccion) => (seccion ? `/metodologia/#${seccion}` : "/metodologia/");
 /** Secciones de la metodología a las que enlazan las fichas. */
+/** Bloque del salario en la ficha de un legislador. */
+export const anclaSalario = "salario";
 export const anclasMetodologia = {
   categorias: "categorias-de-voto",
   decisiones: "decisiones-sin-votacion-nominal",
@@ -111,6 +113,7 @@ export const anclasMetodologia = {
   comisiones: "comisiones",
   sesiones: "sesiones-y-quorum",
   asistencia: "asistencia-a-las-sesiones",
+  salarios: "salarios",
   avisos: "avisos-del-bot-de-telegram",
   glosario: "glosario",
 };
