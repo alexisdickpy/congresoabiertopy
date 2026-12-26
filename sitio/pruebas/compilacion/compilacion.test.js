@@ -193,6 +193,7 @@ test("comisiones en cada ficha, por período parlamentario, con enlace oficial y
     const b = ficha(persona).bloques[0];
     assert.ok(html.includes(fijo(textos.legisladores.comisiones.segunLasListasDeMiembros)), persona.url);
     assert.ok(html.includes(metodologia), persona.url);
+    assert.ok(html.indexOf("comisiones-legislador") < html.indexOf("data-votos"), `Las comisiones van en la cabecera: ${persona.url}`);
     for (const p of b.comisiones.periodos) {
       assert.ok(html.includes(fijo(textos.legisladores.comisiones.periodoParlamentario)), `${persona.url} ${p.nombre}`);
       for (const x of p.comisiones) assert.ok(html.includes(`href="${x.url}"`), `${persona.url} ${x.id}`);

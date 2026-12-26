@@ -1334,10 +1334,12 @@ content:
             label: "Según las listas de miembros que publica el Congreso para cada…"
             type: text
             description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
-          - name: periodoParlamentarioDe
-            label: "Período parlamentario {nombre}"
+          - name: periodosAnterioresYFuente
+            label: "Ver períodos anteriores y la fuente"
             type: string
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {nombre}."
+          - name: fuente
+            label: "Ver la fuente"
+            type: string
       - name: expedientes
         label: "Expedientes en la ficha"
         type: object
