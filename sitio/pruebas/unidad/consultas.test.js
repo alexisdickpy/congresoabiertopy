@@ -5,7 +5,8 @@ import { enlaceSeguro, fechaDeActualizacion, preguntar } from "../../src/laborat
 
 test("solo se enlazan direcciones del sitio", () => {
   assert.equal(enlaceSeguro("https://congresoabiertopy.com/leyes/7448/"), "https://congresoabiertopy.com/leyes/7448/");
-  for (const u of ["javascript:alert(1)", "https://congresoabiertopy.com.otro.com/", "http://congresoabiertopy.com/", "/leyes/", null]) assert.equal(enlaceSeguro(u), null, String(u));
+  for (const u of ["https://silpy.congreso.gov.py/expediente/1", "https://t.me/CongresoAbiertoPyBot"]) assert.equal(enlaceSeguro(u), u);
+  for (const u of ["https://silpy.congreso.gov.py.otro.com/", "https://t.me/otro", "javascript:alert(1)", "https://congresoabiertopy.com.otro.com/", "http://congresoabiertopy.com/", "/leyes/", null]) assert.equal(enlaceSeguro(u), null, String(u));
 });
 
 test("la fecha de actualización es la de Paraguay", () => {
@@ -19,6 +20,8 @@ test("la pregunta va en el cuerpo, y persona solo si se eligió una", async () =
   const pedir = async (url, o) => (pedidos.push([url, JSON.parse(o.body)]), new Response('{"estado":"limite"}', { status: 429 }));
   assert.equal((await preguntar("https://e.py/api", { pregunta: "hola" }, { pedir })).estado, "limite");
   await preguntar("https://e.py/api", { pregunta: "hola", persona: "x" }, { pedir });
+  await preguntar("https://e.py/api", { pregunta: "¿y Diputados?", anterior: "hola" }, { pedir });
+  assert.deepEqual(pedidos.pop()[1], { pregunta: "¿y Diputados?", anterior: "hola" });
   assert.deepEqual(pedidos, [["https://e.py/api", { pregunta: "hola" }], ["https://e.py/api", { pregunta: "hola", persona: "x" }]]);
 });
 

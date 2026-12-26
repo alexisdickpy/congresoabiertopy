@@ -2,11 +2,14 @@
 export const MAXIMO_PREGUNTA = 300;
 const ESPERA = 25000;
 
-/** Una dirección de la respuesta, solo si es del sitio; cualquier otra no se enlaza. */
+/** Además del sitio: los expedientes y votaciones del Congreso, y el bot del proyecto. */
+const PERMITIDOS = ["https://silpy.congreso.gov.py/", "https://diario-sesiones.diputados.gov.py/", "https://t.me/CongresoAbiertoPyBot"];
+
+/** Una dirección de la respuesta, solo si es del sitio o de una fuente conocida; cualquier otra no se enlaza. */
 export function enlaceSeguro(url, sitio = "https://congresoabiertopy.com") {
   try {
     const u = new URL(url);
-    return u.origin === sitio ? u.href : null;
+    return u.origin === sitio || PERMITIDOS.some((p) => u.href.startsWith(p)) ? u.href : null;
   } catch {
     return null;
   }
@@ -20,14 +23,14 @@ export function fechaDeActualizacion(iso) {
 
 /**
  * Pregunta al servicio. Devuelve la respuesta del contrato, también la de límite, cuota o error, o null si el servicio no
- * contesta o contesta otra cosa. La pregunta va en el cuerpo del pedido, nunca en la dirección.
+ * contesta o contesta otra cosa. `anterior` es la pregunta anterior de la charla, para entender "¿y en Diputados?". La pregunta va en el cuerpo del pedido, nunca en la dirección.
  */
-export async function preguntar(url, { pregunta, persona }, { pedir = fetch, espera = ESPERA } = {}) {
+export async function preguntar(url, { pregunta, persona, anterior }, { pedir = fetch, espera = ESPERA } = {}) {
   try {
     const r = await pedir(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(persona ? { pregunta, persona } : { pregunta }),
+      body: JSON.stringify({ pregunta, ...(persona && { persona }), ...(anterior && { anterior }) }),
       credentials: "omit",
       referrerPolicy: "no-referrer",
       signal: AbortSignal.timeout(espera),

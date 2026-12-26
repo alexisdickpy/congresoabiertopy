@@ -702,35 +702,37 @@
     }
   },
   "consultas": {
-    "titulo": "Preguntale a los datos",
-    "descripcion": "Preguntas en lenguaje natural sobre leyes, proyectos, votaciones y legisladores de Paraguay.",
-    "intro": "Escribí una pregunta sobre leyes, proyectos, votaciones o legisladores del período 2023-2028. Una inteligencia artificial interpreta la pregunta; la respuesta sale de los datos del sitio.",
-    "etiqueta": "Tu pregunta",
-    "boton": "Preguntar",
-    "ejemplos": "Por ejemplo:",
+    "titulo": "Pregúntale a los datos",
+    "descripcion": "Un chat para preguntar en español sobre leyes, proyectos, votaciones, legisladores y partidos de Paraguay.",
+    "intro": "Pregunta como en un chat. Una inteligencia artificial busca en los datos del sitio y te contesta; debajo de cada respuesta están las cifras y la fuente. No guardamos las preguntas: se envían a un servicio de Cloudflare solo para responderlas.",
+    "etiqueta": "Escribe tu pregunta",
+    "boton": "Enviar",
+    "nueva": "Nueva charla",
+    "asistente": "Congreso Abierto",
+    "tu": "Tú",
+    "saludo": "¡Hola! Soy el asistente de Congreso Abierto. Puedo contarte sobre leyes, proyectos, votaciones, legisladores, partidos, viajes y salarios del Congreso de Paraguay desde 2023. ¿Qué quieres saber?",
     "sugerencias": [
-      "leyes de salud sancionadas en 2024",
-      "¿Cómo se votó la ley 7513?",
-      "¿Qué senadores tienen más ausencias en votaciones?"
+      "¿Qué legislador presentó más proyectos sobre salud?",
+      "¿Quién viajó más?",
+      "¿Qué partidos votan más parecido?",
+      "¿Cuántas leyes se sancionaron?"
     ],
-    "privacidad": "No guardamos las preguntas. Se envían a un servicio de Cloudflare para interpretarlas: no escribas datos personales.",
+    "privacidad": "Es una IA y puede equivocarse: comprueba en los enlaces. No escribas datos personales.",
     "sinJavascript": "Para preguntar hace falta activar JavaScript. Los mismos datos están en [Leyes]({leyes}), [Proyectos]({proyectos}) y [Legisladores]({legisladores}).",
     "buscar": {
       "leyes": "Buscar leyes",
       "proyectos": "Buscar proyectos",
       "legisladores": "Ver legisladores"
     },
-    "buscando": "Buscando…",
-    "vacia": "Escribí una pregunta.",
-    "sinServicio": "El servicio de preguntas no está disponible en este momento. Los mismos datos se pueden buscar en el sitio.",
-    "entendido": "Esto entendimos",
-    "entendidoAyuda": "Si no es lo que preguntaste, probá con otras palabras.",
+    "buscando": "Buscando en los datos…",
+    "vacia": "Escribe una pregunta.",
+    "sinServicio": "No pude conectarme en este momento. Prueba de nuevo en un rato; mientras tanto, los mismos datos se pueden buscar en el sitio.",
+    "entendido": "Lo que busqué: {texto}.",
+    "verDatos": "Ver los datos ({cantidad})",
     "deTotal": "Se muestran {cantidad} de {total}.",
-    "opciones": "Elegí una opción",
-    "enlaces": "Buscar en el sitio",
     "completa": "Ver la información completa",
     "fuente": "{cita}. Actualizado el {fecha}.",
-    "respuesta": "Respuesta"
+    "nuevaPestana": "(se abre en una pestaña nueva)"
   },
   "preguntale": {
     "titulo": "Preguntale a un partido",
