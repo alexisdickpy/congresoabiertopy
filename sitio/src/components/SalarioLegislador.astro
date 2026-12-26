@@ -28,7 +28,7 @@ const cifras = s ? [
 ---
 
 {s && (
-  <section class="salario" data-salario>
+  <section class="salario" id={rutas.anclaSalario} data-salario>
     <Titulo>{tx.titulo}</Titulo>
     <p class="lectura" set:html={md(tx.intro)} />
     <div class="cifras">

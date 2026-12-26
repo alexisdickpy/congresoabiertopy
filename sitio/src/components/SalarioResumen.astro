@@ -1,0 +1,15 @@
+---
+// El salario por mes y el acumulado, entre los datos de arriba de la ficha (#52). Cada monto lleva al bloque completo.
+import * as rutas from "../lib/rutas.js";
+import { guaranies, mesLargo, salarioDe } from "../lib/salarios.js";
+import { fill, textos } from "../lib/contenido.js";
+interface Props { id: number }
+const tx = textos.legisladores.salario.arriba;
+const s = salarioDe(Astro.props.id);
+const datos = s ? [
+  { etiqueta: s.mensual.esLaUltima ? tx.porMes : fill(tx.porMesUltima, { mes: mesLargo(s.mensual.mes) }), monto: s.mensual.presupuestado },
+  { etiqueta: fill(tx.acumulado, { desde: mesLargo(s.acumulado.desde) }), monto: s.acumulado.presupuestado },
+] : [];
+---
+
+{datos.map((d) => <div data-salario-arriba><dt>{d.etiqueta}</dt><dd><a href={`#${rutas.anclaSalario}`}>{guaranies(d.monto)}</a></dd></div>)}

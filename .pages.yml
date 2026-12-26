@@ -1716,6 +1716,21 @@ content:
               - name: texto
                 label: "Se va a sumar a esta ficha cuando se pueda leer de la fuente of…"
                 type: text
+          - name: arriba
+            label: "Montos entre los datos de arriba"
+            type: object
+            fields:
+              - name: porMes
+                label: "Salario por mes, según nómina"
+                type: string
+              - name: porMesUltima
+                label: "Salario por mes, hasta {mes}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {mes}."
+              - name: acumulado
+                label: "Acumulado desde {desde}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}."
   - name: votaciones
     label: "Votaciones"
     type: file

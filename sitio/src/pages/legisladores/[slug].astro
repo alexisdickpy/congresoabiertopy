@@ -17,6 +17,7 @@ import HistorialVotos from "../../components/HistorialVotos.astro";
 import NoVotaAbstencion from "../../components/NoVotaAbstencion.astro";
 import ResumenVotos from "../../components/ResumenVotos.astro";
 import SalarioLegislador from "../../components/SalarioLegislador.astro";
+import SalarioResumen from "../../components/SalarioResumen.astro";
 import VotosDistintos from "../../components/VotosDistintos.astro";
 import { ficha, legisladores } from "../../lib/legisladores.js";
 import * as rutas from "../../lib/rutas.js";
@@ -72,6 +73,7 @@ const descripcion = descripcionDeLegislador(f, sinDato);
               <div><dt>{tx.correo}</dt><dd class={b.correo ? "contacto" : "texto-suave"}>{b.correo ? <a href={`mailto:${b.correo}`}>{b.correo}</a> : sinDato}</dd></div>
               <div><dt>{tx.telefono}</dt><dd class={b.telefono ? undefined : "texto-suave"}>{b.telefono ?? sinDato}</dd></div>
               {b.periodoVigente && <div><dt>{tx.situacion}</dt><dd>{b.vigente ? tx.enEjercicio : tx.yaNoEjerce}</dd></div>}
+              {b.periodoVigente && <SalarioResumen id={b.id} />}
             </dl>
           </div>
           <ComisionesLegislador comisiones={b.comisiones} periodo={b.periodo} />
@@ -200,17 +202,18 @@ const descripcion = descripcionDeLegislador(f, sinDato);
     margin-top: var(--espacio-1);
   }
   dl {
+    /* Los datos que agrega SalarioResumen.astro usan el mismo aspecto. */
     flex: 1 1 20rem;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(var(--ancho-campo-filtro), 1fr));
     gap: var(--espacio-3) var(--espacio-4);
     margin: 0;
   }
-  dt {
+  dl :global(dt) {
     font-size: var(--tamano-chico);
     color: var(--color-texto-suave);
   }
-  dd {
+  dl :global(dd) {
     margin: 0;
   }
   .contacto {

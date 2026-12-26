@@ -1511,8 +1511,10 @@ test("la ficha muestra el salario de quien figura en la nómina de su cámara", 
     const bloque = ficha(p).bloques.find((b) => b.periodoVigente);
     const s = bloque && salarioDe(bloque.id);
     const pagina = leer(p.url);
-    assert.equal(pagina.includes("data-salario"), Boolean(s), p.url);
+    assert.equal(pagina.includes('class="salario"'), Boolean(s), p.url);
+    assert.equal(pagina.split("data-salario-arriba").length - 1, s ? 2 : 0, p.url);
     if (!s) continue;
+    assert.ok(pagina.includes(`id="${rutas.anclaSalario}"`), p.url);
     for (const x of [s.mensual, s.acumulado]) assert.ok(pagina.includes(`>${guaranies(x.presupuestado)}<`), p.url);
     assert.ok(pagina.includes(s.mensual.nomina.replaceAll("&", "&#38;")) || pagina.includes(s.mensual.nomina), p.url);
     assert.ok(pagina.includes(textos.legisladores.salario.declaracion.titulo), p.url);
