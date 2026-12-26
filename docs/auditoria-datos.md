@@ -231,6 +231,8 @@ En "sin etapa explícita" del Senado predominan textos del tipo "La Presidencia 
 
 **Conclusión:** no se publicarán indicadores de asistencia a sesiones, solo de votaciones nominales.
 
+**Actualización (26/12/2026, #200):** la API sigue sin publicarla, pero la Cámara de Diputados enlaza planillas de asistencia en su sitio. Con ellas se arma `/asistencia-diputados/`, según los criterios de [metodologia.md](metodologia.md).
+
 **Datos de sesiones disponibles:**
 
 | Período parlamentario | Diputados | Senado |

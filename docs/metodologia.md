@@ -195,7 +195,19 @@ Decisión de alcance (#185). `/sesiones-sin-quorum/` (`lib/sesiones.js`) usa `se
 - **Presentación.** Ordinarias y extraordinarias van aparte. En las ordinarias sin quórum al inicio se indica si ese día hubo una extraordinaria que sí comenzó, porque un titular sin ese dato daría a entender que no se sesionó. No se nombran personas ni partidos.
 - **Cobertura.** Desde el 22/01/2025, la sesión más antigua que enlaza la fuente. Se probaron además las direcciones de los martes anteriores del período, con los dos formatos de código que usó la fuente (`250520SO` y `250513-SO`), y no existen. Un enlace con un código distinto genera un aviso, para no omitir sesiones. No incluye la sesión preparatoria ni la Comisión Permanente. En el sitio del Senado no se encontró un registro equivalente; sus actas y resultados, que están en SILpy, quedan por revisar.
 - **Verificación (24/12/2026).** Se leyó el texto oficial de las 29 sesiones sin quórum al inicio y de las 75 levantadas. Las 8 planillas de asistencia legibles de las primeras muestran 40 presentes o menos.
-- **Planillas de asistencia: no se usan.** En las sesiones desde el 20/05/2025 faltan o fallan unas 20 de 126. Tienen varios formatos y muchas dicen "registro preliminar". Tampoco reemplazan las ausencias en votaciones nominales, porque miden otra cosa: en las 18 sesiones de 2026 con planilla legible y votaciones nominales, 2.119 de las 3.267 marcas AUSENTE corresponden a diputados que la planilla del mismo día da por presentes.
+- **Planillas de asistencia.** Esta página no las usa. Tienen su propia página y sus propios criterios (sección siguiente).
+
+## Asistencia a las sesiones de Diputados
+
+Decisión de alcance (#200). `/asistencia-diputados/` (`lib/asistencia.js`) usa `datos/propios/asistencia-diputados.json`, una lectura propia de las planillas en PDF de Sesión Digital. El lector es `laboratorio/asistencia.py`, en la rama `laboratorio`. Corre cada lunes (`.github/workflows/laboratorio-diputados.yml`), y el resultado se copia a `main` si pasa las pruebas.
+
+- **Qué planillas se usan.** Las que son de esa sesión, nombran a los 80 diputados, coinciden con sus propios totales y permiten unir cada nombre a un solo diputado. Se descarta la que da por ausente a alguien que votó en esa sesión y la que repite la de otra. Las sesiones sin planilla utilizable figuran con su motivo. No se deduce la asistencia de nadie.
+- **Presente** es quien figura registrado, aunque después se haya retirado. La planilla no dice el motivo de una ausencia.
+- **Dos grupos.** Las sesiones que comenzaron y las que no, por falta de quórum, nunca se suman. Quórum: 41 de 80 (Constitución, artículo 185).
+- **Listas.** Porcentaje sobre las sesiones del grupo en que figura cada diputado, con un mínimo de la mitad de esas sesiones. Los empates van por orden alfabético.
+- **Relación con AUSENTE al votar.** Son medidas distintas: en las 18 sesiones de 2026 con planilla legible y votaciones nominales de la primera revisión, 2.119 de las 3.267 marcas AUSENTE corresponden a diputados que la planilla del mismo día da por presentes. Por eso Rankings solo enlaza la página, sin sumar una lista de asistencia.
+- **Verificación (25/12/2026).** Las 98 planillas usadas se leyeron también con otro programa: 97 coinciden nombre por nombre y en la restante el error era de la segunda lectura.
+- **Senado.** En construcción: sus actas nombran a los presentes al comenzar la sesión, pero falta revisarlas (#223).
 
 ## NO VOTA y abstenciones en votaciones nominales
 

@@ -461,3 +461,22 @@ Se publica en `fuente/{período}/sesiones-diputados.json` y `fuente/{período}/s
 | `_propio.tipo` | propio | texto | ORDINARIA o EXTRAORDINARIA, según el código. |
 | `_propio.estado` | propio | texto | «sin quórum al inicio», «levantada por falta de quórum» (comenzó y se levantó después) o «ninguna de las dos», a partir de los dos textos oficiales. |
 | `_propio.fuente` | propio | texto | Siempre «Cámara de Diputados, Sesión Digital». |
+
+## asistencia-diputados
+
+Quiénes figuran presentes o ausentes en cada sesión de la Cámara de Diputados. Es una lectura propia de las planillas de asistencia en PDF que la Cámara publica en Sesión Digital, desde el 04/03/2025. No son las ausencias en votaciones nominales. No hay datos del Senado.
+
+Se publica en `propios/asistencia-diputados.json`.
+
+| Campo | Origen | Tipo | Descripción |
+|---|---|---|---|
+| `fuente` | propio | texto | Página donde la Cámara enlaza las sesiones y sus planillas. |
+| `leido` | propio | fecha | Última lectura de las planillas (`aaaa-mm-dd`). |
+| `sesiones` | propio | lista | Sesiones con una planilla que se puede usar: nombra a los 80 diputados, coincide con sus totales y permite identificar a cada uno. |
+| `sesiones.sesion` | propio | texto | Código de la sesión, el mismo `idSesion` de `sesiones-diputados`. |
+| `sesiones.fecha` | propio | fecha | Fecha de la sesión. |
+| `sesiones.url` | propio | texto | Planilla oficial. |
+| `sesiones.presentes` | propio | lista de enteros | `idLegislador` de quienes figuran presentes. No indica cuánto tiempo estuvieron. |
+| `sesiones.ausentes` | propio | lista de enteros | `idLegislador` de quienes figuran ausentes. La planilla no dice el motivo. |
+| `excluidas` | propio | lista | Sesiones sin una planilla que se pueda usar, con los campos `sesion`, `fecha` y `url`. No se completan. |
+| `excluidas.motivo` | propio | texto | Por qué no se usa. |

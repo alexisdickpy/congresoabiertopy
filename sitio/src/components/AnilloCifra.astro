@@ -1,0 +1,45 @@
+---
+// Una cifra de la ficha como gráfico (#200): un anillo con el porcentaje en el centro, qué mide y la fracción. Es la forma
+// común de las cifras de la ficha; las nuevas usan este mismo componente. `cifra` es lo que
+// devuelve lib/ficha.js (fracción, porcentaje y texto). La parte pintada es la cantidad que nombra la etiqueta. Si no hay
+// cifra, `motivo` dice por qué.
+interface Props { etiqueta: string; cifra?: any; motivo?: string; nota?: string }
+const { etiqueta, cifra, motivo, nota } = Astro.props;
+// Un valor muy chico se dibuja con un mínimo para que se vea; el número es siempre el exacto.
+const arco = cifra?.porcentaje ? Math.max(cifra.porcentaje * 100, 1.5) : 0;
+---
+
+<li class="anillo-cifra">
+  <span class="anillo" aria-hidden="true" style={`--parte:${arco.toFixed(1)}%`}>{cifra?.porcentajeTexto ?? "–"}</span>
+  <span class="detalle">
+    <span class="chico texto-suave">{etiqueta}</span>
+    {cifra ? <Fragment><span class="solo-lectores">{cifra.texto}</span><strong aria-hidden="true">{cifra.fraccion}</strong></Fragment> : <strong>{motivo}</strong>}
+    {nota && <span class="chico texto-suave">{nota}</span>}
+  </span>
+</li>
+
+<style>
+  .anillo-cifra {
+    display: flex;
+    gap: var(--espacio-3);
+    align-items: center;
+  }
+  .anillo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 5.25rem;
+    height: 5.25rem;
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, var(--color-fondo) calc(100% - var(--grosor-anillo)), transparent calc(100% - var(--grosor-anillo) + 0.5px)),
+      conic-gradient(var(--color-anillo-voto) var(--parte), var(--color-anillo-ausente) 0);
+    font-weight: var(--peso-fuerte);
+  }
+  .detalle > * {
+    display: block;
+  }
+  .detalle strong {
+    font-size: var(--tamano-titulo-3);
+  }
+</style>

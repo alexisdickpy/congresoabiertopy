@@ -1,13 +1,14 @@
 ---
-// Ficha de un legislador: datos oficiales del cargo, resumen e historial de sus votos en las
-// votaciones nominales sobre proyectos de ley, ausencias, NO VOTA, abstenciones y votos distintos a la
-// mayoría de su bancada y de su partido en todas las votaciones nominales, leyes de su autoría,
-// expedientes presentados y comisiones (preparado por lib/legisladores.js).
+// Ficha de un legislador: datos oficiales del cargo, comisiones, resumen de sus votos en las votaciones
+// nominales sobre proyectos de ley, ausencias, leyes de su autoría, asistencia a las sesiones, NO VOTA y
+// abstenciones, votos distintos a la mayoría de su bancada y de su partido, expedientes presentados e
+// historial de votos (preparado por lib/legisladores.js).
 import { TIPOS_BUSQUEDA } from "../../lib/busqueda.js";
 import Base from "../../layouts/Base.astro";
 import { clasePartido } from "../../lib/partidos.js";
 import { legible } from "../../lib/texto.js";
 import { urlDePerfil } from "../../lib/perfilPartidos.js";
+import AsistenciaSesiones from "../../components/AsistenciaSesiones.astro";
 import AusenciasVotaciones from "../../components/AusenciasVotaciones.astro";
 import ComisionesLegislador from "../../components/ComisionesLegislador.astro";
 import ExpedientesPresentados from "../../components/ExpedientesPresentados.astro";
@@ -72,6 +73,7 @@ const descripcion = descripcionDeLegislador(f, sinDato);
               {b.periodoVigente && <div><dt>{tx.situacion}</dt><dd>{b.vigente ? tx.enEjercicio : tx.yaNoEjerce}</dd></div>}
             </dl>
           </div>
+          <ComisionesLegislador comisiones={b.comisiones} periodo={b.periodo} />
           {
             b.periodoVigente && !b.vigente && (
               <p class="aviso lectura">
@@ -115,24 +117,6 @@ const descripcion = descripcionDeLegislador(f, sinDato);
               )
             }
 
-            {
-              b.ausencias.total > 0 && (
-                <Fragment>
-                  <Titulo>{tx.noVotaYAbstencionesEn}</Titulo>
-                  <NoVotaAbstencion noVota={b.noVota} abstencion={b.abstencion} periodo={b.periodo} />
-                </Fragment>
-              )
-            }
-
-            {
-              b.mayoria.emitidos > 0 && (
-                <Fragment>
-                  <Titulo>{tx.votosDistintosALaMayoria}</Titulo>
-                  <VotosDistintos mayoria={b.mayoria} periodo={b.periodo} />
-                </Fragment>
-              )
-            }
-
             <Titulo>{fill(tx.leyesSancionadasDeSuAutoria, { autoria: b.autoria.length })}</Titulo>
             {
               b.autoria.length === 0 ? (
@@ -151,11 +135,28 @@ const descripcion = descripcionDeLegislador(f, sinDato);
               )
             }
 
+            {b.periodoVigente && <AsistenciaSesiones id={b.id} Titulo={Titulo} />}
+
+            {
+              b.ausencias.total > 0 && (
+                <Fragment>
+                  <Titulo>{tx.noVotaYAbstencionesEn}</Titulo>
+                  <NoVotaAbstencion noVota={b.noVota} abstencion={b.abstencion} periodo={b.periodo} />
+                </Fragment>
+              )
+            }
+
+            {
+              b.mayoria.emitidos > 0 && (
+                <Fragment>
+                  <Titulo>{tx.votosDistintosALaMayoria}</Titulo>
+                  <VotosDistintos mayoria={b.mayoria} periodo={b.periodo} />
+                </Fragment>
+              )
+            }
+
             <Titulo>{fill(tx.expedientesPresentadosEnElPeriodo, { total: b.expedientes.total })}</Titulo>
             <ExpedientesPresentados expedientes={b.expedientes} periodo={b.periodo} urlLista={rutas.expedientesLegislador(persona.slug)} />
-
-            <Titulo>{tx.comisiones}</Titulo>
-            <ComisionesLegislador comisiones={b.comisiones} periodo={b.periodo} />
 
             {
               b.votos.total > 0 && (
