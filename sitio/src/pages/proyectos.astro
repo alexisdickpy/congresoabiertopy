@@ -7,7 +7,7 @@ import { periodos } from "../lib/datos.js";
 import { proyectosDeLey } from "../lib/proyectos.js";
 import { temas } from "../lib/temas.js";
 import CuadroTemas from "../components/CuadroTemas.astro";
-import EtiquetasTema from "../components/EtiquetasTema.astro";
+import ProyectoEnLista from "../components/ProyectoEnLista.astro";
 import * as rutas from "../lib/rutas.js";
 import { textos, fill, md, crudo } from "../lib/contenido.js";
 const tx = textos.proyectos.pagina;
@@ -48,7 +48,7 @@ const numero = (n: number) => n.toLocaleString("es-PY");
   </form>
 
   <ol class="proyectos" data-paginar>
-    {proyectos.map((p: any) => <li data-proyecto={p.id} data-estado={p.estadoFiltro} data-nominal={p.votaciones ? "si" : "no"} data-anio={p.anio ?? ""} data-tema={p.temas.filtro.join(" ")}><p>{p.url ? <a href={p.url}>{txc.expediente} {p.expediente ?? tx.enSilpy}</a> : fill(txc.expedienteNumero, { expediente: p.expediente ?? txc.sinDatoMinuscula })} <span class="texto-suave">{p.titulo}</span></p><p class="chico"><EtiquetasTema clasificacion={p.temas} /></p><p class="chico texto-suave"><strong>{p.estado ?? txc.sinDato}</strong>{p.ley && <Fragment> · <a href={p.ley.url}>{fill(tx.ley, { numero: p.ley.numero })}</a></Fragment>}{p.votacion ? <Fragment> · <a href={p.votacion}>{p.votaciones === 1 ? tx.t1VotacionNominal : fill(tx.votacionesNominalesVerLaUltima, { votaciones: p.votaciones })}</a></Fragment> : tx.sinVotacionNominal2}{p.decision && fill(tx.enElPlenario, { resultado: p.decision.resultado, fecha: p.decision.fecha })}</p></li>)}
+    {proyectos.map((p: any) => <li data-proyecto={p.id} data-estado={p.estadoFiltro} data-nominal={p.votaciones ? "si" : "no"} data-anio={p.anio ?? ""} data-tema={p.temas.filtro.join(" ")}><ProyectoEnLista proyecto={p} /></li>)}
   </ol>
 </Base>
 
@@ -128,8 +128,5 @@ const numero = (n: number) => n.toLocaleString("es-PY");
     padding: var(--espacio-3) 0;
     border-top: var(--borde-ancho) solid var(--color-borde);
     overflow-wrap: anywhere;
-  }
-  .proyectos p {
-    margin: 0 0 var(--espacio-1);
   }
 </style>

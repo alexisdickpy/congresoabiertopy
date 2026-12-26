@@ -33,7 +33,8 @@
     "votacion": "votación",
     "votacionNominal": "votación nominal",
     "expedienteNumero": "Expediente {expediente}",
-    "sinDatoMinuscula": "sin dato"
+    "sinDatoMinuscula": "sin dato",
+    "pestanaNueva": "(se abre en una pestaña nueva)"
   },
   "pie": {
     "sobreElProyecto": "Sobre el proyecto",
@@ -72,7 +73,6 @@
     "masRebeldes": "Más \"rebeldes\"",
     "legisladoresQueMasVecesVotaron": "Legisladores que más veces votaron distinto a la mayoría de su partido en todas las votaciones nominales de su cámara, sobre proyectos de ley y otros asuntos.",
     "leyes": "Leyes",
-    "proyectos": "Proyectos",
     "legisladores": "Legisladores",
     "estadisticas": "Estadísticas",
     "viajes": "Viajes",

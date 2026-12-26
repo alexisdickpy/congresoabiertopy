@@ -2,6 +2,7 @@
 // Pie de página común: cita de la fuente con la fecha de actualización, aviso de datos, enlaces a
 // las páginas del proyecto, metodología y privacidad, licencias y firma (textos acordados en #9). El
 // botón "Reportar un error" (#133) lleva al formulario de contacto con la página ya escrita (#140).
+import PestanaNueva from "./PestanaNueva.astro";
 import { actualizacion, cita } from "../lib/catalogo.js";
 import * as rutas from "../lib/rutas.js";
 import { textos, md, crudo } from "../lib/contenido.js";
@@ -17,7 +18,7 @@ const enlaces = [
   { url: rutas.datosAbiertos(), texto: txc.datosAbiertos },
   { url: rutas.documentacionApi(), texto: tx.apiPublica },
   { url: rutas.documentacionMcp(), texto: tx.asistentesDeIa },
-  { url: rutas.botTelegram(), texto: tx.avisosPorTelegram },
+  { url: rutas.botTelegram(), texto: tx.avisosPorTelegram, externo: true },
   { url: rutas.codigoFuente(), texto: tx.codigoFuente },
   { url: rutas.colabora(), texto: tx.colabora },
   { url: rutas.contacto(), texto: tx.contacto },
@@ -32,7 +33,7 @@ const urlReporte = rutas.formularioContacto({ pagina: rutas.absoluta(Astro.url.p
     <p class="lectura" set:html={md(tx.losDatosProvienenDeLa, { url1: crudo(fuente.url) })} />
     <nav aria-label={tx.pieDePagina}>
       <ul class="enlaces">
-        {enlaces.map((e) => <li><a href={e.url}>{e.texto}</a></li>)}
+        {enlaces.map((e) => <li><a href={e.url} {...e.externo ? { target: "_blank", rel: "noopener" } : {}}>{e.texto}{e.externo && <PestanaNueva />}</a></li>)}
         <li><a class="boton secundario chico" href={urlReporte}>{tx.reportarUnError}</a></li>
       </ul>
     </nav>

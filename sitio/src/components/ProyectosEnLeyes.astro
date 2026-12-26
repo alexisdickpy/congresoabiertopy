@@ -1,0 +1,46 @@
+---
+// Proyectos de ley en la parte de abajo de /leyes/ (#243): cantidad, cuadro por tema y los más recientes. La lista completa,
+// con sus filtros, está en /proyectos/: sumarla entera haría muy pesada la página de leyes.
+import CuadroTemas from "./CuadroTemas.astro";
+import ProyectoEnLista from "./ProyectoEnLista.astro";
+import { proyectosDeLey } from "../lib/proyectos.js";
+import * as rutas from "../lib/rutas.js";
+import { textos, fill } from "../lib/contenido.js";
+const tx = textos.leyes.proyectos;
+
+interface Props {
+  periodo: string;
+}
+const { periodo } = Astro.props;
+const RECIENTES = 5;
+const proyectos = proyectosDeLey(periodo);
+const total = proyectos.length.toLocaleString("es-PY");
+---
+
+<section class="proyectos-en-leyes" aria-labelledby={rutas.anclaProyectosEnLeyes}>
+  <h2 id={rutas.anclaProyectosEnLeyes}>{tx.titulo}</h2>
+  <p class="lectura">{fill(tx.introduccion, { proyectos: total, periodo })}</p>
+  <p><a class="boton" href={rutas.listaDeProyectos()}>{fill(tx.verTodos, { proyectos: total })}</a></p>
+  <CuadroTemas periodo={periodo} nivel={3} proyectos />
+  <h3>{tx.recientes}</h3>
+  <ol>
+    {proyectos.slice(0, RECIENTES).map((p: any) => <li><ProyectoEnLista proyecto={p} /></li>)}
+  </ol>
+  <p><a href={rutas.listaDeProyectos()}>{fill(tx.verTodos, { proyectos: total })}</a></p>
+</section>
+
+<style>
+  .proyectos-en-leyes {
+    margin-top: var(--espacio-7);
+  }
+  ol {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--espacio-4);
+  }
+  li {
+    padding: var(--espacio-3) 0;
+    border-top: var(--borde-ancho) solid var(--color-borde);
+    overflow-wrap: anywhere;
+  }
+</style>

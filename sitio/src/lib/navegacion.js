@@ -1,7 +1,7 @@
 // Menú principal y vistas de análisis. Único lugar donde se arman (alcance acordado en #51): el
 // encabezado y la portada leen estas listas, de modo que el rediseño de la Fase 4 (#14) cambie el menú
 // sin tocar las páginas. Las direcciones salen de lib/rutas.js. Cada vista de análisis nueva (#37, #44,
-// #45, #54, #57) se agrega a VISTAS_DE_ANALISIS y queda en el menú y en la portada.
+// #45, #54, #57) se agrega a vistasDeAnalisis, y a menuPrincipal si lleva entrada propia.
 
 import * as rutas from "./rutas.js";
 import { textos } from "./contenido.js";
@@ -9,7 +9,7 @@ const tx = textos.general.menu;
 const txc = textos.general.comunes;
 
 /**
- * Vistas de análisis, en el orden del menú. `menu` es el nombre corto de su entrada; `titulo` y
+ * Vistas de análisis, en el orden de la portada; el del menú está en menuPrincipal (#243). `menu` es el nombre corto de su entrada; `titulo` y
  * `descripcion`, los de la portada. Con `portada: false` la vista está en el menú y no en la portada; con
  * `portadaAlFinal`, su tarjeta va a lo ancho debajo de las demás. `incluye` son otras direcciones que
  * marcan su entrada del menú. Con `urlMenu`, la entrada del menú lleva a esa dirección y la de la vista
@@ -73,19 +73,27 @@ export const vistasDeAnalisis = () => [
   },
 ];
 
-/** Entradas del menú principal, en orden. Con `soloEscritorio`, no se ve en pantallas angostas (#218): ahí queda en el pie. */
+/** Entrada del menú de una vista de análisis. */
+function entradaDeVista(clave) {
+  const v = vistasDeAnalisis().find((x) => x.clave === clave);
+  return { url: v.urlMenu ?? v.url, texto: v.menu, incluye: [...(v.incluye ?? []), ...(v.urlMenu ? [v.url] : [])] };
+}
+
+/**
+ * Entradas del menú principal, en orden (#243). Con `soloEscritorio`, no se ve en pantallas angostas (#218): ahí queda en el
+ * pie. Con `externo`, se abre en una pestaña nueva. Los proyectos de ley no tienen entrada: están al final de Leyes.
+ */
 export const menuPrincipal = () => [
-  { url: rutas.leyes(), texto: tx.leyes },
-  { url: rutas.proyectos(), texto: tx.proyectos },
+  { url: rutas.leyes(), texto: tx.leyes, incluye: [rutas.proyectos()] },
+  entradaDeVista("coincidencia"),
   { url: rutas.legisladores(), texto: tx.legisladores },
-  ...vistasDeAnalisis()
-    .filter((v) => v.enMenu !== false)
-    .map((v) => ({ url: v.urlMenu ?? v.url, texto: v.menu, incluye: [...(v.incluye ?? []), ...(v.urlMenu ? [v.url] : [])] })),
-  { url: rutas.estadisticas(), texto: tx.estadisticas, incluye: [rutas.sesionesSinQuorum(), rutas.asistenciaDiputados()] },
+  entradaDeVista("rankings"),
   { url: rutas.viajesOficiales(), texto: tx.viajes },
   { url: rutas.debate(), texto: tx.debate },
+  entradaDeVista("votaciones"),
+  { url: rutas.estadisticas(), texto: tx.estadisticas, incluye: [rutas.sesionesSinQuorum(), rutas.asistenciaDiputados()] },
   { url: rutas.testAfinidad(), texto: txc.testDeAfinidad },
-  { url: rutas.botTelegram(), texto: tx.botDeTelegram },
+  { url: rutas.botTelegram(), texto: tx.botDeTelegram, externo: true },
   { url: rutas.documentacionApi(), texto: tx.api, soloEscritorio: true },
   { url: rutas.documentacionMcp(), texto: tx.mcp, soloEscritorio: true },
   { url: rutas.contacto(), texto: tx.contacto },
