@@ -155,10 +155,11 @@ const DE_FICHA = /\b(viaj\w*|sueldo|salario|dieta|gana|cobra|percibe|patrimonio|
 const PIDE_QUIEN = /\bquien(es)?\b|\b(que|cual|cuales) (legislador|senador|diputad|parlamentari)/;
 
 // "Proyectos aprobados" son los que ya son ley. La media sanción es otra cosa, y los demás estados no tienen ranking.
-const APROBADOS = /\bproyect\w*\b.*\b(sancion|promulg)(o|aron)\b|\bconv(ert|irt)\w* .*\bley(es)?\b.*\bproyect|\bproyect\w*\b.*\b(aprobad[oa]s?|aprob(o|aron)|sancionad[oa]s?|promulgad[oa]s?|convertid[oa]s?|convirtieron|convirtio|(son|fueron|es|volvieron|hicieron) ley(es)?)\b|\baprob(o|aron)\b.*\bproyect/;
+const APROBADOS = /\b(aprob|aprueb|sancion|promulg)\w* .*\bproyect|\bproyect\w*\b.*\b(sancion|promulg)(o|aron)\b|\bconv(ert|irt)\w* .*\bley(es)?\b.*\bproyect|\bproyect\w*\b.*\b(aprobad[oa]s?|aprob(o|aron)|sancionad[oa]s?|promulgad[oa]s?|convertid[oa]s?|convirtieron|convirtio|(son|fueron|es|volvieron|hicieron) ley(es)?)\b|\baprob(o|aron)\b.*\bproyect/;
 const NO_ES_LEY = /\bmedia sancion\b|\b(no|sin) (\w+ )?(aprob|sancion|promulg|convert|convirti|son ley)/;
 const OTRO_ESTADO = /\bproyect\w*\b.*\b(rechazad|archivad|retirad|vetad|pendiente|en tramite|sin aprobar|media sancion|no aprobad)/;
 const DE_VOTOS = /\b([vb]ot\w*|ausen\w*|abst\w*|falt\w*|asist\w*|rebeld\w*|distint\w*|diferente\w*|contra|disciplin\w*|leal\w*|bancada|linea)\b/;
+const EFECTIVO = /\b(efectiv|eficaz|eficient|exitos)/;
 const COMPARA = /\b(mas|menos|mayor|menor)\b/;
 
 const FALTA_A_SESIONES = /\b(falt|ausent|asist)\w*\b.*\bsesion(es)?\b/;
@@ -203,6 +204,7 @@ function corregir(tipo, d, pregunta) {
     d.asunto = "mas_leyes";
     return "asunto";
   }
+  if (claro === "mas_leyes" && EFECTIVO.test(n) && !d.persona) return (d.asunto = claro), "asunto";
   // Con un tema, el total general no contesta: "quién tiene más proyectos aprobados sobre salud".
   if (tipo === "asunto" && !d.persona && d.texto && ["mas_proyectos", "mas_leyes"].includes(d.asunto)) tipo = PIDE_QUIEN.test(n) ? "autores_por_tema" : "buscar_proyectos";
   // Sin persona ni autores, los proyectos aprobados son las leyes.
