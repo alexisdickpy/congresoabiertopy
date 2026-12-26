@@ -37,6 +37,7 @@ const TABLAS = {
   viajes: tx.viajesOficiales,
   "votaciones-diputados": tx.masVotacionesDeDiputados,
   "palabras-diputados": tx.palabrasDeDebates,
+  "audios-diputados": tx.audiosDeDiputados,
 };
 
 const sinMarcas = (texto) => texto.replaceAll("`", "");
