@@ -1,0 +1,597 @@
+[
+ {
+  "fecha": "2023-07-05",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:01",
+  "fin": null
+ },
+ {
+  "fecha": "2023-07-12",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:14",
+  "fin": null
+ },
+ {
+  "fecha": "2023-07-19",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:23",
+  "fin": "14:50"
+ },
+ {
+  "fecha": "2023-07-26",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:23",
+  "fin": "13:58"
+ },
+ {
+  "fecha": "2023-08-02",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:09",
+  "fin": "17:04"
+ },
+ {
+  "fecha": "2023-08-09",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:22",
+  "fin": "18:01"
+ },
+ {
+  "fecha": "2023-08-14",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "15:30",
+  "fin": "17:46"
+ },
+ {
+  "fecha": "2023-08-23",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:51",
+  "fin": "14:48"
+ },
+ {
+  "fecha": "2023-08-30",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:28",
+  "fin": null
+ },
+ {
+  "fecha": "2023-09-06",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:37",
+  "fin": "17:45"
+ },
+ {
+  "fecha": "2023-09-13",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:30",
+  "fin": "16:23"
+ },
+ {
+  "fecha": "2023-09-20",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:44",
+  "fin": "15:24"
+ },
+ {
+  "fecha": "2023-09-27",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "10:29",
+  "fin": "13:13"
+ },
+ {
+  "fecha": "2023-10-04",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "10:32",
+  "fin": "15:47"
+ },
+ {
+  "fecha": "2023-10-04",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 2,
+  "inicio": "15:26",
+  "fin": "15:37"
+ },
+ {
+  "fecha": "2023-10-11",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": null,
+  "fin": null
+ },
+ {
+  "fecha": "2023-10-18",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "10:10",
+  "fin": "12:34"
+ },
+ {
+  "fecha": "2023-10-25",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "10:26",
+  "fin": null
+ },
+ {
+  "fecha": "2023-11-01",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:41",
+  "fin": "14:07"
+ },
+ {
+  "fecha": "2023-11-08",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:41",
+  "fin": "14:04"
+ },
+ {
+  "fecha": "2023-11-13",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": null,
+  "fin": null
+ },
+ {
+  "fecha": "2023-11-15",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "10:31",
+  "fin": "15:22"
+ },
+ {
+  "fecha": "2023-11-22",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:30",
+  "fin": "15:55"
+ },
+ {
+  "fecha": "2023-11-28",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "14:22",
+  "fin": null
+ },
+ {
+  "fecha": "2023-11-29",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:42",
+  "fin": "14:29"
+ },
+ {
+  "fecha": "2023-12-06",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "10:36",
+  "fin": "15:14"
+ },
+ {
+  "fecha": "2023-12-13",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "13:41",
+  "fin": "14:18"
+ },
+ {
+  "fecha": "2023-12-13",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 2,
+  "inicio": "13:47",
+  "fin": "13:58"
+ },
+ {
+  "fecha": "2023-12-20",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "11:11",
+  "fin": "11:36"
+ },
+ {
+  "fecha": "2023-12-20",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "11:08",
+  "fin": "17:39"
+ },
+ {
+  "fecha": "2024-03-05",
+  "tipo": "PREPARATORIA",
+  "orden": 1,
+  "inicio": "10:23",
+  "fin": null
+ },
+ {
+  "fecha": "2024-03-06",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:28",
+  "fin": "15:39"
+ },
+ {
+  "fecha": "2024-03-13",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 2,
+  "inicio": "10:40",
+  "fin": null
+ },
+ {
+  "fecha": "2024-03-20",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:30",
+  "fin": null
+ },
+ {
+  "fecha": "2024-03-26",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "09:31",
+  "fin": null
+ },
+ {
+  "fecha": "2024-04-03",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:30",
+  "fin": null
+ },
+ {
+  "fecha": "2024-04-10",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:30",
+  "fin": null
+ },
+ {
+  "fecha": "2024-04-17",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "10:00",
+  "fin": null
+ },
+ {
+  "fecha": "2024-04-24",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "09:45",
+  "fin": null
+ },
+ {
+  "fecha": "2024-04-24",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 2,
+  "inicio": "12:00",
+  "fin": null
+ },
+ {
+  "fecha": "2024-04-30",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "09:00",
+  "fin": null
+ },
+ {
+  "fecha": "2024-05-08",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:23",
+  "fin": "14:05"
+ },
+ {
+  "fecha": "2024-05-09",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "10:01",
+  "fin": "11:35"
+ },
+ {
+  "fecha": "2024-05-22",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:53",
+  "fin": null
+ },
+ {
+  "fecha": "2024-05-29",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:35",
+  "fin": null
+ },
+ {
+  "fecha": "2024-06-05",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:42",
+  "fin": null
+ },
+ {
+  "fecha": "2024-06-12",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "10:20",
+  "fin": "12:44"
+ },
+ {
+  "fecha": "2024-06-19",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "10:21",
+  "fin": "15:58"
+ },
+ {
+  "fecha": "2024-06-26",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:35",
+  "fin": null
+ },
+ {
+  "fecha": "2024-07-03",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:54",
+  "fin": "14:16"
+ },
+ {
+  "fecha": "2024-07-10",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "09:49",
+  "fin": "10:51"
+ },
+ {
+  "fecha": "2024-07-17",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "13:09",
+  "fin": null
+ },
+ {
+  "fecha": "2024-07-17",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:33",
+  "fin": "14:57"
+ },
+ {
+  "fecha": "2024-07-24",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "10:01",
+  "fin": "16:06"
+ },
+ {
+  "fecha": "2024-07-31",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:34",
+  "fin": "16:11"
+ },
+ {
+  "fecha": "2024-08-07",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "17:28",
+  "fin": "17:39"
+ },
+ {
+  "fecha": "2024-08-07",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "10:10",
+  "fin": "17:42"
+ },
+ {
+  "fecha": "2024-08-14",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "10:47",
+  "fin": "17:21"
+ },
+ {
+  "fecha": "2024-08-20",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "11:44",
+  "fin": "12:07"
+ },
+ {
+  "fecha": "2024-08-20",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:34",
+  "fin": "12:26"
+ },
+ {
+  "fecha": "2024-08-27",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:33",
+  "fin": "11:44"
+ },
+ {
+  "fecha": "2024-09-03",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:40",
+  "fin": "15:39"
+ },
+ {
+  "fecha": "2024-09-10",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:33",
+  "fin": "13:43"
+ },
+ {
+  "fecha": "2024-09-17",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "09:40",
+  "fin": "15:48"
+ },
+ {
+  "fecha": "2024-09-24",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "10:12",
+  "fin": "12:53"
+ },
+ {
+  "fecha": "2024-10-01",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "10:12",
+  "fin": "14:45"
+ },
+ {
+  "fecha": "2024-10-08",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "10:23",
+  "fin": "15:27"
+ },
+ {
+  "fecha": "2024-10-15",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "09:43",
+  "fin": "15:19"
+ },
+ {
+  "fecha": "2024-10-22",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "10:28",
+  "fin": null
+ },
+ {
+  "fecha": "2024-10-29",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "09:43",
+  "fin": "14:00"
+ },
+ {
+  "fecha": "2024-10-29",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 2,
+  "inicio": "12:15",
+  "fin": "12:33"
+ },
+ {
+  "fecha": "2024-10-29",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 3,
+  "inicio": "12:47",
+  "fin": "13:58"
+ },
+ {
+  "fecha": "2024-11-05",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:53",
+  "fin": "14:22"
+ },
+ {
+  "fecha": "2024-11-11",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "14:30",
+  "fin": "19:41"
+ },
+ {
+  "fecha": "2024-11-12",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "09:51",
+  "fin": "12:45"
+ },
+ {
+  "fecha": "2024-11-19",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:47",
+  "fin": "15:10"
+ },
+ {
+  "fecha": "2024-11-26",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "09:54",
+  "fin": "15:08"
+ },
+ {
+  "fecha": "2024-12-03",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "13:10",
+  "fin": "14:03"
+ },
+ {
+  "fecha": "2024-12-03",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "10:04",
+  "fin": "13:02"
+ },
+ {
+  "fecha": "2024-12-10",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "13:26",
+  "fin": null
+ },
+ {
+  "fecha": "2024-12-10",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 2,
+  "inicio": "14:40",
+  "fin": "14:53"
+ },
+ {
+  "fecha": "2024-12-10",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "10:05",
+  "fin": "15:48"
+ },
+ {
+  "fecha": "2024-12-17",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 1,
+  "inicio": "18:25",
+  "fin": "19:03"
+ },
+ {
+  "fecha": "2024-12-17",
+  "tipo": "EXTRAORDINARIA",
+  "orden": 2,
+  "inicio": "18:25",
+  "fin": "19:03"
+ },
+ {
+  "fecha": "2024-12-17",
+  "tipo": "ORDINARIA",
+  "orden": 1,
+  "inicio": "10:35",
+  "fin": "19:16"
+ }
+]

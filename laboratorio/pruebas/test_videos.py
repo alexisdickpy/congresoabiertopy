@@ -133,7 +133,7 @@ class Tarea(unittest.TestCase):
         with mock.patch.object(tarea_senado, "correr", correr), mock.patch.object(tarea_senado.subprocess, "run", return_value=mock.Mock(returncode=0)):
             texto, fallo = tarea_senado.actualizar()
         self.assertTrue(fallo and "el Senado no responde" in texto and "Videos: bien" in texto)
-        self.assertEqual([o[-1] for o in ordenes if "commit" in o], ["laboratorio/datos/videos-senado.json", "laboratorio/datos/salarios.json"])
+        self.assertEqual([o[-1] for o in ordenes if "commit" in o], ["laboratorio/datos/videos-senado.json", "laboratorio/datos/videos-diputados.json", "laboratorio/datos/salarios.json"])
         self.assertIn(("git", "checkout", "--", "laboratorio/datos/viajes.json"), ordenes)
         self.assertIn("push", ordenes[-1])
 

@@ -31,8 +31,7 @@ from laboratorio.votaciones import DATOS, RAIZ
 SALIDA = RAIZ / "laboratorio" / "datos" / "videos-senado.json"
 ACTAS = "https://www.senado.gov.py/index.php/menu-sesiones/sub-menu-actas.html"
 CANAL = "UC2jP0uAygswKIUPqxG6Rw3A"
-# La lista de todo lo que subió un canal lleva su mismo código, con UU en lugar de UC.
-LISTA = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=UU" + CANAL[2:]
+YOUTUBE = "https://www.googleapis.com/youtube/v3/"
 DESDE = "2023-07-01"
 TIPOS = {"O": "ORDINARIA", "E": "EXTRAORDINARIA", "P": "PREPARATORIA"}
 
@@ -105,17 +104,25 @@ def unir(videos, sesiones, tramitadas=frozenset()):
     return [{**sesiones[n], "videos": unidos[n][::-1]} for n in sorted(unidos)], sueltos
 
 
-def pedir_videos(clave):
+def pedir(clave, pedido):
+    """Una respuesta de la API de YouTube."""
+    # La clave va por la entrada estándar y en un encabezado: así no queda en la dirección ni en la lista de procesos.
+    r = subprocess.run(
+        ["curl", "-sS", "--ssl-no-revoke", "--retry", "2", "-m", "30", "-K", "-", YOUTUBE + pedido],
+        input=f'header = "X-Goog-Api-Key: {clave}"\n'.encode(), capture_output=True, check=True)
+    d = json.loads(r.stdout)
+    if "error" in d:
+        raise RuntimeError(f"YouTube respondió: {d['error'].get('message')}")
+    return d
+
+
+def pedir_videos(clave, canal=CANAL):
     """Todos los (id, título) del canal, del más nuevo al más viejo, hasta el comienzo del período."""
+    # La lista de todo lo que subió un canal lleva su mismo código, con UU en lugar de UC.
+    lista = f"playlistItems?part=snippet&maxResults=50&playlistId=UU{canal[2:]}"
     videos, pagina = [], ""
     while True:
-        # La clave va por la entrada estándar y en un encabezado: así no queda en la dirección ni en la lista de procesos.
-        r = subprocess.run(
-            ["curl", "-sS", "--ssl-no-revoke", "--retry", "2", "-m", "30", "-K", "-", LISTA + pagina],
-            input=f'header = "X-Goog-Api-Key: {clave}"\n'.encode(), capture_output=True, check=True)
-        d = json.loads(r.stdout)
-        if "error" in d:
-            raise RuntimeError(f"YouTube respondió: {d['error'].get('message')}")
+        d = pedir(clave, lista + pagina)
         videos += [(x["snippet"]["resourceId"]["videoId"], x["snippet"]["title"]) for x in d["items"]]
         if not d.get("nextPageToken") or d["items"][-1]["snippet"]["publishedAt"][:10] < DESDE:
             return videos

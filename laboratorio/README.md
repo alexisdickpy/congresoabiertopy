@@ -43,7 +43,7 @@ Necesita `curl` y el `pdftotext` de [Xpdf](https://www.xpdfreader.com/download.h
 | Debates, palabras, votaciones, audios, asistencia y salarios de Diputados | `.github/workflows/laboratorio-diputados.yml` | Lunes |
 | Datos oficiales y resto de la rama principal (#222) | `.github/workflows/laboratorio-datos.yml` | Lunes, antes que las demás |
 | Viajes de Diputados | `.github/workflows/viajes.yml` | Lunes |
-| Viajes, videos y salarios del Senado | `laboratorio.tarea_senado`, desde una computadora | Domingos |
+| Viajes, videos y salarios del Senado; videos de Diputados | `laboratorio.tarea_senado`, desde una computadora | Domingos |
 
 La tarea de los datos oficiales une `main` a `laboratorio` y sube la unión solo si pasan todas las pruebas. Ante un conflicto o una prueba que falla no cambia nada y GitHub avisa por correo: la unión se hace a mano. También avisa si en `main` cambió alguna tarea de `.github/workflows`, porque GitHub no deja que otra tarea suba esos archivos: conviene unir `main` a mano al integrar un PR así.
 
@@ -108,6 +108,19 @@ Escribe `datos/videos-senado.json`. La clave es gratuita, no se guarda en el rep
 - **No se usa el aviso RSS** del canal: el `robots.txt` de YouTube pide que los programas no lo lean.
 - **Renovación (#217):** las [políticas de la API](https://developers.google.com/youtube/terms/developer-policies) piden renovar o borrar a los 30 días lo que se guarda de ella. La lista se renueva cada domingo con `laboratorio.tarea_senado`. Si pasan más de 15 días sin leerla, avisa la tarea del lunes de los viajes. Si llega a 30, hay que renovarla a mano o borrar `datos/videos-senado.json` y su página.
 - **Si una lectura falla** o trae menos del 95 % de los videos que había, se conserva la última copia.
+
+## Videos de Diputados (#236)
+
+```bash
+python -m laboratorio.videos_diputados CARPETA   # con la misma clave YOUTUBE_CLAVE
+python -m laboratorio.videos_diputados --horas CARPETA_DE_DIARIOS   # una sola vez: horas de las sesiones anteriores a 2025
+```
+
+Escribe `datos/videos-diputados.json`. El [canal TV Cámara](https://www.youtube.com/channel/UCRVeQhiqhUAxRRUod7F-K3A) no dice en el título qué sesión es, así que cada transmisión se une a la sesión con la que coincide en el horario. Las reglas están al comienzo del módulo.
+
+- **Horario de las sesiones:** desde 2025, `datos/fuente/2023-2028/sesiones-diputados.json`; antes, `datos/horas-diputados.json`, leído de los Diarios de Sesiones.
+- **Comprobación del 26/12/2026:** 201 de 226 sesiones con video. En una muestra de 20 se miró la miniatura: en las que muestran la fecha en pantalla, coincide.
+- **Renovación:** cada domingo, con `laboratorio.tarea_senado`, y con el mismo plazo de 30 días que los del Senado.
 
 ## Viajes oficiales (#199)
 
