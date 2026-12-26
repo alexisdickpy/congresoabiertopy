@@ -34,6 +34,46 @@
       },
       "consultas": 1019,
       "expedientesActualizados": false,
+      "fecha": "2026-12-26T14:18:55Z",
+      "leyesNuevas": [],
+      "modo": "incremental",
+      "periodo": "2023-2028",
+      "resultado": "correcta"
+    },
+    {
+      "archivosModificados": [],
+      "cambios": {
+        "legisladores": {
+          "agregados": 0,
+          "eliminados": 0,
+          "modificados": 0
+        },
+        "leyes": {
+          "agregados": 0,
+          "eliminados": 0,
+          "modificados": 0
+        },
+        "votaciones": {
+          "agregados": 0,
+          "eliminados": 0,
+          "modificados": 0
+        }
+      },
+      "cantidades": {
+        "autores": 2304,
+        "comisiones": 2854,
+        "expedientes": 18477,
+        "legisladores": 146,
+        "legisladoresVigentes": 127,
+        "leyes": 587,
+        "numerosDeLey": 570,
+        "sesiones-diputados": 141,
+        "tramitaciones": 14106,
+        "votaciones": 1209,
+        "votos": 85324
+      },
+      "consultas": 1019,
+      "expedientesActualizados": false,
       "fecha": "2026-12-25T14:56:15Z",
       "leyesNuevas": [],
       "modo": "incremental",

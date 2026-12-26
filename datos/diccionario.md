@@ -549,3 +549,38 @@ Se publica en `propios/viajes.json`.
 | `senado.viajes.asignado` | propio | texto | Viático asignado, en guaraníes. |
 | `senado.viajes.devuelto` | propio | texto | Viático devuelto, en guaraníes. |
 | `senado.viajes.lista` | propio | texto | Lista oficial del mes. |
+
+## palabras-diputados
+
+Cuántas veces se dijo cada palabra o frase en los debates de la Cámara de Diputados, en total, por mes y por diputado. Es un cálculo propio sobre el Diario de Sesiones. Incluye las palabras usadas al menos 40 veces, sin las de enlace.
+
+Se publica en `propios/palabras-diputados.json`.
+
+| Campo | Origen | Tipo | Descripción |
+|---|---|---|---|
+| `leido` | propio | fecha | Última lectura (`aaaa-mm-dd`). |
+| `periodo` | propio | texto | Período legislativo. |
+| `camara` | propio | texto | Cámara. |
+| `fuente` | propio | texto | Página donde la cámara publica los diarios. |
+| `minimos` | propio | objeto | Usos mínimos para que entre una palabra (`palabra`) o una frase (`frase`). |
+| `reparto` | propio | objeto | Palabras dichas por diputados identificados (`diputados`) y sin unir a ninguno (`otros`). |
+| `sesiones` | propio | lista | Sesiones leídas: `fecha`, `tipo`, `url` del diario y `palabras` dichas por diputados. |
+| `terminos` | propio | lista | Cada término: clave de búsqueda, forma más usada y usos en total. Su posición en la lista, desde 0, es su número. |
+| `meses` | propio | objeto | Por mes (`aaaa-mm`): `palabras` en total y `c`, una sola lista con número de término y usos, de a dos. |
+| `diputados` | propio | objeto | Por `idLegislador`: `palabras`, `intervenciones`, cantidad de `sesiones` y `c`, una sola lista con número de término, usos y sesiones en que lo usó, de a tres. |
+
+## debates
+
+Lo que dijo cada diputado en los debates de la cámara, según el Diario de Sesiones, un archivo por diario. El texto es el oficial, sin corregir. No entran la conducción de la sesión ni la lectura de Secretaría. Está solo en el repositorio del proyecto; en el sitio se consulta con el buscador de la página Debate.
+
+Se publica en `propios/debates/*.json`.
+
+| Campo | Origen | Tipo | Descripción |
+|---|---|---|---|
+| `url` | propio | texto | Diario oficial en PDF. |
+| `fecha` | propio | fecha | Fecha de la sesión (`aaaa-mm-dd`). |
+| `tipo` | propio | texto | Tipo de sesión. |
+| `intervenciones` | propio | lista | Intervenciones, en orden. |
+| `intervenciones.encabezado` | propio | texto | Quién habla, como figura en el diario. |
+| `intervenciones.idLegislador` | propio | entero | Diputado al que se unió; `null` si no se pudo unir con seguridad. |
+| `intervenciones.paginas` | propio | lista | Página del PDF y texto dicho en ella. `[…]` reemplaza una decisión que anota el diario, como “-APROBADO-”. |

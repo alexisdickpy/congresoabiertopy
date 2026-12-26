@@ -3,3 +3,11 @@
 /api/v1/*
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
+
+# Archivos del buscador de debates (#198): son datos, no páginas.
+/debate/indice/*
+  X-Robots-Tag: noindex
+/debate/textos/*
+  X-Robots-Tag: noindex
+/debate/guia.json
+  X-Robots-Tag: noindex

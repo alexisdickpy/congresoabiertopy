@@ -83,6 +83,7 @@ export const menuPrincipal = () => [
     .map((v) => ({ url: v.urlMenu ?? v.url, texto: v.menu, incluye: [...(v.incluye ?? []), ...(v.urlMenu ? [v.url] : [])] })),
   { url: rutas.estadisticas(), texto: tx.estadisticas, incluye: [rutas.sesionesSinQuorum(), rutas.asistenciaDiputados()] },
   { url: rutas.viajesOficiales(), texto: tx.viajes },
+  { url: rutas.debate(), texto: tx.debate },
   { url: rutas.testAfinidad(), texto: txc.testDeAfinidad },
   { url: rutas.botTelegram(), texto: tx.botDeTelegram },
   { url: rutas.documentacionApi(), texto: tx.api, soloEscritorio: true },

@@ -244,6 +244,9 @@ content:
           - name: viajes
             label: "Viajes"
             type: string
+          - name: debate
+            label: "Debate"
+            type: string
           - name: botDeTelegram
             label: "Bot de Telegram"
             type: string
@@ -2694,6 +2697,362 @@ content:
           - name: enEstadisticasEnlace
             label: "Ver qué pasó en cada sesión y por qué solo está Diputados"
             type: string
+  - name: paginaDebate
+    label: "Debate"
+    type: file
+    path: sitio/src/contenido/debate.json
+    format: json
+    operations: { create: false, delete: false }
+    fields:
+      - name: titulo
+        label: "¿De qué se habla en el Congreso?"
+        type: string
+      - name: descripcion
+        label: "Las palabras que más se repiten en los debates de la Cámara de …"
+        type: text
+      - name: intro
+        label: "Análisis de las palabras que se dijeron en los debates, del {de…"
+        type: text
+        description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}, {hasta}."
+      - name: aviso
+        label: "**Por ahora, solo Diputados.** Vamos a intentar incorporar al S…"
+        type: text
+      - name: lectura
+        label: "Repetir una palabra no dice si se habló a favor o en contra."
+        type: string
+      - name: ayuda
+        label: "Más grande, más repetida. Toca cualquier palabra para ver quién…"
+        type: text
+      - name: secciones
+        label: "En esta página"
+        type: string
+      - name: cifras
+        label: "cifras"
+        type: object
+        fields:
+          - name: sesiones
+            label: "sesiones"
+            type: string
+          - name: diputados
+            label: "diputados"
+            type: string
+          - name: palabras
+            label: "palabras"
+            type: string
+      - name: masUsadas
+        label: "masUsadas"
+        type: object
+        fields:
+          - name: titulo
+            label: "Lo que más se repite"
+            type: string
+          - name: intro
+            label: "Sin contar palabras de enlace, saludos ni términos del trámite,…"
+            type: text
+          - name: palabras
+            label: "Palabras"
+            type: string
+          - name: frases
+            label: "Frases"
+            type: string
+          - name: ver
+            label: "Mostrar"
+            type: string
+          - name: numeros
+            label: "Ver los números"
+            type: string
+          - name: numero
+            label: "{usos} ({porcentaje})"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {usos}, {porcentaje}."
+          - name: numerosNota
+            label: "Usos y porcentaje de todas las palabras dichas."
+            type: string
+      - name: partidos
+        label: "partidos"
+        type: object
+        fields:
+          - name: titulo
+            label: "Las palabras de cada partido"
+            type: string
+          - name: intro
+            label: "En cada nube están las palabras que ese partido usa bastante má…"
+            type: text
+          - name: tamano
+            label: "{diputados} · {palabras} palabras ({porcentaje})"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {diputados}, {palabras}, {porcentaje}."
+          - name: unDiputado
+            label: "1 diputado habló"
+            type: string
+          - name: variosDiputados
+            label: "{cantidad} diputados hablaron"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: sinMinimo
+            label: "Habló menos de {minimo} palabras: no alcanza para comparar."
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}."
+          - name: nota
+            label: "Se usa el partido actual de cada diputado para todo el período.…"
+            type: text
+          - name: enPartidos
+            label: "Cada nube reúne las palabras que ese partido usa bastante más q…"
+            type: text
+          - name: verMas
+            label: "[Ver el análisis completo y buscar cualquier palabra]({url})"
+            type: string
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+      - name: tiempo
+        label: "tiempo"
+        type: object
+        fields:
+          - name: titulo
+            label: "De qué se habló en cada momento"
+            type: string
+          - name: intro
+            label: "Las palabras que se destacaron en cada trimestre frente al rest…"
+            type: text
+          - name: trimestre
+            label: "{orden} trimestre"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {orden}."
+          - name: ordenes
+            label: "ordenes"
+            type: text
+            list: true
+          - name: palabras
+            label: "{palabras} palabras"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {palabras}."
+          - name: elegir
+            label: "Elegir un trimestre"
+            type: string
+          - name: reproducir
+            label: "Ver pasar el tiempo"
+            type: string
+          - name: pausar
+            label: "Pausar"
+            type: string
+          - name: nombre
+            label: "{orden} trimestre de {anio}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {orden}, {anio}."
+      - name: diputados
+        label: "diputados"
+        type: object
+        fields:
+          - name: titulo
+            label: "Las palabras de cada diputado"
+            type: string
+          - name: intro
+            label: "Elige una cara y mira qué palabras usa más que el resto, en al …"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {sesiones}."
+          - name: filtro
+            label: "Buscar por nombre o partido"
+            type: string
+          - name: sinMinimo
+            label: "Menos de {minimo} palabras: no alcanza para comparar."
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}."
+          - name: ninguno
+            label: "Nadie coincide con ese nombre."
+            type: string
+          - name: perfil
+            label: "Ver su ficha"
+            type: string
+      - name: nube
+        label: "nube"
+        type: object
+        fields:
+          - name: usos
+            label: "{usos} usos"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {usos}."
+          - name: razon
+            label: ", ×{veces} que el resto"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {veces}."
+          - name: casiSolo
+            label: ", casi nadie más la usa"
+            type: string
+      - name: buscador
+        label: "buscador"
+        type: object
+        fields:
+          - name: titulo
+            label: "Buscar qué dijo cada diputado"
+            type: string
+          - name: intro
+            label: "Escribe una palabra o una frase y mira quién la dijo, cuándo y …"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {intervenciones}."
+          - name: etiqueta
+            label: "Palabra o frase"
+            type: string
+          - name: boton
+            label: "Buscar"
+            type: string
+          - name: quien
+            label: "Quién habla"
+            type: string
+          - name: todos
+            label: "Todos"
+            type: string
+          - name: ejemplos
+            label: "Por ejemplo:"
+            type: string
+          - name: sugerencias
+            label: "sugerencias"
+            type: text
+            list: true
+          - name: sinJavascript
+            label: "El buscador necesita JavaScript. Los diarios completos están en…"
+            type: text
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+          - name: cargando
+            label: "Buscando…"
+            type: string
+          - name: error
+            label: "No se pudieron cargar los datos. Prueba de nuevo en un momento."
+            type: text
+          - name: ninguno
+            label: "No aparece en los diarios publicados."
+            type: string
+          - name: ningunoFiltro
+            label: "No hay resultados con ese filtro."
+            type: string
+          - name: comun
+            label: "Esas palabras son demasiado comunes. Suma alguna más específica."
+            type: text
+          - name: una
+            label: "1 intervención"
+            type: string
+          - name: varias
+            label: "{cantidad} intervenciones"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: sesion
+            label: "en 1 sesión"
+            type: string
+          - name: sesiones
+            label: "en {cantidad} sesiones"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: como
+            label: "Cómo buscar"
+            type: string
+          - name: frase
+            label: "Frase exacta"
+            type: string
+          - name: sueltas
+            label: "Todas las palabras"
+            type: string
+          - name: quienes
+            label: "Quiénes lo dijeron"
+            type: string
+          - name: quienesNota
+            label: "Cantidad de intervenciones y porcentaje del total. Quien habla …"
+            type: text
+          - name: verMas
+            label: "Ver a todos"
+            type: string
+          - name: cuando
+            label: "Cuándo"
+            type: string
+          - name: cuandoNota
+            label: "Intervenciones por trimestre. Toca una barra para ver solo ese …"
+            type: text
+          - name: trimestre
+            label: "{orden} trimestre de {anio}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {orden}, {anio}."
+          - name: ordenes
+            label: "ordenes"
+            type: text
+            list: true
+          - name: quitar
+            label: "Quitar filtros"
+            type: string
+          - name: resultados
+            label: "Lo que se dijo"
+            type: string
+          - name: orden
+            label: "De lo más reciente a lo más antiguo."
+            type: string
+          - name: sinAtribuir
+            label: "Sin atribuir a un diputado"
+            type: string
+          - name: rotulo
+            label: "En el diario figura como “{rotulo}”."
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {rotulo}."
+          - name: sesionTipo
+            label: "sesionTipo"
+            type: object
+            fields:
+              - name: ORDINARIA
+                label: "Sesión ordinaria"
+                type: string
+              - name: EXTRAORDINARIA
+                label: "Sesión extraordinaria"
+                type: string
+              - name: ESPECIAL
+                label: "Sesión especial"
+                type: string
+              - name: PREPARATORIA
+                label: "Sesión preparatoria"
+                type: string
+          - name: sesionSola
+            label: "Sesión"
+            type: string
+          - name: pagina
+            label: "Página {pagina} del diario oficial (PDF)"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {pagina}."
+          - name: otraVez
+            label: "Aparece 1 vez más en esta intervención."
+            type: string
+          - name: otrasVeces
+            label: "Aparece {cantidad} veces más en esta intervención."
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: mas
+            label: "Mostrar más"
+            type: string
+          - name: parecidas
+            label: "También se dijo:"
+            type: string
+          - name: cuenta
+            label: "{cantidad} ({porcentaje})"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}, {porcentaje}."
+          - name: partidos
+            label: "En cada partido"
+            type: string
+          - name: partidosNota
+            label: "De todas las intervenciones de sus diputados, en cuántas aparec…"
+            type: text
+          - name: deTotal
+            label: "{cantidad} de {total}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}, {total}."
+      - name: metodo
+        label: "metodo"
+        type: object
+        fields:
+          - name: titulo
+            label: "Cómo se hizo"
+            type: string
+          - name: puntos
+            label: "puntos"
+            type: text
+            list: true
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+          - name: descargar
+            label: "Descargar los conteos (JSON)"
+            type: string
   - name: paginaViajes
     label: "Viajes oficiales"
     type: file
@@ -4406,6 +4765,9 @@ content:
           - name: asistenciaDeDiputados
             label: "Quiénes figuran presentes o ausentes en cada sesión de la Cámar…"
             type: text
+          - name: palabrasDeDebates
+            label: "Cuántas veces dijo cada palabra cada diputado en los debates de…"
+            type: text
           - name: viajesOficiales
             label: "Viajes oficiales de los legisladores según las listas que publi…"
             type: text
@@ -4894,8 +5256,8 @@ content:
         label: Secciones
         type: object
         list:
-          min: 42
-          max: 42
+          min: 43
+          max: 43
           collapsible:
             collapsed: true
             summary: "{titulo}"

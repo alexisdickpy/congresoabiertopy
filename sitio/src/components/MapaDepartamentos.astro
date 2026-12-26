@@ -110,7 +110,9 @@ const partido = (d: any) => legible(d.partidoConocido ? `${d.partido} (${d.parti
       history.replaceState(null, "", `#${z.dataset.ancla}`);
     });
   }
-  if (detalle && location.hash) mostrar(decodeURIComponent(location.hash.slice(1)));
+  // Solo si la dirección es la de un departamento: la portada tiene otras secciones con ancla.
+  const pedida = decodeURIComponent(location.hash.slice(1));
+  if (zonas.some((z) => z.dataset.ancla === pedida)) mostrar(pedida);
 </script>
 
 <style is:global>
