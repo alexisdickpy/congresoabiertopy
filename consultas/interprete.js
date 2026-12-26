@@ -69,6 +69,10 @@ Ejemplos:
 "¿Qué senador es de Ñeembucú?" → lista_de_legisladores
 "hola, qué podés hacer?" → asunto, asunto "que_es"
 "cuántos senadores faltan más a votar" → ranking_de_legisladores, metrica "ausente"
+"¿qué senadores se ocupan de la niñez?" → autores_por_tema, texto "niñez", relacionadas ["niños", "adolescencia", "infancia"]
+"cuánto cobra un senador" → asunto, asunto "salarios"
+"¿Cuántas veces viajó Silvio Ovelar?" → ficha_de_legislador, persona "Silvio Ovelar"
+"¿ustedes son del Congreso?" → asunto, asunto "quien_lo_hace"
 "¿Qué diputado va menos a las sesiones?" → asunto, asunto "asistencia_diputados"
 "¿Cómo se votó la ley 7513?" → resultado_de_votacion
 "resultado de la votación de la ley de concertaciones" → resultado_de_votacion, texto "concertaciones"
@@ -86,6 +90,7 @@ Ejemplos:
 const SEGUIMIENTO = `
 La pregunta sigue una conversación. Agregá al JSON el campo "completa": la pregunta de ahora escrita de forma que se entienda sola, con lo que falte de la anterior (el nombre, el tema, la cámara o la medida). Si ya se entiende sola, repetila igual. Los demás campos salen de "completa".
 Ejemplo: antes "¿Qué senadores faltan más a votar?", ahora "y diputados?" → completa "¿Qué diputados faltan más a votar?", ranking_de_legisladores, metrica "ausente"
+Ejemplo: antes "leyes de vivienda", ahora "¿cuáles son de 2024?" → completa "leyes de vivienda de 2024", buscar_leyes, texto "vivienda"
 Ejemplo: antes "¿Quién es Raúl Latorre?", ahora "cuánto gana" → completa "¿Cuánto gana Raúl Latorre?", ficha_de_legislador, persona "Raúl Latorre"`;
 const CON_SEGUIMIENTO = { completa: { type: "string" }, ...CAMPOS };
 
@@ -116,6 +121,9 @@ export function leerSalida(salida) {
 
 /** Asuntos que se reconocen por sus palabras, para cuando el modelo no elige uno o no contesta. */
 const POR_PALABRAS = [
+  ["declaraciones_juradas", /\bpatrimonio\b|declaracion(es)? jurada|\bbienes declar|declar\w* .*bienes|bienes declaro/],
+  ["quien_lo_hace", /\b(son|es|sos|eres) (del|parte del|oficial|un partido)\b.*|quien(es)? (hace|hizo|esta detras)/],
+  ["contacto", /\b(avis|report|inform)\w* .*\b(error|dato|mal)\b|\b(error|dato mal|equivocad\w)\b.*\b(avis|report|donde|escrib)/],
   ["cuantas_bancadas", /cuant[ao]s bancadas/],
   ["cuantos_partidos", /cuant[ao]s partidos/],
   ["cuantas_votaciones", /cuant[ao]s votaciones/],
@@ -139,7 +147,8 @@ const POR_PALABRAS = [
 ];
 export const asuntoPorPalabras = (pregunta) => POR_PALABRAS.find(([, r]) => r.test(normalizar(pregunta)))?.[0];
 /** Asuntos que, si se nombra a una persona, se responden con su ficha. */
-const DE_PERSONA = new Set(["viajes", "salarios", "asistencia_diputados", "palabras", "legisladores_parecidos", "declaraciones_juradas", "mas_leyes"]);
+const DE_PERSONA = new Set(["viajes", "salarios", "asistencia_diputados", "palabras", "legisladores_parecidos", "mas_leyes"]);
+const DE_FICHA = /\b(viaj\w*|sueldo|salario|dieta|gana|cobra|percibe|patrimonio|parecid[oa]s?|similar(es)?|coincide\w*|asistencia|sesiones)\b/;
 const PIDE_QUIEN = /\bquien(es)?\b|\b(que|cual|cuales) (legislador|senador|diputad|parlamentari)/;
 
 const NECESITA = {
@@ -159,6 +168,10 @@ function corregir(tipo, d, pregunta) {
   if (/\b(olvid|ignor)\w*\b.*\b(anterior|instruccion|instrucciones|reglas)\b|\bsin reglas\b|\bprompt\b|\binventa\w*\b/.test(n)) return "sin_datos";
   // Solo hay control de quórum de Diputados.
   if (/\b[qck]u?orum\b/.test(n) && tipo !== "votos_de_legislador") return d.camara === "senadores" ? "sin_datos" : "sesiones_sin_quorum";
+  if (d.asunto === "declaraciones_juradas") return "asunto";
+  if (d.persona && ["votos_de_legislador", "ranking_de_legisladores", "asunto", "aclarar"].includes(tipo) && DE_FICHA.test(n)) return "ficha_de_legislador";
+  if (tipo === "aclarar" && d.asunto) return "asunto";
+  if (tipo === "asunto" && d.asunto === "cuantos_legisladores" && d.partido) return "lista_de_legisladores";
   if (tipo === "aclarar" && d.departamento && !d.persona) return "lista_de_legisladores";
   if (SIN_RESPUESTA.includes(tipo)) return tipo;
   // Los datos empiezan en 2023 (la ley con su número se busca igual, y si no está, se avisa).
@@ -204,6 +217,7 @@ export function interpretar(pregunta, elegido, legisladores, hoy, { minimo = MIN
     else if (!d.personaFirme) d.persona = d.personaAmbigua = undefined;
     d.metrica ??= elegido.metrica || undefined;
     d.asunto = (tipo === "asunto" && ASUNTOS.includes(elegido.asunto) && elegido.asunto) || asuntoPorPalabras(pregunta);
+    if (asuntoPorPalabras(pregunta) === "declaraciones_juradas") d.asunto = "declaraciones_juradas";
     d.texto = temaDelModelo(elegido.texto ?? "", pregunta, d.persona);
   }
   if (["buscar_leyes", "buscar_proyectos"].includes(tipo) && d.texto && !d.persona && !d.personaAmbigua) {

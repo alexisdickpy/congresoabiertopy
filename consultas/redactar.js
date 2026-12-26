@@ -55,9 +55,14 @@ const PROPIO = /\p{Lu}[\p{L}\d'’-]*(?:\s+(?:(?:de|del|la|las|los|vda\.?)\s+)*\
  * junto a un nombre, en el mismo renglón que ese nombre. Los nombres propios tienen que figurar en los datos o en la pregunta.
  */
 export function comprobar(texto, datos, pregunta) {
+  // Un "Sí" seguido de una negación, o contrario a lo que calculó el programa, dice lo opuesto de los datos.
+  const dijo = /^(sí|si|no)(?!\p{L})/iu.exec(texto)?.[1].toLowerCase().replace("í", "i");
+  const es = /^(sí|no):/i.exec(datos[0] ?? "")?.[1].toLowerCase().replace("í", "i");
   const mal = (motivo) => ({ bien: false, motivo });
   if (!texto || texto.length < 8 || texto.length > 700) return mal("largo");
   if (/https?:|www\.|[<>{}|]|\*\*|^#/m.test(texto)) return mal("formato");
+  if (dijo && es && dijo !== es) return mal(`dice ${dijo} y es ${es}`);
+  if (dijo === "si" && /^si\b.{0,60}\bno (figura|hay|presento|aparece|consta|tiene|se)\b/.test(normalizar(texto))) return mal("sí y no");
   if (/\bDATOS\b/.test(texto)) return mal("nombra los datos");
   const plano = normalizar(texto);
   if (NO_CORRESPONDE.test(plano)) return mal("opinión");

@@ -85,11 +85,13 @@ async function entender(ctx, pregunta, legisladores, anterior) {
 }
 
 /** La respuesta conversada, o la frase del programa si el modelo falla o dice algo que no está en los datos. */
-async function conversar(ctx, pregunta, entendido, r) {
+async function conversar(ctx, pregunta, entendido, r, hayDatos) {
+  // Sin datos no hay nada que contar, y lo que el sitio dice de sí mismo va como está.
+  if (r.fija || !hayDatos) return { mensaje: r.frase ?? r.resumen, redaccion: "fija" };
   const datos = hechos(r);
   try {
     const texto = textoDe(await ctx.modelo(pedidoRedaccion(pregunta, entendido, datos), { espera: ESPERA_REDACCION }), pregunta);
-    const { bien, motivo } = comprobar(texto, datos, pregunta);
+    const { bien, motivo } = comprobar(texto, [...datos, entendido], pregunta);
     if (bien) return { mensaje: texto, redaccion: "modelo" };
     ctx.anotar?.({ motivo, texto });
   } catch (e) {
@@ -123,7 +125,7 @@ export async function consultar(ctx, original, persona, anterior) {
   if (r.elegir) return cuerpo("aclarar", { pregunta, entendido, mensaje: r.elegir, opciones: r.opciones, fuente });
   const { cifras = [], listas = [], enlace = null, avisos = [], seguir = [] } = r;
   const estado = r.hechos || cifras.length || listas.length ? "respuesta" : "sin_resultados";
-  const charla = await conversar(ctx, pregunta, descripcion, r);
+  const charla = await conversar(ctx, pregunta, descripcion, r, estado === "respuesta");
   return cuerpo(estado, { pregunta, entendido, ...charla, cifras, listas, enlace, fuente, avisos: [...new Set(avisos)], seguir });
 }
 

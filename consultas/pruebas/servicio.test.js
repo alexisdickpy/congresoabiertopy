@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { contexto } from "../../mcp/pruebas/apoyo.js";
 import { vocabulario, vocabularioListo } from "../extraer.js";
 import { entorno } from "../local.mjs";
+import { idsCon } from "../respuestas.js";
 import { atender, claveDeVisitante, conMemoria } from "../servicio.js";
 import palabras from "../vocabulario.json" with { type: "json" };
 
@@ -31,7 +32,7 @@ test("sin coincidencias o con una ley que no está, lo dice y no muestra otra co
 });
 
 test("pregunta no entendida, límite, cuota y error tienen su propio estado", async () => {
-  assert.equal((await preguntar({ pregunta: "hola" })).estado, "aclarar");
+  assert.equal((await preguntar({ pregunta: "asdf qwer" })).estado, "aclarar");
   for (const [simular, status, estado] of [["limite", 429, "limite"], ["cuota", 503, "cuota"], ["error", 502, "error"]]) {
     const r = await preguntar({ pregunta: "leyes sobre tabaco" }, { simular });
     assert.deepEqual([r.status, r.estado], [status, estado]);
@@ -64,4 +65,19 @@ test("los archivos leídos se reutilizan; las fallas no se guardan", async () =>
   assert.equal(await (await pedir("a")).text(), "datos");
   for (const url of ["b", "c", "a"]) await pedir(url); // "a" salió para hacer lugar
   assert.equal(pedidos, 6);
+});
+
+test("la búsqueda aproximada encuentra los títulos con todas las palabras, por su comienzo", () => {
+  const indice = JSON.stringify({ meta: {}, datos: { _propio: { entradas: [{ id: 11, palabras: "reduccion de gastos publicos" }, { id: 12, palabras: "gasto social publico" }, { id: 13, palabras: "malgasto y reducciones de gasto" }] } } });
+  assert.deepEqual(idsCon(indice, ["gastos", "reduccion"]), [11, 13]);
+  assert.deepEqual(idsCon(indice, ["publico"]), [11, 12]);
+  assert.deepEqual(idsCon(indice, ["ferrocarril"]), []);
+  assert.deepEqual(idsCon(indice, []), []);
+});
+
+test("lo que el sitio dice de sí mismo no pasa por la redacción del modelo", async () => {
+  const r = await preguntar({ pregunta: "¿Ustedes son del Congreso?" });
+  assert.equal(r.entendido.datos.asunto, "quien_lo_hace");
+  assert.equal(r.redaccion, "fija");
+  assert.match(r.mensaje, /^Congreso Abierto no es parte del Congreso/);
 });

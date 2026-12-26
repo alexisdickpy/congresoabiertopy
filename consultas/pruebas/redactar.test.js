@@ -45,3 +45,9 @@ test("quita el sí que no responde a nada, y lo deja en las preguntas de sí o n
   assert.equal(textoDe(salida("Sí, hay 45 senadores."), "¿Cuántos senadores hay?"), "Hay 45 senadores.");
   assert.equal(textoDe(salida("Sí, presentó 3."), "¿Presentó alguno?"), "Sí, presentó 3.");
 });
+
+test("un sí o un no contrario a los datos se rechaza", () => {
+  const no = ["No: Hugo Joel Meza no figura como autor de ningún proyecto con “vivienda” en el título."];
+  assert.ok(!comprobar("Sí, Hugo Joel Meza no figura como autor de ningún proyecto.", no, "¿Hugo Meza presentó algo?").bien);
+  assert.ok(comprobar("No, Hugo Joel Meza no figura como autor de ninguno.", no, "¿Hugo Meza presentó algo?").bien);
+});

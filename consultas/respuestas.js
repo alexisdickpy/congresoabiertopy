@@ -12,7 +12,9 @@ export const MINIMO_VOTACIONES = 100;
 export const MINIMO_COMPARABLES = 50;
 
 const AVISO_AUSENTE = "AUSENTE significa que no registró su voto en esa votación nominal. No indica si estuvo en la sesión.";
-const AVISO_PARTIDO = "El partido es el actual, sin historial.";
+const AVISO_PARTIDO = "El partido de cada legislador es el que tiene hoy, sin historial.";
+const AVISO_GENERO = "Los registros no distinguen entre mujeres y hombres: la lista incluye a todas las personas.";
+const deMujeres = (pregunta) => /\b(senadoras|senadora|diputadas|diputada|legisladoras|legisladora)\b/.test(normalizar(pregunta)) && !/\b(o|y) (senador|diputad|legislador)/.test(normalizar(pregunta));
 const AVISO_CAMARAS = "Las cifras de Senadores y de Diputados no se suman.";
 const RUTAS = { ...PAGINAS, partido: (id) => `/partidos/${id}/`, estadisticas: "/estadisticas/", sesiones: "/sesiones-sin-quorum/", ranking: "/legisladores/votaciones-nominales/", votaciones: "/votaciones/" };
 
@@ -37,7 +39,7 @@ const conBarras = (elementos, valor) => {
 };
 /** Siglas que en los títulos oficiales suelen ir con el nombre completo. */
 const SIGLAS = { ips: "instituto prevision social", ande: "administracion nacional electricidad", mec: "ministerio educacion", mopc: "ministerio obras publicas", iva: "impuesto valor agregado", essap: "empresa servicios sanitarios", inan: "instituto alimentacion nutricion" };
-const MAXIMO_RELACIONADOS = 40;
+const MAXIMO_RELACIONADOS = 60;
 const AVISO_APROXIMADO = "Se busca en los títulos oficiales, no en el texto completo: puede faltar o sobrar alguno.";
 const deLaCamara = (i) => calculos.camaras[i];
 const nombresDeAutores = (id) => {
@@ -55,17 +57,31 @@ export function temaDe(texto) {
 }
 
 /**
+ * Identificadores de los títulos con todas las palabras, por su comienzo y sin el plural. Mira solo donde está la más
+ * larga, sin interpretar el archivo: una búsqueda aproximada son varias seguidas y el plan gratuito da poco tiempo.
+ */
+export function idsCon(indice, palabras) {
+  const raices = palabras.map((p) => (p.length > 5 ? p.replace(/(es|s)$/, "") : p)).sort((a, b) => b.length - a.length);
+  const ids = [];
+  if (!raices.length) return ids;
+  for (let i = indice.indexOf(raices[0]); i >= 0; ) {
+    const desde = indice.lastIndexOf('"palabras":"', i);
+    const hasta = indice.indexOf('"', i);
+    const titulo = desde >= 0 ? ` ${indice.slice(desde + 12, hasta)}` : "";
+    if (raices.every((r) => titulo.includes(` ${r}`))) ids.push(parseInt(indice.slice(indice.lastIndexOf('"id":', desde) + 5), 10));
+    // Una vez visto un título, se sigue en el próximo.
+    i = titulo.includes(` ${raices[0]}`) ? indice.indexOf(raices[0], hasta) : indice.indexOf(raices[0], i + 1);
+  }
+  return [...new Set(ids)];
+}
+
+/**
  * Busca por título: { exactos, relacionados }, dos listas de identificadores. Los exactos tienen todas las palabras
  * (o las de la sigla); los relacionados, las de alguna expresión parecida que propuso el modelo.
  */
 async function buscarPorTitulo(ctx, conjunto, texto, relacionadas = []) {
   const indice = await leerTexto(ctx, `busqueda/${conjunto}.json`);
-  const con = (t) => {
-    const p = terminos(t);
-    if (!p.length) return [];
-    const { ids, parcial } = buscarEnIndice(indice, p);
-    return parcial ? [] : ids;
-  };
+  const con = (t) => idsCon(indice, terminos(t));
   const exactos = [...new Set([...con(texto), ...(SIGLAS[normalizar(texto)] ? con(SIGLAS[normalizar(texto)]) : [])])];
   const cuenta = new Map();
   for (const t of relacionadas) {
@@ -216,6 +232,7 @@ const RESPUESTAS = {
     return {
       meta: a.fuente ? { ...meta, cita: `Origen de los datos: ${a.fuente}`, actualizado: calculos.actualizado } : meta,
       hechos: a.frase ? [a.frase, ...a.datos] : a.datos,
+      fija: a.fija,
       frase: a.frase ?? a.datos.slice(0, a.listas.length ? 1 : 3).join(" "),
       listas: a.listas.map((l) => ({ ...l, elementos: l.elementos.map((x) => ({ ...x, enlace: url(x.enlace) })) })),
       enlace: url(a.enlace),
@@ -252,7 +269,7 @@ const RESPUESTAS = {
     const id = temaDe(d.texto);
     const enlace = ctx.web(RUTAS.proyectos);
     const camaras = Object.entries(CAMARAS).filter(([k]) => !d.camara || k === d.camara);
-    const persona = ([i, n], total) => ({ titulo: calculos.nombres[i], cifras: `${plural(n, "proyecto", "proyectos")} (${parte(n, total)} de los ${total})`, n, enlace: ctx.web(RUTAS.legislador(calculos.slugs[i])) });
+    const persona = ([i, n], total) => ({ titulo: calculos.nombres[i], cifras: `${plural(n, "proyecto", "proyectos")} (${total === 1 ? "el único" : `${parte(n, total)} de los ${total}`})`, n, enlace: ctx.web(RUTAS.legislador(calculos.slugs[i])) });
     const armar = (l) => conBarras(l, (x) => x.n).map(({ n, ...x }) => x);
     if (id) {
       const t = calculos.temas[id];
@@ -284,7 +301,7 @@ const RESPUESTAS = {
     listas.push(lista(aproximado ? "Proyectos que podrían estar relacionados" : "Proyectos", ids.length, registros.map(elementoProyecto(ctx))));
     return {
       meta,
-      resumen: `${aproximado ? "Resultado aproximado: encontré" : "Encontré"} ${plural(ids.length, "proyecto de ley", "proyectos de ley")} ${aproximado ? `que podrían tratar de “${d.texto}”` : `sobre “${d.texto}”`}. ${listas.slice(0, -1).map((l) => `En ${l.titulo.split(" ")[0]}, quien figura en más es ${l.elementos[0].titulo}, con ${l.elementos[0].cifras}.`).join(" ")}`,
+      resumen: `${aproximado ? "Resultado aproximado: encontré" : "Encontré"} ${plural(ids.length, "proyecto de ley", "proyectos de ley")} ${aproximado ? `que ${ids.length === 1 ? "podría" : "podrían"} tratar de “${d.texto}”` : `sobre “${d.texto}”`}. ${listas.slice(0, -1).map((l) => `En ${l.titulo.split(" ")[0]}, quien figura en más es ${l.elementos[0].titulo}, con ${l.elementos[0].cifras}.`).join(" ")}`,
       listas,
       enlace,
       avisos: [AVISO_APROXIMADO],
@@ -337,7 +354,7 @@ const RESPUESTAS = {
     };
   },
 
-  async lista_de_legisladores(ctx, d) {
+  async lista_de_legisladores(ctx, d, pregunta) {
     const { meta, datos } = await leer(ctx, "legisladores.json");
     const son = datos.filter((l) => l._propio.vigente && (!d.camara || l.camaraParlamentario === CAMARAS[d.camara][0]) && (!d.partido || l._propio.partidoUnificado.startsWith(d.partido)) && (!d.departamento || l.departamento === d.departamento));
     const listas = Object.values(CAMARAS).flatMap(([oficial, , nombre]) => {
@@ -345,7 +362,7 @@ const RESPUESTAS = {
       return de.length ? [lista(nombre, de.length, de.map((l) => ({ titulo: l._propio.nombre, detalle: l._propio.partidoActual, enlace: ctx.web(RUTAS.legislador(l._propio.slug)) })))] : [];
     });
     if (!listas.length) return { meta, ...vacio("No figura ningún legislador en ejercicio con esos datos.", ctx.web(RUTAS.legisladores)) };
-    return { meta, resumen: `${listas.map((l) => `${l.titulo}: ${num(l.total)}`).join(" · ")}.`, listas, enlace: ctx.web(RUTAS.legisladores), avisos: [AVISO_PARTIDO, ...(d.camara === "diputados" ? [] : ["La lista de Senadores incluye a los senadores vitalicios."])] };
+    return { meta, resumen: `${listas.map((l) => `${l.titulo}: ${num(l.total)}`).join(" · ")}.`, listas, enlace: ctx.web(RUTAS.legisladores), avisos: [...(deMujeres(pregunta) ? [AVISO_GENERO] : []), AVISO_PARTIDO, ...(d.camara === "diputados" ? [] : ["La lista de Senadores incluye a los senadores vitalicios."])] };
   },
 
   async ficha_de_ley(ctx, d) {
@@ -448,7 +465,10 @@ const RESPUESTAS = {
     return {
       meta,
       resumen: `${p.nombre}${p.sigla ? ` (${p.sigla})` : ""}.`,
-      cifras: p.porCamara.map((c) => ({ etiqueta: `${nombreDeCamara(c.camara)}, en ejercicio`, valor: num(c.legisladoresEnEjercicio) })),
+      cifras: [
+        ...p.porCamara.map((c) => ({ etiqueta: `${nombreDeCamara(c.camara)}, en ejercicio`, valor: num(c.legisladoresEnEjercicio) })),
+        ...calculos.asuntos.temas_de_partidos.listas.flatMap((l) => l.elementos.filter((x) => x.enlace === RUTAS.partido(d.partido)).map((x) => ({ etiqueta: `Tema con más proyectos en ${l.titulo}`, valor: `${x.detalle}: ${x.cifras}` }))),
+      ],
       listas: Object.values(CAMARAS).flatMap(([oficial, , nombre]) => {
         const de = p.legisladores.filter((l) => l.vigente && l.camara === oficial);
         return de.length ? [lista(nombre, de.length, de.map((l) => ({ titulo: l.nombre, enlace: ctx.web(RUTAS.legislador(l.slug)) })))] : [];
@@ -468,7 +488,7 @@ const RESPUESTAS = {
       return lista(nombre, son.length, son.slice(0, MAXIMO).map((x) => ({ barra: Math.round(x[m.porcentaje]), titulo: x.nombre, detalle: x.partido, cifras: `${num(x[m.cantidad])} de ${num(x[m.total])} votaciones (${pct(x[m.porcentaje])})`, enlace: ctx.web(RUTAS.legislador(x.slug)) })));
     });
     return { meta, resumen: `${listas.map((l) => (l.elementos[0] ? `En ${l.titulo}, quien tiene ${signo === 1 ? "menos" : "más"} ${m.nombre} es ${l.elementos[0].titulo}: ${l.elementos[0].cifras}.` : "")).join(" ")}`,
-      seguir: ["¿Quiénes votan más distinto a su partido?", "¿Quiénes faltan más a votar?", "¿Qué diputado faltó más a las sesiones?"], listas, enlace: ctx.web(RUTAS.ranking), avisos: [`Incluye a quienes están en ejercicio y tienen al menos ${m.minimo} votaciones para calcularlo.`, ...(d.metrica === "ausente" ? [AVISO_AUSENTE] : []), ...(d.camara ? [] : [AVISO_CAMARAS])] };
+      seguir: ["¿Quiénes votan más distinto a su partido?", "¿Quiénes faltan más a votar?", "¿Qué diputado faltó más a las sesiones?"], listas, enlace: ctx.web(RUTAS.ranking), avisos: [...(deMujeres(pregunta) ? [AVISO_GENERO] : []), `Incluye a quienes están en ejercicio y tienen al menos ${m.minimo} votaciones para calcularlo.`, ...(d.metrica === "ausente" ? [AVISO_AUSENTE] : []), ...(d.camara ? [] : [AVISO_CAMARAS])] };
   },
 
   async sesiones_sin_quorum(ctx) {
@@ -476,7 +496,7 @@ const RESPUESTAS = {
     const sin = datos.sesiones.filter((s) => /qu[oó]rum/i.test(s._propio.estado)).sort((a, b) => b._propio.fecha.localeCompare(a._propio.fecha));
     return {
       meta,
-      resumen: `${num(sin.length)} de ${num(datos.sesiones.length)} sesiones, entre el ${datos._propio.desde} y el ${datos._propio.hasta}.`,
+      resumen: `En Diputados, ${num(sin.length)} de ${num(datos.sesiones.length)} sesiones (${parte(sin.length, datos.sesiones.length)}) no comenzaron o se levantaron por falta de quórum, entre el ${datos._propio.desde} y el ${datos._propio.hasta}.`,
       cifras: datos._propio.porTipo.flatMap((t) => [
         { etiqueta: `${t.tipo}: sin quórum al inicio`, valor: `${num(t.sinQuorumAlInicio)} de ${num(t.total)}` },
         { etiqueta: `${t.tipo}: levantadas por falta de quórum`, valor: `${num(t.levantadasPorFaltaDeQuorum)} de ${num(t.total)}` },
