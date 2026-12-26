@@ -160,7 +160,8 @@ def unir(sesiones, emisiones):
 
 def oficial(archivo):
     """Un archivo de datos/fuente como está en main, que se sincroniza a diario. Si no se puede, el de esta copia."""
-    r = subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", "main"], cwd=RAIZ, capture_output=True)
+    # Sin --depth: recortaría el historial de la copia donde corre.
+    r = subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=RAIZ, capture_output=True)
     if not r.returncode:
         r = subprocess.run(["git", "show", "FETCH_HEAD:" + (DATOS / archivo).relative_to(RAIZ).as_posix()], cwd=RAIZ, capture_output=True)
     return json.loads(r.stdout if not r.returncode else (DATOS / archivo).read_bytes())
