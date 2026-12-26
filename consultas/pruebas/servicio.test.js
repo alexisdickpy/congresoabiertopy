@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { contexto } from "../../mcp/pruebas/apoyo.js";
+import { vocabulario, vocabularioListo } from "../extraer.js";
+import { entorno } from "../local.mjs";
+import { atender, claveDeVisitante, conMemoria } from "../servicio.js";
+import palabras from "../vocabulario.json" with { type: "json" };
+
+const SITIO = "https://congresoabiertopy.com";
+const ORIGEN = "https://laboratorio.observatorio-legislativo-py.pages.dev";
+async function preguntar(cuerpo, { simular, origen = ORIGEN, metodo = "POST" } = {}) {
+  const pedido = new Request(`${SITIO}/api/consultas`, { method: metodo, headers: { Origin: origen }, body: metodo === "POST" ? JSON.stringify(cuerpo) : undefined });
+  const r = await atender(pedido, ...entorno({ simular, pedir: contexto().pedir }));
+  return { status: r.status, cabeceras: r.headers, ...(r.status === 204 ? {} : await r.json()) };
+}
+
+test("responde con datos, enlace, fuente y lo que se entendió", async () => {
+  const r = await preguntar({ pregunta: "leyes sobre tabaco" });
+  assert.equal(r.status, 200);
+  assert.equal(r.estado, "respuesta");
+  assert.equal(r.entendido.tipo, "buscar_leyes");
+  assert.equal(r.listas[0].elementos[0].enlace, `${SITIO}/leyes/7100/`);
+  assert.equal(r.fuente.cita, "Origen de los datos: Datos Abiertos Poder Legislativo");
+  assert.ok(r.fuente.actualizado);
+});
+
+test("sin coincidencias o con una ley que no está, lo dice y no muestra otra cosa", async () => {
+  assert.equal((await preguntar({ pregunta: "leyes sobre ferrocarriles" })).estado, "sin_resultados");
+  assert.equal((await preguntar({ pregunta: "ley 9999" })).estado, "sin_resultados");
+});
+
+test("pregunta no entendida, límite, cuota y error tienen su propio estado", async () => {
+  assert.equal((await preguntar({ pregunta: "hola" })).estado, "aclarar");
+  for (const [simular, status, estado] of [["limite", 429, "limite"], ["cuota", 503, "cuota"], ["error", 502, "error"]]) {
+    const r = await preguntar({ pregunta: "leyes sobre tabaco" }, { simular });
+    assert.deepEqual([r.status, r.estado], [status, estado]);
+    assert.ok(r.mensaje);
+  }
+});
+
+test("rechaza pedidos mal formados y de otros sitios", async () => {
+  for (const c of [{}, { pregunta: " " }, { pregunta: 5 }, { pregunta: "a".repeat(301) }, { pregunta: "hola", persona: "../x" }, null]) assert.equal((await preguntar(c)).status, 400);
+  for (const origen of ["https://otro.example", SITIO]) assert.equal((await preguntar({ pregunta: "hola" }, { origen })).status, 403);
+  assert.equal((await preguntar(null, { metodo: "GET" })).status, 405);
+  assert.equal((await preguntar(null, { metodo: "OPTIONS" })).cabeceras.get("Access-Control-Allow-Origin"), ORIGEN);
+});
+
+test("el límite cuenta una conexión IPv6 por su red", () => {
+  assert.equal(claveDeVisitante("2001:db8:1:2:3:4:5:6"), claveDeVisitante("2001:db8:1:2::9"));
+  assert.equal(claveDeVisitante("2001:db8::1"), "2001:db8:0:0");
+  assert.equal(claveDeVisitante("192.0.2.1"), "192.0.2.1");
+});
+
+test("el vocabulario guardado es el mismo que se calcularía", () => {
+  assert.deepEqual(vocabularioListo(palabras), vocabulario(palabras.palabras));
+});
+
+test("los archivos leídos se reutilizan; las fallas no se guardan", async () => {
+  let pedidos = 0;
+  const pedir = conMemoria(async (url) => (pedidos++, new Response("datos", { status: url === "falla" ? 500 : 200 })), { maximo: 2 });
+  for (const url of ["a", "a", "falla", "falla"]) await pedir(url);
+  assert.equal(pedidos, 3);
+  assert.equal(await (await pedir("a")).text(), "datos");
+  for (const url of ["b", "c", "a"]) await pedir(url); // "a" salió para hacer lugar
+  assert.equal(pedidos, 6);
+});
