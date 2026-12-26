@@ -1,6 +1,27 @@
 # Edición de textos
 
-Los textos propios del sitio se pueden cambiar desde [Pages CMS](https://app.pagescms.org), sin tocar el código. Lo que se guarda ahí se publica en el sitio unos minutos después.
+Los textos propios del sitio se pueden cambiar sin tocar el código, con cualquiera de estos dos editores. Muestran los mismos textos y guardan en los mismos archivos. Lo que se guarda se publica en el sitio unos minutos después.
+
+| Editor | Dónde | Cómo se entra |
+|---|---|---|
+| Pages CMS | [app.pagescms.org](https://app.pagescms.org) | Con la cuenta de GitHub |
+| Sveltia CMS | [congresoabiertopy.com/admin/](https://congresoabiertopy.com/admin/) | Con una clave personal de GitHub |
+
+Conviene no editar la misma sección en los dos a la vez: antes de cambiar de editor, guardar y volver a cargar la página.
+
+## Entrar a Sveltia
+
+La primera vez hace falta crear una clave en GitHub. Después, el navegador la recuerda.
+
+1. Abrir [la página para crear una clave](https://github.com/settings/personal-access-tokens/new?name=Editor+Congreso+Abierto&contents=write).
+2. En **Repository access**, elegir **Only select repositories** y marcar solo `congresoabiertopy`.
+3. En **Permissions**, comprobar que **Contents** diga **Read and write**. No hace falta otro permiso.
+4. Elegir una fecha de vencimiento, tocar **Generate token** y copiar la clave.
+5. En [/admin/](https://congresoabiertopy.com/admin/), elegir la opción de entrar con una clave (token) y pegarla.
+
+La clave permite cambiar el repositorio: no se comparte ni se guarda en un archivo del proyecto. Se guarda en ese navegador, así que en una computadora ajena hay que cerrar la sesión al terminar. Se puede anular en cualquier momento desde GitHub.
+
+**Probar sin publicar.** En la vista previa de un pull request, `/admin/` guarda en la rama de ese pull request y no en el sitio publicado.
 
 ## Qué se puede editar
 
@@ -41,5 +62,7 @@ Cada cambio queda registrado en el historial de GitHub y se puede deshacer desde
 
 - `sitio/src/lib/contenido.js` carga los textos y `sitio/src/lib/rellenar.js` completa las partes automáticas.
 - Los scripts del navegador leen solo `sitio/src/contenido/interaccion.json`.
-- Al agregar un texto, hay que agregarlo también en `.pages.yml`. Pages CMS borra al guardar los campos que no figuran ahí, y `sitio/pruebas/unidad/contenido.test.js` comprueba que coincidan.
+- Al agregar un texto, hay que agregarlo también en `.pages.yml`. Pages CMS borra al guardar los campos que no figuran ahí. `sitio/pruebas/unidad/contenido.test.js` comprueba que el archivo sea un YAML válido y que cada texto tenga su campo, en su lugar y con su tipo.
+- Sveltia CMS no tiene una configuración aparte: `sitio/src/lib/editor.js` la arma desde `.pages.yml` en cada compilación. `sitio/pruebas/unidad/editor.test.js` comprueba que los dos editores tengan los mismos campos. Sveltia está en `package.json` con una versión fija y se sirve desde el propio sitio; las tipografías y la traducción de su interfaz las descarga de jsDelivr y unpkg.
+- Pages CMS también quita del texto los campos que se dejan vacíos. Siguen en `.pages.yml`, para poder completarlos de nuevo.
 - Las pruebas leen los textos con `fijo()` (`sitio/pruebas/textos.js`), para que un cambio de redacción no las rompa.

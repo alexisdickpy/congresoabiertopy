@@ -11,3 +11,7 @@
   X-Robots-Tag: noindex
 /debate/guia.json
   X-Robots-Tag: noindex
+
+# Editor de textos (#231): no es una página para el público.
+/admin/*
+  X-Robots-Tag: noindex

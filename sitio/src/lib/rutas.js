@@ -26,6 +26,9 @@ export const expedientesLegislador = (slug) => `${legislador(slug)}expedientes/`
 export const expedientesPorEstado = (slug, estado) => `${expedientesLegislador(slug)}?${parametroEstadoVotos}=${encodeURIComponent(estado)}`;
 export const buscar = () => "/buscar/";
 export const datosAbiertos = () => "/datos/";
+/** Editor de textos, Sveltia CMS (#231), y su configuración. No es una página para el público: nada la enlaza. */
+export const editor = () => "/admin/";
+export const editorConfiguracion = () => `${editor()}config.json`;
 export const privacidad = () => "/privacidad/";
 export const estadisticas = () => "/estadisticas/";
 /** Sesiones de Diputados sin quórum o levantadas por falta de quórum (#185), y el ancla (id) de qué cubre. */
