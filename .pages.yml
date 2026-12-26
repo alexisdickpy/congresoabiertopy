@@ -241,6 +241,9 @@ content:
           - name: estadisticas
             label: "Estadísticas"
             type: string
+          - name: viajes
+            label: "Viajes"
+            type: string
           - name: botDeTelegram
             label: "Bot de Telegram"
             type: string
@@ -2691,6 +2694,326 @@ content:
           - name: enEstadisticasEnlace
             label: "Ver qué pasó en cada sesión y por qué solo está Diputados"
             type: string
+  - name: paginaViajes
+    label: "Viajes oficiales"
+    type: file
+    path: sitio/src/contenido/viajes.json
+    format: json
+    operations: { create: false, delete: false }
+    fields:
+      - name: titulo
+        label: "Viajes oficiales"
+        type: string
+      - name: descripcion
+        label: "Viajes oficiales de los legisladores de Paraguay publicados por…"
+        type: text
+      - name: intro
+        label: "Para qué viajan los legisladores, a dónde y quiénes, según las …"
+        type: text
+      - name: separadas
+        label: "**Cada cámara publica cosas distintas,** así que sus viajes van…"
+        type: text
+      - name: camaras
+        label: "camaras"
+        type: object
+        fields:
+          - name: senado
+            label: "Senado"
+            type: string
+          - name: diputados
+            label: "Diputados"
+            type: string
+      - name: alcance
+        label: "alcance"
+        type: object
+        fields:
+          - name: senado
+            label: "Viajes al exterior y dentro del país, de {desde} a {hasta}. La …"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}, {hasta}."
+          - name: diputados
+            label: "La lista no informa viáticos. La fecha es la que figura en ella…"
+            type: text
+      - name: buscador
+        label: "buscador"
+        type: object
+        fields:
+          - name: buscar
+            label: "Buscar un viaje"
+            type: string
+          - name: anio
+            label: "Año"
+            type: string
+          - name: todos
+            label: "Todos"
+            type: string
+          - name: ayuda
+            label: "Por legislador, destino, motivo o fecha: “Uruguay”, “Panamá”, “…"
+            type: text
+          - name: ninguna
+            label: "Ningún viaje coincide. Prueba con menos palabras, con otro año …"
+            type: text
+          - name: una
+            label: "1 resultado. Puede reunir a varios legisladores que viajaron ju…"
+            type: text
+          - name: varias
+            label: "{cantidad} resultados. Cada uno puede reunir a varios legislado…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+      - name: tipos
+        label: "tipos"
+        type: object
+        fields:
+          - name: exterior
+            label: "Al exterior"
+            type: string
+          - name: interior
+            label: "Dentro del país"
+            type: string
+      - name: congreso
+        label: "Misión del Congreso Nacional"
+        type: string
+      - name: rango
+        label: "Del {desde} al {hasta}"
+        type: string
+        description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}, {hasta}."
+      - name: undia
+        label: "El {desde}"
+        type: string
+        description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}."
+      - name: enLista
+        label: "Fecha en la lista: {fecha}"
+        type: string
+        description: "Partes automáticas, no las borres ni les cambies el nombre: {fecha}."
+      - name: otraFecha
+        label: "El mismo informe figura también con fecha {fechas}."
+        type: string
+        description: "Partes automáticas, no las borres ni les cambies el nombre: {fechas}."
+      - name: fechaDudosa
+        label: "La fecha figura así en la lista oficial y parece un error."
+        type: string
+      - name: fechaDudosaMes
+        label: "La fecha figura así en la lista oficial de {mes} y parece un er…"
+        type: text
+        description: "Partes automáticas, no las borres ni les cambies el nombre: {mes}."
+      - name: viatico
+        label: "Viático asignado: Gs. {asignado} · devuelto: Gs. {devuelto}"
+        type: string
+        description: "Partes automáticas, no las borres ni les cambies el nombre: {asignado}, {devuelto}."
+      - name: noRealizado
+        label: "Figura como viaje no realizado"
+        type: string
+      - name: grupo
+        label: "{nombre}: la lista no los nombra. Los nombres pueden estar en e…"
+        type: text
+        description: "Partes automáticas, no las borres ni les cambies el nombre: {nombre}."
+      - name: informe
+        label: "Ver informe"
+        type: string
+      - name: sinInforme
+        label: "La lista no enlaza un informe."
+        type: string
+      - name: verLista
+        label: "Lista oficial del mes"
+        type: string
+      - name: metodo
+        label: "metodo"
+        type: object
+        fields:
+          - name: titulo
+            label: "Cómo se hizo"
+            type: string
+          - name: puntos
+            label: "puntos"
+            type: text
+            list: true
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+      - name: lista
+        label: "Buscar en todos los viajes"
+        type: string
+      - name: elegirCamara
+        label: "Elegir cámara"
+        type: string
+      - name: leido
+        label: "Lista oficial leída el {fecha}."
+        type: string
+        description: "Partes automáticas, no las borres ni les cambies el nombre: {fecha}."
+      - name: graficos
+        label: "graficos"
+        type: object
+        fields:
+          - name: unViaje
+            label: "1 viaje"
+            type: string
+          - name: nViajes
+            label: "{n} viajes"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: viaje
+            label: "viaje"
+            type: string
+          - name: viajes
+            label: "viajes"
+            type: string
+          - name: verDe
+            label: "de {nombre}, ver en la lista"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {nombre}."
+          - name: cifras
+            label: "cifras"
+            type: object
+            fields:
+              - name: viajes
+                label: "viajes"
+                type: string
+              - name: legisladores
+                label: "legisladores"
+                type: string
+              - name: paises
+                label: "países de destino"
+                type: string
+          - name: unidad
+            label: "Contamos un viaje por cada legislador: si van cinco al mismo lu…"
+            type: text
+          - name: motivos
+            label: "motivos"
+            type: object
+            fields:
+              - name: parlasur
+                label: "Parlasur"
+                type: string
+              - name: parlamentos
+                label: "Otros parlamentos internacionales"
+                type: string
+              - name: exterior
+                label: "Otros viajes al exterior"
+                type: string
+              - name: interior
+                label: "Dentro del país"
+                type: string
+          - name: para
+            label: "para"
+            type: object
+            fields:
+              - name: titulo
+                label: "Para qué viajaron"
+                type: string
+          - name: quienes
+            label: "quienes"
+            type: object
+            fields:
+              - name: titulo
+                label: "Quiénes figuran en más viajes"
+                type: string
+              - name: puesto
+                label: "Puesto"
+                type: string
+              - name: parlasur
+                label: "{n} del Parlasur"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+              - name: nota
+                label: "Toca la cantidad para ver los viajes. Más viajes no es mejor ni…"
+                type: text
+              - name: mas
+                label: "Ver los otros {n} legisladores"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: otraCamara
+            label: "otraCamara"
+            type: object
+            fields:
+              - name: senado
+                label: "Diputados"
+                type: string
+              - name: diputados
+                label: "Senado"
+                type: string
+          - name: donde
+            label: "donde"
+            type: object
+            fields:
+              - name: titulo
+                label: "A dónde"
+                type: string
+              - name: nota
+                label: "En el centro está Asunción. La distancia de cada país es la rea…"
+                type: text
+              - name: etiqueta
+                label: "Destinos según su distancia a Asunción. Los más frecuentes: {pa…"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {paises}."
+              - name: km
+                label: "{km} km"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {km}."
+              - name: mas
+                label: "Ver los otros {n} países"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+              - name: interior
+                label: "Además hubo {n} viajes dentro del país."
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: cuando
+            label: "cuando"
+            type: object
+            fields:
+              - name: titulo
+                label: "Cuándo"
+                type: string
+              - name: nota
+                label: "nota"
+                type: object
+                fields:
+                  - name: senado
+                    label: "El mes con más viajes fue {mes}: {n}."
+                    type: string
+                    description: "Partes automáticas, no las borres ni les cambies el nombre: {mes}, {n}."
+                  - name: diputados
+                    label: "El mes con más viajes fue {mes}: {n}. Es la fecha que figura en…"
+                    type: text
+                    description: "Partes automáticas, no las borres ni les cambies el nombre: {mes}, {n}."
+      - name: ficha
+        label: "ficha"
+        type: object
+        fields:
+          - name: titulo
+            label: "Viajes oficiales ({n})"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: aRepetidos
+            label: "Viajes a países que se repiten"
+            type: string
+          - name: seRepiten
+            label: "Países que se repiten ({n})"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: unaVez
+            label: "Países a los que viajó una vez ({n})"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: sinFecha
+            label: "Sin fecha clara en la lista"
+            type: string
+          - name: ninguno
+            label: "No figura en las listas de [viajes oficiales]({url}) que public…"
+            type: text
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+          - name: nota
+            label: "Cada punto es un viaje. Un viaje a dos países aparece en los do…"
+            type: text
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+          - name: enLaLista
+            label: "enLaLista"
+            type: object
+            fields:
+              - name: senado
+                label: "Ver sus viajes en la lista del Senado"
+                type: string
+              - name: diputados
+                label: "Ver sus viajes en la lista de Diputados"
+                type: string
   - name: paginaAsistencia
     label: "Asistencia a las sesiones de Diputados"
     type: file
@@ -4083,6 +4406,9 @@ content:
           - name: asistenciaDeDiputados
             label: "Quiénes figuran presentes o ausentes en cada sesión de la Cámar…"
             type: text
+          - name: viajesOficiales
+            label: "Viajes oficiales de los legisladores según las listas que publi…"
+            type: text
           - name: salariosDeLegisladores
             label: "Montos que figuran cada mes a nombre de cada legislador en la n…"
             type: text
@@ -4568,8 +4894,8 @@ content:
         label: Secciones
         type: object
         list:
-          min: 41
-          max: 41
+          min: 42
+          max: 42
           collapsible:
             collapsed: true
             summary: "{titulo}"

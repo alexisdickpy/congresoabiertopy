@@ -31,12 +31,13 @@ import sesiones from "../contenido/sesiones.json" with { type: "json" };
 import sobre from "../contenido/sobre.json" with { type: "json" };
 import temas from "../contenido/temas.json" with { type: "json" };
 import test from "../contenido/test.json" with { type: "json" };
+import viajes from "../contenido/viajes.json" with { type: "json" };
 import votaciones from "../contenido/votaciones.json" with { type: "json" };
 import { fill } from "./rellenar.js";
 
 export { fill };
 
-export const textos = { api, apoyo, asistencia, asistentes, buscar, coincidencia, colabora, contacto, datos, error404, estadisticas, general, interaccion, legisladores, leyes, metodologia, parecidos, partidos, portada, privacidad, proyectos, rankings, sesiones, sobre, temas, test, votaciones };
+export const textos = { api, apoyo, asistencia, asistentes, buscar, coincidencia, colabora, contacto, datos, error404, estadisticas, general, interaccion, legisladores, leyes, metodologia, parecidos, partidos, portada, privacidad, proyectos, rankings, sesiones, sobre, temas, test, viajes, votaciones };
 
 const escapar = (valor) => String(valor).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 

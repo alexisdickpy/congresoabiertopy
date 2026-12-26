@@ -20,6 +20,7 @@ import { apoyo } from "../../src/lib/apoyo.js";
 import { parecidos } from "../../src/lib/parecidos.js";
 import { asistencia, asistenciaDe } from "../../src/lib/asistencia.js";
 import { guaranies, salarioDe } from "../../src/lib/salarios.js";
+import { viajes, viajesDe } from "../../src/lib/viajes.js";
 import { sesionesDiputados } from "../../src/lib/sesiones.js";
 import { composicionPorBancada } from "../../src/lib/bancadas.js";
 import { ejemploDeUso } from "../../src/lib/ejemploPortada.js";
@@ -1518,5 +1519,22 @@ test("la ficha muestra el salario de quien figura en la nómina de su cámara", 
     for (const x of [s.mensual, s.acumulado]) assert.ok(pagina.includes(`>${guaranies(x.presupuestado)}<`), p.url);
     assert.ok(pagina.includes(s.mensual.nomina.replaceAll("&", "&#38;")) || pagina.includes(s.mensual.nomina), p.url);
     assert.ok(pagina.includes(textos.legisladores.salario.declaracion.titulo), p.url);
+  }
+});
+
+test("los viajes oficiales están en su página, en el menú y en cada ficha (#199)", () => {
+  const url = rutas.viajesOficiales();
+  const html = leer(url);
+  assert.ok(!/<meta name="robots"[^>]*noindex/.test(html));
+  assert.equal([...html.matchAll(/<li data-clave=/g)].length, viajes().camaras.reduce((n, c) => n + c.viajes.length, 0));
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.viajes}"`), "Sin la sección en la metodología");
+  for (const p of legisladores()) {
+    const bloque = ficha(p).bloques.find((b) => b.periodoVigente);
+    const pagina = leer(p.url);
+    assert.equal(pagina.includes("data-viajes"), Boolean(bloque), p.url);
+    if (!bloque) continue;
+    const v = viajesDe(bloque.id);
+    assert.equal([...pagina.matchAll(/<i class="m-[a-z]+" title=/g)].length, v.paises.reduce((n, x) => n + x.total, 0), p.url);
+    for (const c of v.listas) assert.ok(pagina.includes(rutas.viajesDeCamara(c, bloque.nombre)), `${p.url} ${c}`);
   }
 });

@@ -51,6 +51,12 @@
   --color-proyecto-tramite: var(--color-enlace);
   --color-proyecto-archivado: color-mix(in srgb, var(--color-borde-fuerte) 55%, var(--color-fondo));
 
+  /* Para qué fue cada viaje oficial (#199): sin relación con los partidos. Orden validado para daltonismo. */
+  --color-viaje-parlasur: #a85a00;
+  --color-viaje-parlamentos: #007fa0;
+  --color-viaje-exterior: #7c5ce0;
+  --color-viaje-interior: #5e6b1f;
+
   /* Conceptos de la nómina en la ficha de cada legislador (#52) */
   --color-salario-dieta: #007fa0;
   --color-salario-representacion: #a85a00;
@@ -184,6 +190,10 @@
   --color-borde: #2c2e35;
   --color-borde-fuerte: #6b7687;
   --color-enlace: #7fb0ff;
+  --color-viaje-parlasur: #d98a1f;
+  --color-viaje-parlamentos: #1a9aa5;
+  --color-viaje-exterior: #9477f0;
+  --color-viaje-interior: #7f9130;
   --color-salario-dieta: #1a9aa5;
   --color-salario-representacion: #d98a1f;
   --color-salario-aguinaldo: #9477f0;

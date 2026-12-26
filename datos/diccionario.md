@@ -505,3 +505,47 @@ Se publica en `propios/salarios.json`.
 | `senado.nominas.mes` | propio | texto | Mes de la nómina (`aaaa-mm`). |
 | `senado.nominas.nomina` | propio | texto | Enlace a la nómina oficial en PDF. |
 | `senado.nominas.filas` | propio | lista | Cada fila: `idLegislador`, objeto del gasto, monto presupuestado, monto devengado y, si el pago corresponde a otro mes, ese mes. Montos en guaraníes. Objetos: 112 dieta, 113 gastos de representación, 114 aguinaldo, 133 bonificación por responsabilidad, 199 otros gastos del personal, 232 pasajes y viáticos. |
+
+## viajes
+
+Viajes oficiales de los legisladores del período 2023-2028. Es una lectura propia de las listas de transparencia de cada cámara; la del Senado, desde julio de 2023. Las cámaras publican cosas distintas y no se comparan. Los viajes de funcionarios no están.
+
+Se publica en `propios/viajes.json`.
+
+| Campo | Origen | Tipo | Descripción |
+|---|---|---|---|
+| `diputados` | propio | objeto | Lista de la Cámara de Diputados. |
+| `diputados.fuente` | propio | texto | Página donde la cámara publica la lista. |
+| `diputados.leido` | propio | fecha | Última lectura (`aaaa-mm-dd`). |
+| `diputados.funcionarios` | propio | entero | Registros de funcionarios, que no se guardan. |
+| `diputados.sinIdentificar` | propio | entero | Registros con un nombre que no se pudo unir a un legislador. |
+| `diputados.viajes` | propio | lista | Viajes de legisladores, del más reciente al más antiguo. |
+| `diputados.viajes.fecha` | propio | fecha | Fecha que figura en la lista. A veces es la del viaje y a veces la de entrega del informe. |
+| `diputados.viajes.fechaDudosa` | propio | booleano | `true` si la fecha publicada no puede ser. Se conserva como figura. |
+| `diputados.viajes.legisladores` | propio | lista de enteros | `idLegislador` de quienes viajaron. |
+| `diputados.viajes.destino` | propio | texto | Destino, como figura en la lista. |
+| `diputados.viajes.motivo` | propio | texto | Motivo, como figura en la lista. |
+| `diputados.viajes.informes` | propio | lista de textos | Enlaces a los informes oficiales. |
+| `diputados.viajes.grupo` | propio | texto | Nombre del grupo, cuando la lista no nombra a los legisladores. |
+| `diputados.viajes.otrasFechas` | propio | lista de fechas | Otras fechas con que figura el mismo informe. |
+| `senado` | propio | objeto | Lista de la Cámara de Senadores. |
+| `senado.fuente` | propio | texto | Página donde la cámara publica la lista. |
+| `senado.leido` | propio | fecha | Última lectura (`aaaa-mm-dd`). |
+| `senado.desdeMes` | propio | texto | Primer mes leído (`aaaa-mm`). |
+| `senado.hastaMes` | propio | texto | Último mes leído (`aaaa-mm`). |
+| `senado.otrasFilas` | propio | entero | Registros de personas que no se identificaron como legisladores, que no se guardan. |
+| `senado.listas` | propio | objeto | Cantidad de esos otros registros en cada lista mensual, por su número. |
+| `senado.viajes` | propio | lista | Viajes de legisladores, del más reciente al más antiguo. Uno por persona. |
+| `senado.viajes.fecha` | propio | fecha | Fecha que figura en la lista. Es la de salida. |
+| `senado.viajes.fechaDudosa` | propio | booleano | `true` si la fecha publicada no puede ser. Se conserva como figura. |
+| `senado.viajes.legisladores` | propio | lista de enteros | `idLegislador` de quienes viajaron. |
+| `senado.viajes.destino` | propio | texto | Destino, como figura en la lista. |
+| `senado.viajes.motivo` | propio | texto | Motivo, como figura en la lista. |
+| `senado.viajes.informes` | propio | lista de textos | Enlaces a los informes oficiales. |
+| `senado.viajes.hasta` | propio | fecha | Fecha de regreso. |
+| `senado.viajes.mesLista` | propio | texto | Mes de la lista en que figura, si la fecha es dudosa (`aaaa-mm`). |
+| `senado.viajes.tipo` | propio | texto | `exterior` o `interior`. |
+| `senado.viajes.organismo` | propio | texto | Quién envió la misión: la Cámara de Senadores o el Congreso Nacional. |
+| `senado.viajes.asignado` | propio | texto | Viático asignado, en guaraníes. |
+| `senado.viajes.devuelto` | propio | texto | Viático devuelto, en guaraníes. |
+| `senado.viajes.lista` | propio | texto | Lista oficial del mes. |

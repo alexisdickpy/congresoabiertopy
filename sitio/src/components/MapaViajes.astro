@@ -1,0 +1,92 @@
+---
+// Destinos según su distancia real a Asunción (#199). Cada círculo es un país: el tamaño es la cantidad de viajes y los
+// colores, para qué fueron. Lo usan la página de viajes y la ficha de cada legislador. Con `conGlobo`, cada país lleva los
+// datos que usa la página para mostrar el detalle y filtrar la lista; sin él, un título simple.
+import { fill, textos } from "../lib/contenido.js";
+import { MOTIVOS, radioDe, rotular, ubicar } from "../lib/viajesGraficos.js";
+interface Props { paises: any[]; etiqueta: string; conGlobo?: boolean }
+const { paises, etiqueta, conGlobo = false } = Astro.props;
+const tx = textos.viajes.graficos;
+const nombreMotivo = (m: string) => tx.motivos[m as keyof typeof tx.motivos];
+const cuantos = (p: any) => `${p.nombre} · ${p.total === 1 ? tx.unViaje : fill(tx.nViajes, { n: String(p.total) })}`;
+const desglose = (p: any) => MOTIVOS.filter((m) => p.motivos[m]).map((m) => `${nombreMotivo(m)}: ${p.motivos[m]}`).join(" · ");
+const LADO = 185;
+const ANILLOS = [5000, 10000, 20000];
+const puntos = ubicar(paises, LADO).sort((a: any, b: any) => b.r - a.r);
+const conNombre = new Set(paises.slice(0, 5).map((p: any) => p.nombre));
+/** Porciones de un círculo por motivo: trazos de un círculo de la mitad del radio y del ancho del radio. */
+function porciones(p: any) {
+  const vuelta = Math.PI * p.r;
+  let antes = 0;
+  return MOTIVOS.filter((m) => p.motivos[m]).map((m) => {
+    const largo = (p.motivos[m] / p.total) * vuelta;
+    const x = { m, trazo: `${largo.toFixed(2)} ${(vuelta - largo).toFixed(2)}`, inicio: (-antes).toFixed(2) };
+    antes += largo;
+    return x;
+  });
+}
+---
+
+<svg viewBox="-200 -200 400 400" role="img" aria-label={etiqueta}>
+  {ANILLOS.map((km) => <circle class="anillo" r={(radioDe(km) * LADO).toFixed(1)} />)}
+  {puntos.map((p: any) => <line class="ruta" x2={p.x.toFixed(1)} y2={p.y.toFixed(1)} />)}
+  {ANILLOS.map((km) => <text class="km" y={(radioDe(km) * LADO + 3).toFixed(1)}>{fill(tx.donde.km, { km: km.toLocaleString("es-PY") })}</text>)}
+  <circle class="centro" r="4" />
+  {puntos.map((p: any) => (
+    <g class="pais" transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`} data-filtrar={conGlobo ? p.nombre : undefined} data-globo={conGlobo ? `${cuantos(p)}\n${desglose(p)}` : undefined}>
+      {!conGlobo && <title>{`${cuantos(p)}. ${desglose(p)}`}</title>}
+      <circle class="toque" r={Math.max(p.r, 9).toFixed(1)} />
+      {porciones(p).map((x) => <circle class={`porcion m-${x.m}`} r={(p.r / 2).toFixed(2)} stroke-width={p.r.toFixed(2)} stroke-dasharray={x.trazo} stroke-dashoffset={x.inicio} transform="rotate(-90)" />)}
+    </g>
+  ))}
+  {rotular(puntos, conNombre).map((t: any) => <text class="nombre" x={t.x.toFixed(1)} y={t.y.toFixed(1)} text-anchor={t.ancla}>{t.nombre}</text>)}
+</svg>
+
+<style>
+  .m-parlasur { --motivo: var(--color-viaje-parlasur); }
+  .m-parlamentos { --motivo: var(--color-viaje-parlamentos); }
+  .m-exterior { --motivo: var(--color-viaje-exterior); }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .anillo {
+    fill: none;
+    stroke: var(--color-borde);
+  }
+  .ruta {
+    stroke: var(--color-borde-fuerte);
+    stroke-width: 0.75;
+    opacity: 0.5;
+  }
+  .centro {
+    fill: var(--color-texto);
+  }
+  .toque {
+    fill: transparent;
+  }
+  .porcion {
+    fill: none;
+    stroke: var(--motivo);
+  }
+  .pais[data-filtrar] {
+    cursor: pointer;
+  }
+  svg text {
+    paint-order: stroke;
+    stroke: var(--color-fondo);
+    stroke-width: 3;
+    pointer-events: none;
+  }
+  .km {
+    fill: var(--color-texto-suave);
+    font-size: 9.5px;
+    text-anchor: middle;
+  }
+  .nombre {
+    fill: var(--color-texto);
+    font-size: 13px;
+    font-weight: var(--peso-fuerte);
+  }
+</style>
