@@ -1,8 +1,8 @@
 ---
-// Ficha de un legislador: datos oficiales del cargo, comisiones, resumen e historial de sus votos en las
-// votaciones nominales sobre proyectos de ley, ausencias, NO VOTA, abstenciones y votos distintos a la
-// mayoría de su bancada y de su partido en todas las votaciones nominales, leyes de su autoría
-// y expedientes presentados (preparado por lib/legisladores.js).
+// Ficha de un legislador: datos oficiales del cargo, comisiones, resumen de sus votos en las votaciones
+// nominales sobre proyectos de ley, ausencias, leyes de su autoría, asistencia a las sesiones, NO VOTA y
+// abstenciones, votos distintos a la mayoría de su bancada y de su partido, expedientes presentados e
+// historial de votos (preparado por lib/legisladores.js).
 import { TIPOS_BUSQUEDA } from "../../lib/busqueda.js";
 import Base from "../../layouts/Base.astro";
 import { clasePartido } from "../../lib/partidos.js";
@@ -117,6 +117,24 @@ const descripcion = descripcionDeLegislador(f, sinDato);
               )
             }
 
+            <Titulo>{fill(tx.leyesSancionadasDeSuAutoria, { autoria: b.autoria.length })}</Titulo>
+            {
+              b.autoria.length === 0 ? (
+                <p class="lectura">
+                  {fill(tx.noFiguraEntreLosAutores, { periodo: b.periodo })}
+                </p>
+              ) : (
+                <Fragment>
+                  <p class="chico texto-suave lectura">
+                    {tx.leyesDelPeriodoEnCuyo}
+                  </p>
+                  <ul class="autoria">
+                    {b.autoria.map((l: any) => <li><a href={l.url}>{fill(tx.ley, { numero: l.numero })}</a> <span class="texto-suave chico">· {l.fechaSancion ? fill(tx.sancionadaEl, { fechaSancion: l.fechaSancion }) : tx.fechaDeSancionSinDato}</span><span class="titulo chico">{l.titulo ?? sinDato}</span></li>)}
+                  </ul>
+                </Fragment>
+              )
+            }
+
             {b.periodoVigente && <AsistenciaSesiones id={b.id} Titulo={Titulo} />}
 
             {
@@ -133,24 +151,6 @@ const descripcion = descripcionDeLegislador(f, sinDato);
                 <Fragment>
                   <Titulo>{tx.votosDistintosALaMayoria}</Titulo>
                   <VotosDistintos mayoria={b.mayoria} periodo={b.periodo} />
-                </Fragment>
-              )
-            }
-
-            <Titulo>{fill(tx.leyesSancionadasDeSuAutoria, { autoria: b.autoria.length })}</Titulo>
-            {
-              b.autoria.length === 0 ? (
-                <p class="lectura">
-                  {fill(tx.noFiguraEntreLosAutores, { periodo: b.periodo })}
-                </p>
-              ) : (
-                <Fragment>
-                  <p class="chico texto-suave lectura">
-                    {tx.leyesDelPeriodoEnCuyo}
-                  </p>
-                  <ul class="autoria">
-                    {b.autoria.map((l: any) => <li><a href={l.url}>{fill(tx.ley, { numero: l.numero })}</a> <span class="texto-suave chico">· {l.fechaSancion ? fill(tx.sancionadaEl, { fechaSancion: l.fechaSancion }) : tx.fechaDeSancionSinDato}</span><span class="titulo chico">{l.titulo ?? sinDato}</span></li>)}
-                  </ul>
                 </Fragment>
               )
             }
