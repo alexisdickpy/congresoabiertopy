@@ -4,3 +4,5 @@ public/datos/
 public/fotos/
 # Imágenes para compartir cada votación, generadas en cada compilación (scripts/imagenes-votaciones.js)
 public/votacion/
+# Sveltia CMS, copiado en cada compilación (scripts/copiar-editor.js)
+public/admin/sveltia/

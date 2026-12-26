@@ -770,11 +770,11 @@ test("API pública: cada archivo publicado, su documentación, CORS y su índice
 
   // CORS solo para la API: /api/contacto es de otro servicio.
   const reglas = readFileSync(join(dist, "_headers"), "utf-8").split(/\r?\n/).filter((l) => l.trim() && !l.startsWith("#"));
-  const deDebate = [`${rutas.debate()}indice/*`, `${rutas.debate()}textos/*`, rutas.debateGuia()];
+  const deDebate = [`${rutas.debate()}indice/*`, `${rutas.debate()}textos/*`, rutas.debateGuia(), `${rutas.editor()}*`];
   assert.deepEqual(reglas.filter((l) => !/^\s/.test(l)), [`${rutas.carpetaApi()}*`, ...deDebate]);
   const conCors = reglas.flatMap((l, i) => (l.trim() === "Access-Control-Allow-Origin: *" ? [reglas.slice(0, i).findLast((x) => !/^\s/.test(x))] : []));
   assert.deepEqual(conCors, [`${rutas.carpetaApi()}*`]);
-  // Los archivos del buscador de debates no salen en los buscadores (#198).
+  // Los archivos del buscador de debates (#198) y el editor (#231) no salen en los buscadores.
   for (const d of deDebate) assert.equal(reglas[reglas.indexOf(d) + 1].trim(), "X-Robots-Tag: noindex", d);
   const redirecciones = readFileSync(join(dist, "_redirects"), "utf-8");
   assert.ok(redirecciones.includes(`${rutas.carpetaApi()} ${rutas.archivoApi(INDICE)} 200`));
@@ -1606,4 +1606,15 @@ test("Debate termina con los audios y videos oficiales, sin cargar nada de otros
   assert.equal(abrir(rutas.debateVideosDatos()).senado.length, v.senado.sesiones.length);
   const audios = abrir(rutas.debateAudiosDatos());
   for (const d of audios.diputados) assert.ok(existsSync(join(dist, d.url, "index.html")), d.url);
+});
+
+test("el editor de textos se sirve desde el propio sitio y queda fuera de los buscadores (#231)", () => {
+  const html = readFileSync(join(dist, rutas.editor(), "index.html"), "utf-8");
+  assert.match(html, /<meta name="robots" content="noindex/);
+  assert.ok(html.includes(`href="${rutas.editorConfiguracion()}"`));
+  for (const [, src] of html.matchAll(/<script src="([^"]+)"/g)) assert.ok(existsSync(join(dist, src)), src);
+  assert.ok(existsSync(join(dist, rutas.editor(), "sveltia", "chunks")));
+  const config = JSON.parse(readFileSync(join(dist, rutas.editorConfiguracion()), "utf-8"));
+  assert.equal(config.collections.length, 2);
+  assert.ok(!readFileSync(join(dist, "sitemap.xml"), "utf-8").includes(rutas.editor()));
 });
