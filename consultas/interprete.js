@@ -160,6 +160,8 @@ const APROBADOS = /\b(aprob|aprueb|sancion|promulg)\w* .*\bproyect|\bproyect\w*\
 const NO_ES_LEY = /\bmedia sancion\b|\b(no|sin) (\w+ )?(aprob|sancion|promulg|convert|convirti|son ley)/;
 const OTRO_ESTADO = /\bproyect\w*\b.*\b(rechazad|archivad|retirad|vetad|pendiente|en tramite|sin aprobar|media sancion|no aprobad)/;
 const DE_VOTOS = /\b([vb]ot\w*|ausen\w*|abst\w*|falt\w*|asist\w*|rebeld\w*|distint\w*|diferente\w*|contra|disciplin\w*|leal\w*|bancada|linea)\b/;
+/** Asuntos que dan un total de todo el Congreso: si la pregunta nombra un tema, no la contestan. */
+const TOTALES = new Set(["mas_proyectos", "mas_leyes", "temas_de_leyes", "temas_de_proyectos", "cuantas_leyes", "cuantos_proyectos"]);
 const EFECTIVO = /\b(efectiv|eficaz|eficient|exitos)/;
 const COMPARA = /\b(mas|menos|mayor|menor)\b/;
 
@@ -207,8 +209,9 @@ function corregir(tipo, d, pregunta) {
   }
   if (claro === "mas_leyes" && EFECTIVO.test(n) && !d.persona) return (d.asunto = claro), "asunto";
   // Con un tema, el total general no contesta: "quién tiene más proyectos aprobados sobre salud".
-  if (tipo === "asunto" && !d.persona && d.texto && ["mas_proyectos", "mas_leyes"].includes(d.asunto)) {
-    if (d.asunto === "mas_leyes" || claro === "mas_leyes") d.aprobados = true;
+  const preciso = /\b(sobre|acerca)\b/.test(n) || temaDe(d.texto);
+  if (tipo === "asunto" && !d.persona && d.texto && TOTALES.has(d.asunto) && (["mas_proyectos", "mas_leyes"].includes(d.asunto) || (preciso && !/\btemas?\b/.test(n)))) {
+    if (["mas_leyes", "temas_de_leyes", "cuantas_leyes"].includes(d.asunto) || claro === "mas_leyes") d.aprobados = true;
     d.asunto = undefined;
     return PIDE_QUIEN.test(n) ? "autores_por_tema" : d.aprobados ? "buscar_leyes" : "buscar_proyectos";
   }
@@ -286,7 +289,7 @@ export function interpretar(pregunta, elegido, legisladores, hoy, { minimo = MIN
     const propio = d.texto;
     d.texto = temaDelModelo(elegido.texto ?? "", pregunta, d.persona);
     // El modelo a veces se olvida del tema al elegir un total: "más proyectos aprobados sobre salud", "más leyes de seguridad".
-    if (!d.texto && !d.persona && (tipo === "ranking_de_legisladores" || ["mas_proyectos", "mas_leyes"].includes(d.asunto))) {
+    if (!d.texto && !d.persona && (tipo === "ranking_de_legisladores" || TOTALES.has(d.asunto))) {
       const [, nexo, resto] = normalizar(pregunta).match(/\b(sobre|acerca de|leyes de|proyectos de|aprobados de)(?! ley) (.+)$/) ?? [];
       if (nexo === "sobre" || nexo === "acerca de") d.texto = propio;
       else if (resto && temaDe(tema(resto))) d.texto = tema(resto);

@@ -72,6 +72,8 @@ export function comprobar(texto, datos, pregunta) {
   if (/\bDATOS\b/.test(texto)) return mal("nombra los datos");
   const plano = normalizar(texto);
   if (NO_CORRESPONDE.test(plano)) return mal("opinión");
+  // Ve solo el comienzo de cada lista: no sabe cuál es la última.
+  if (/\bmas (antigu|viej)\w* (es|son|fue)\b/.test(plano)) return mal("la más antigua");
   const todo = `${datos.join("\n")}\n${pregunta}`;
   const palabras = new Set(normalizar(todo).split(" "));
   // Un total general contado como si fuera de lo preguntado: "36 leyes de seguridad", si los datos no hablan de seguridad.

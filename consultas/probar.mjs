@@ -12,6 +12,8 @@ const PRUEBAS = [
   ["proyectos sobre transporte público", "buscar_proyectos"],
   ["¿Cómo votó Ovelar?", "aclarar"],
   ["¿Cuánto gana un senador?", "asunto"],
+  ["¿Quién tiene más proyectos aprobados?", "asunto"],
+  ["proyectos aprobados sobre educación", "buscar_leyes"],
   ["¿Cómo votó el PLRA la ley 7513?", "resultado_de_votacion"],
 ];
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
