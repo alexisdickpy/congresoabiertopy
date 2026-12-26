@@ -22,7 +22,7 @@
     "coberturaSenadoTitulo": "Por qué no está el Senado",
     "coberturaSenado": "En el sitio del Senado no encontramos un registro del control de quórum sesión por sesión como el de Diputados. Enlaza las actas y los resultados de cada sesión, y falta revisar si sirven para este recuento. Que no esté no quiere decir que el Senado siempre tenga quórum.",
     "coberturaPersonasTitulo": "Por qué no dice quiénes faltaron",
-    "coberturaPersonas": "Diputados publica planillas de asistencia de muchas sesiones, pero no de todas, y muchas dicen \"registro preliminar\". La fuente tampoco indica por qué faltó el quórum.",
+    "coberturaPersonas": "Esta página cuenta sesiones, no personas, y la fuente no indica por qué faltó el quórum. Quiénes figuran presentes o ausentes está en [Asistencia a las sesiones de Diputados]({asistencia}), solo para las sesiones con una planilla oficial que se puede usar.",
     "listaTitulo": "Todas las sesiones",
     "mostrar": "Mostrar",
     "todas": "Todas",

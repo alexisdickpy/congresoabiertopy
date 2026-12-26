@@ -2,7 +2,7 @@
 # para la versión de prueba (#194, #195, #196, #198, #200, #217, #225).
 #
 # - Corre desde main, porque GitHub solo ejecuta las tareas programadas de la rama principal, pero confirma en la rama
-#   laboratorio: no cambia nada del sitio publicado.
+#   laboratorio. Lo único que llega al sitio publicado es la asistencia (#200): si pasa las pruebas, se copia a main.
 # - La lista de sesiones, los legisladores y las votaciones oficiales son los de main, que se sincronizan a diario. Se usan
 #   para leer y comparar, y no se confirman en laboratorio.
 # - Lee las sesiones y los diarios nuevos y los de los últimos 60 días, y las nóminas nuevas y las de los últimos 2 meses.
@@ -101,6 +101,27 @@ jobs:
           for intento in 1 2 3; do
             git push origin HEAD:laboratorio && exit 0
             git pull --rebase origin laboratorio
+          done
+          exit 1
+
+      # La página /asistencia-diputados/ del sitio lee esta copia.
+      - name: Copiar la asistencia a main
+        run: |
+          git fetch -q --depth 1 origin main
+          git worktree add -q --detach "$RUNNER_TEMP/main" FETCH_HEAD
+          cp laboratorio/datos/asistencia-diputados.json "$RUNNER_TEMP/main/datos/propios/"
+          ln -s "$PWD/sitio/node_modules" "$RUNNER_TEMP/main/sitio/node_modules"
+          cd "$RUNNER_TEMP/main"
+          (cd sitio && node pruebas/unidad/asistencia.test.js)
+          git add datos/propios/asistencia-diputados.json
+          if git diff --cached --quiet; then
+            echo "Nada que confirmar."
+            exit 0
+          fi
+          git commit -q -m "Asistencia de Diputados actualizada"
+          for intento in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase origin main
           done
           exit 1
 

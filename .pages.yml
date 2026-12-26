@@ -2486,8 +2486,9 @@ content:
             label: "Por qué no dice quiénes faltaron"
             type: string
           - name: coberturaPersonas
-            label: "Diputados publica planillas de asistencia de muchas sesiones, per…"
+            label: "Esta página cuenta sesiones, no personas, y la fuente no indica…"
             type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {asistencia}."
           - name: listaTitulo
             label: "Todas las sesiones"
             type: string
@@ -2551,6 +2552,284 @@ content:
           - name: enEstadisticasEnlace
             label: "Ver qué pasó en cada sesión y por qué solo está Diputados"
             type: string
+  - name: paginaAsistencia
+    label: "Asistencia a las sesiones de Diputados"
+    type: file
+    path: sitio/src/contenido/asistencia.json
+    format: json
+    operations: { create: false, delete: false }
+    fields:
+      - name: pagina
+        label: "Página"
+        type: object
+        fields:
+          - name: titulo
+            label: "Asistencia a las sesiones de Diputados"
+            type: string
+          - name: descripcion
+            label: "Presentes y ausentes en las sesiones de la Cámara de Diputados …"
+            type: text
+          - name: intro
+            label: "Quiénes figuran presentes o ausentes en la planilla oficial de …"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}, {hasta}."
+          - name: aviso
+            label: "**La planilla no dice por qué alguien no estuvo:** puede haber …"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {rankings}."
+          - name: grafico
+            label: "grafico"
+            type: object
+            fields:
+              - name: titulo
+                label: "Cuántos diputados estuvieron"
+                type: string
+              - name: nota
+                label: "Cada columna es una sesión. Para sesionar hacen falta {quorum} …"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {quorum}, {bancas}."
+              - name: quorum
+                label: "Quórum: {quorum}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {quorum}."
+              - name: comenzaron
+                label: "Sesiones que comenzaron"
+                type: string
+              - name: sinQuorum
+                label: "No comenzaron por falta de quórum"
+                type: string
+              - name: promedio
+                label: "{n} presentes en promedio, en {sesiones} sesiones"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {sesiones}."
+              - name: globo
+                label: "{presentes} presentes y {ausentes} ausentes"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {presentes}, {ausentes}."
+              - name: ver
+                label: "Ver las {n} sesiones y sus planillas"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+              - name: planilla
+                label: "planilla"
+                type: string
+          - name: tipos
+            label: "tipos"
+            type: object
+            fields:
+              - name: ORDINARIA
+                label: "ordinaria"
+                type: string
+              - name: EXTRAORDINARIA
+                label: "extraordinaria"
+                type: string
+          - name: listas
+            label: "listas"
+            type: object
+            fields:
+              - name: titulo
+                label: "Diputado por diputado"
+                type: string
+              - name: elegir
+                label: "Elegir qué sesiones se cuentan"
+                type: string
+              - name: botones
+                label: "botones"
+                type: object
+                fields:
+                  - name: comenzaron
+                    label: "Las que comenzaron"
+                    type: string
+                  - name: sinQuorum
+                    label: "Las que no comenzaron"
+                    type: string
+              - name: notas
+                label: "notas"
+                type: object
+                fields:
+                  - name: comenzaron
+                    label: "Las {n} sesiones que comenzaron. Presente es quien se registró,…"
+                    type: text
+                    description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+                  - name: sinQuorum
+                    label: "Las {n} sesiones que no comenzaron porque no se llegó al quórum…"
+                    type: text
+                    description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+              - name: ausentes
+                label: "Más ausencias"
+                type: string
+              - name: presentes
+                label: "Más presencias"
+                type: string
+              - name: sesiones
+                label: "{n} de {total} sesiones"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {total}."
+              - name: todos
+                label: "Ver los {n} diputados, de más a menos ausencias"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+              - name: empate
+                label: "Con el mismo porcentaje, van por orden alfabético."
+                type: string
+              - name: minimo
+                label: "No entran quienes figuran en menos de {minimo} de esas sesiones…"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}, {nombres}."
+          - name: persona
+            label: "persona"
+            type: object
+            fields:
+              - name: titulo
+                label: "Buscar un diputado"
+                type: string
+              - name: etiqueta
+                label: "Diputado"
+                type: string
+              - name: elegir
+                label: "Elige un nombre"
+                type: string
+              - name: ficha
+                label: "Ver su ficha"
+                type: string
+              - name: resumen
+                label: "Presente en {presentes} de {total} ({porcentaje})"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {presentes}, {total}, {porcentaje}."
+              - name: nota
+                label: "Cada cuadro es una sesión, de la más antigua a la más nueva. Al…"
+                type: text
+              - name: error
+                label: "No se pudieron cargar los datos. Prueba de nuevo en un rato."
+                type: string
+              - name: marcas
+                label: "marcas"
+                type: object
+                fields:
+                  - name: P
+                    label: "Presente"
+                    type: string
+                  - name: A
+                    label: "Ausente"
+                    type: string
+                  - name: "-"
+                    label: "No figura en la planilla"
+                    type: string
+          - name: faltan
+            label: "faltan"
+            type: object
+            fields:
+              - name: titulo
+                label: "Sesiones que faltan"
+                type: string
+              - name: nota
+                label: "De las {total} sesiones de ese período, {n} no se cuentan. No c…"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {total}, {n}."
+              - name: ver
+                label: "Ver cuáles y por qué"
+                type: string
+              - name: motivos
+                label: "motivos"
+                type: object
+                fields:
+                  - name: sinEnlace
+                    label: "La Cámara no enlaza una planilla"
+                    type: string
+                  - name: noAbre
+                    label: "El enlace a la planilla no funciona"
+                    type: string
+                  - name: deOtra
+                    label: "La planilla enlazada es de otra sesión"
+                    type: string
+                  - name: noCuadra
+                    label: "La planilla está incompleta o no permite identificar a los {ban…"
+                    type: text
+                    description: "Partes automáticas, no las borres ni les cambies el nombre: {bancas}."
+                  - name: votaron
+                    label: "La planilla da por ausente a alguien que votó en esa sesión"
+                    type: string
+          - name: metodo
+            label: "metodo"
+            type: object
+            fields:
+              - name: titulo
+                label: "Cómo se hizo"
+                type: string
+              - name: puntos
+                label: "Cómo se hizo: puntos"
+                type: text
+                list: true
+          - name: senado
+            label: "senado"
+            type: object
+            fields:
+              - name: etiqueta
+                label: "Senado: en construcción."
+                type: string
+              - name: texto
+                label: "Por ahora esta página cubre solo Diputados. Las actas del Senad…"
+                type: text
+          - name: enlaces
+            label: "[Cómo se calcula]({metodologia}) · [Descargar los datos]({datos…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {metodologia}, {datos}."
+          - name: enOtrasPaginas
+            label: "enOtrasPaginas"
+            type: object
+            fields:
+              - name: titulo
+                label: "Asistencia a las sesiones de Diputados"
+                type: string
+              - name: texto
+                label: "Quiénes figuran presentes o ausentes en la planilla oficial de …"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}, {hasta}."
+              - name: cifra
+                label: "{n} de {bancas}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {bancas}."
+              - name: cifraTexto
+                label: "diputados presentes en promedio, en las {sesiones} sesiones que…"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {sesiones}."
+              - name: enlace
+                label: "Ver la asistencia de cada diputado"
+                type: string
+              - name: rankingsEtiqueta
+                label: "Además de los votos"
+                type: string
+              - name: rankingsTexto
+                label: "Quiénes figuran más veces presentes y ausentes en las **sesione…"
+                type: text
+              - name: rankingsSenado
+                label: "Senado: en construcción."
+                type: string
+              - name: boton
+                label: "Ver la asistencia"
+                type: string
+          - name: ficha
+            label: "ficha"
+            type: object
+            fields:
+              - name: titulo
+                label: "Asistencia a las sesiones"
+                type: string
+              - name: comenzaron
+                label: "Presente en {presentes} de {total} sesiones"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {presentes}, {total}."
+              - name: comenzaronNota
+                label: "Sesiones que comenzaron, con una planilla oficial que se puede …"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}."
+              - name: sinQuorum
+                label: "De las que no comenzaron por falta de quórum, figura presente e…"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {presentes}, {total}."
+              - name: enlace
+                label: "Ver sesión por sesión"
+                type: string
   - name: paginaParecidos
     label: "Quiénes votan parecido"
     type: file
@@ -3444,6 +3723,9 @@ content:
           - name: sesionesDeDiputados
             label: "Sesiones de la Cámara de Diputados desde el 22/01/2025, con el re…"
             type: text
+          - name: asistenciaDeDiputados
+            label: "Quiénes figuran presentes o ausentes en cada sesión de la Cámar…"
+            type: text
           - name: problemasQueEsteProyectoDetecto
             label: "Problemas que este proyecto detectó en los datos oficiales (fechas…"
             type: text
@@ -3926,8 +4208,8 @@ content:
         label: Secciones
         type: object
         list:
-          min: 39
-          max: 39
+          min: 40
+          max: 40
           collapsible:
             collapsed: true
             summary: "{titulo}"

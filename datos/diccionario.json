@@ -1778,6 +1778,74 @@
           "descripcion": "Siempre «Cámara de Diputados, Sesión Digital»."
         }
       ]
+    },
+    "asistencia-diputados": {
+      "descripcion": "Quiénes figuran presentes o ausentes en cada sesión de la Cámara de Diputados. Es una lectura propia de las planillas de asistencia en PDF que la Cámara publica en Sesión Digital, desde el 04/03/2025. No son las ausencias en votaciones nominales. No hay datos del Senado.",
+      "archivos": [
+        "propios/asistencia-diputados.json"
+      ],
+      "campos": [
+        {
+          "campo": "fuente",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Página donde la Cámara enlaza las sesiones y sus planillas."
+        },
+        {
+          "campo": "leido",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Última lectura de las planillas (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "sesiones",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Sesiones con una planilla que se puede usar: nombra a los 80 diputados, coincide con sus totales y permite identificar a cada uno."
+        },
+        {
+          "campo": "sesiones.sesion",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Código de la sesión, el mismo `idSesion` de `sesiones-diputados`."
+        },
+        {
+          "campo": "sesiones.fecha",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Fecha de la sesión."
+        },
+        {
+          "campo": "sesiones.url",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Planilla oficial."
+        },
+        {
+          "campo": "sesiones.presentes",
+          "origen": "propio",
+          "tipo": "lista de enteros",
+          "descripcion": "`idLegislador` de quienes figuran presentes. No indica cuánto tiempo estuvieron."
+        },
+        {
+          "campo": "sesiones.ausentes",
+          "origen": "propio",
+          "tipo": "lista de enteros",
+          "descripcion": "`idLegislador` de quienes figuran ausentes. La planilla no dice el motivo."
+        },
+        {
+          "campo": "excluidas",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Sesiones sin una planilla que se pueda usar, con los campos `sesion`, `fecha` y `url`. No se completan."
+        },
+        {
+          "campo": "excluidas.motivo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Por qué no se usa."
+        }
+      ]
     }
   }
 }

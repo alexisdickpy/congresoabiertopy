@@ -1,0 +1,102 @@
+{
+  "pagina": {
+    "titulo": "Asistencia a las sesiones de Diputados",
+    "descripcion": "Presentes y ausentes en las sesiones de la Cámara de Diputados de Paraguay, según las planillas de asistencia que publica la Cámara.",
+    "intro": "Quiénes figuran presentes o ausentes en la planilla oficial de cada sesión, desde el {desde} hasta el {hasta}.",
+    "aviso": "**La planilla no dice por qué alguien no estuvo:** puede haber un permiso, una enfermedad o un viaje oficial. Tampoco es lo mismo que las [ausencias en votaciones nominales]({rankings}), que se cuentan voto por voto.",
+    "grafico": {
+      "titulo": "Cuántos diputados estuvieron",
+      "nota": "Cada columna es una sesión. Para sesionar hacen falta {quorum} de los {bancas} diputados.",
+      "quorum": "Quórum: {quorum}",
+      "comenzaron": "Sesiones que comenzaron",
+      "sinQuorum": "No comenzaron por falta de quórum",
+      "promedio": "{n} presentes en promedio, en {sesiones} sesiones",
+      "globo": "{presentes} presentes y {ausentes} ausentes",
+      "ver": "Ver las {n} sesiones y sus planillas",
+      "planilla": "planilla"
+    },
+    "tipos": {
+      "ORDINARIA": "ordinaria",
+      "EXTRAORDINARIA": "extraordinaria"
+    },
+    "listas": {
+      "titulo": "Diputado por diputado",
+      "elegir": "Elegir qué sesiones se cuentan",
+      "botones": {
+        "comenzaron": "Las que comenzaron",
+        "sinQuorum": "Las que no comenzaron"
+      },
+      "notas": {
+        "comenzaron": "Las {n} sesiones que comenzaron. Presente es quien se registró, aunque después se haya retirado.",
+        "sinQuorum": "Las {n} sesiones que no comenzaron porque no se llegó al quórum. Aquí figura ausente quien no se registró: la planilla no dice si estaba en el edificio."
+      },
+      "ausentes": "Más ausencias",
+      "presentes": "Más presencias",
+      "sesiones": "{n} de {total} sesiones",
+      "todos": "Ver los {n} diputados, de más a menos ausencias",
+      "empate": "Con el mismo porcentaje, van por orden alfabético.",
+      "minimo": "No entran quienes figuran en menos de {minimo} de esas sesiones, porque asumieron después o dejaron la banca: {nombres}."
+    },
+    "persona": {
+      "titulo": "Buscar un diputado",
+      "etiqueta": "Diputado",
+      "elegir": "Elige un nombre",
+      "ficha": "Ver su ficha",
+      "resumen": "Presente en {presentes} de {total} ({porcentaje})",
+      "nota": "Cada cuadro es una sesión, de la más antigua a la más nueva. Al tocarlo se abre la planilla oficial.",
+      "error": "No se pudieron cargar los datos. Prueba de nuevo en un rato.",
+      "marcas": {
+        "P": "Presente",
+        "A": "Ausente",
+        "-": "No figura en la planilla"
+      }
+    },
+    "faltan": {
+      "titulo": "Sesiones que faltan",
+      "nota": "De las {total} sesiones de ese período, {n} no se cuentan. No completamos esos datos por nuestra cuenta.",
+      "ver": "Ver cuáles y por qué",
+      "motivos": {
+        "sinEnlace": "La Cámara no enlaza una planilla",
+        "noAbre": "El enlace a la planilla no funciona",
+        "deOtra": "La planilla enlazada es de otra sesión",
+        "noCuadra": "La planilla está incompleta o no permite identificar a los {bancas} diputados",
+        "votaron": "La planilla da por ausente a alguien que votó en esa sesión"
+      }
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "**Fuente:** las planillas de asistencia de [Sesión Digital]({fuente}), de la Cámara de Diputados. Leídas el {leido}. Se revisan una vez por semana.",
+        "**Desde marzo de 2025:** es la primera planilla publicada que se puede usar.",
+        "**Qué planillas se usan:** las que nombran a los {bancas} diputados y cuyos totales coinciden con la lista de nombres.",
+        "**Presente** quiere decir que figura como tal en la planilla. No indica cuánto tiempo estuvo en la sesión.",
+        "**Partido:** el actual, según los datos abiertos del Congreso.",
+        "**Quórum:** la mitad más uno del total de la Cámara (Constitución, artículo 185).",
+        "**Sesiones sin quórum:** aquí hay menos que en [Sesiones sin quórum en Diputados]({sesiones}), porque solo se cuentan las que tienen una planilla que se puede usar."
+      ]
+    },
+    "senado": {
+      "etiqueta": "Senado: en construcción.",
+      "texto": "Por ahora esta página cubre solo Diputados. Las actas del Senado nombran a los presentes al comenzar cada sesión, pero todavía no pudimos revisarlas. Si sirven para este recuento, irán aparte, sin comparar las cámaras."
+    },
+    "enlaces": "[Cómo se calcula]({metodologia}) · [Descargar los datos]({datos})",
+    "enOtrasPaginas": {
+      "titulo": "Asistencia a las sesiones de Diputados",
+      "texto": "Quiénes figuran presentes o ausentes en la planilla oficial de cada sesión, desde el {desde} hasta el {hasta}.",
+      "cifra": "{n} de {bancas}",
+      "cifraTexto": "diputados presentes en promedio, en las {sesiones} sesiones que comenzaron y tienen una planilla que se puede usar",
+      "enlace": "Ver la asistencia de cada diputado",
+      "rankingsEtiqueta": "Además de los votos",
+      "rankingsTexto": "Quiénes figuran más veces presentes y ausentes en las **sesiones**, según las planillas oficiales. Es otra cifra: las listas de esta página cuentan **votaciones**.",
+      "rankingsSenado": "Senado: en construcción.",
+      "boton": "Ver la asistencia"
+    },
+    "ficha": {
+      "titulo": "Asistencia a las sesiones",
+      "comenzaron": "Presente en {presentes} de {total} sesiones",
+      "comenzaronNota": "Sesiones que comenzaron, con una planilla oficial que se puede usar, desde el {desde}. La planilla no dice por qué alguien no estuvo.",
+      "sinQuorum": "De las que no comenzaron por falta de quórum, figura presente en {presentes} de {total}.",
+      "enlace": "Ver sesión por sesión"
+    }
+  }
+}

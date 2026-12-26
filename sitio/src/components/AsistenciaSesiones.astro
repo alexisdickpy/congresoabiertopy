@@ -1,0 +1,26 @@
+---
+// Asistencia de un diputado a las sesiones, en su ficha (#200). No escribe nada si no figura en ninguna planilla, como
+// los senadores. Las sesiones que no comenzaron por falta de quórum van en una frase aparte y no se suman.
+import { asistencia, asistenciaDe } from "../lib/asistencia.js";
+import { fill, textos } from "../lib/contenido.js";
+import * as rutas from "../lib/rutas.js";
+import { fechaCorta } from "../lib/sesiones.js";
+interface Props { id: number; Titulo: any }
+const { id, Titulo } = Astro.props;
+const tx = textos.asistencia.pagina.ficha as Record<string, string>;
+const cifras = asistenciaDe(id);
+const comenzaron = cifras.find((c) => c.id === "comenzaron");
+const sinQuorum = cifras.find((c) => c.id === "sinQuorum");
+---
+
+{comenzaron && (
+  <section data-asistencia>
+    <Titulo>{tx.titulo}</Titulo>
+    <p><strong>{fill(tx.comenzaron, comenzaron)}</strong></p>
+    <p class="chico texto-suave lectura">
+      {fill(tx.comenzaronNota, { desde: fechaCorta(asistencia().desde) })}
+      {sinQuorum && ` ${fill(tx.sinQuorum, sinQuorum)}`}{" "}
+      <a href={rutas.asistenciaDeDiputado(id)}>{tx.enlace}</a>
+    </p>
+  </section>
+)}

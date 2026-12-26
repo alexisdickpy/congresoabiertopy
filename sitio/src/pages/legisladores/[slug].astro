@@ -8,6 +8,7 @@ import Base from "../../layouts/Base.astro";
 import { clasePartido } from "../../lib/partidos.js";
 import { legible } from "../../lib/texto.js";
 import { urlDePerfil } from "../../lib/perfilPartidos.js";
+import AsistenciaSesiones from "../../components/AsistenciaSesiones.astro";
 import AusenciasVotaciones from "../../components/AusenciasVotaciones.astro";
 import ComisionesLegislador from "../../components/ComisionesLegislador.astro";
 import ExpedientesPresentados from "../../components/ExpedientesPresentados.astro";
@@ -114,6 +115,8 @@ const descripcion = descripcionDeLegislador(f, sinDato);
                 <AusenciasVotaciones ausencias={b.ausencias} periodo={b.periodo} camara={b.camara} />
               )
             }
+
+            {b.periodoVigente && <AsistenciaSesiones id={b.id} Titulo={Titulo} />}
 
             {
               b.ausencias.total > 0 && (

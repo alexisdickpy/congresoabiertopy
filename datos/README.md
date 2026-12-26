@@ -34,6 +34,7 @@ No editar estos archivos a mano, salvo las notas manuales de `propios/notas.json
 | `propios/personas.json` | Identificador estable (slug) de cada persona y sus `idLegislador` por período. |
 | `propios/notas.json` | Problemas detectados en la fuente, como fechas mal formadas, totales que no coinciden o votos faltantes. |
 | `propios/partidos.json` | Una entrada por cada texto oficial de partido (`partidoPolitico`), con su partido unificado (los textos que corresponden al mismo partido comparten identificador) y el fundamento de la agrupación. Cada entrada lleva también una sigla corta y algunas, el nombre por el que se conoce al partido. Son agregados propios; el texto oficial no cambia. |
+| `propios/asistencia-diputados.json` | Quiénes figuran presentes o ausentes en cada sesión de la Cámara de Diputados, según sus planillas en PDF, y las sesiones sin una planilla que se pueda usar. Lo actualiza cada lunes `.github/workflows/laboratorio-diputados.yml`. |
 | `propios/afiliaciones.json` | Cambios de partido conocidos que la API todavía no registra, con fecha y fuentes. No se aplican a los votos. |
 | `propios/temas.json` | Temas de la clasificación temática propia, con la definición de cada uno y las palabras clave de sus reglas. |
 | `propios/test-afinidad.json` | Preguntas del test de afinidad, cada una con su ley, su tema, una explicación breve con sus fuentes, las votaciones nominales que compara y el voto oficial que equivale a "A favor". Es un dato propio. |

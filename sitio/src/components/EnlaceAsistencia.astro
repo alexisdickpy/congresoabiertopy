@@ -1,0 +1,79 @@
+---
+// Tarjeta de Rankings que lleva a la asistencia a las sesiones de Diputados (#200): el promedio en un anillo, qué es y el
+// botón. Aclara que esa página cuenta sesiones y Rankings, votaciones, y que el Senado está en construcción.
+import { asistencia, BANCAS } from "../lib/asistencia.js";
+import { fill, md, textos } from "../lib/contenido.js";
+import * as rutas from "../lib/rutas.js";
+const tx = textos.asistencia.pagina.enOtrasPaginas;
+const g = asistencia().grupos.find((x: any) => x.id === "comenzaron")!;
+---
+
+<aside class="enlace-asistencia" aria-labelledby="titulo-enlace-asistencia">
+  <p class="anillo" style={`--parte:${((g.promedio / BANCAS) * 100).toFixed(1)}%`}>
+    <strong>{g.promedio}</strong><span class="chico"> de {BANCAS}</span>
+    <span class="solo-lectores"> {fill(tx.cifraTexto, { sesiones: g.cantidad })}</span>
+  </p>
+  <div>
+    <p class="etiqueta">{tx.rankingsEtiqueta}</p>
+    <h2 id="titulo-enlace-asistencia">{tx.titulo}</h2>
+    <p set:html={md(tx.rankingsTexto)} />
+    <p class="acciones"><a class="boton" href={rutas.asistenciaDiputados()}>{tx.boton}</a> <span class="chico texto-suave">{tx.rankingsSenado}</span></p>
+  </div>
+</aside>
+
+<style>
+  .enlace-asistencia {
+    display: flex;
+    gap: var(--espacio-5);
+    align-items: center;
+    max-width: var(--ancho-contenido);
+    margin: var(--espacio-5) 0;
+    padding: var(--espacio-5);
+    border: var(--borde-ancho) solid var(--color-borde);
+    border-radius: var(--radio);
+    background: var(--color-superficie);
+  }
+  .anillo {
+    display: grid;
+    flex: none;
+    align-content: center;
+    justify-items: center;
+    width: 8rem;
+    height: 8rem;
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, var(--color-superficie) calc(100% - 0.8rem), transparent calc(100% - 0.8rem + 0.5px)),
+      conic-gradient(var(--color-anillo-voto) var(--parte), var(--color-anillo-ausente) 0);
+    line-height: 1.2;
+  }
+  .anillo strong {
+    font-size: var(--tamano-titulo-2);
+  }
+  .enlace-asistencia p,
+  h2 {
+    margin: 0;
+  }
+  .etiqueta {
+    color: var(--color-acento);
+    font-size: var(--tamano-chico);
+    font-weight: var(--peso-fuerte);
+  }
+  h2 {
+    margin-bottom: var(--espacio-2);
+    font-size: var(--tamano-titulo-3);
+  }
+  .enlace-asistencia .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2) var(--espacio-4);
+    align-items: center;
+    margin-top: var(--espacio-4);
+  }
+  @media (max-width: 48rem) {
+    .enlace-asistencia {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: var(--espacio-4);
+    }
+  }
+</style>
