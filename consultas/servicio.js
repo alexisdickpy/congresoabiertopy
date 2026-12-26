@@ -3,23 +3,25 @@
 import { leer } from "../mcp/datos.js";
 import { describir, responder } from "./respuestas.js";
 import { extraer } from "./extraer.js";
-import { interpretar, leerSalida, pedidoTexto } from "./interprete.js";
+import { asuntoPorPalabras, interpretar, leerSalida, pedidoTexto } from "./interprete.js";
+import { comprobar, hechos, pedidoRedaccion, textoDe } from "./redactar.js";
 
 export const MODELO = "@cf/zai-org/glm-4.7-flash";
 export const MAXIMO_PREGUNTA = 300;
-const ESPERA_MODELO = 12000;
+const ESPERA_MODELO = 9000;
+const ESPERA_REDACCION = 8000;
 
 const MENSAJES = {
   pedido: "La pregunta tiene que ser un texto de hasta 300 caracteres.",
-  aclarar: "No quedó claro de quién o de qué ley se trata. Probá con el nombre y apellido, el número de ley o el tema.",
-  personas: "Hay más de un legislador con ese apellido. ¿De quién se trata?",
-  desconocida: "Ese nombre no figura entre los legisladores del período 2023-2028.",
-  sin_datos: "Este sitio no tiene datos para responder eso. Tiene leyes, proyectos, votaciones nominales y legisladores del período 2023-2028.",
-  limite: "Hiciste muchas preguntas seguidas. Esperá un minuto y volvé a intentar.",
-  cuota: "Se alcanzó el máximo de preguntas de hoy. Vuelve a estar disponible a las 21:00 de Paraguay. Mientras tanto, los datos se pueden buscar en el sitio.",
-  error: "No se pudo responder en este momento. Se puede volver a intentar.",
+  aclarar: "No me quedó claro de quién o de qué ley hablas. Dime el nombre y apellido, el número de ley o el tema, y lo busco.",
+  personas: "Hay más de un legislador con ese nombre. ¿De quién hablas?",
+  desconocida: "No encuentro ese nombre entre los legisladores del período 2023-2028. ¿Puedes revisar cómo se escribe?",
+  sin_datos: "Eso no lo puedo responder con los datos de este sitio. Sí puedo contarte sobre leyes, proyectos, votaciones, legisladores, partidos, viajes y salarios del Congreso desde 2023.",
+  limite: "Vamos muy rápido. Espera un minuto y vuelve a preguntarme.",
+  cuota: "Por hoy se alcanzó el máximo de preguntas. Vuelvo a estar disponible a las 21:00 de Paraguay. Mientras tanto, los datos se pueden buscar en el sitio.",
+  error: "Tuve un problema para responder. ¿Puedes preguntarme otra vez?",
 };
-const EJEMPLOS = ["¿Qué leyes hay sobre protección animal?", "¿Cómo se votó la ley 7513?", "¿Qué senadores tienen más ausencias en votaciones?"];
+const EJEMPLOS = ["¿Qué leyes hay sobre protección animal?", "¿Cómo se votó la ley 7513?", "¿Quién viajó más?"];
 
 /** Fecha de hoy en Paraguay (UTC-3 todo el año), para "este año" o "el mes pasado". */
 export const hoyEnParaguay = (ahora = Date.now()) => new Date(ahora - 3 * 3600 * 1000).toISOString().slice(0, 10);
@@ -27,7 +29,7 @@ export const hoyEnParaguay = (ahora = Date.now()) => new Date(ahora - 3 * 3600 *
 const enlacesDeBusqueda = (sitio) => [["Buscar leyes", "/leyes/"], ["Buscar proyectos", "/proyectos/"], ["Ver legisladores", "/legisladores/"]].map(([texto, r]) => ({ texto, enlace: new URL(r, sitio).href }));
 
 /** Toda respuesta tiene los mismos campos; los que no corresponden van vacíos. */
-const cuerpo = (estado, x = {}) => ({ estado, entendido: null, mensaje: null, cifras: [], listas: [], opciones: [], enlaces: [], enlace: null, fuente: null, avisos: [], ...x });
+const cuerpo = (estado, x = {}) => ({ estado, pregunta: null, entendido: null, mensaje: null, cifras: [], listas: [], opciones: [], enlaces: [], enlace: null, fuente: null, avisos: [], seguir: [], ...x });
 
 /**
  * Guarda en memoria por unos minutos los archivos ya leídos, para no volver a procesarlos en cada consulta.
@@ -63,36 +65,67 @@ function opcionesDePersonas(slugs, legisladores) {
   });
 }
 
+/** La cuota gratuita del día se agotó (error 3036 de Workers AI). */
+const esCuota = (e) => /\b3036\b|daily free allocation/i.test(`${e?.code ?? ""} ${e?.message ?? e}`);
+
+/** Lo que entendió el modelo. Si falla o contesta sin forma, se pregunta una vez más; si no, sirven las palabras. */
+async function entender(ctx, pregunta, legisladores, anterior) {
+  const pedido = pedidoTexto(pregunta, extraer(pregunta, legisladores, ctx.hoy), anterior);
+  for (let i = 0; i < 2; i++) {
+    try {
+      const elegido = leerSalida(await ctx.modelo(pedido));
+      if (elegido) return elegido;
+    } catch (e) {
+      if (esCuota(e)) throw e;
+    }
+  }
+  const asunto = asuntoPorPalabras(pregunta);
+  if (asunto) return { tipo: "asunto", asunto };
+  throw new Error("el modelo no contestó con la forma pedida");
+}
+
+/** La respuesta conversada, o la frase del programa si el modelo falla o dice algo que no está en los datos. */
+async function conversar(ctx, pregunta, entendido, r) {
+  const datos = hechos(r);
+  try {
+    const texto = textoDe(await ctx.modelo(pedidoRedaccion(pregunta, entendido, datos), { espera: ESPERA_REDACCION }));
+    const { bien, motivo } = comprobar(texto, datos, pregunta);
+    if (bien) return { mensaje: texto, redaccion: "modelo" };
+    ctx.anotar?.({ motivo, texto });
+  } catch (e) {
+    ctx.anotar?.({ motivo: `falla: ${e.message}` });
+  }
+  return { mensaje: r.frase ?? r.resumen, redaccion: "programa" };
+}
+
 /**
- * Responde una pregunta. `ctx`: { sitio, pedir(url), modelo(entrada), vocabulario (vocabularioListo), hoy }.
+ * Responde una pregunta. `ctx`: { sitio, pedir(url), modelo(entrada, { espera }), vocabulario (vocabularioListo), hoy }.
  * `persona`: identificador elegido entre las opciones de una respuesta anterior; reemplaza al nombre ambiguo.
+ * `anterior`: la pregunta anterior de la charla, para entender "¿y en Diputados?".
  */
-export async function consultar(ctx, pregunta, persona) {
+export async function consultar(ctx, original, persona, anterior) {
   const legisladores = await legisladoresDe(ctx);
   const elegida = persona && legisladores.find((l) => l._propio.slug === persona);
-  const salida = await ctx.modelo(pedidoTexto(pregunta, extraer(pregunta, legisladores, ctx.hoy)));
-  const elegido = leerSalida(salida);
-  if (!elegido) throw new Error("salida del modelo sin la forma pedida");
+  const elegido = await entender(ctx, original, legisladores, anterior);
+  const completa = anterior && typeof elegido.completa === "string" ? elegido.completa.trim().slice(0, MAXIMO_PREGUNTA) : "";
+  const pregunta = completa || original;
   const consulta = interpretar(pregunta, elegido, legisladores, ctx.hoy, { conModelo: true, vocabulario: ctx.vocabulario, persona: elegida?._propio.slug });
 
-  if (consulta.tipo === "sin_datos") return cuerpo("sin_datos", { mensaje: MENSAJES.sin_datos, enlaces: enlacesDeBusqueda(ctx.sitio) });
+  if (consulta.tipo === "sin_datos") return cuerpo("sin_datos", { pregunta, mensaje: MENSAJES.sin_datos, enlaces: enlacesDeBusqueda(ctx.sitio), seguir: EJEMPLOS });
   if (consulta.tipo === "aclarar") {
     const mensaje = consulta.personas ? MENSAJES.personas : consulta.desconocida ? MENSAJES.desconocida : MENSAJES.aclarar;
-    const opciones = consulta.personas ? opcionesDePersonas(consulta.personas, legisladores) : consulta.desconocida ? [] : EJEMPLOS.map((texto) => ({ texto, pregunta: texto }));
-    return cuerpo("aclarar", { mensaje, opciones, enlaces: enlacesDeBusqueda(ctx.sitio) });
+    return cuerpo("aclarar", { pregunta, mensaje, opciones: consulta.personas ? opcionesDePersonas(consulta.personas, legisladores) : [], seguir: consulta.personas || consulta.desconocida ? [] : EJEMPLOS });
   }
 
   const [descripcion, r] = await Promise.all([describir(ctx, consulta, pregunta), responder(ctx, consulta, pregunta)]);
   const entendido = { texto: descripcion, tipo: consulta.tipo, datos: consulta.datos };
   const fuente = r.meta ? { cita: r.meta.cita, actualizado: r.meta.actualizado, licencia: r.meta.licencia?.nombre } : null;
-  if (r.elegir) return cuerpo("aclarar", { entendido, mensaje: r.elegir, opciones: r.opciones, fuente });
-  const { resumen, cifras = [], listas = [], enlace = null, avisos = [] } = r;
-  const estado = cifras.length || listas.length ? "respuesta" : "sin_resultados";
-  return cuerpo(estado, { entendido, mensaje: resumen, cifras, listas, enlace, fuente, avisos: [...new Set(avisos)] });
+  if (r.elegir) return cuerpo("aclarar", { pregunta, entendido, mensaje: r.elegir, opciones: r.opciones, fuente });
+  const { cifras = [], listas = [], enlace = null, avisos = [], seguir = [] } = r;
+  const estado = r.hechos || cifras.length || listas.length ? "respuesta" : "sin_resultados";
+  const charla = await conversar(ctx, pregunta, descripcion, r);
+  return cuerpo(estado, { pregunta, entendido, ...charla, cifras, listas, enlace, fuente, avisos: [...new Set(avisos)], seguir });
 }
-
-/** La cuota gratuita del día se agotó (error 3036 de Workers AI). */
-const esCuota = (e) => /\b3036\b|daily free allocation/i.test(`${e?.code ?? ""} ${e?.message ?? e}`);
 
 /** Clave para contar las consultas de un visitante: en IPv6, la red (/64), porque una conexión tiene muchas direcciones. */
 export function claveDeVisitante(ip) {
@@ -118,12 +151,14 @@ export async function atender(pedido, env, { pedir, vocabulario: palabras, hoy =
 
   let pregunta;
   let persona;
+  let anterior;
   try {
     const crudo = await pedido.text();
     if (crudo.length > 4000) throw new Error("largo");
-    ({ pregunta, persona } = JSON.parse(crudo));
+    ({ pregunta, persona, anterior } = JSON.parse(crudo));
     pregunta = String(typeof pregunta === "string" ? pregunta : "").replace(/\s+/g, " ").trim();
     if (!pregunta || pregunta.length > MAXIMO_PREGUNTA || (persona !== undefined && !/^[a-z0-9-]{1,100}$/.test(persona))) throw new Error("forma");
+    if (anterior !== undefined && (typeof anterior !== "string" || anterior.length > MAXIMO_PREGUNTA)) throw new Error("forma");
   } catch {
     return falla(400, "error", MENSAJES.pedido);
   }
@@ -132,14 +167,14 @@ export async function atender(pedido, env, { pedir, vocabulario: palabras, hoy =
   if (!success) return falla(429, "limite", MENSAJES.limite, { "Retry-After": "60" });
 
   let reloj;
-  const modelo = (entrada) => {
+  const modelo = (entrada, { espera: maximo = ESPERA_MODELO } = {}) => {
     const espera = new Promise((_, no) => {
-      reloj = setTimeout(() => no(new Error("el modelo tardó demasiado")), ESPERA_MODELO);
+      reloj = setTimeout(() => no(new Error("el modelo tardó demasiado")), maximo);
     });
     return Promise.race([env.AI.run(MODELO, entrada), espera]).finally(() => clearTimeout(reloj));
   };
   try {
-    return responderCon(200, await consultar({ sitio: env.SITIO, pedir, modelo, vocabulario: palabras, hoy }, pregunta, persona));
+    return responderCon(200, await consultar({ sitio: env.SITIO, pedir, modelo, vocabulario: palabras, hoy }, pregunta, persona, anterior));
   } catch (e) {
     return esCuota(e) ? falla(503, "cuota", MENSAJES.cuota) : falla(502, "error", MENSAJES.error);
   }

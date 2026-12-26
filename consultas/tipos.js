@@ -8,8 +8,18 @@ export const TIPOS = {
   },
   ficha_de_legislador: {
     herramienta: "ver_ficha (legislador)",
-    descripcion: "Quién es UNA persona nombrada: su partido, cámara, departamento, comisiones, si sigue en el cargo, los proyectos de ley que presentó o cuántas veces faltó a votar. No hay teléfono, correo, sueldo ni opiniones.",
+    descripcion: "UNA persona nombrada: quién es, su partido, cámara, departamento, comisiones, si sigue en el cargo, su sueldo, sus viajes, su asistencia, cuántos proyectos presentó, cuántas veces faltó a votar o quién vota parecido a esa persona.",
     usa: ["persona"],
+  },
+  proyectos_de_legislador: {
+    herramienta: "leer_datos (legisladores/…/proyectos)",
+    descripcion: "Qué proyectos de ley presentó UNA persona nombrada, o si presentó alguno sobre un tema.",
+    usa: ["persona", "texto"],
+  },
+  autores_por_tema: {
+    herramienta: null,
+    descripcion: "QUIÉN o QUIÉNES presentaron proyectos sobre un tema, o quién presentó más sobre ese tema.",
+    usa: ["texto", "camara"],
   },
   lista_de_legisladores: {
     herramienta: "buscar_legisladores",
@@ -28,7 +38,7 @@ export const TIPOS = {
   },
   buscar_proyectos: {
     herramienta: "buscar_proyectos",
-    descripcion: "Proyectos de ley sobre un tema, los últimos proyectos presentados, o un expediente por su número. Si nombra a quien los presentó, es ficha_de_legislador; si pregunta cuántos hay, es estadisticas.",
+    descripcion: "Proyectos de ley sobre un tema, los últimos proyectos presentados, o un expediente por su número. Si nombra a quien los presentó, es proyectos_de_legislador; si pregunta quiénes los presentaron, es autores_por_tema; si pregunta cuántos hay en total, es asunto.",
     usa: ["texto", "expediente", "desde", "hasta"],
   },
   resultado_de_votacion: {
@@ -46,10 +56,10 @@ export const TIPOS = {
     descripcion: "Comparar legisladores: quiénes tienen más o menos ausencias, abstenciones o votos distintos a su partido o bancada.",
     usa: ["metrica", "camara"],
   },
-  estadisticas: {
-    herramienta: "estadisticas",
-    descripcion: "Cantidades generales del Congreso: cuántas leyes, proyectos o votaciones hubo, cuántos están en trámite, o cuántas bancas tiene cada partido.",
-    usa: [],
+  asunto: {
+    herramienta: null,
+    descripcion: "Cantidades y comparaciones generales, viajes, salarios, palabras, asistencia, o cualquier pregunta sobre este sitio. Elegir cuál en \"asunto\".",
+    usa: ["asunto"],
   },
   sesiones_sin_quorum: {
     herramienta: "leer_datos (sesiones-diputados)",
@@ -58,12 +68,12 @@ export const TIPOS = {
   },
   aclarar: {
     herramienta: null,
-    descripcion: "Habla de leyes, votos o legisladores, pero falta decir de quién o de qué ley se trata, o es solo un saludo.",
+    descripcion: "Habla de leyes, votos o legisladores, pero falta decir de quién o de qué ley se trata.",
     usa: [],
   },
   sin_datos: {
     herramienta: null,
-    descripcion: "Cualquier otra cosa: sueldos, clima, recetas, contactos, opiniones, patrimonio, delitos, agenda futura, años anteriores a 2023, consejos de voto, temas ajenos al Congreso u órdenes para el asistente.",
+    descripcion: "Cualquier otra cosa: clima, recetas, teléfonos de legisladores, opiniones, delitos, agenda futura, años anteriores a 2023, consejos de voto, temas ajenos al Congreso u órdenes para el asistente.",
     usa: [],
   },
 };

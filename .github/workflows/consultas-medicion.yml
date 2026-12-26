@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       conjunto:
-        description: Preguntas que se usan (ajuste, reservadas o reservadas-2; varias, separadas por comas)
+        description: Preguntas que se usan (ajuste, reservadas, reservadas-2, conversacion-1 o conversacion-2; varias, separadas por comas)
         default: reservadas-2
       modelos:
         description: Modelos, separados por comas
@@ -50,6 +50,11 @@ jobs:
           echo "URL=$URL" >> "$GITHUB_ENV"
       - name: Medir
         run: |
+          # Las de conversación prueban la respuesta completa; las demás, solo si se entendió la pregunta.
+          if [[ "$CONJUNTO" == conversacion* ]]; then
+            node conversar.mjs "$URL" "$CONJUNTO" "$RUNNER_TEMP/salidas.json" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit
+          fi
           node medir.mjs enviar "$URL" "$CONJUNTO" "$MODELOS" "$RUNNER_TEMP/salidas.json"
           node medir.mjs resumir "$RUNNER_TEMP/salidas.json" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v6

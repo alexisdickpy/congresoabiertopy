@@ -10,7 +10,11 @@ function mismoTexto(esperado, hallado) {
   return esperado.debe.every((r) => palabras.some((p) => es(p, [r]))) && palabras.every((p) => es(p, [...esperado.debe, ...esperado.puede, "ley", "proyecto"]));
 }
 
+/** Las preguntas de 2026-12-24 son anteriores a los asuntos y a los proyectos de cada persona, que hoy responden mejor. */
+const DE_CANTIDAD = /^(cuant|mas_)/;
 function coincide({ tipo, datos }, r) {
+  if (tipo === "estadisticas") return r.tipo === "asunto" && DE_CANTIDAD.test(r.datos.asunto);
+  if (tipo === "ficha_de_legislador" && r.tipo === "proyectos_de_legislador") return datos.persona === r.datos.persona && !r.datos.texto;
   if (tipo !== r.tipo) return false;
   const { texto, ...resto } = datos;
   const { texto: hallado, ...otros } = r.datos;

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { HERRAMIENTAS } from "../../mcp/herramientas.js";
 import { corregirEscritura, departamento, expediente, fechas, ley, persona, vocabulario } from "../extraer.js";
-import { interpretar, leerSalida } from "../interprete.js";
+import { asuntoPorPalabras, interpretar, leerSalida } from "../interprete.js";
 import { calificar } from "../medicion/calificar.js";
 import { NOMBRES } from "../interprete.js";
 import { TIPOS } from "../tipos.js";
@@ -57,6 +57,7 @@ test("las preguntas de prueba son válidas y no se repiten entre los dos grupos"
   const todas = grupos.flat();
   assert.equal(new Set(todas.map((q) => q.pregunta.toLowerCase())).size, todas.length);
   for (const q of todas) for (const e of [q, ...(q.alternativas ?? [])]) {
+    if (e.tipo === "estadisticas") continue; // hoy se responde con un asunto (calificar.js)
     assert.ok(NOMBRES.includes(e.tipo), q.id);
     for (const k of Object.keys(e.datos)) assert.ok(TIPOS[e.tipo].usa.includes(k), `${q.id}: ${k}`);
   }
@@ -87,7 +88,7 @@ test("reconoce departamentos mal escritos", () => {
 test("un apellido en lugar del tema es de quien presentó", () => {
   const pedir = (pregunta, texto) => interpretar(pregunta, { tipo: "buscar_proyectos", persona: "", texto }, LISTA, HOY, { conModelo: true });
   assert.equal(pedir("proyectos de Pérez", "perez").tipo, "aclarar");
-  assert.deepEqual(pedir("proyectos de Rolón", "rolon"), { tipo: "ficha_de_legislador", datos: { persona: "marta-rolon" } });
+  assert.deepEqual(pedir("proyectos de Rolón", "rolon"), { tipo: "proyectos_de_legislador", datos: { persona: "marta-rolon" } });
   assert.deepEqual(pedir("proyectos de turismo", "turismo"), { tipo: "buscar_proyectos", datos: { texto: "turismo" } });
 });
 
@@ -96,4 +97,15 @@ test("si pregunta cómo vota alguien, muestra sus votos y no su ficha", () => {
   assert.equal(pedir("cómo suele votar Marta Rolón"), "votos_de_legislador");
   assert.equal(pedir("cuántas veces faltó Marta Rolón a las votaciones"), "ficha_de_legislador");
   assert.equal(pedir("de qué partido es Marta Rolón"), "ficha_de_legislador");
+});
+
+test("las cantidades y lo que es del sitio se reconocen aunque el modelo no elija el asunto", () => {
+  for (const [p, a] of [["¿Cuántos partidos políticos hay?", "cuantos_partidos"], ["¿Cuántas bancadas hay?", "cuantas_bancadas"], ["¿Cuántos legisladores hay?", "cuantos_legisladores"], ["¿Cómo puedo colaborar?", "colaborar"], ["¿Qué tema tiene menos leyes?", "temas_de_leyes"], ["¿Qué parlamentario viajó más?", "viajes"]]) assert.equal(asuntoPorPalabras(p), a, p);
+});
+
+test("quién presentó sobre un tema y qué presentó una persona son consultas distintas", () => {
+  const pedir = (pregunta, x) => interpretar(pregunta, { persona: "", relacionadas: ["austeridad"], ...x }, LISTA, HOY, { conModelo: true });
+  assert.deepEqual(pedir("¿Quiénes presentaron proyectos sobre salud?", { tipo: "buscar_proyectos", texto: "salud" }), { tipo: "autores_por_tema", relacionadas: ["austeridad"], datos: { texto: "salud" } });
+  assert.equal(pedir("¿Marta Rolón presentó un proyecto sobre salud?", { tipo: "buscar_proyectos", persona: "Marta Rolón", texto: "salud" }).tipo, "proyectos_de_legislador");
+  assert.equal(pedir("¿Cuánto gana Marta Rolón?", { tipo: "asunto", asunto: "salarios", persona: "Marta Rolón" }).tipo, "ficha_de_legislador");
 });

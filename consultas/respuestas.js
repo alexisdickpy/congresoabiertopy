@@ -1,8 +1,9 @@
-// Arma la respuesta de cada tipo de consulta con los datos de la API pública (#169). El modelo no interviene acá:
-// los textos son plantillas y las cifras salen de los archivos. Las lecturas son las del servidor MCP.
+// Arma la respuesta de cada tipo de consulta con los datos de la API pública y de calculos.json (#169). El modelo no
+// interviene acá: los textos son plantillas y las cifras salen de los archivos. redactar.js los cuenta como una charla. Las lecturas son las del servidor MCP.
 import { buscarEnIndice, ErrorDeConsulta, leer, leerTexto, metaDe, normalizar, registrosDeLista, terminos, tramoDeLista } from "../mcp/datos.js";
 import { HERRAMIENTAS, OFICIAL, PAGINAS } from "../mcp/herramientas.js";
 import { DEPARTAMENTOS_CON_NOMBRE } from "./extraer.js";
+import calculos from "./calculos.json" with { type: "json" };
 
 /** Elementos que se muestran de cada lista. */
 export const MAXIMO = 10;
@@ -28,6 +29,47 @@ const METRICAS = {
 const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 const pct = (n) => `${String(n).replace(".", ",")} %`;
 const plural = (n, uno, varios) => `${num(n)} ${n === 1 ? uno : varios}`;
+const parte = (a, b) => pct(Math.round((1000 * a) / b) / 10);
+/** Barra de 0 a 100: la parte del mayor de la lista. */
+const conBarras = (elementos, valor) => {
+  const mayor = Math.max(1, ...elementos.map(valor));
+  return elementos.map((x) => ({ ...x, barra: Math.round((100 * valor(x)) / mayor) }));
+};
+/** Siglas que en los títulos oficiales suelen ir con el nombre completo. */
+const SIGLAS = { ips: "instituto prevision social", ande: "administracion nacional electricidad", mec: "ministerio educacion", mopc: "ministerio obras publicas", iva: "impuesto valor agregado", essap: "empresa servicios sanitarios", inan: "instituto alimentacion nutricion" };
+const AVISO_APROXIMADO = "Se busca en los títulos oficiales, no en el texto completo: puede faltar o sobrar alguno.";
+const deLaCamara = (i) => calculos.camaras[i];
+const nombresDeAutores = (id) => {
+  const l = (calculos.autores[id] ?? []).map((i) => calculos.nombres[i]);
+  return l.length ? `Presentado por ${l.slice(0, 3).join(", ")}${l.length > 3 ? ` y ${l.length - 3} más` : ""}` : null;
+};
+/** Tema de la clasificación del sitio que coincide con lo pedido: "salud" → salud. */
+export function temaDe(texto) {
+  const p = terminos(texto);
+  if (!p.length || p.length > 3) return undefined;
+  return Object.entries(calculos.temas).find(([, t]) => {
+    const n = normalizar(`${t.nombre} ${t.corto}`).split(" ");
+    return p.every((x) => n.some((y) => y.slice(0, 5) === x.slice(0, 5) && Math.abs(x.length - y.length) <= 3));
+  })?.[0];
+}
+
+/**
+ * Busca por título: { exactos, relacionados }, dos listas de identificadores. Los exactos tienen todas las palabras
+ * (o las de la sigla); los relacionados, las de alguna expresión parecida que propuso el modelo.
+ */
+async function buscarPorTitulo(ctx, conjunto, texto, relacionadas = []) {
+  const indice = await leerTexto(ctx, `busqueda/${conjunto}.json`);
+  const con = (t) => {
+    const p = terminos(t);
+    if (!p.length) return [];
+    const { ids, parcial } = buscarEnIndice(indice, p);
+    return parcial ? [] : ids;
+  };
+  const exactos = [...new Set([...con(texto), ...(SIGLAS[normalizar(texto)] ? con(SIGLAS[normalizar(texto)]) : [])])];
+  const cuenta = new Map();
+  for (const t of relacionadas) for (const id of con(t)) if (!exactos.includes(id)) cuenta.set(id, (cuenta.get(id) ?? 0) + 1);
+  return { exactos, relacionados: [...cuenta].sort((a, b) => b[1] - a[1]).map(([id]) => id).slice(0, 60) };
+}
 const fecha = (iso) => iso.split("-").reverse().join("/");
 /** "en 2025", "entre el 01/03/2025 y el 31/03/2025". */
 function periodo({ desde, hasta }) {
@@ -55,6 +97,10 @@ export async function describir(ctx, { tipo, datos: d }, pregunta) {
   switch (tipo) {
     case "votos_de_legislador":
       return `Votos${d.sentido ? ` ${SENTIDOS[d.sentido]}` : ""} de ${quien}${d.ley ? ` en la ley ${d.ley}` : sobre(d.texto)}${periodo(d)}`;
+    case "proyectos_de_legislador":
+      return `Proyectos de ley de ${quien}${sobre(d.texto)}`;
+    case "autores_por_tema":
+      return `Quiénes presentaron proyectos de ley${sobre(d.texto)}${cam ? ` en la ${cam[1]}` : ""}`;
     case "ficha_de_legislador":
       return `Ficha de ${quien}`;
     case "lista_de_legisladores": {
@@ -73,8 +119,8 @@ export async function describir(ctx, { tipo, datos: d }, pregunta) {
       return `Ficha de ${partido}`;
     case "ranking_de_legisladores":
       return `Legisladores con ${quiereMenos(pregunta) ? "menos" : "más"} ${METRICAS[d.metrica === "distinto" ? (quiereBancada(pregunta) ? "bancada" : "partido") : d.metrica].nombre}${cam ? ` en la ${cam[1]}` : ", por cámara"}`;
-    case "estadisticas":
-      return "Cifras generales del Congreso desde el 01/07/2023";
+    case "asunto":
+      return `Pregunta sobre ${calculos.asuntos[d.asunto].que}`;
     case "sesiones_sin_quorum":
       return "Sesiones de la Cámara de Diputados sin quórum";
   }
@@ -110,6 +156,18 @@ function enPeriodo(crudo, clave, d, ids, direccion) {
   return { total, registros: registrosDeLista(crudo, direcciones) };
 }
 
+/** Lo más parecido cuando ningún título tiene las palabras pedidas. */
+async function relacionadosDe(ctx, conjunto, d, relacionadas, elemento) {
+  const { exactos, relacionados } = await buscarPorTitulo(ctx, conjunto, d.texto, relacionadas);
+  const ids = [...exactos, ...relacionados];
+  if (!ids.length) return null;
+  const clave = conjunto === "leyes" ? "fechaSancion" : "fechaIngreso";
+  const { total, registros } = enPeriodo(await leerTexto(ctx, `${conjunto}.json`), clave, d, ids, (id) => `/api/v1/${conjunto}/${id}.json`);
+  if (!total) return null;
+  const que = conjunto === "leyes" ? plural(total, "ley", "leyes") : plural(total, "proyecto de ley", "proyectos de ley");
+  return { resumen: exactos.length ? `${que} sobre “${d.texto}”.` : `Ningún título dice “${d.texto}”, pero encontré ${que} que podrían estar relacionados. Es una búsqueda aproximada.`, listas: [lista(exactos.length ? "Resultados" : "Podrían estar relacionados", total, registros.map(elemento))], avisos: [AVISO_APROXIMADO] };
+}
+
 async function buscarLeyesOProyectos(ctx, conjunto, d) {
   const palabras = d.texto ? terminos(d.texto) : [];
   const [crudo, indice] = await Promise.all([leerTexto(ctx, `${conjunto}.json`), palabras.length ? leerTexto(ctx, `busqueda/${conjunto}.json`) : null]);
@@ -119,7 +177,7 @@ async function buscarLeyesOProyectos(ctx, conjunto, d) {
   return { meta: metaDe(crudo), ...enPeriodo(crudo, clave, d, parcial ? [] : ids, (id) => `/api/v1/${conjunto}/${id}.json`) };
 }
 const elementoLey = (ctx) => (r) => ({ titulo: `Ley ${num(r._propio.numeroLey)}`, detalle: titulo(r), fecha: r.fechaSancion, enlace: ctx.web(RUTAS.ley(r._propio.numeroLey)) });
-const elementoProyecto = (ctx) => (r) => ({ titulo: r.expedienteCamara, detalle: titulo(r), fecha: r.fechaIngresoExpediente, estado: r.estadoProyecto, enlace: r._propio.ley ? ctx.web(RUTAS.ley(r._propio.ley)) : OFICIAL.proyecto(r.idProyecto) });
+const elementoProyecto = (ctx) => (r) => ({ titulo: r.expedienteCamara, detalle: titulo(r), fecha: r.fechaIngresoExpediente, estado: r.estadoProyecto, autores: nombresDeAutores(r.idProyecto), enlace: r._propio.ley ? ctx.web(RUTAS.ley(r._propio.ley)) : OFICIAL.proyecto(r.idProyecto) });
 
 const totales = (v) => `SI: ${v.totalSI} · NO: ${v.totalNO} · Abstención o blanco: ${v.totalAbstencion} · No vota: ${v.totalNoVota} · Ausente: ${v.totalAusente}`;
 const elementoVotacion = (ctx, tipo) => (v) => ({
@@ -130,7 +188,105 @@ const elementoVotacion = (ctx, tipo) => (v) => ({
   enlace: (v.proyecto?.tipoProyecto ?? tipo) === "PROYECTO DE LEY" ? ctx.web(RUTAS.votacion(v.idVotacion)) : OFICIAL.votacion(v.idVotacion),
 });
 
+/** Salario, viajes, asistencia y parecidos de una persona: los mismos cálculos que su ficha en el sitio. */
+function deCalculos(slug, p) {
+  const c = calculos.personas[slug] ?? {};
+  const cerca = calculos.cercanos[slug] ?? [];
+  const deDiputados = /DIPUTADOS/.test(p.camaraParlamentario);
+  return [
+    { etiqueta: "Salario mensual presupuestado", valor: c.salario?.[0] && `${c.salario[0]} (${c.salario[1]})` },
+    { etiqueta: "Salario acumulado", valor: c.salario && `${c.salario[2]} (de ${c.salario[3]} a ${c.salario[4]})` },
+    { etiqueta: "Viajes oficiales publicados por su cámara", valor: num(c.viajes ?? 0) },
+    { etiqueta: "Presente en sesiones que comenzaron", valor: deDiputados && c.asistencia ? `${c.asistencia[0]} de ${c.asistencia[1]} (${parte(...c.asistencia)})` : null },
+    { etiqueta: "Quienes votan más parecido", valor: cerca.length ? cerca.map(([n, s, a, b]) => `${n} (${s}), ${parte(a, b)}`).join("; ") : null },
+    { etiqueta: "Palabras que usa más que el resto en las sesiones", valor: c.palabras?.join(", ") },
+  ];
+}
+
 const RESPUESTAS = {
+  async asunto(ctx, { asunto }) {
+    const a = calculos.asuntos[asunto];
+    const { meta } = await leer(ctx, "estadisticas.json");
+    const url = (e) => (e ? ctx.web(e) : null);
+    return {
+      meta: a.fuente ? { ...meta, cita: `Origen de los datos: ${a.fuente}`, actualizado: calculos.actualizado } : meta,
+      hechos: a.datos,
+      frase: a.datos.slice(0, a.listas.length ? 2 : 3).join(" "),
+      listas: a.listas.map((l) => ({ ...l, elementos: l.elementos.map((x) => ({ ...x, enlace: url(x.enlace) })) })),
+      enlace: url(a.enlace),
+      avisos: a.avisos,
+      seguir: a.seguir,
+    };
+  },
+
+  async proyectos_de_legislador(ctx, d, _, relacionadas) {
+    const { meta, datos } = await leer(ctx, `legisladores/${d.persona}/proyectos.json`);
+    const nombre = await nombreDe(ctx, "legisladores", d.persona);
+    const todos = datos.periodos[0]?.proyectos ?? [];
+    const enlace = ctx.web(`${RUTAS.legislador(d.persona)}expedientes/`);
+    const elemento = (x) => ({ titulo: x.expedienteCamara, detalle: x._propio.tituloCorto, fecha: x.fechaIngresoExpediente, estado: x.estadoProyecto, enlace: OFICIAL.proyecto(x.idProyecto) });
+    const total = `Figura como autor de ${plural(todos.length, "proyecto de ley", "proyectos de ley")} en total.`;
+    const seguir = [`¿Quién es ${nombre}?`, ...(d.texto ? [`¿Quiénes presentaron proyectos sobre ${d.texto}?`, `¿Qué proyectos presentó ${nombre}?`] : [])];
+    if (!d.texto) {
+      if (!todos.length) return { meta, ...vacio(`${nombre} no figura como autor de ningún proyecto de ley del período.`, enlace), seguir };
+      const son = todos.filter((x) => x.estadoProyecto === "PUBLICADO").length;
+      return { meta, seguir, resumen: `${nombre} figura como autor de ${plural(todos.length, "proyecto de ley", "proyectos de ley")}. Ya son ley: ${son} (${parte(son, todos.length)}).`, listas: [lista("Del más reciente al más antiguo", todos.length, todos.slice(0, MAXIMO).map(elemento))], enlace };
+    }
+    const { exactos, relacionados } = await buscarPorTitulo(ctx, "proyectos", d.texto, relacionadas);
+    const tema = temaDe(d.texto);
+    const suyos = todos.filter((x) => exactos.includes(x.idProyecto));
+    const cerca = todos.filter((x) => relacionados.includes(x.idProyecto) && !suyos.includes(x));
+    const listas = [...(suyos.length ? [lista(`Sobre “${d.texto}”`, suyos.length, suyos.slice(0, MAXIMO).map(elemento))] : []), ...(cerca.length ? [lista("Relacionados (aproximado)", cerca.length, cerca.slice(0, 5).map(elemento))] : [])];
+    const resumen = suyos.length
+      ? `Sí: ${nombre} figura como autor de ${plural(suyos.length, "proyecto de ley", "proyectos de ley")} sobre “${d.texto}”. ${total}`
+      : `No: ${nombre} no figura como autor de ningún proyecto de ley con “${d.texto}” en el título.${cerca.length ? ` Hay ${cerca.length} que podrían estar relacionados; es una búsqueda aproximada.` : ""} ${total}`;
+    return { meta, resumen, listas, enlace, avisos: [AVISO_APROXIMADO], seguir: tema ? [...seguir, `¿Quién presentó más proyectos sobre ${calculos.temas[tema].corto}?`] : seguir };
+  },
+
+  async autores_por_tema(ctx, d, _, relacionadas) {
+    const id = temaDe(d.texto);
+    const enlace = ctx.web(RUTAS.proyectos);
+    const camaras = Object.entries(CAMARAS).filter(([k]) => !d.camara || k === d.camara);
+    const persona = ([i, n], total) => ({ titulo: calculos.nombres[i], cifras: `${plural(n, "proyecto", "proyectos")} (${parte(n, total)} de los ${total})`, n, enlace: ctx.web(RUTAS.legislador(calculos.slugs[i])) });
+    const armar = (l) => conBarras(l, (x) => x.n).map(({ n, ...x }) => x);
+    if (id) {
+      const t = calculos.temas[id];
+      const { meta } = await leer(ctx, "estadisticas.json");
+      const listas = camaras.map(([k, [, , nombre]]) => lista(`${nombre} con más proyectos sobre ${t.nombre}`, t[k].length, armar(t[k].map((x) => persona(x, t.proyectos)))));
+      return {
+        meta,
+        resumen: `Hay ${num(t.proyectos)} proyectos de ley sobre ${t.nombre}. ${listas.filter((l) => l.total).map((l, i) => `En ${camaras[i][1][2]}, ${l.elementos[0].titulo} es quien figura como autor de más: ${l.elementos[0].cifras}.`).join(" ")}`,
+        listas,
+        enlace: ctx.web(`${RUTAS.proyectos}?tema=${id}`),
+        avisos: ["Los temas son una clasificación de Congreso Abierto. Un proyecto con varios autores cuenta para cada uno."],
+        seguir: [`proyectos sobre ${t.corto}`, "¿Quién presentó más proyectos?"],
+      };
+    }
+    const { exactos, relacionados } = await buscarPorTitulo(ctx, "proyectos", d.texto, relacionadas);
+    const aproximado = exactos.length < 3;
+    const ids = aproximado ? [...exactos, ...relacionados] : exactos;
+    const crudo = await leerTexto(ctx, "proyectos.json");
+    const meta = metaDe(crudo);
+    if (!ids.length) return { meta, ...vacio(`No encontré ningún proyecto de ley con “${d.texto}” ni palabras parecidas en el título.`, enlace) };
+    const cuenta = {};
+    for (const p of ids) for (const i of calculos.autores[p] ?? []) cuenta[i] = (cuenta[i] ?? 0) + 1;
+    const orden = Object.entries(cuenta).sort((a, b) => b[1] - a[1]);
+    const listas = camaras.flatMap(([k, [, , nombre]]) => {
+      const l = orden.filter(([i]) => deLaCamara(i) === k);
+      return l.length ? [lista(`${nombre} que los presentaron`, l.length, armar(l.slice(0, 8).map((x) => persona(x, ids.length))))] : [];
+    });
+    const registros = registrosDeLista(crudo, ids.slice(0, MAXIMO).map((p) => `/api/v1/proyectos/${p}.json`));
+    listas.push(lista(aproximado ? "Proyectos que podrían estar relacionados" : "Proyectos", ids.length, registros.map(elementoProyecto(ctx))));
+    return {
+      meta,
+      resumen: `${aproximado ? "Resultado aproximado: encontré" : "Encontré"} ${plural(ids.length, "proyecto de ley", "proyectos de ley")} ${aproximado ? `que podrían tratar de “${d.texto}”` : `sobre “${d.texto}”`}. ${listas.slice(0, -1).map((l) => `En ${l.titulo.split(" ")[0]}, quien figura en más es ${l.elementos[0].titulo}, con ${l.elementos[0].cifras}.`).join(" ")}`,
+      listas,
+      enlace,
+      avisos: [AVISO_APROXIMADO],
+      seguir: [`proyectos sobre ${d.texto}`, "¿Quién presentó más proyectos?"],
+    };
+  },
+
   async votos_de_legislador(ctx, d) {
     const votos = HERRAMIENTAS.find((h) => h.name === "votos_de_legislador");
     const r = JSON.parse(await votos.ejecutar(ctx, { legislador: d.persona, sentido: d.sentido, texto: d.ley ?? d.texto, fechaDesde: d.desde, fechaHasta: d.hasta, desde: 0, limite: MAXIMO }));
@@ -163,9 +319,11 @@ const RESPUESTAS = {
       { etiqueta: "Expedientes presentados", valor: p._propio.expedientesPresentados && num(p._propio.expedientesPresentados.total) },
       { etiqueta: "Leyes de su autoría", valor: num(leyes.length) },
       { etiqueta: "Ausencias en votaciones nominales", valor: v?.votacionesEnSuLista ? `${num(v.ausente)} de ${num(v.votacionesEnSuLista)} (${pct(v.porcentajeAusente)})` : null },
+      ...deCalculos(d.persona, p),
     ].filter((c) => c.valor);
     return {
       meta,
+      seguir: [`¿Qué proyectos presentó ${p._propio.nombre}?`, `¿Cómo votó ${p._propio.nombre}?`],
       resumen: `${p._propio.nombre}: ${nombreDeCamara(p.camaraParlamentario)}, ${p._propio.vigente ? "en ejercicio" : "ya no figura en ejercicio"}.`,
       cifras,
       listas: comisiones.length ? [lista(`Comisiones ${actual}`, deAhora.length, deAhora.slice(0, 30).map((c) => ({ titulo: c.nombreComision, enlace: c.appURL })))] : [],
@@ -206,18 +364,26 @@ const RESPUESTAS = {
     };
   },
 
-  async buscar_leyes(ctx, d) {
+  async buscar_leyes(ctx, d, _, relacionadas) {
     const { meta, total, registros } = await buscarLeyesOProyectos(ctx, "leyes", d);
     const enlace = ctx.web(RUTAS.leyes);
+    if (!total && d.texto && relacionadas?.length) {
+      const otros = await relacionadosDe(ctx, "leyes", d, relacionadas, elementoLey(ctx));
+      if (otros) return { meta, ...otros, enlace };
+    }
     if (!total) return { meta, ...vacio("No figura ninguna ley con esas palabras en el título, entre las sancionadas desde el 01/07/2023.", enlace) };
-    return { meta, resumen: `${plural(total, "ley", "leyes")}.`, listas: [lista("De la más reciente a la más antigua", total, registros.map(elementoLey(ctx)))], enlace, avisos: d.texto ? ["Se busca en los títulos, no en el texto completo de las leyes."] : [] };
+    return { meta, resumen: d.texto ? `Encontré ${plural(total, "ley", "leyes")}${sobre(d.texto)}${periodo(d)}.` : `Estas son las más recientes${periodo(d)}.`, listas: [lista("De la más reciente a la más antigua", total, registros.map(elementoLey(ctx)))], enlace, avisos: d.texto ? ["Se busca en los títulos, no en el texto completo de las leyes."] : [] };
   },
 
-  async buscar_proyectos(ctx, d) {
+  async buscar_proyectos(ctx, d, _, relacionadas) {
     const { meta, total, registros } = await buscarLeyesOProyectos(ctx, "proyectos", d.expediente ? { texto: d.expediente } : d);
     const enlace = ctx.web(RUTAS.proyectos);
+    if (!total && d.texto && relacionadas?.length) {
+      const otros = await relacionadosDe(ctx, "proyectos", d, relacionadas, elementoProyecto(ctx));
+      if (otros) return { meta, ...otros, enlace };
+    }
     if (!total) return { meta, ...vacio(d.expediente ? "No figura ese expediente entre los proyectos de ley del período." : "No figura ningún proyecto de ley con esas palabras en el título.", enlace) };
-    return { meta, resumen: `${plural(total, "proyecto de ley", "proyectos de ley")}.`, listas: [lista("Del más reciente al más antiguo", total, registros.map(elementoProyecto(ctx)))], enlace, avisos: d.texto ? ["Se busca en los títulos, no en el texto completo de los proyectos."] : [] };
+    return { meta, resumen: d.texto || d.expediente ? `Encontré ${plural(total, "proyecto de ley", "proyectos de ley")}${sobre(d.texto)}${periodo(d)}.` : `Estos son los más recientes${periodo(d)}.`, listas: [lista("Del más reciente al más antiguo", total, registros.map(elementoProyecto(ctx)))], enlace, avisos: d.texto ? ["Se busca en los títulos, no en el texto completo de los proyectos."] : [] };
   },
 
   async resultado_de_votacion(ctx, d) {
@@ -231,7 +397,7 @@ const RESPUESTAS = {
       if (total === 1) ley = registros[0]._propio.numeroLey;
       else if (total) {
         const muestra = registros.map((r) => ({ texto: `Ley ${num(r._propio.numeroLey)}: ${titulo(r)}`, pregunta: `¿Cómo se votó la ley ${r._propio.numeroLey}?` }));
-        return { meta: m, elegir: `Hay ${num(total)} leyes con esas palabras en el título. ¿De cuál querés ver la votación?`, opciones: muestra };
+        return { meta: m, elegir: `Hay ${num(total)} leyes con esas palabras en el título. ¿De cuál quieres ver la votación?`, opciones: muestra };
       } else {
         const p = await buscarLeyesOProyectos(ctx, "proyectos", { texto: d.texto });
         const conVotos = p.registros.filter((r) => r._propio.votacionesNominales);
@@ -294,31 +460,10 @@ const RESPUESTAS = {
     const listas = Object.entries(CAMARAS).filter(([k]) => !d.camara || k === d.camara).map(([, [oficial, , nombre]]) => {
       const son = datos.map((x) => x._propio).filter((x) => x.camara === oficial && x.vigente && x[m.total] >= m.minimo && x[m.porcentaje] !== null);
       son.sort((a, b) => signo * (a[m.porcentaje] - b[m.porcentaje]) || b[m.total] - a[m.total]);
-      return lista(nombre, son.length, son.slice(0, MAXIMO).map((x) => ({ titulo: x.nombre, detalle: x.partido, cifras: `${num(x[m.cantidad])} de ${num(x[m.total])} votaciones (${pct(x[m.porcentaje])})`, enlace: ctx.web(RUTAS.legislador(x.slug)) })));
+      return lista(nombre, son.length, son.slice(0, MAXIMO).map((x) => ({ barra: Math.round(x[m.porcentaje]), titulo: x.nombre, detalle: x.partido, cifras: `${num(x[m.cantidad])} de ${num(x[m.total])} votaciones (${pct(x[m.porcentaje])})`, enlace: ctx.web(RUTAS.legislador(x.slug)) })));
     });
-    return { meta, resumen: "Ordenado por porcentaje de sus votaciones nominales.", listas, enlace: ctx.web(RUTAS.ranking), avisos: [`Incluye a quienes están en ejercicio y tienen al menos ${m.minimo} votaciones para calcularlo.`, ...(d.metrica === "ausente" ? [AVISO_AUSENTE] : []), ...(d.camara ? [] : [AVISO_CAMARAS])] };
-  },
-
-  async estadisticas(ctx) {
-    const { meta, datos } = await leer(ctx, "estadisticas.json");
-    const e = datos._propio;
-    const porCamara = (l, f) => l.map((c) => ({ titulo: nombreDeCamara(c.camara), cifras: f(c) }));
-    const filas = (l, clave) => l.map((x) => ({ titulo: x[clave] ?? "Sin dato", cifras: num(x.cantidad) }));
-    return {
-      meta,
-      resumen: `${num(e.leyesSancionadas.total)} leyes sancionadas y ${num(e.proyectosDeLey.total)} proyectos de ley.`,
-      cifras: [{ etiqueta: "Leyes sancionadas", valor: num(e.leyesSancionadas.total) }, { etiqueta: "Proyectos de ley", valor: num(e.proyectosDeLey.total) }],
-      listas: [
-        lista("Leyes por año", e.leyesSancionadas.porAnio.length, filas(e.leyesSancionadas.porAnio, "anio")),
-        lista("Leyes por iniciativa", e.leyesSancionadas.porIniciativa.length, filas(e.leyesSancionadas.porIniciativa, "texto")),
-        lista("Proyectos por estado", e.proyectosDeLey.porEstado.length, filas(e.proyectosDeLey.porEstado, "estadoProyecto")),
-        lista("Proyectos presentados por legisladores", 2, porCamara(e.proyectosDeLey.presentadosPorLegisladores, (c) => `${num(c.total)}; son ley ${num(c.ley)}`)),
-        lista("Votaciones nominales sobre proyectos de ley", e.votacionesNominalesSobreProyectosDeLey.length, e.votacionesNominalesSobreProyectosDeLey.map((a) => ({ titulo: a.anio, cifras: a.porCamara.map((c) => `${nombreDeCamara(c.camara)}: ${num(c.cantidad)}`).join(" · ") }))),
-        ...e.composicion.map((c) => lista(`Bancas en la ${nombreDeCamara(c.camara)}`, c.partidos.length, c.partidos.map((p) => ({ titulo: p.nombre, cifras: num(p.cantidad) })))),
-      ],
-      enlace: ctx.web(RUTAS.estadisticas),
-      avisos: [AVISO_CAMARAS],
-    };
+    return { meta, resumen: `${listas.map((l) => (l.elementos[0] ? `En ${l.titulo}, quien tiene ${signo === 1 ? "menos" : "más"} ${m.nombre} es ${l.elementos[0].titulo}: ${l.elementos[0].cifras}.` : "")).join(" ")}`,
+      seguir: ["¿Quiénes votan más distinto a su partido?", "¿Quiénes faltan más a votar?", "¿Qué diputado faltó más a las sesiones?"], listas, enlace: ctx.web(RUTAS.ranking), avisos: [`Incluye a quienes están en ejercicio y tienen al menos ${m.minimo} votaciones para calcularlo.`, ...(d.metrica === "ausente" ? [AVISO_AUSENTE] : []), ...(d.camara ? [] : [AVISO_CAMARAS])] };
   },
 
   async sesiones_sin_quorum(ctx) {
@@ -342,7 +487,7 @@ const RESPUESTAS = {
 export async function responder(ctx, consulta, pregunta) {
   const completo = { ...ctx, web: (ruta) => new URL(ruta, ctx.sitio).href };
   try {
-    return await RESPUESTAS[consulta.tipo](completo, consulta.datos, pregunta);
+    return await RESPUESTAS[consulta.tipo](completo, consulta.datos, pregunta, consulta.relacionadas);
   } catch (e) {
     // Un número de ley que no existe: no es una falla.
     if (e instanceof ErrorDeConsulta && consulta.datos.ley && /^No existe/.test(e.message)) {
