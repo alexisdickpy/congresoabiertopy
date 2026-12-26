@@ -9,6 +9,7 @@ import { comprobar, hechos, pedidoRedaccion, textoDe } from "./redactar.js";
 export const MODELO = "@cf/zai-org/glm-4.7-flash";
 export const MAXIMO_PREGUNTA = 300;
 const ESPERA_MODELO = 9000;
+const ESPERA_REINTENTO = 4000;
 const ESPERA_REDACCION = 8000;
 
 const MENSAJES = {
@@ -69,15 +70,22 @@ function opcionesDePersonas(slugs, legisladores) {
 const esCuota = (e) => /\b3036\b|daily free allocation/i.test(`${e?.code ?? ""} ${e?.message ?? e}`);
 
 /** Lo que entendió el modelo. Si falla o contesta sin forma, se pregunta una vez más; si no, sirven las palabras. */
-async function entender(ctx, pregunta, legisladores, anterior) {
+export async function entender(ctx, pregunta, legisladores, anterior) {
   const pedido = pedidoTexto(pregunta, extraer(pregunta, legisladores, ctx.hoy), anterior);
-  for (let i = 0; i < 2; i++) {
-    try {
-      const elegido = leerSalida(await ctx.modelo(pedido));
-      if (elegido) return elegido;
-    } catch (e) {
-      if (esCuota(e)) throw e;
-    }
+  const intento = async () => leerSalida(await ctx.modelo(pedido)) ?? Promise.reject(new Error("sin la forma pedida"));
+  // Si el primero demora o falla, sale otro sin esperarlo, y vale el que llegue antes.
+  let reloj;
+  const primero = intento();
+  const segundo = new Promise((si, no) => {
+    const otro = () => (clearTimeout(reloj), intento().then(si, no));
+    reloj = setTimeout(otro, ESPERA_REINTENTO);
+    primero.then(() => clearTimeout(reloj), (e) => (esCuota(e) ? no(e) : otro()));
+  });
+  try {
+    return await Promise.any([primero, segundo]);
+  } catch (e) {
+    const cuota = (e.errors ?? []).find(esCuota);
+    if (cuota) throw cuota;
   }
   const asunto = asuntoPorPalabras(pregunta);
   if (asunto) return { tipo: "asunto", asunto };
@@ -168,8 +176,8 @@ export async function atender(pedido, env, { pedir, vocabulario: palabras, hoy =
   const { success } = await env.LIMITE.limit({ key: claveDeVisitante(pedido.headers.get("CF-Connecting-IP")) });
   if (!success) return falla(429, "limite", MENSAJES.limite, { "Retry-After": "60" });
 
-  let reloj;
   const modelo = (entrada, { espera: maximo = ESPERA_MODELO } = {}) => {
+    let reloj;
     const espera = new Promise((_, no) => {
       reloj = setTimeout(() => no(new Error("el modelo tardó demasiado")), maximo);
     });

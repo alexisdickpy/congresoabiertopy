@@ -39,6 +39,7 @@ const conBarras = (elementos, valor) => {
 };
 /** Siglas que en los títulos oficiales suelen ir con el nombre completo. */
 const SIGLAS = { ips: "instituto prevision social", ande: "administracion nacional electricidad", mec: "ministerio educacion", mopc: "ministerio obras publicas", iva: "impuesto valor agregado", essap: "empresa servicios sanitarios", inan: "instituto alimentacion nutricion" };
+const PEDIDOS_DE_FICHA = [[/\b(sueldo|salario|dieta|gana|cobra|percibe)\b/, /salari/], [/\bviaj/, /viaje/], [/\b(sesiones|asist\w*)\b/, /sesion/], [/\b(parecid|similar|coincid)/, /coincid|parecid/], [/\bpartido\b/, /^partido$/], [/\bleyes\b/, /leyes/]];
 const MAXIMO_RELACIONADOS = 60;
 const AVISO_APROXIMADO = "Se busca en los títulos oficiales, no en el texto completo: puede faltar o sobrar alguno.";
 const deLaCamara = (i) => calculos.camaras[i];
@@ -326,7 +327,7 @@ const RESPUESTAS = {
     };
   },
 
-  async ficha_de_legislador(ctx, d) {
+  async ficha_de_legislador(ctx, d, pregunta) {
     const { meta, datos } = await leer(ctx, `legisladores/${d.persona}.json`);
     const p = datos.periodos[0];
     const v = p._propio.votacionesNominales;
@@ -343,8 +344,12 @@ const RESPUESTAS = {
       { etiqueta: "Ausencias en votaciones nominales", valor: v?.votacionesEnSuLista ? `${num(v.ausente)} de ${num(v.votacionesEnSuLista)} (${pct(v.porcentajeAusente)})` : null },
       ...deCalculos(d.persona, p),
     ].filter((c) => c.valor);
+    // Si el modelo no redacta, la frase igual dice el dato que se preguntó.
+    const n = normalizar(pregunta);
+    const pedido = PEDIDOS_DE_FICHA.filter(([palabras]) => palabras.test(n)).flatMap(([, etiqueta]) => cifras.filter((c) => etiqueta.test(normalizar(c.etiqueta))));
     return {
       meta,
+      frase: pedido.length ? `${p._propio.nombre}. ${pedido.map((c) => `${c.etiqueta}: ${c.valor}.`).join(" ")}` : undefined,
       seguir: [`¿Qué proyectos presentó ${p._propio.nombre}?`, `¿Cómo votó ${p._propio.nombre}?`],
       resumen: `${p._propio.nombre}: ${nombreDeCamara(p.camaraParlamentario)}, ${p._propio.vigente ? "en ejercicio" : "ya no figura en ejercicio"}.`,
       cifras,
@@ -362,8 +367,11 @@ const RESPUESTAS = {
       return de.length ? [lista(nombre, de.length, de.map((l) => ({ titulo: l._propio.nombre, detalle: l._propio.partidoActual, enlace: ctx.web(RUTAS.legislador(l._propio.slug)) })))] : [];
     });
     if (!listas.length) return { meta, ...vacio("No figura ningún legislador en ejercicio con esos datos.", ctx.web(RUTAS.legisladores)) };
-    const nombrar = (l) => (l.total <= 4 ? `En ${l.titulo}: ${l.elementos.map((x) => x.titulo).join(", ")}.` : `En ${l.titulo} hay ${num(l.total)}.`);
-    return { meta, resumen: `${listas.map((l) => `${l.titulo}: ${num(l.total)}`).join(" · ")}.`, frase: listas.map(nombrar).join(" "), listas, enlace: ctx.web(RUTAS.legisladores), avisos: [...(deMujeres(pregunta) ? [AVISO_GENERO] : []), AVISO_PARTIDO, ...(d.camara === "diputados" ? [] : ["La lista de Senadores incluye a los senadores vitalicios."])] };
+    const nombrar = (l) => {
+      const n = l.elementos.map((x) => x.titulo);
+      return l.total <= 6 ? `En ${l.titulo} ${l.total === 1 ? "figura" : "figuran"} ${n.length > 1 ? `${n.slice(0, -1).join(", ")} y ${n.at(-1)}` : n[0]}.` : `En ${l.titulo} hay ${num(l.total)}: ${n.slice(0, 3).join(", ")} y ${num(l.total - 3)} más.`;
+    };
+    return { meta, resumen: `${listas.map((l) => `${l.titulo}: ${num(l.total)}`).join(" · ")}.`, fija: true, frase: listas.map(nombrar).join(" "), listas, enlace: ctx.web(RUTAS.legisladores), avisos: [...(deMujeres(pregunta) ? [AVISO_GENERO] : []), AVISO_PARTIDO, ...(d.camara === "diputados" ? [] : ["La lista de Senadores incluye a los senadores vitalicios."])] };
   },
 
   async ficha_de_ley(ctx, d) {
@@ -394,7 +402,7 @@ const RESPUESTAS = {
       const otros = await relacionadosDe(ctx, "leyes", d, relacionadas, elementoLey(ctx));
       if (otros) return { meta, ...otros, enlace };
     }
-    if (!total) return { meta, ...vacio("No figura ninguna ley con esas palabras en el título, entre las sancionadas desde el 01/07/2023.", enlace) };
+    if (!total) return { meta, ...vacio(d.texto ? `No figura ninguna ley${sobre(d.texto)}${periodo(d) || " desde el 01/07/2023"}, según las palabras de su título.` : `No figura ninguna ley sancionada${periodo(d)}.`, enlace) };
     return { meta, resumen: d.texto ? `Encontré ${plural(total, "ley", "leyes")}${sobre(d.texto)}${periodo(d)}.` : d.desde || d.hasta ? `${total === 1 ? "Se sancionó 1 ley" : `Se sancionaron ${num(total)} leyes`}${periodo(d)}.` : "Estas son las leyes más recientes.", listas: [lista("De la más reciente a la más antigua", total, registros.map(elementoLey(ctx)))], enlace, avisos: d.texto ? ["Se busca en los títulos, no en el texto completo de las leyes."] : [] };
   },
 
@@ -405,7 +413,7 @@ const RESPUESTAS = {
       const otros = await relacionadosDe(ctx, "proyectos", d, relacionadas, elementoProyecto(ctx));
       if (otros) return { meta, ...otros, enlace };
     }
-    if (!total) return { meta, ...vacio(d.expediente ? "No figura ese expediente entre los proyectos de ley del período." : "No figura ningún proyecto de ley con esas palabras en el título.", enlace) };
+    if (!total) return { meta, ...vacio(d.expediente ? "No figura ese expediente entre los proyectos de ley del período." : d.texto ? `No figura ningún proyecto de ley${sobre(d.texto)}${periodo(d)}, según las palabras de su título.` : `No figura ningún proyecto de ley presentado${periodo(d)}.`, enlace) };
     return { meta, resumen: d.texto || d.expediente ? `Encontré ${plural(total, "proyecto de ley", "proyectos de ley")}${sobre(d.texto)}${periodo(d)}.` : d.desde || d.hasta ? `${total === 1 ? "Ingresó 1 proyecto de ley" : `Ingresaron ${num(total)} proyectos de ley`}${periodo(d)}.` : "Estos son los proyectos más recientes.", listas: [lista("Del más reciente al más antiguo", total, registros.map(elementoProyecto(ctx)))], enlace, avisos: d.texto ? ["Se busca en los títulos, no en el texto completo de los proyectos."] : [] };
   },
 

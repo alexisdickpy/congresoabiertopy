@@ -1,0 +1,17 @@
+[
+  {"pregunta": "¿Cuántos proyectos ingresaron en noviembre?", "tipo": ["buscar_proyectos"]},
+  {"pregunta": "leyes de la semana pasada", "tipo": ["buscar_leyes"]},
+  {"pregunta": "¿Quién hizo menos leyes en Diputados?", "tipo": ["asunto:mas_leyes"]},
+  {"pregunta": "¿Qué senadores son de Ciudad del Este?", "tipo": ["aclarar", "lista_de_legisladores"]},
+  {"pregunta": "¿Quiénes son los diputados de Misiones?", "tipo": ["lista_de_legisladores"]},
+  {"pregunta": "¿Quién les paga a ustedes?", "tipo": ["asunto:quien_lo_hace"]},
+  {"pregunta": "¿Cuánto cobró Bachi Núñez hasta ahora?", "tipo": ["ficha_de_legislador"]},
+  {"pregunta": "¿Cuántas leyes tiene Rocío Abed?", "tipo": ["ficha_de_legislador", "proyectos_de_legislador"]},
+  {"pregunta": "¿Hay leyes sobre deuda pública?", "tipo": ["buscar_leyes"]},
+  {"pregunta": "¿Quién propuso leyes sobre armas?", "tipo": ["autores_por_tema"]},
+  {"pregunta": "¿cómo votó Kattya González la pérdida de investidura?", "tipo": ["votos_de_legislador"]},
+  {"pregunta": "¿y Diputados?", "tipo": ["asunto:cuantas_votaciones"], "anterior": "¿Cuántas votaciones hubo en el Senado?"},
+  {"pregunta": "¿Qué partido apoya más al Ejecutivo?", "tipo": ["asunto:apoyo_ejecutivo"]},
+  {"pregunta": "¿De qué habla más Raúl Latorre en las sesiones?", "tipo": ["ficha_de_legislador"]},
+  {"pregunta": "¿Qué senador viajó menos?", "tipo": ["asunto:viajes"]}
+]

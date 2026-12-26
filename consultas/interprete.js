@@ -122,13 +122,14 @@ export function leerSalida(salida) {
 /** Asuntos que se reconocen por sus palabras, para cuando el modelo no elige uno o no contesta. */
 const POR_PALABRAS = [
   ["declaraciones_juradas", /\bpatrimonio\b|declaracion(es)? jurada|\bbienes declar|declar\w* .*bienes|bienes declaro/],
-  ["quien_lo_hace", /\b(son|es|sos|eres) (del|parte del|oficial|un partido)\b.*|quien(es)? (hace|hizo|esta detras)/],
+  ["quien_lo_hace", /\b(son|es|sos|eres) (del congreso|parte del|oficial|un partido|de un partido)\b|\b(reciben|financia\w*) .*(plata|dinero|fondos|partido)|quien(es)? (hace|hizo|esta detras|financia|paga)/],
   ["contacto", /\b(avis|report|inform)\w* .*\b(error|dato|mal)\b|\b(error|dato mal|equivocad\w)\b.*\b(avis|report|donde|escrib)/],
   ["cuantas_bancadas", /cuant[ao]s bancadas/],
   ["cuantos_partidos", /cuant[ao]s partidos/],
   ["cuantas_votaciones", /cuant[ao]s votaciones/],
   ["cuantos_legisladores", /cuant[ao]s (legisladores|parlamentarios|senadores|diputados)( \w+)? hay|cuant[ao]s (legisladores|parlamentarios|senadores|diputados)$/],
-  ["mas_proyectos", /(presento|presentaron) (mas|menos) proyectos( en total)?$/],
+  ["mas_proyectos", /(presento|presentaron|tiene|tienen) (mas|menos) proyectos( en total)?$|(mas|menos) proyectos (presento|tiene)/],
+  ["mas_leyes", /\b(mas|menos) leyes (tiene|presento|logro)|(senador|diputad|legislador|quien)\w* .*(tiene|autor|logro) .*\b(mas|menos) leyes/],
   ["temas_de_proyectos", /tema.*proyectos/],
   ["temas_de_leyes", /tema.*(mas|menos) (leyes|sancion)/],
   ["cuantos_proyectos", /cuant[ao]s proyectos/],
@@ -178,6 +179,17 @@ function corregir(tipo, d, pregunta) {
     return "asunto";
   }
   if (d.persona && ["votos_de_legislador", "ranking_de_legisladores", "asunto", "aclarar"].includes(tipo) && DE_FICHA.test(n)) return "ficha_de_legislador";
+  // Lo que preguntan sobre el sitio, y los que más o menos presentaron, cuando no se nombra a nadie ni un tema.
+  const claro = asuntoPorPalabras(pregunta);
+  const deLegisladores = /\b(senador|diputad|legislador|parlamentari|partidos)/.test(n);
+  if (!d.persona && ((claro === "quien_lo_hace" && !deLegisladores) || (["mas_proyectos", "mas_leyes"].includes(claro) && ["ranking_de_legisladores", "aclarar", "asunto"].includes(tipo)))) {
+    d.asunto = claro;
+    return "asunto";
+  }
+  if (!d.persona && d.camara === "senadores" && FALTA_A_SESIONES.test(n)) return "sin_datos";
+  // Un lugar que no es un departamento: sin esto se mostraría la cámara entera.
+  const lugar = n.match(/\b(?:diputad|senador|legislador)\w* (?:son |es |hay )?(?:de|del|por) (\w+)/)?.[1];
+  if (tipo === "lista_de_legisladores" && !d.partido && !d.departamento && lugar && !/^(la|el|los|las|paraguay|congreso|camara|hoy|ahora|este|esta|ambas|cada)$/.test(lugar)) return "aclarar";
   if (tipo === "aclarar" && d.asunto) return "asunto";
   if (tipo === "asunto" && d.asunto === "cuantos_legisladores" && d.partido) return "lista_de_legisladores";
   if (tipo === "aclarar" && d.departamento && !d.persona) return "lista_de_legisladores";
@@ -199,7 +211,7 @@ function corregir(tipo, d, pregunta) {
   if (tipo === "buscar_leyes" && d.ley) tipo = "ficha_de_ley";
   if (["ficha_de_ley", "buscar_leyes"].includes(tipo) && habla) return "resultado_de_votacion";
   // Un listado sin ningún dato solo tiene sentido si pide lo último.
-  const pideLoUltimo = /\b(ultim|recient|nuev)/.test(n);
+  const pideLoUltimo = /\b(ultim|recient|nuev|semana|hoy|ayer)/.test(n);
   if (["buscar_leyes", "buscar_proyectos", "resultado_de_votacion"].includes(tipo) && !pideLoUltimo && !TIPOS[tipo].usa.some((k) => d[k])) return d.asunto ? "asunto" : "aclarar";
   return tipo;
 }

@@ -5,7 +5,7 @@ import { contexto } from "../../mcp/pruebas/apoyo.js";
 import { vocabulario, vocabularioListo } from "../extraer.js";
 import { entorno } from "../local.mjs";
 import { idsCon } from "../respuestas.js";
-import { atender, claveDeVisitante, conMemoria } from "../servicio.js";
+import { entender, atender, claveDeVisitante, conMemoria } from "../servicio.js";
 import palabras from "../vocabulario.json" with { type: "json" };
 
 const SITIO = "https://congresoabiertopy.com";
@@ -80,4 +80,19 @@ test("lo que el sitio dice de sí mismo no pasa por la redacción del modelo", a
   assert.equal(r.entendido.datos.asunto, "quien_lo_hace");
   assert.equal(r.redaccion, "fija");
   assert.match(r.mensaje, /^Congreso Abierto no es parte del Congreso/);
+});
+
+test("si el modelo demora o falla, vale el segundo intento; sin cuota, avisa", async () => {
+  const bueno = { choices: [{ message: { content: JSON.stringify({ tipo: "asunto", persona: "", ley: "", texto: "", metrica: "", asunto: "viajes", relacionadas: [] }) } }] };
+  let n = 0;
+  const con = (modelo) => entender({ hoy: "2026-12-26", modelo }, "zzz", []);
+  assert.equal((await con(async () => { if (!n++) throw new Error("falla"); return bueno; })).asunto, "viajes");
+  await assert.rejects(con(async () => ({ choices: [{ message: { content: "nada" } }] })), /forma pedida/);
+  await assert.rejects(con(async () => { throw new Error("4006: you have used up your daily free allocation"); }), /4006/);
+});
+
+test("preguntas que antes contestaban otra cosa", async () => {
+  const de = async (pregunta) => (await preguntar({ pregunta }));
+  assert.equal((await de("¿Reciben plata de algún partido?")).entendido.datos.asunto, "quien_lo_hace");
+  assert.equal((await de("¿Qué diputado presentó menos proyectos?")).entendido.datos.asunto, "mas_proyectos");
 });
