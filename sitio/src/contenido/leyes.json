@@ -4,6 +4,13 @@
     "lasLeyesSancionadasPorEl": "Las {lista} leyes sancionadas por el Congreso Nacional del Paraguay en el período legislativo {nombresPeriodos}, con número, título, fechas y cámara de origen.",
     "leyesDelPeriodoLegislativoEl": "{lista} leyes del período legislativo {nombresPeriodos}. El título y las fechas se muestran tal como los publica el Congreso. Cuando el Congreso publica más de un registro con el mismo número de ley, se muestran todos sus títulos. El tema es una clasificación de Congreso Abierto, no del Congreso. [Cómo se clasifica]({url1})"
   },
+  "proyectos": {
+    "titulo": "Proyectos de ley",
+    "introduccion": "{proyectos} proyectos de ley ingresados en el período {periodo}, tengan o no votación nominal. Los que se sancionaron figuran también como leyes.",
+    "verTodos": "Ver y filtrar los {proyectos} proyectos",
+    "recientes": "Los más recientes",
+    "irAProyectos": "Ir a los proyectos de ley"
+  },
   "ficha": {
     "todasLasLeyes": "[← Todas las leyes]({url1})",
     "ley": "Ley {numero}",

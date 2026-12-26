@@ -1327,6 +1327,22 @@ test("proyectos: cuadro de temas al inicio, con enlaces que filtran la lista (#1
   assert.ok(leer(rutas.inicio()).includes(`href="${rutas.leyesPorTema("salud")}"`), "La portada sigue con las leyes");
 });
 
+test("leyes: al final, los proyectos de ley con su cuadro, los más recientes y el acceso a la lista completa (#243)", () => {
+  const periodo = periodos().find((p) => p.vigente).id;
+  const [antes, seccion] = texto(rutas.leyes()).split('class="proyectos-en-leyes"');
+  assert.ok(antes.includes(`href="#${rutas.anclaProyectosEnLeyes}"`) && antes.includes('id="tabla-leyes"'), "La sección va después de las leyes, con un enlace desde el comienzo");
+  for (const t of proyectosPorTema(periodo)) assert.ok(seccion.includes(`href="${t.url}"`), t.url);
+  for (const p of proyectosDeLey(periodo).slice(0, 5)) assert.ok(seccion.includes(p.url ?? p.expediente), p.expediente);
+  assert.ok(seccion.includes(`href="${rutas.listaDeProyectos()}"`));
+  assert.ok(leer(rutas.proyectos()).match(/<nav aria-label="Principal"[\s\S]*?<\/nav>/)[0].includes(`href="${rutas.leyes()}" aria-current="page"`));
+});
+
+test("el bot de Telegram se abre en una pestaña nueva desde el menú, la portada y el pie (#243)", () => {
+  const enlaces = [...leer(rutas.inicio()).matchAll(new RegExp(`<a [^>]*href="${rutas.botTelegram()}"[^>]*>[\\s\\S]*?</a>`, "g"))].map((m) => m[0]);
+  assert.equal(enlaces.length, 3);
+  for (const e of enlaces) assert.ok(e.includes('target="_blank"') && e.includes('rel="noopener"') && e.includes(textos.general.comunes.pestanaNueva), e);
+});
+
 test("metodología: glosario con sus términos y las siglas de los partidos (#92)", () => {
   const html = leer(rutas.metodologia());
   assert.ok(html.includes(`id="${rutas.anclasMetodologia.glosario}"`), "Falta el glosario");

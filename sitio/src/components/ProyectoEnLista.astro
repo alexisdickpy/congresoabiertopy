@@ -1,0 +1,23 @@
+---
+// Un proyecto de ley en una lista (lib/proyectos.js): expediente y título, temas, y estado oficial con su votación. Se usa
+// en la lista completa de /proyectos/ y en los más recientes de /leyes/ (#243).
+import EtiquetasTema from "./EtiquetasTema.astro";
+import { textos, fill } from "../lib/contenido.js";
+const tx = textos.proyectos.pagina;
+const txc = textos.general.comunes;
+
+interface Props {
+  proyecto: any;
+}
+const { proyecto: p } = Astro.props;
+---
+
+<p>{p.url ? <a href={p.url}>{txc.expediente} {p.expediente ?? tx.enSilpy}</a> : fill(txc.expedienteNumero, { expediente: p.expediente ?? txc.sinDatoMinuscula })} <span class="texto-suave">{p.titulo}</span></p>
+<p class="chico"><EtiquetasTema clasificacion={p.temas} /></p>
+<p class="chico texto-suave"><strong>{p.estado ?? txc.sinDato}</strong>{p.ley && <Fragment> · <a href={p.ley.url}>{fill(tx.ley, { numero: p.ley.numero })}</a></Fragment>}{p.votacion ? <Fragment> · <a href={p.votacion}>{p.votaciones === 1 ? tx.t1VotacionNominal : fill(tx.votacionesNominalesVerLaUltima, { votaciones: p.votaciones })}</a></Fragment> : tx.sinVotacionNominal2}{p.decision && fill(tx.enElPlenario, { resultado: p.decision.resultado, fecha: p.decision.fecha })}</p>
+
+<style>
+  p {
+    margin: 0 0 var(--espacio-1);
+  }
+</style>

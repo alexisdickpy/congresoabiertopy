@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import CuadroTemas from "../../components/CuadroTemas.astro";
 import FiltroLeyes from "../../components/FiltroLeyes.astro";
+import ProyectosEnLeyes from "../../components/ProyectosEnLeyes.astro";
 import TablaLeyes from "../../components/TablaLeyes.astro";
 import { leyes, opcionesDeFiltro } from "../../lib/catalogo.js";
 import { filtrar, ORDEN_PREDETERMINADO } from "../../lib/filtro.js";
@@ -19,6 +20,7 @@ const ordenadas = filtrar(
   { texto: "", anio: "", camara: "", tema: "", orden: ORDEN_PREDETERMINADO },
 ).map((e) => porNumero.get(e.numero));
 const { anios, camaras, temas } = opcionesDeFiltro();
+const vigente = periodos().find((p) => p.vigente).id;
 const nombresPeriodos = periodos().map((p) => p.id).join(", ");
 ---
 
@@ -28,9 +30,11 @@ const nombresPeriodos = periodos().map((p) => p.id).join(", ");
 >
   <h1>{txc.leyesSancionadas}</h1>
   <p class="lectura" set:html={md(tx.leyesDelPeriodoLegislativoEl, { lista: lista.length, nombresPeriodos: nombresPeriodos, url1: crudo(rutas.metodologia(rutas.anclasMetodologia.temas)) })} />
-  <CuadroTemas periodo={periodos().find((p) => p.vigente).id} />
+  <p><a href={`#${rutas.anclaProyectosEnLeyes}`}>{textos.leyes.proyectos.irAProyectos}</a></p>
+  <CuadroTemas periodo={vigente} />
   <FiltroLeyes entradas={ordenadas.map((l) => l.filtro)} anios={anios} camaras={camaras} temas={temas} idTabla="tabla-leyes" />
   <div id="tabla-leyes">
     <TablaLeyes leyes={ordenadas} />
   </div>
+  <ProyectosEnLeyes periodo={vigente} />
 </Base>

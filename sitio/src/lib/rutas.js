@@ -47,6 +47,9 @@ export const proyectos = () => "/proyectos/";
 /** Ancla (id) de los filtros y la lista en la página de proyectos, debajo del cuadro de temas (#178). */
 export const anclaListaProyectos = "lista-de-proyectos";
 /** Parámetro de la dirección de la lista de proyectos (?tema=…). */
+export const anclaProyectosEnLeyes = "proyectos-de-ley";
+/** Lista completa de proyectos, sin pasar por el cuadro de temas. */
+export const listaDeProyectos = () => `${proyectos()}#${anclaListaProyectos}`;
 export const parametroTemaProyectos = "tema";
 /** Lista de proyectos filtrada por un tema de la clasificación propia. */
 export const proyectosPorTema = (tema) => `${proyectos()}?${parametroTemaProyectos}=${encodeURIComponent(tema)}#${anclaListaProyectos}`;

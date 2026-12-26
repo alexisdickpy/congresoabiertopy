@@ -1,5 +1,6 @@
 ---
 import { entradaActual, menuPrincipal } from "../lib/navegacion.js";
+import PestanaNueva from "./PestanaNueva.astro";
 import * as rutas from "../lib/rutas.js";
 import { textos } from "../lib/contenido.js";
 const tx = textos.general.encabezado;
@@ -34,8 +35,8 @@ const actual = entradaActual(enlaces, Astro.url.pathname);
         {
           enlaces.map((e) => (
             <li class:list={{ "solo-escritorio": e.soloEscritorio }}>
-              <a href={e.url} aria-current={e === actual ? "page" : undefined}>
-                {e.texto}
+              <a href={e.url} aria-current={e === actual ? "page" : undefined} {...e.externo ? { target: "_blank", rel: "noopener" } : {}}>
+                {e.texto}{e.externo && <PestanaNueva />}
               </a>
             </li>
           ))

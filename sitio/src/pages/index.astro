@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import AnalisisPortada from "../components/AnalisisPortada.astro";
 import ColaborarPortada from "../components/ColaborarPortada.astro";
 import ComposicionCongreso from "../components/ComposicionCongreso.astro";
+import PestanaNueva from "../components/PestanaNueva.astro";
 import CuadroTemas from "../components/CuadroTemas.astro";
 import MapaDepartamentos from "../components/MapaDepartamentos.astro";
 import PalabrasMasUsadas from "../components/PalabrasMasUsadas.astro";
@@ -67,7 +68,7 @@ const mapa = mapaDeDiputados(vigente.id);
       <p>
         {tx.unBotTeAvisaDe}
       </p>
-      <p><a class="boton" href={rutas.botTelegram()}>{tx.abrirElBot}</a></p>
+      <p><a class="boton" href={rutas.botTelegram()} target="_blank" rel="noopener">{tx.abrirElBot}<PestanaNueva /></a></p>
     </section>
   </div>
   <UsarDatosPortada />
