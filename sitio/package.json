@@ -8,7 +8,7 @@
     "node": "24.21.0"
   },
   "scripts": {
-    "datos": "node scripts/validar-contenido.js && node scripts/copiar-datos.js && node scripts/reducir-fotos.js && node scripts/imagen-compartir.js && node scripts/imagenes-votaciones.js",
+    "datos": "node scripts/validar-contenido.js && node scripts/copiar-datos.js && node scripts/copiar-editor.js && node scripts/reducir-fotos.js && node scripts/imagen-compartir.js && node scripts/imagenes-votaciones.js",
     "dev": "npm run datos && astro dev",
     "build": "npm run datos && astro build && node scripts/indice-busqueda.js",
     "preview": "astro preview",
@@ -19,12 +19,11 @@
     "@expo-google-fonts/inter": "0.4.2",
     "@fontsource-variable/newsreader": "5.2.5",
     "@fontsource-variable/public-sans": "5.2.5",
+    "@sveltia/cms": "5.24.0",
     "astro": "7.3.8",
     "marked": "18.0.3",
     "pagefind": "1.5.2",
-    "sharp": "0.35.5"
-  },
-  "devDependencies": {
+    "sharp": "0.35.5",
     "yaml": "2.9.1"
   }
 }
