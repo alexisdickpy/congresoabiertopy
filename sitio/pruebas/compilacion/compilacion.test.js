@@ -908,13 +908,13 @@ test("fotos: la original en /datos/fotos/ y la reducida en /fotos/", () => {
   }
 });
 
-/** Todas las páginas HTML del sitio compilado, como URL. */
+/** Todas las páginas HTML del sitio compilado, como URL. El editor de textos no es una página del sitio (#231). */
 function todasLasPaginas(carpeta = dist, base = "/") {
   const urls = [];
   for (const e of readdirSync(carpeta, { withFileTypes: true })) {
     if (e.isDirectory() && !["fotos", "pagefind", "_astro"].includes(e.name)) {
       urls.push(...todasLasPaginas(join(carpeta, e.name), `${base}${e.name}/`));
-    } else if (e.name === "index.html") urls.push(base);
+    } else if (e.name === "index.html" && base !== rutas.editor()) urls.push(base);
   }
   return urls;
 }
