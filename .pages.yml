@@ -1142,11 +1142,7 @@ content:
             label: "Los senadores no figuran porque se eligen en una circunscripción…"
             type: text
             description: "Partes automáticas, no las borres ni les cambies el nombre: {diputadosQueNoEjercen}, {licencia}. Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
-      - name: comparativa
-        label: "Tabla comparativa, página"
-        type: object
-        fields:
-          - name: proyectosPorLegislador
+      - name: proyectosPorLegislador
         label: "Proyectos de cada legislador, sección de Legisladores"
         type: object
         fields:
@@ -1223,7 +1219,11 @@ content:
           - name: resumenEnlace
             label: "Resumen: Ver los proyectos de cada legislador"
             type: string
-      - name: votacionesNominalesPorLegislador
+      - name: comparativa
+        label: "Tabla comparativa, página"
+        type: object
+        fields:
+          - name: votacionesNominalesPorLegislador
             label: "Votaciones nominales por legislador"
             type: string
           - name: cuantasVecesFiguraCadaSenador
@@ -2504,7 +2504,7 @@ content:
             label: "{fraccion} (menos de {umbral} votaciones en común, sin porcentaje)"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {fraccion}, {umbral}."
-  - name: temas
+  - name: paginaTemas
     label: "Votos por tema"
     type: file
     path: sitio/src/contenido/temas.json
@@ -6074,11 +6074,7 @@ content:
           - name: sinPosicion
             label: "Sin posición"
             type: string
-      - name: ordenComparativa
-        label: "Orden de la tabla comparativa"
-        type: object
-        fields:
-          - name: ordenProyectos
+      - name: ordenProyectos
         label: "Orden de la tabla de proyectos de cada legislador"
         type: object
         fields:
@@ -6097,7 +6093,11 @@ content:
           - name: archivados
             label: "Más archivados o retirados primero"
             type: string
-      - name: nombrePorApellido
+      - name: ordenComparativa
+        label: "Orden de la tabla comparativa"
+        type: object
+        fields:
+          - name: nombrePorApellido
             label: "Nombre (por apellido)"
             type: string
           - name: ausenciasEnVotacionesNominalesDe
