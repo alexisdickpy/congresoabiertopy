@@ -8,8 +8,9 @@ import CuadrosSesiones from "../components/CuadrosSesiones.astro";
 import Hemiciclo from "../components/Hemiciclo.astro";
 import ResumenProyectos from "../components/ResumenProyectos.astro";
 import { periodos } from "../lib/datos.js";
+import { asistencia, BANCAS } from "../lib/asistencia.js";
 import { CANTIDAD_AUTORES, estadisticas } from "../lib/estadisticas.js";
-import { sesionesDiputados } from "../lib/sesiones.js";
+import { fechaCorta, sesionesDiputados } from "../lib/sesiones.js";
 import * as rutas from "../lib/rutas.js";
 import { textos, fill, md, crudo } from "../lib/contenido.js";
 const tx = textos.estadisticas.pagina;
@@ -19,6 +20,9 @@ const periodo = periodos().find((p) => p.vigente).id;
 const e = estadisticas(periodo);
 const txs = textos.sesiones.pagina;
 const sesiones = sesionesDiputados(periodo);
+const txa = textos.asistencia.pagina.enOtrasPaginas;
+const asist = asistencia();
+const comenzaron = asist.grupos.find((g: any) => g.id === "comenzaron");
 const numero = (n: number) => n.toLocaleString("es-PY");
 ---
 
@@ -51,6 +55,13 @@ const numero = (n: number) => n.toLocaleString("es-PY");
   <p class="lectura">{fill(txs.enEstadisticas, { desde: sesiones.desde, hasta: sesiones.hasta })}</p>
   <CuadrosSesiones periodo={periodo} nivel={3} />
   <p><a href={rutas.sesionesSinQuorum()}>{txs.enEstadisticasEnlace}</a></p>
+
+  <section id={rutas.anclaAsistenciaEnEstadisticas}>
+    <h2>{txa.titulo}</h2>
+    <p class="lectura">{fill(txa.texto, { desde: fechaCorta(asist.desde), hasta: fechaCorta(asist.hasta) })}</p>
+    <p class="lectura"><strong class="promedio">{fill(txa.cifra, { n: comenzaron.promedio, bancas: BANCAS })}</strong> {fill(txa.cifraTexto, { sesiones: comenzaron.cantidad })}</p>
+    <p><a href={rutas.asistenciaDiputados()}>{txa.enlace}</a></p>
+  </section>
 
   <h2>{txc.leyesSancionadas}</h2>
   <div class="columnas">
@@ -110,6 +121,9 @@ const numero = (n: number) => n.toLocaleString("es-PY");
   }
   h3 {
     margin-top: 0;
+  }
+  .promedio {
+    font-size: var(--tamano-titulo-2);
   }
   .nota {
     margin-top: var(--espacio-3);

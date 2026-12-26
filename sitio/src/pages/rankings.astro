@@ -10,6 +10,7 @@
 // van entre comillas, con una línea neutral debajo. La tabla completa sigue en
 // /legisladores/votaciones-nominales/ y se enlaza desde aquí.
 import Base from "../layouts/Base.astro";
+import EnlaceAsistencia from "../components/EnlaceAsistencia.astro";
 import LeyendaAnillo from "../components/LeyendaAnillo.astro";
 import ListaRanking from "../components/ListaRanking.astro";
 import { periodos } from "../lib/datos.js";
@@ -138,6 +139,7 @@ const tabla = rutas.votacionesNominales();
       ))
     }
     </div>
+    <EnlaceAsistencia />
   </section>
 
   <section id={anclas.presentes} class="una-lista" aria-labelledby="titulo-presentes">

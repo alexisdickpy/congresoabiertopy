@@ -18,6 +18,7 @@ import { observacionesDeLosDatos } from "../../src/lib/metodologia.js";
 import { menuPrincipal, vistasDeAnalisis } from "../../src/lib/navegacion.js";
 import { apoyo } from "../../src/lib/apoyo.js";
 import { parecidos } from "../../src/lib/parecidos.js";
+import { asistencia, asistenciaDe } from "../../src/lib/asistencia.js";
 import { sesionesDiputados } from "../../src/lib/sesiones.js";
 import { composicionPorBancada } from "../../src/lib/bancadas.js";
 import { ejemploDeUso } from "../../src/lib/ejemploPortada.js";
@@ -192,6 +193,7 @@ test("comisiones en cada ficha, por período parlamentario, con enlace oficial y
     const b = ficha(persona).bloques[0];
     assert.ok(html.includes(fijo(textos.legisladores.comisiones.segunLasListasDeMiembros)), persona.url);
     assert.ok(html.includes(metodologia), persona.url);
+    assert.ok(html.indexOf("comisiones-legislador") < html.indexOf("data-votos"), `Las comisiones van en la cabecera: ${persona.url}`);
     for (const p of b.comisiones.periodos) {
       assert.ok(html.includes(fijo(textos.legisladores.comisiones.periodoParlamentario)), `${persona.url} ${p.nombre}`);
       for (const x of p.comisiones) assert.ok(html.includes(`href="${x.url}"`), `${persona.url} ${x.id}`);
@@ -323,6 +325,29 @@ test("sesiones sin quórum: un cuadro y una fila por sesión, con su enlace, y p
   const resumen = leer(rutas.estadisticas()).split(`id="${rutas.anclaSesionesEnEstadisticas}"`)[1] ?? "";
   assert.equal([...resumen.matchAll(/<a class="cuadro \w+"/g)].length, s.sesiones.length);
   assert.ok(resumen.includes(`href="${url}"`), "Estadísticas no enlaza la página");
+});
+
+test("asistencia de Diputados (#200): una columna por sesión, listas, aviso del Senado y enlaces desde Rankings, Estadísticas y las fichas", () => {
+  const url = rutas.asistenciaDiputados();
+  const html = leer(url);
+  const a = asistencia();
+  const tx = textos.asistencia.pagina;
+  assert.equal([...html.matchAll(/<span class="columna /g)].length, a.sesiones.length);
+  assert.ok(html.includes(tx.senado.etiqueta), "Falta el aviso del Senado");
+  assert.ok(!/<meta name="robots"[^>]*noindex/.test(html) && !html.includes("Versión de prueba"));
+  for (const g of a.grupos) assert.ok(html.includes(`data-grupo="${g.id}"`), g.id);
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.asistencia}"`), "Falta la sección en la metodología");
+  const listas = leer(rutas.rankings());
+  const tarjeta = listas.indexOf(`<aside class="enlace-asistencia"`);
+  assert.ok(tarjeta > listas.indexOf(`id="${rutas.anclasRankings.ausentes}"`) && tarjeta < listas.indexOf(`id="${rutas.anclasRankings.presentes}"`), "La tarjeta va debajo de la lista de ausentes");
+  for (const desde of [rutas.rankings(), rutas.estadisticas(), rutas.sesionesSinQuorum()]) assert.ok(leer(desde).includes(`href="${url}"`), `${desde} no enlaza la página`);
+  for (const p of legisladores()) {
+    const bloque = ficha(p).bloques.find((b) => b.periodoVigente);
+    const cifra = bloque && asistenciaDe(bloque.id).find((c) => c.id === "comenzaron");
+    const pagina = leer(p.url);
+    assert.equal(pagina.includes("data-asistencia"), Boolean(cifra), p.url);
+    if (cifra) assert.ok(pagina.includes(`>${cifra.presentes} de ${cifra.total} (`) && pagina.includes(rutas.asistenciaDeDiputado(bloque.id)), p.url);
+  }
 });
 
 test("coincidencia de votos: un bloque por grupo, cifras con su denominador, fórmula y títulos neutrales", () => {
@@ -493,8 +518,9 @@ test('rankings, más "rebeldes": cifras con su denominador, enlaces, fotos, mín
   const orden = [...html.matchAll(/<li data-votos-distintos="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(orden, camaras.flatMap((c) => c.filas.map((f) => f.slug)));
   // "rebeldes" solo entre comillas (angulares, rectas o tipográficas), como apodo. "ausentes" y "presentes", nunca (#190):
-  // el registro oficial dice quién figura como AUSENTE, no quién estaba en la sesión.
-  const visible = sinApodos(decodificar(completa.replace(/<header[\s\S]*?<\/header>/, " ").replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")));
+  // el registro oficial dice quién figura como AUSENTE, no quién estaba en la sesión. La tarjeta que lleva a la asistencia
+  // a las sesiones (#200) sí las usa, porque la planilla habla de la sesión.
+  const visible = sinApodos(decodificar(completa.replace(/<header[\s\S]*?<\/header>/, " ").replace(/<aside class="enlace-asistencia[^]*?<\/aside>/, " ").replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")));
   const calificativo = visible.match(/.{0,30}\b(mejor|peor|ranking|puesto|campe[oó]n|rebelde|d[ií]scolo|traici[oó]n|leal|vago|falt[oó]n)\b.{0,20}/i);
   assert.ok(!calificativo, `"${calificativo?.[0]}"`);
   const ausentes = visible.match(/.{0,30}\b(ausentes|presentes)\b.{0,20}/);
@@ -792,12 +818,20 @@ test("ningún texto propio presenta AUSENTE como asistencia, faltas o inasistenc
   // como "(…, por lo cual el listado no implica necesariamente que son los legisladores que más faltaron a
   // sesiones)". Se toman de los textos editables, no se copian acá.
   const unEspacio = (t) => t.replace(/\s+/g, " ");
+  // Los bloques de asistencia a las sesiones (#200) hablan de las planillas de Diputados, no de AUSENTE en una votación:
+  // la tarjeta de Rankings, el bloque de cada ficha y su sección de la metodología.
+  const sinAsistencia = (html) =>
+    html
+      .replace(/<aside class="enlace-asistencia[^]*?<\/aside>/g, " ")
+      .replace(/<section data-asistencia[^]*?<\/section>/g, " ")
+      .replace(new RegExp(`<h2[^>]*id="${rutas.anclasMetodologia.asistencia}"[^]*?(?=<h2)`), " ")
+      .replaceAll(textos.asistencia.pagina.titulo, " ");
   const aclaraciones = [...new Set(todosLosTextos(textos.rankings).flatMap((t) => unEspacio(t).match(/\([^()]*\bno\b[^()]*\)/gi) ?? []))];
   const urls = [rutas.inicio(), rutas.metodologia(), rutas.legisladores(), rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.partidos(), rutas.rankings(), rutas.documentacionApi(), rutas.documentacionMcp(), ...paginasDeVotaciones(), ...algunasVotaciones(), ...legisladores().map((p) => p.url)];
   for (const url of urls) {
     let visible = unEspacio(
       decodificar(
-        leer(url)
+        sinAsistencia(leer(url))
           .replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
           .replace(/<table[\s\S]*?<\/table>/g, " ")
           .replace(/<span class="titulo[^>]*>[^<]*<\/span>/g, " ")

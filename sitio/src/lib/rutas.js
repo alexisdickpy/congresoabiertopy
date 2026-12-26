@@ -30,7 +30,13 @@ export const privacidad = () => "/privacidad/";
 export const estadisticas = () => "/estadisticas/";
 /** Sesiones de Diputados sin quórum o levantadas por falta de quórum (#185), y el ancla (id) de qué cubre. */
 export const sesionesSinQuorum = () => "/sesiones-sin-quorum/";
+/** Asistencia a las sesiones de Diputados (#200) y los datos que descarga. Diputado elegido: ?quien=… */
+export const asistenciaDiputados = () => "/asistencia-diputados/";
+export const asistenciaDiputadosDatos = () => `${asistenciaDiputados()}datos.json`;
+export const parametroQuien = "quien";
+export const asistenciaDeDiputado = (idLegislador) => `${asistenciaDiputados()}?${parametroQuien}=${idLegislador}`;
 export const anclaSesionesEnEstadisticas = "sesiones-sin-quorum";
+export const anclaAsistenciaEnEstadisticas = "asistencia-diputados";
 export const anclaCoberturaSesiones = "que-cubre";
 /** Listado oficial de sesiones de la Cámara de Diputados, fuente de esa página. */
 export const sesionDigital = () => "https://diputados.gov.py/sesiones/sesion-digital";
@@ -104,6 +110,7 @@ export const anclasMetodologia = {
   proyectosPorLegislador: "proyectos-por-legislador",
   comisiones: "comisiones",
   sesiones: "sesiones-y-quorum",
+  asistencia: "asistencia-a-las-sesiones",
   avisos: "avisos-del-bot-de-telegram",
   glosario: "glosario",
 };
@@ -125,7 +132,6 @@ export const debatesGuia = () => `${debates()}guia.json`;
 export const debatesIndice = (n) => `${debates()}indice/${n}.json`;
 export const debatesTextos = (n) => `${debates()}textos/${n}.json`;
 export const parametroBuscar = "buscar";
-export const parametroQuien = "quien";
 /** Audios de las sesiones de Diputados (#196), sus datos y lo elegido (?sesion=… o ?quien=…). */
 export const audios = () => `${laboratorio()}audios/`;
 export const audiosDatos = () => `${audios()}datos.json`;

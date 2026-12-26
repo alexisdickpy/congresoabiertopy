@@ -18,7 +18,7 @@ const motivos = Object.entries(tx.faltan.motivos).map(([id, texto]) => ({ texto:
 const metodo = { fuente: crudo("https://diputados.gov.py/sesiones/sesion-digital"), leido: fecha(a.leido), bancas: BANCAS };
 ---
 
-<Base titulo={tx.titulo} descripcion={tx.descripcion} indexar={false}>
+<Base titulo={`${tx.titulo} · Laboratorio`} descripcion={`Laboratorio: ${tx.descripcion}`} indexar={false}>
   <Aviso />
   <p class="chico"><a href={rutas.laboratorio()}>← {textos.portada.titulo}</a></p>
   <h1>{tx.titulo}</h1>

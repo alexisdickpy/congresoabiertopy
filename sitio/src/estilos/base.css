@@ -215,6 +215,16 @@ button {
   margin-top: var(--espacio-2);
 }
 
+/* Cifras de la ficha en forma de anillo (components/AnilloCifra.astro, #200). */
+.anillos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-4) var(--espacio-6);
+  margin: var(--espacio-3) 0;
+  padding: 0;
+  list-style: none;
+}
+
 /* Tarjetas de enlace a otras vistas (components/TarjetasEnlace.astro, #98): la tarjeta entera es el
    enlace, con su título, una línea de descripción y un detalle en letra suave. */
 .tarjetas-enlace {

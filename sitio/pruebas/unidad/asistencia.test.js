@@ -1,8 +1,8 @@
 // Asistencia a las sesiones de Diputados (#200).
 import assert from "node:assert/strict";
 import test from "node:test";
-import { asistencia, BANCAS, contar, motivoDe, ordenar } from "../../src/laboratorio/asistencia.js";
-import { resumir } from "../../src/laboratorio/personaAsistencia.js";
+import { asistencia, BANCAS, contar, motivoDe, ordenar } from "../../src/lib/asistencia.js";
+import { resumir } from "../../src/lib/personaAsistencia.js";
 
 test("se cuentan presencias y ausencias, y los empates van por nombre", () => {
   const cuenta = contar([{ presentes: [1, 2], ausentes: [3] }, { presentes: [1], ausentes: [2, 3] }]);

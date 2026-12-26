@@ -1,6 +1,6 @@
 ---
-// Comisiones de las que un legislador figura como miembro en cada período parlamentario, con su tipo y
-// enlace a SILpy. Recibe los valores de lib/comisiones.js. Estilos globales con prefijo de clase. El nombre
+// Comisiones de las que un legislador figura como miembro, en la cabecera de su ficha: a la vista, las del período
+// parlamentario más reciente en que figura en alguna; plegados, los anteriores y la fuente. Con su tipo y enlace a SILpy. Recibe los valores de lib/comisiones.js. Estilos globales con prefijo de clase. El nombre
 // oficial va en <span class="titulo-…">, como los títulos oficiales, para que las pruebas de textos propios
 // no lo revisen (hay una comisión de "Asistencia, protección y bienestar animal").
 import * as rutas from "../lib/rutas.js";
@@ -14,45 +14,91 @@ interface Props {
 }
 const { comisiones: c, periodo } = Astro.props;
 const sinDato = txc.sinDato;
+const [ultimo, ...anteriores] = c.periodos;
 ---
 
-<div class="comisiones-legislador">
+<section class="comisiones-legislador" aria-label={textos.legisladores.ficha.comisiones} data-pagefind-ignore="all">
   {
-    c.total === 0 ? (
-      <p class="lectura">{fill(tx.noFiguraComoMiembroDe, { periodo: periodo })}</p>
+    ultimo ? (
+      <Fragment>
+        <p class="etiqueta chico texto-suave">{textos.legisladores.ficha.comisiones} ({ultimo.comisiones.length}) · {tx.periodoParlamentario} {ultimo.nombre ?? sinDato}</p>
+        <ul class="actuales">
+          {ultimo.comisiones.map((x: any) => (
+            <li>
+              {x.url ? <a href={x.url}><span class="titulo-comision">{x.nombre ?? sinDato}</span></a> : <span class="titulo-comision">{x.nombre ?? sinDato}</span>}
+              <span class="chico texto-suave">{x.tipo ?? sinDato}</span>
+              {x.nota && <span class="chico texto-suave">{x.nota}</span>}
+            </li>
+          ))}
+        </ul>
+      </Fragment>
     ) : (
-      c.periodos.map((p: any) => (
-        <section aria-label={fill(tx.periodoParlamentarioDe, { nombre: p.nombre ?? sinDato })}>
+      <p class="lectura">{fill(tx.noFiguraComoMiembroDe, { periodo: periodo })}</p>
+    )
+  }
+  <details class="chico">
+    <summary>{anteriores.length > 0 ? tx.periodosAnterioresYFuente : tx.fuente}</summary>
+    {
+      anteriores.map((p: any) => (
+        <Fragment>
           <p class="comisiones-periodo">{tx.periodoParlamentario} {p.nombre ?? sinDato} ({p.comisiones.length})</p>
           <ul>
             {p.comisiones.map((x: any) => (
               <li>
                 {x.url ? <a href={x.url}><span class="titulo-comision">{x.nombre ?? sinDato}</span></a> : <span class="titulo-comision">{x.nombre ?? sinDato}</span>}
-                <span class="texto-suave chico"> · {x.tipo ?? sinDato}</span>
-                {x.nota && <span class="nota chico texto-suave">{x.nota}</span>}
+                <span class="texto-suave"> · {x.tipo ?? sinDato}</span>
               </li>
             ))}
           </ul>
-        </section>
+        </Fragment>
       ))
-    )
-  }
-  <p class="chico texto-suave lectura" set:html={md(tx.segunLasListasDeMiembros, { url1: crudo(rutas.metodologia(rutas.anclasMetodologia.comisiones)) })} />
-</div>
+    }
+    <p class="texto-suave lectura" set:html={md(tx.segunLasListasDeMiembros, { url1: crudo(rutas.metodologia(rutas.anclasMetodologia.comisiones)) })} />
+  </details>
+</section>
 
 <style is:global>
-  .comisiones-legislador .comisiones-periodo {
-    font-weight: bold;
-    margin-bottom: var(--espacio-1);
-  }
-  .comisiones-legislador ul {
-    margin-top: 0;
+  .comisiones-legislador {
     margin-bottom: var(--espacio-4);
   }
-  .comisiones-legislador li {
-    margin-bottom: var(--espacio-1);
+  .comisiones-legislador .etiqueta {
+    margin-bottom: var(--espacio-2);
   }
-  .comisiones-legislador .nota {
+  .comisiones-legislador .actuales {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+    gap: var(--espacio-2);
+    margin: 0 0 var(--espacio-2);
+    padding: 0;
+    list-style: none;
+  }
+  .comisiones-legislador .actuales li {
+    padding: var(--espacio-2) var(--espacio-3);
+    background: var(--color-superficie);
+    border: var(--borde-ancho) solid var(--color-borde);
+    border-radius: var(--radio);
+  }
+  .comisiones-legislador .actuales li > .chico {
     display: block;
+  }
+  .comisiones-legislador summary {
+    cursor: pointer;
+  }
+  .comisiones-legislador .comisiones-periodo {
+    margin-bottom: var(--espacio-1);
+    font-weight: bold;
+  }
+  /* En celular hay fichas con más de diez comisiones: una lista compacta, con el tipo al lado del nombre. */
+  @media (max-width: 48rem) {
+    .comisiones-legislador .actuales {
+      gap: var(--espacio-1);
+      font-size: var(--tamano-chico);
+    }
+    .comisiones-legislador .actuales li {
+      padding: var(--espacio-1) var(--espacio-2);
+    }
+    .comisiones-legislador .actuales li > .chico {
+      display: inline;
+    }
   }
 </style>

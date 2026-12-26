@@ -17,7 +17,7 @@ const cobertura = [
   { titulo: tx.coberturaDiputadosTitulo, texto: md(tx.coberturaDiputados, { url: crudo(rutas.sesionDigital()) }) },
   { titulo: fill(tx.coberturaFechaTitulo, { desde: s.desde }), texto: md(tx.coberturaFecha, { periodo: vigente.id, inicio: fechaCorta(vigente.fechaInicio) }) },
   { titulo: tx.coberturaSenadoTitulo, texto: md(tx.coberturaSenado) },
-  { titulo: tx.coberturaPersonasTitulo, texto: md(tx.coberturaPersonas) },
+  { titulo: tx.coberturaPersonasTitulo, texto: md(tx.coberturaPersonas, { asistencia: crudo(rutas.asistenciaDiputados()) }) },
 ];
 ---
 
