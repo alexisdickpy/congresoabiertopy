@@ -477,7 +477,7 @@ const RESPUESTAS = {
     const conocido = Boolean(ley || d.texto);
     return {
       meta,
-      resumen: conocido ? `${plural(son.length, "votación nominal", "votaciones nominales")}.` : "Las más recientes.",
+      resumen: conocido ? `${plural(son.length, "votación nominal", "votaciones nominales")}.` : elementos.length ? `La votación nominal más reciente es del ${elementos[0].fecha ?? "último registro"}. ${elementos[0].titulo}.` : "No figura ninguna votación nominal.",
       listas: [lista(conocido ? "Votaciones" : "De la más reciente a la más antigua", conocido ? son.length : elementos.length, elementos)],
       enlace,
       avisos: ["Una misma ley puede tener varias votaciones: en general, por artículos y en cada cámara.", AVISO_AUSENTE, ...(d.partido ? [AVISO_PARTIDO] : [])],

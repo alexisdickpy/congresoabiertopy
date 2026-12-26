@@ -63,7 +63,7 @@ export function comprobar(texto, datos, pregunta) {
   const es = /^(sí|no):/i.exec(datos[0] ?? "")?.[1].toLowerCase().replace("í", "i");
   const mal = (motivo) => ({ bien: false, motivo });
   if (!texto || texto.length < 8 || texto.length > 700) return mal("largo");
-  if (/https?:|www\.|[<>{}|]|\*\*|^#/m.test(texto)) return mal("formato");
+  if (/https?:|www\.|[<>{}|]|\*\*|^#|[.:] - /m.test(texto)) return mal("formato");
   if (dijo && es && dijo !== es) return mal(`dice ${dijo} y es ${es}`);
   if (dijo === "si" && /^si\b.{0,60}\bno (figura|hay|presento|aparece|consta|tiene|se)\b/.test(normalizar(texto))) return mal("sí y no");
   // Decir que no hay cuando el programa encontró es el peor error: los datos están debajo y dicen lo contrario.
