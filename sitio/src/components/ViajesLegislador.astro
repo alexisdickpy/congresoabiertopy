@@ -1,0 +1,126 @@
+---
+// Viajes oficiales de un legislador en su ficha (#199): a qué países viajó y cuáles se repiten, con un mapa de distancias.
+// Junta los registros de las dos listas y cuenta una vez el viaje que está en ambas (lib/viajes.js).
+import * as rutas from "../lib/rutas.js";
+import AnilloCifra from "./AnilloCifra.astro";
+import MapaViajes from "./MapaViajes.astro";
+import { crudo, fill, md, textos } from "../lib/contenido.js";
+import { proporcion } from "../lib/ficha.js";
+import { viajesDe } from "../lib/viajes.js";
+import { MOTIVOS } from "../lib/viajesGraficos.js";
+interface Props { id: number; nombre: string; Titulo: any }
+const { id, nombre, Titulo } = Astro.props;
+const tx = textos.viajes.ficha;
+const txg = textos.viajes.graficos;
+const v = viajesDe(id);
+const nombreMotivo = (m: string) => txg.motivos[m as keyof typeof txg.motivos];
+const usados = MOTIVOS.filter((m) => v.motivos[m] > 0);
+const cuando = (x: any) => (x.mes ? new Date(`${x.mes}-15T12:00:00Z`).toLocaleDateString("es-PY", { month: "long", year: "numeric", timeZone: "UTC" }) : tx.sinFecha);
+const grupos = [
+  { titulo: tx.seRepiten, paises: v.paises.filter((p: any) => p.total > 1) },
+  { titulo: tx.unaVez, paises: v.paises.filter((p: any) => p.total === 1) },
+].filter((g) => g.paises.length);
+const enlaces = v.listas.map((c: any) => `[${tx.enLaLista[c as keyof typeof tx.enLaLista]}](${rutas.viajesDeCamara(c, nombre)})`).join(" · ");
+---
+
+<section class="viajes-ficha" id={rutas.anclaViajes} data-viajes>
+  <Titulo>{fill(tx.titulo, { n: v.total })}</Titulo>
+  {v.total === 0 ? (
+    <p class="lectura" set:html={md(tx.ninguno, { url: crudo(rutas.viajesOficiales()) })} />
+  ) : (
+    <Fragment>
+      <ul class="anillos">
+        {v.exterior > 0 && <AnilloCifra etiqueta={tx.aRepetidos} cifra={proporcion(v.enPaisesRepetidos, v.total)} />}
+        {usados.map((m) => <AnilloCifra etiqueta={nombreMotivo(m)} cifra={proporcion(v.motivos[m], v.total)} />)}
+      </ul>
+      {v.exterior > 0 && (
+        <div class="destinos-ficha">
+          <div>
+            {grupos.map((g) => (
+              <Fragment>
+                <p class="chico texto-suave grupo">{fill(g.titulo, { n: g.paises.length })}</p>
+                <ul class="paises-ficha">
+                  {g.paises.map((p: any) => (
+                    <li>
+                      <strong>{p.nombre}</strong>
+                      <span class="puntos" aria-hidden="true">{p.viajes.map((x: any) => <i class={`m-${x.motivo}`} title={`${cuando(x)}: ${nombreMotivo(x.motivo)}`}></i>)}</span>
+                      <span class="chico">{p.total === 1 ? txg.unViaje : fill(txg.nViajes, { n: p.total })} <span class="texto-suave">({proporcion(p.total, v.total).porcentajeTexto})</span></span>
+                    </li>
+                  ))}
+                </ul>
+              </Fragment>
+            ))}
+            <ul class="leyenda-ficha chico">{usados.filter((m) => m !== "interior").map((m) => <li><i class={`m-${m}`}></i>{nombreMotivo(m)}</li>)}</ul>
+          </div>
+          <MapaViajes paises={v.paises} etiqueta={fill(txg.donde.etiqueta, { paises: v.paises.slice(0, 5).map((p: any) => `${p.nombre} ${p.total}`).join(", ") })} />
+        </div>
+      )}
+      <p class="chico texto-suave lectura" set:html={`${md(tx.nota, { metodologia: crudo(rutas.metodologia(rutas.anclasMetodologia.viajes)) })} ${md(enlaces)}`} />
+    </Fragment>
+  )}
+</section>
+
+<style is:global>
+  /* Global bajo .viajes-ficha, para no sumar un atributo a cada punto. */
+  .viajes-ficha .m-parlasur { --motivo: var(--color-viaje-parlasur); }
+  .viajes-ficha .m-parlamentos { --motivo: var(--color-viaje-parlamentos); }
+  .viajes-ficha .m-exterior { --motivo: var(--color-viaje-exterior); }
+  .viajes-ficha .destinos-ficha {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--espacio-5);
+    align-items: start;
+    max-width: 60rem;
+    margin: var(--espacio-4) 0;
+  }
+  .viajes-ficha .grupo {
+    margin: 0 0 var(--espacio-2);
+  }
+  .viajes-ficha .paises-ficha,
+  .viajes-ficha .leyenda-ficha {
+    margin: 0 0 var(--espacio-4);
+    padding: 0;
+    list-style: none;
+  }
+  .viajes-ficha .paises-ficha li {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr) auto;
+    gap: var(--espacio-3);
+    align-items: center;
+    padding: var(--espacio-2) 0;
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
+  }
+  .viajes-ficha .puntos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .viajes-ficha i {
+    display: inline-block;
+    width: var(--tamano-pip);
+    height: var(--tamano-pip);
+    border-radius: 50%;
+    background: var(--motivo);
+  }
+  .viajes-ficha .leyenda-ficha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-1) var(--espacio-4);
+  }
+  .viajes-ficha .leyenda-ficha i {
+    margin-right: var(--espacio-2);
+  }
+  @media (max-width: 48rem) {
+    .viajes-ficha .destinos-ficha {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .viajes-ficha .paises-ficha li {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--espacio-1) var(--espacio-3);
+    }
+    .viajes-ficha .puntos {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+</style>

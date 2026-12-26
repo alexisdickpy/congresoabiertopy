@@ -221,6 +221,19 @@ Decisión de alcance (#52). La ficha de cada legislador (`lib/salarios.js`, `com
 - **Verificación (26/12/2026).** Una segunda lectura de las 79 nóminas coincide en 10.082 de los 10.083 registros. El restante, un renglón que la segunda lectura cortó, se comprobó en el PDF: el monto presupuestado es el guardado.
 - **Las cámaras no se suman ni se comparan.**
 
+## Viajes oficiales de los legisladores
+
+Decisión de alcance (#199). `/viajes/` (`lib/viajes.js`, `lib/viajesGraficos.js`) y la ficha de cada legislador (`components/ViajesLegislador.astro`) usan `datos/propios/viajes.json`, una lectura propia de las listas de transparencia de cada cámara. El lector es `laboratorio/viajes.py`, en la rama `laboratorio`. El resultado se copia a `main` cada lunes (`.github/workflows/viajes.yml`) si pasa las pruebas.
+
+- **Unidad.** Un legislador en un viaje. No cuentan los no realizados, los repetidos (misma persona, fecha y país) ni los que no nombran a los legisladores.
+- **Motivo.** Se clasifica por las palabras de la lista (`motivoDe`). El color es el motivo, nunca el partido.
+- **Página.** Las cámaras van por separado: no se suman ni se comparan.
+- **Ficha.** Se juntan los registros de la persona en las dos listas. El mismo viaje en ambas cuenta una vez (`mismoViaje`): mismo país, mismo motivo y fecha de Diputados entre la salida y 15 días después del regreso, porque esa lista a veces lleva la fecha del informe. Si las dos fechas tienen el año mal escrito, se comparan el día y el mes.
+- **Países.** Un viaje a dos países cuenta en los dos. Un país nuevo se agrega a `PAISES`: una prueba avisa.
+- **Mapa.** La distancia a Asunción es la real; la dirección, aproximada.
+- **Fechas.** Las que no pueden ser se conservan, señaladas con `fechaDudosa`.
+- **Nombres.** El que no se puede unir con seguridad a un legislador no se cuenta (#215).
+
 ## NO VOTA y abstenciones en votaciones nominales
 
 Decisión de alcance (#38). Además de las ausencias, la ficha muestra otras dos cifras con **el mismo denominador**, todas las votaciones nominales del período en cuya lista oficial figura, de cualquier tipo de expediente.

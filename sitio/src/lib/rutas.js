@@ -79,6 +79,12 @@ export const imagenCompartir = () => "/compartir.png";
 /** Metodología; con sección, el ancla de esa parte (anclasMetodologia). */
 export const metodologia = (seccion) => (seccion ? `/metodologia/#${seccion}` : "/metodologia/");
 /** Secciones de la metodología a las que enlazan las fichas. */
+/** Viajes oficiales (#199). Lo elegido: ?camara=…&buscar=…&anio=… */
+export const viajesOficiales = () => "/viajes/";
+export const parametrosViajes = { camara: "camara", buscar: "buscar", anio: "anio" };
+export const viajesDeCamara = (camara, texto) =>
+  `${viajesOficiales()}?${new URLSearchParams({ ...(camara === "senado" ? {} : { [parametrosViajes.camara]: camara }), [parametrosViajes.buscar]: texto })}#lista`;
+export const anclaViajes = "viajes";
 /** Bloque del salario en la ficha de un legislador. */
 export const anclaSalario = "salario";
 export const anclasMetodologia = {
@@ -114,6 +120,7 @@ export const anclasMetodologia = {
   sesiones: "sesiones-y-quorum",
   asistencia: "asistencia-a-las-sesiones",
   salarios: "salarios",
+  viajes: "viajes-oficiales",
   avisos: "avisos-del-bot-de-telegram",
   glosario: "glosario",
 };

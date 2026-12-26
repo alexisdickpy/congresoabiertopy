@@ -178,6 +178,7 @@ export function direccionesDelSitemap() {
     rutas.estadisticas(),
     rutas.sesionesSinQuorum(),
     rutas.asistenciaDiputados(),
+    rutas.viajesOficiales(),
     rutas.proyectos(),
     rutas.decisionesSinNominal(),
     rutas.votaciones(),

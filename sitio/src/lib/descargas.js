@@ -34,6 +34,7 @@ const TABLAS = {
   "sesiones-diputados": tx.sesionesDeDiputados,
   "asistencia-diputados": tx.asistenciaDeDiputados,
   salarios: tx.salariosDeLegisladores,
+  viajes: tx.viajesOficiales,
 };
 
 const sinMarcas = (texto) => texto.replaceAll("`", "");

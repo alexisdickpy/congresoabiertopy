@@ -1950,6 +1950,224 @@
           "descripcion": "Cada fila: `idLegislador`, objeto del gasto, monto presupuestado, monto devengado y, si el pago corresponde a otro mes, ese mes. Montos en guaraníes. Objetos: 112 dieta, 113 gastos de representación, 114 aguinaldo, 133 bonificación por responsabilidad, 199 otros gastos del personal, 232 pasajes y viáticos."
         }
       ]
+    },
+    "viajes": {
+      "descripcion": "Viajes oficiales de los legisladores del período 2023-2028. Es una lectura propia de las listas de transparencia de cada cámara; la del Senado, desde julio de 2023. Las cámaras publican cosas distintas y no se comparan. Los viajes de funcionarios no están.",
+      "archivos": [
+        "propios/viajes.json"
+      ],
+      "campos": [
+        {
+          "campo": "diputados",
+          "origen": "propio",
+          "tipo": "objeto",
+          "descripcion": "Lista de la Cámara de Diputados."
+        },
+        {
+          "campo": "diputados.fuente",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Página donde la cámara publica la lista."
+        },
+        {
+          "campo": "diputados.leido",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Última lectura (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "diputados.funcionarios",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "Registros de funcionarios, que no se guardan."
+        },
+        {
+          "campo": "diputados.sinIdentificar",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "Registros con un nombre que no se pudo unir a un legislador."
+        },
+        {
+          "campo": "diputados.viajes",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Viajes de legisladores, del más reciente al más antiguo."
+        },
+        {
+          "campo": "diputados.viajes.fecha",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Fecha que figura en la lista. A veces es la del viaje y a veces la de entrega del informe."
+        },
+        {
+          "campo": "diputados.viajes.fechaDudosa",
+          "origen": "propio",
+          "tipo": "booleano",
+          "descripcion": "`true` si la fecha publicada no puede ser. Se conserva como figura."
+        },
+        {
+          "campo": "diputados.viajes.legisladores",
+          "origen": "propio",
+          "tipo": "lista de enteros",
+          "descripcion": "`idLegislador` de quienes viajaron."
+        },
+        {
+          "campo": "diputados.viajes.destino",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Destino, como figura en la lista."
+        },
+        {
+          "campo": "diputados.viajes.motivo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Motivo, como figura en la lista."
+        },
+        {
+          "campo": "diputados.viajes.informes",
+          "origen": "propio",
+          "tipo": "lista de textos",
+          "descripcion": "Enlaces a los informes oficiales."
+        },
+        {
+          "campo": "diputados.viajes.grupo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Nombre del grupo, cuando la lista no nombra a los legisladores."
+        },
+        {
+          "campo": "diputados.viajes.otrasFechas",
+          "origen": "propio",
+          "tipo": "lista de fechas",
+          "descripcion": "Otras fechas con que figura el mismo informe."
+        },
+        {
+          "campo": "senado",
+          "origen": "propio",
+          "tipo": "objeto",
+          "descripcion": "Lista de la Cámara de Senadores."
+        },
+        {
+          "campo": "senado.fuente",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Página donde la cámara publica la lista."
+        },
+        {
+          "campo": "senado.leido",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Última lectura (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "senado.desdeMes",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Primer mes leído (`aaaa-mm`)."
+        },
+        {
+          "campo": "senado.hastaMes",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Último mes leído (`aaaa-mm`)."
+        },
+        {
+          "campo": "senado.otrasFilas",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "Registros de personas que no se identificaron como legisladores, que no se guardan."
+        },
+        {
+          "campo": "senado.listas",
+          "origen": "propio",
+          "tipo": "objeto",
+          "descripcion": "Cantidad de esos otros registros en cada lista mensual, por su número."
+        },
+        {
+          "campo": "senado.viajes",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Viajes de legisladores, del más reciente al más antiguo. Uno por persona."
+        },
+        {
+          "campo": "senado.viajes.fecha",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Fecha que figura en la lista. Es la de salida."
+        },
+        {
+          "campo": "senado.viajes.fechaDudosa",
+          "origen": "propio",
+          "tipo": "booleano",
+          "descripcion": "`true` si la fecha publicada no puede ser. Se conserva como figura."
+        },
+        {
+          "campo": "senado.viajes.legisladores",
+          "origen": "propio",
+          "tipo": "lista de enteros",
+          "descripcion": "`idLegislador` de quienes viajaron."
+        },
+        {
+          "campo": "senado.viajes.destino",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Destino, como figura en la lista."
+        },
+        {
+          "campo": "senado.viajes.motivo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Motivo, como figura en la lista."
+        },
+        {
+          "campo": "senado.viajes.informes",
+          "origen": "propio",
+          "tipo": "lista de textos",
+          "descripcion": "Enlaces a los informes oficiales."
+        },
+        {
+          "campo": "senado.viajes.hasta",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Fecha de regreso."
+        },
+        {
+          "campo": "senado.viajes.mesLista",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Mes de la lista en que figura, si la fecha es dudosa (`aaaa-mm`)."
+        },
+        {
+          "campo": "senado.viajes.tipo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "`exterior` o `interior`."
+        },
+        {
+          "campo": "senado.viajes.organismo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Quién envió la misión: la Cámara de Senadores o el Congreso Nacional."
+        },
+        {
+          "campo": "senado.viajes.asignado",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Viático asignado, en guaraníes."
+        },
+        {
+          "campo": "senado.viajes.devuelto",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Viático devuelto, en guaraníes."
+        },
+        {
+          "campo": "senado.viajes.lista",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Lista oficial del mes."
+        }
+      ]
     }
   }
 }
