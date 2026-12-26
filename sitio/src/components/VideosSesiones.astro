@@ -6,7 +6,7 @@ import { videos } from "../lib/grabaciones.js";
 import { debateVideosDatos } from "../lib/rutas.js";
 const tx = textos.debate.videos.explorador;
 const v = videos();
-const camaras = ["diputados", "senado"] as const;
+const camaras = ["senado", "diputados"] as const;
 const anios = [...new Set(camaras.flatMap((c) => v[c].sesiones.map((s: any) => s.fecha.slice(0, 4))))].sort().reverse() as string[];
 ---
 

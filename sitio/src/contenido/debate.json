@@ -125,8 +125,8 @@
     "deTotal": "{cantidad} de {total}"
   },
   "audios": {
-    "titulo": "Escuchar las sesiones de Diputados",
-    "intro": "Elige una sesión o un diputado y toca una cara para escuchar. Son {audios} audios oficiales, desde el {desde}.",
+    "titulo": "Audios de las sesiones de Diputados",
+    "intro": "Son solo audios, y solo de Diputados: {audios} grabaciones oficiales, desde el {desde}. Elige una sesión o un diputado y toca una cara para escuchar.",
     "explorador": {
       "sesion": "Sesión",
       "diputado": "Diputado",
@@ -169,13 +169,13 @@
     }
   },
   "videos": {
-    "titulo": "Ver las sesiones de las dos cámaras",
-    "intro": "La grabación oficial de cada sesión, desde julio de 2023, y lo que se votó ese día. Los videos se abren en YouTube.",
+    "titulo": "Videos de las sesiones en YouTube",
+    "intro": "Los videos oficiales del Senado y de Diputados, desde julio de 2023, con lo que se votó en cada sesión. Se abren en YouTube.",
     "cobertura": {
-      "titulo": "De cada 100 sesiones, cuántas tienen grabación",
+      "titulo": "De cada 100 sesiones, cuántas tienen video",
       "videosDiputados": "Videos de Diputados",
       "videosSenado": "Videos del Senado",
-      "audiosDiputados": "Audios de Diputados, desde 2025",
+      "audiosDiputados": "Sesiones con audio, desde 2025",
       "cifra": "{cantidad} de {total} ({porcentaje})",
       "nota": "De Diputados falta el video de {cantidad} sesiones: {breves} duraron 15 minutos o menos, casi siempre por falta de quórum."
     },
