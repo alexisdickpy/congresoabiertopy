@@ -73,7 +73,7 @@ const secciones = [
   <nav class="secciones" aria-label={tx.secciones}>
     <ul>
       {secciones.map(([id, nombre, dibujo]) => (
-        <li><a class:list={{ principal: id === rutas.anclaBuscadorDebate }} href={`#${id}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={dibujo} /></svg>{nombre}</a></li>
+        <li><a href={`#${id}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={dibujo} /></svg>{nombre}</a></li>
       ))}
     </ul>
   </nav>
@@ -300,14 +300,6 @@ const secciones = [
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
-  }
-  .secciones .principal {
-    border-color: var(--color-acento);
-    background: var(--color-acento);
-    color: var(--color-sobre-acento);
-  }
-  .secciones .principal svg {
-    stroke: currentColor;
   }
   @media (max-width: 40rem) {
     .secciones ul {
