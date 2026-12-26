@@ -132,6 +132,8 @@ test("los proyectos aprobados no se confunden con los presentados", async () => 
   assert.equal(await tipo("¿Quién tiene más proyectos aprobados sobre salud?", comoRanking), "autores_por_tema true");
   assert.equal(await tipo("¿Qué senador es más efectivo con sus proyectos?", comoRanking), "asunto mas_leyes");
   assert.equal(await tipo("¿Qué senador es más efectivo con sus proyectos?", { tipo: "autores_por_tema", texto: "efectividad", asunto: "" }), "asunto mas_leyes");
+  assert.equal(await tipo("¿quién hizo aprobar más leyes de seguridad?"), "autores_por_tema true");
+  assert.equal(await tipo("¿Quién tiene más leyes de su autoría?"), "asunto mas_leyes");
   assert.equal(await tipo("¿Qué senadores apoyan menos al Poder Ejecutivo?", comoRanking), "asunto apoyo_ejecutivo");
   assert.equal(await tipo("quien presento mas proyectos en total", { asunto: "mas_proyectos", texto: "total" }), "asunto mas_proyectos");
   assert.equal(await tipo("¿Quién presentó menos proyectos?", { asunto: "mas_proyectos", texto: "menos" }), "asunto mas_proyectos");

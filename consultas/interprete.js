@@ -2,7 +2,8 @@
 // Acá el modelo no redacta ni aporta cifras: de eso se ocupa redactar.js, con su propio control.
 import { SIN_RESPUESTA, TIPOS } from "./tipos.js";
 import { normalizar } from "../mcp/datos.js";
-import { autor, corregirEscritura, distancia, extraer, persona as buscarPersona, tema } from "./extraer.js";
+import { autor, corregirEscritura, distancia, extraer, persona as buscarPersona, tema, participacion } from "./extraer.js";
+import { temaDe } from "./respuestas.js";
 
 import calculos from "./calculos.json" with { type: "json" };
 
@@ -206,11 +207,15 @@ function corregir(tipo, d, pregunta) {
   }
   if (claro === "mas_leyes" && EFECTIVO.test(n) && !d.persona) return (d.asunto = claro), "asunto";
   // Con un tema, el total general no contesta: "quién tiene más proyectos aprobados sobre salud".
-  if (tipo === "asunto" && !d.persona && d.texto && ["mas_proyectos", "mas_leyes"].includes(d.asunto)) tipo = PIDE_QUIEN.test(n) ? "autores_por_tema" : "buscar_proyectos";
+  if (tipo === "asunto" && !d.persona && d.texto && ["mas_proyectos", "mas_leyes"].includes(d.asunto)) {
+    if (d.asunto === "mas_leyes" || claro === "mas_leyes") d.aprobados = true;
+    d.asunto = undefined;
+    return PIDE_QUIEN.test(n) ? "autores_por_tema" : d.aprobados ? "buscar_leyes" : "buscar_proyectos";
+  }
   // Sin persona ni autores, los proyectos aprobados son las leyes.
   if (tipo === "asunto" && d.asunto === "cuantos_proyectos" && d.aprobados && !d.persona) d.asunto = "cuantas_leyes";
   if (tipo === "buscar_proyectos" && d.aprobados && !d.persona && !d.expediente && !PIDE_QUIEN.test(n)) tipo = "buscar_leyes";
-  if (!d.persona && ((claro === "quien_lo_hace" && !deLegisladores) || (["mas_proyectos", "mas_leyes"].includes(claro) && (["ranking_de_legisladores", "aclarar", "asunto"].includes(tipo) || (["buscar_leyes", "buscar_proyectos"].includes(tipo) && !d.texto))))) {
+  if (!d.persona && ((claro === "quien_lo_hace" && !deLegisladores) || (["mas_proyectos", "mas_leyes"].includes(claro) && ((["ranking_de_legisladores", "aclarar", "asunto"].includes(tipo) && !d.texto) || (["buscar_leyes", "buscar_proyectos"].includes(tipo) && !d.texto))))) {
     d.asunto = claro;
     return "asunto";
   }
@@ -280,8 +285,13 @@ export function interpretar(pregunta, elegido, legisladores, hoy, { minimo = MIN
     if (asuntoPorPalabras(pregunta) === "declaraciones_juradas") d.asunto = "declaraciones_juradas";
     const propio = d.texto;
     d.texto = temaDelModelo(elegido.texto ?? "", pregunta, d.persona);
-    // El modelo a veces se olvida del tema al elegir un total: "más proyectos aprobados sobre salud".
-    if (!d.texto && !d.persona && (tipo === "ranking_de_legisladores" || ["mas_proyectos", "mas_leyes"].includes(d.asunto)) && /\b(sobre|acerca)\b/.test(normalizar(pregunta))) d.texto = propio;
+    // El modelo a veces se olvida del tema al elegir un total: "más proyectos aprobados sobre salud", "más leyes de seguridad".
+    if (!d.texto && !d.persona && (tipo === "ranking_de_legisladores" || ["mas_proyectos", "mas_leyes"].includes(d.asunto))) {
+      const [, nexo, resto] = normalizar(pregunta).match(/\b(sobre|acerca de|leyes de|proyectos de|aprobados de)(?! ley) (.+)$/) ?? [];
+      if (nexo === "sobre" || nexo === "acerca de") d.texto = propio;
+      else if (resto && temaDe(tema(resto))) d.texto = tema(resto);
+    }
+    if (tipo === "ranking_de_legisladores" && participacion(pregunta)) d.metrica = "ausente";
   }
   if (["buscar_leyes", "buscar_proyectos"].includes(tipo) && d.texto && !d.persona && !d.personaAmbigua) {
     const quien = autor(d.texto, pregunta, legisladores, d.camara);

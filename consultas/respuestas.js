@@ -2,7 +2,7 @@
 // interviene acá: los textos son plantillas y las cifras salen de los archivos. redactar.js los cuenta como una charla. Las lecturas son las del servidor MCP.
 import { buscarEnIndice, ErrorDeConsulta, leer, leerTexto, metaDe, normalizar, registrosDeLista, terminos, tramoDeLista } from "../mcp/datos.js";
 import { HERRAMIENTAS, OFICIAL, PAGINAS } from "../mcp/herramientas.js";
-import { DEPARTAMENTOS_CON_NOMBRE } from "./extraer.js";
+import { DEPARTAMENTOS_CON_NOMBRE, participacion } from "./extraer.js";
 import calculos from "./calculos.json" with { type: "json" };
 const SON_LEY = new Set(calculos.sonLey);
 
@@ -113,11 +113,8 @@ const sobre = (texto) => (texto ? ` sobre “${texto}”` : "");
 /** Cifras de detalle que solo cambian cómo se muestra la respuesta, no qué se consulta. */
 /** Si pide a los que tienen menos ausencias, abstenciones o votos distintos. "Quién va menos a votar" pide lo contrario: más ausencias. */
 export function quiereMenos(pregunta) {
-  const n = normalizar(pregunta);
-  const va = "(?:va|van|fue|fueron|asiste|asisten|asistio|vota|votan|voto|votaron|participa|participan|participo)";
-  const participa = !/\b(ausen|falt|abst|distint|diferent|contra|rebeld)/.test(n) && n.match(new RegExp(`\\b${va} (mas|menos)\\b|\\b(mas|menos) ${va}\\b`));
-  if (participa) return (participa[1] ?? participa[2]) === "mas";
-  return /\b(menos|menor|casi nunca|nunca|mas presentes?)\b/.test(n);
+  const va = participacion(pregunta);
+  return va ? va === "mas" : /\b(menos|menor|casi nunca|nunca|mas presentes?)\b/.test(normalizar(pregunta));
 }
 const quiereBancada = (pregunta) => /\bbancadas?\b/.test(normalizar(pregunta));
 

@@ -63,3 +63,9 @@ test("quita un no que contradice lo que sigue, y deja el que corresponde", () =>
   assert.equal(textoDe(salida("No. Los registros muestran que viajó 4 veces."), "¿Natalicio Chase viajó?"), "Los registros muestran que viajó 4 veces.");
   assert.equal(textoDe(salida("No, ya no figura en ejercicio."), "¿Kattya González sigue siendo senadora?"), "No, ya no figura en ejercicio.");
 });
+
+test("un total general no se cuenta como si fuera del tema preguntado", () => {
+  const datos = ["En Senadores, quienes figuran como autores de más proyectos que ya son ley: Regina Valiente (ANR), 36 de 104."];
+  assert.equal(comprobar("Regina Valiente tiene 36 leyes de seguridad aprobadas.", datos, "¿quién hizo aprobar más leyes de seguridad?").bien, false);
+  assert.equal(comprobar("Regina Valiente tiene 36 proyectos que ya son ley.", datos, "¿quién hizo aprobar más leyes de seguridad?").bien, true);
+});

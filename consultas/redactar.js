@@ -1,6 +1,7 @@
 // Escribe la respuesta como una charla (#169). El modelo redacta solo con los datos que encontró el programa, y
 // comprobar() revisa cada cifra y cada nombre. Si algo no está en los datos, se usa la frase armada por el programa.
 import { normalizar } from "../mcp/datos.js";
+import { tema } from "./extraer.js";
 
 const SISTEMA = `Eres el asistente de Congreso Abierto, un sitio independiente con datos del Congreso de Paraguay. Conversas en español simple, tuteando, con calidez y sin exagerar.
 Responde la pregunta en una a tres oraciones, máximo 60 palabras, sin listas, enlaces ni formato.
@@ -73,6 +74,10 @@ export function comprobar(texto, datos, pregunta) {
   if (NO_CORRESPONDE.test(plano)) return mal("opinión");
   const todo = `${datos.join("\n")}\n${pregunta}`;
   const palabras = new Set(normalizar(todo).split(" "));
+  // Un total general contado como si fuera de lo preguntado: "36 leyes de seguridad", si los datos no hablan de seguridad.
+  const enDatos = normalizar(datos.join(" "));
+  const deLaPregunta = new Set(tema(pregunta).split(" ").filter((p) => p.length > 3));
+  for (const [, p] of plano.matchAll(/\b(?:ley(?:es)?|proyectos?)(?: \w+){0,3}? (?:de|sobre|en|para) (?:la |el |los |las )?(\w+)/g)) if (deLaPregunta.has(p) && !enDatos.includes(p.slice(0, 5))) return mal(`tema ${p}`);
   const cifras = new Set(numeros(todo).map((x) => x.n));
   for (const [p, n] of Object.entries(EN_LETRAS)) if (plano.split(" ").includes(p) && !cifras.has(n) && !palabras.has(p)) return mal(`cifra ${p}`);
   const letras = plano.match(MAS_EN_LETRAS)?.[1];
