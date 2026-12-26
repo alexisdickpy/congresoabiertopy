@@ -1846,6 +1846,110 @@
           "descripcion": "Por qué no se usa."
         }
       ]
+    },
+    "salarios": {
+      "descripcion": "Montos que figuran cada mes a nombre de cada legislador en la nómina que publica su cámara (Ley 5189/2014). Es una lectura propia de esos PDF, desde julio de 2023. No es el sueldo neto. Las cámaras no se comparan. Las nóminas incluyen a todo el personal: aquí solo están los legisladores.",
+      "archivos": [
+        "propios/salarios.json"
+      ],
+      "campos": [
+        {
+          "campo": "diputados",
+          "origen": "propio",
+          "tipo": "objeto",
+          "descripcion": "Nóminas de la Cámara de Diputados."
+        },
+        {
+          "campo": "diputados.fuente",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Página donde la cámara publica las nóminas."
+        },
+        {
+          "campo": "diputados.leido",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Última lectura (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "diputados.nominas",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Una por mes publicado, desde julio de 2023. Los meses que la cámara no publicó no están."
+        },
+        {
+          "campo": "diputados.nominas.mes",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Mes de la nómina (`aaaa-mm`)."
+        },
+        {
+          "campo": "diputados.nominas.nomina",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Enlace a la nómina oficial en PDF."
+        },
+        {
+          "campo": "diputados.nominas.publicada",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Fecha de publicación que indica la cámara."
+        },
+        {
+          "campo": "diputados.nominas.incompleta",
+          "origen": "propio",
+          "tipo": "booleano",
+          "descripcion": "`true` si la nómina publicada no nombra a todos los diputados."
+        },
+        {
+          "campo": "diputados.nominas.filas",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Cada fila: `idLegislador`, objeto del gasto, monto presupuestado, monto devengado y, si el pago corresponde a otro mes, ese mes. Montos en guaraníes. Objetos: 112 dieta, 113 gastos de representación, 114 aguinaldo, 133 bonificación por responsabilidad, 199 otros gastos del personal, 232 pasajes y viáticos."
+        },
+        {
+          "campo": "senado",
+          "origen": "propio",
+          "tipo": "objeto",
+          "descripcion": "Nóminas de la Cámara de Senadores."
+        },
+        {
+          "campo": "senado.fuente",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Página donde la cámara publica las nóminas."
+        },
+        {
+          "campo": "senado.leido",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Última lectura (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "senado.nominas",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Una por mes publicado, desde julio de 2023. Los meses que la cámara no publicó no están."
+        },
+        {
+          "campo": "senado.nominas.mes",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Mes de la nómina (`aaaa-mm`)."
+        },
+        {
+          "campo": "senado.nominas.nomina",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Enlace a la nómina oficial en PDF."
+        },
+        {
+          "campo": "senado.nominas.filas",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Cada fila: `idLegislador`, objeto del gasto, monto presupuestado, monto devengado y, si el pago corresponde a otro mes, ese mes. Montos en guaraníes. Objetos: 112 dieta, 113 gastos de representación, 114 aguinaldo, 133 bonificación por responsabilidad, 199 otros gastos del personal, 232 pasajes y viáticos."
+        }
+      ]
     }
   }
 }

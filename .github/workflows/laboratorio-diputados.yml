@@ -2,7 +2,8 @@
 # para la versión de prueba (#194, #195, #196, #198, #200, #217, #225).
 #
 # - Corre desde main, porque GitHub solo ejecuta las tareas programadas de la rama principal, pero confirma en la rama
-#   laboratorio. Lo único que llega al sitio publicado es la asistencia (#200): si pasa las pruebas, se copia a main.
+#   laboratorio. Lo único que llega al sitio publicado son la asistencia (#200) y los salarios (#52): si
+#   pasan las pruebas, se copian a main.
 # - La lista de sesiones, los legisladores y las votaciones oficiales son los de main, que se sincronizan a diario. Se usan
 #   para leer y comparar, y no se confirman en laboratorio.
 # - Lee las sesiones y los diarios nuevos y los de los últimos 60 días, y las nóminas nuevas y las de los últimos 2 meses.
@@ -84,9 +85,9 @@ jobs:
           npm ci --silent
           node pruebas/unidad/laboratorio.test.js
           node pruebas/unidad/audios.test.js
-          node pruebas/unidad/asistencia.test.js
+          node pruebas/unidad/laboratorio-asistencia.test.js
           node pruebas/unidad/debates.test.js
-          node pruebas/unidad/salarios.test.js
+          node pruebas/unidad/laboratorio-salarios.test.js
 
       - name: Confirmar en la rama laboratorio
         run: |
@@ -104,21 +105,29 @@ jobs:
           done
           exit 1
 
-      # La página /asistencia-diputados/ del sitio lee esta copia.
-      - name: Copiar la asistencia a main
+      # El sitio lee estas copias: la página /asistencia-diputados/ y las fichas de los legisladores (#52). Cada archivo pasa
+      # sus propias pruebas; si uno falla, queda su última copia y el otro se publica igual.
+      - name: Copiar la asistencia y los salarios a main
         run: |
           git fetch -q --depth 1 origin main
           git worktree add -q --detach "$RUNNER_TEMP/main" FETCH_HEAD
-          cp laboratorio/datos/asistencia-diputados.json "$RUNNER_TEMP/main/datos/propios/"
           ln -s "$PWD/sitio/node_modules" "$RUNNER_TEMP/main/sitio/node_modules"
+          for par in asistencia-diputados:asistencia salarios:salarios; do
+            archivo="${par%%:*}.json"
+            cp "laboratorio/datos/$archivo" "$RUNNER_TEMP/main/datos/propios/"
+            if (cd "$RUNNER_TEMP/main/sitio" && node "pruebas/unidad/${par##*:}.test.js"); then
+              git -C "$RUNNER_TEMP/main" add "datos/propios/$archivo"
+            else
+              git -C "$RUNNER_TEMP/main" checkout -q -- "datos/propios/$archivo"
+              echo "copia-de-$archivo" >> "$RUNNER_TEMP/fallas.txt"
+            fi
+          done
           cd "$RUNNER_TEMP/main"
-          (cd sitio && node pruebas/unidad/asistencia.test.js)
-          git add datos/propios/asistencia-diputados.json
           if git diff --cached --quiet; then
             echo "Nada que confirmar."
             exit 0
           fi
-          git commit -q -m "Asistencia de Diputados actualizada"
+          git commit -q -m "Asistencia y salarios actualizados"
           for intento in 1 2 3; do
             git push origin HEAD:main && exit 0
             git pull --rebase origin main

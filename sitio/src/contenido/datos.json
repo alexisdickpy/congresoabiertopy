@@ -39,6 +39,7 @@
     "cifrasCalculadasPorEsteProyecto": "Cifras calculadas por este proyecto (no oficiales)",
     "otrosArchivos": "Otros archivos",
     "sesionesDeDiputados": "Sesiones de la Cámara de Diputados desde el 22/01/2025, con el resultado de su control de quórum. Origen: Cámara de Diputados, Sesión Digital.",
-    "asistenciaDeDiputados": "Quiénes figuran presentes o ausentes en cada sesión de la Cámara de Diputados, según sus planillas de asistencia. No son las ausencias en votaciones nominales."
+    "asistenciaDeDiputados": "Quiénes figuran presentes o ausentes en cada sesión de la Cámara de Diputados, según sus planillas de asistencia. No son las ausencias en votaciones nominales.",
+    "salariosDeLegisladores": "Montos que figuran cada mes a nombre de cada legislador en la nómina de su cámara: dieta, gastos de representación y otros conceptos. No es el sueldo neto."
   }
 }

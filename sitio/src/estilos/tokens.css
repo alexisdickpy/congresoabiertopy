@@ -51,6 +51,12 @@
   --color-proyecto-tramite: var(--color-enlace);
   --color-proyecto-archivado: color-mix(in srgb, var(--color-borde-fuerte) 55%, var(--color-fondo));
 
+  /* Conceptos de la nómina en la ficha de cada legislador (#52) */
+  --color-salario-dieta: #007fa0;
+  --color-salario-representacion: #a85a00;
+  --color-salario-aguinaldo: #7c5ce0;
+  --color-salario-otros: #5e6b1f;
+
   /* Color de cada partido */
   --color-partido-anr: #ef4444;
   --color-partido-plra: #3b82f6;
@@ -178,6 +184,10 @@
   --color-borde: #2c2e35;
   --color-borde-fuerte: #6b7687;
   --color-enlace: #7fb0ff;
+  --color-salario-dieta: #1a9aa5;
+  --color-salario-representacion: #d98a1f;
+  --color-salario-aguinaldo: #9477f0;
+  --color-salario-otros: #7f9130;
   --color-enlace-visitado: #bda9ee;
   --color-acento: #f2a93b;
   --color-sobre-acento: #121316;

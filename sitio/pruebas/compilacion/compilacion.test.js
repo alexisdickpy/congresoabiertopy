@@ -19,6 +19,7 @@ import { menuPrincipal, vistasDeAnalisis } from "../../src/lib/navegacion.js";
 import { apoyo } from "../../src/lib/apoyo.js";
 import { parecidos } from "../../src/lib/parecidos.js";
 import { asistencia, asistenciaDe } from "../../src/lib/asistencia.js";
+import { guaranies, salarioDe } from "../../src/lib/salarios.js";
 import { sesionesDiputados } from "../../src/lib/sesiones.js";
 import { composicionPorBancada } from "../../src/lib/bancadas.js";
 import { ejemploDeUso } from "../../src/lib/ejemploPortada.js";
@@ -152,7 +153,8 @@ test("una ficha por legislador, con su historial enlazado a las fichas de ley", 
       }
     }
     const bytes = statSync(pagina(persona.url)).size;
-    assert.ok(bytes < 500_000, `${persona.url} pesa ${bytes} bytes`);
+    // Con el salario mes a mes (#52), la ficha con más votos pasa de 500 kB (unos 48 kB comprimida).
+    assert.ok(bytes < 550_000, `${persona.url} pesa ${bytes} bytes`);
   }
 });
 
@@ -825,6 +827,8 @@ test("ningún texto propio presenta AUSENTE como asistencia, faltas o inasistenc
       .replace(/<aside class="enlace-asistencia[^]*?<\/aside>/g, " ")
       .replace(/<section data-asistencia[^]*?<\/section>/g, " ")
       .replace(new RegExp(`<h2[^>]*id="${rutas.anclasMetodologia.asistencia}"[^]*?(?=<h2)`), " ")
+      // Los salarios (#52) hablan de los meses que faltan en las nóminas, no de personas.
+      .replace(new RegExp(`<h2[^>]*id="${rutas.anclasMetodologia.salarios}"[^]*?(?=<h2)`), " ")
       .replaceAll(textos.asistencia.pagina.titulo, " ");
   const aclaraciones = [...new Set(todosLosTextos(textos.rankings).flatMap((t) => unEspacio(t).match(/\([^()]*\bno\b[^()]*\)/gi) ?? []))];
   const urls = [rutas.inicio(), rutas.metodologia(), rutas.legisladores(), rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.partidos(), rutas.rankings(), rutas.documentacionApi(), rutas.documentacionMcp(), ...paginasDeVotaciones(), ...algunasVotaciones(), ...legisladores().map((p) => p.url)];
@@ -1499,4 +1503,20 @@ test("Pregúntale a un partido va debajo de las bancadas, se lee sin JavaScript 
   for (const [, url] of seccion.matchAll(/"(?:url|ley)":"(\/[^"]+)"/g)) enlaces.push(url);
   for (const url of enlaces) assert.ok(existsSync(pagina(url)), url);
   assert.ok(invitacion.includes(`href="${rutas.testAfinidad()}"`));
+});
+
+test("la ficha muestra el salario de quien figura en la nómina de su cámara", () => {
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.salarios}"`), "Sin la sección en la metodología");
+  for (const p of legisladores()) {
+    const bloque = ficha(p).bloques.find((b) => b.periodoVigente);
+    const s = bloque && salarioDe(bloque.id);
+    const pagina = leer(p.url);
+    assert.equal(pagina.includes('class="salario"'), Boolean(s), p.url);
+    assert.equal(pagina.split("data-salario-arriba").length - 1, s ? 2 : 0, p.url);
+    if (!s) continue;
+    assert.ok(pagina.includes(`id="${rutas.anclaSalario}"`), p.url);
+    for (const x of [s.mensual, s.acumulado]) assert.ok(pagina.includes(`>${guaranies(x.presupuestado)}<`), p.url);
+    assert.ok(pagina.includes(s.mensual.nomina.replaceAll("&", "&#38;")) || pagina.includes(s.mensual.nomina), p.url);
+    assert.ok(pagina.includes(textos.legisladores.salario.declaracion.titulo), p.url);
+  }
 });

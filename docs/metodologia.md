@@ -209,6 +209,18 @@ Decisión de alcance (#200). `/asistencia-diputados/` (`lib/asistencia.js`) usa 
 - **Verificación (25/12/2026).** Las 98 planillas usadas se leyeron también con otro programa: 97 coinciden nombre por nombre y en la restante el error era de la segunda lectura.
 - **Senado.** En construcción: sus actas nombran a los presentes al comenzar la sesión, pero falta revisarlas (#223).
 
+## Salarios de los legisladores
+
+Decisión de alcance (#52). La ficha de cada legislador (`lib/salarios.js`, `components/SalarioLegislador.astro`) usa `datos/propios/salarios.json`, una lectura propia de las nóminas mensuales en PDF que cada cámara publica por la Ley 5189/2014. El lector es `laboratorio/salarios.py`, en la rama `laboratorio`. El resultado se copia a `main` cada lunes (`.github/workflows/laboratorio-diputados.yml`) si pasa las pruebas.
+
+- **Por mes.** Objetos del gasto 112 (dieta) y 113 (gastos de representación), columna "presupuestado", de la última nómina con monto devengado y sin pagos de otro mes.
+- **Acumulado.** La suma de esos dos conceptos en todas las nóminas publicadas desde julio de 2023, con los pagos de otro mes. No cuenta las filas con devengado 0. No se estiman los meses sin nómina o con nómina incompleta: la ficha los nombra.
+- **Aparte, sin sumar.** Aguinaldo (114), bonificación por responsabilidad (133), otros gastos del personal (199) y pasajes y viáticos (232).
+- **No es el sueldo neto.** La nómina no explica la diferencia entre "presupuestado" y "devengado"; la ficha muestra los dos.
+- **Datos personales.** Los PDF incluyen a todo el personal y no se guardan. Solo quedan, de cada legislador, el mes, el concepto y los montos.
+- **Verificación (26/12/2026).** Una segunda lectura de las 79 nóminas coincide en 10.082 de los 10.083 registros. El restante, un renglón que la segunda lectura cortó, se comprobó en el PDF: el monto presupuestado es el guardado.
+- **Las cámaras no se suman ni se comparan.**
+
 ## NO VOTA y abstenciones en votaciones nominales
 
 Decisión de alcance (#38). Además de las ausencias, la ficha muestra otras dos cifras con **el mismo denominador**, todas las votaciones nominales del período en cuya lista oficial figura, de cualquier tipo de expediente.
