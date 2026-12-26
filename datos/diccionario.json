@@ -2168,6 +2168,124 @@
           "descripcion": "Lista oficial del mes."
         }
       ]
+    },
+    "palabras-diputados": {
+      "descripcion": "Cuántas veces se dijo cada palabra o frase en los debates de la Cámara de Diputados, en total, por mes y por diputado. Es un cálculo propio sobre el Diario de Sesiones. Incluye las palabras usadas al menos 40 veces, sin las de enlace.",
+      "archivos": [
+        "propios/palabras-diputados.json"
+      ],
+      "campos": [
+        {
+          "campo": "leido",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Última lectura (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "periodo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Período legislativo."
+        },
+        {
+          "campo": "camara",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Cámara."
+        },
+        {
+          "campo": "fuente",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Página donde la cámara publica los diarios."
+        },
+        {
+          "campo": "minimos",
+          "origen": "propio",
+          "tipo": "objeto",
+          "descripcion": "Usos mínimos para que entre una palabra (`palabra`) o una frase (`frase`)."
+        },
+        {
+          "campo": "reparto",
+          "origen": "propio",
+          "tipo": "objeto",
+          "descripcion": "Palabras dichas por diputados identificados (`diputados`) y sin unir a ninguno (`otros`)."
+        },
+        {
+          "campo": "sesiones",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Sesiones leídas: `fecha`, `tipo`, `url` del diario y `palabras` dichas por diputados."
+        },
+        {
+          "campo": "terminos",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Cada término: clave de búsqueda, forma más usada y usos en total. Su posición en la lista, desde 0, es su número."
+        },
+        {
+          "campo": "meses",
+          "origen": "propio",
+          "tipo": "objeto",
+          "descripcion": "Por mes (`aaaa-mm`): `palabras` en total y `c`, una sola lista con número de término y usos, de a dos."
+        },
+        {
+          "campo": "diputados",
+          "origen": "propio",
+          "tipo": "objeto",
+          "descripcion": "Por `idLegislador`: `palabras`, `intervenciones`, cantidad de `sesiones` y `c`, una sola lista con número de término, usos y sesiones en que lo usó, de a tres."
+        }
+      ]
+    },
+    "debates": {
+      "descripcion": "Lo que dijo cada diputado en los debates de la cámara, según el Diario de Sesiones, un archivo por diario. El texto es el oficial, sin corregir. No entran la conducción de la sesión ni la lectura de Secretaría. Está solo en el repositorio del proyecto; en el sitio se consulta con el buscador de la página Debate.",
+      "archivos": [
+        "propios/debates/*.json"
+      ],
+      "campos": [
+        {
+          "campo": "url",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Diario oficial en PDF."
+        },
+        {
+          "campo": "fecha",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Fecha de la sesión (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "tipo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Tipo de sesión."
+        },
+        {
+          "campo": "intervenciones",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Intervenciones, en orden."
+        },
+        {
+          "campo": "intervenciones.encabezado",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Quién habla, como figura en el diario."
+        },
+        {
+          "campo": "intervenciones.idLegislador",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "Diputado al que se unió; `null` si no se pudo unir con seguridad."
+        },
+        {
+          "campo": "intervenciones.paginas",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Página del PDF y texto dicho en ella. `[…]` reemplaza una decisión que anota el diario, como “-APROBADO-”."
+        }
+      ]
     }
   }
 }

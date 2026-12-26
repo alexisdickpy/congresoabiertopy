@@ -234,6 +234,18 @@ Decisión de alcance (#199). `/viajes/` (`lib/viajes.js`, `lib/viajesGraficos.js
 - **Fechas.** Las que no pueden ser se conservan, señaladas con `fechaDudosa`.
 - **Nombres.** El que no se puede unir con seguridad a un legislador no se cuenta (#215).
 
+## Palabras de los debates
+
+Decisión de alcance (#194, #198). `/debate/`, la portada y `/partidos/` usan el Diario de Sesiones de la Cámara de Diputados. Los lectores son `laboratorio/debates.py` y `laboratorio/palabras.py`, en la rama `laboratorio`. El resultado se copia a `main` cada lunes (`.github/workflows/laboratorio-diputados.yml`) si pasa las pruebas, siempre los dos juntos: `datos/propios/debates/` y `datos/propios/palabras-diputados.json`.
+
+- **Unidad.** Las palabras dichas por diputados. La conducción, la Secretaría y los invitados no cuentan.
+- **Palabras distintivas** (`lib/palabras.js`). Razón de probabilidades logarítmica con prior de Dirichlet informativo (Monroe, Colaresi y Quinn, 2008): z mayor que 1,96, al menos 10 usos y 1,5 veces más que el resto. En un partido, usadas por dos diputados o más; en un diputado, en tres sesiones o más. Mínimos para comparar: 20.000 palabras por partido y 5.000 por diputado.
+- **Nubes** (`lib/nube.js`). Se dibujan al compilar. El área de cada palabra crece con sus usos. Los nombres de pila sueltos no se muestran, porque a veces son de personas privadas.
+- **Buscador** (`lib/debates.js`, `lib/buscadorDebates.js`). El índice y el texto se reparten al compilar en archivos chicos, sin servidor; el navegador descarga solo los que necesita. Van con `noindex`: los buscadores no los muestran.
+- **Por partido.** Porcentaje de intervenciones de sus diputados en que aparece lo buscado, para que no pese cuántos diputados tiene.
+- **Sin interpretación.** No se clasifica a nadie a favor o en contra ni se resume lo que dijo.
+- **Senado.** No está (#204).
+
 ## NO VOTA y abstenciones en votaciones nominales
 
 Decisión de alcance (#38). Además de las ausencias, la ficha muestra otras dos cifras con **el mismo denominador**, todas las votaciones nominales del período en cuya lista oficial figura, de cualquier tipo de expediente.

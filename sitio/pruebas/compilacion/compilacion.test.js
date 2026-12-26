@@ -21,6 +21,7 @@ import { parecidos } from "../../src/lib/parecidos.js";
 import { asistencia, asistenciaDe } from "../../src/lib/asistencia.js";
 import { guaranies, salarioDe } from "../../src/lib/salarios.js";
 import { viajes, viajesDe } from "../../src/lib/viajes.js";
+import { palabras } from "../../src/lib/palabras.js";
 import { sesionesDiputados } from "../../src/lib/sesiones.js";
 import { composicionPorBancada } from "../../src/lib/bancadas.js";
 import { ejemploDeUso } from "../../src/lib/ejemploPortada.js";
@@ -589,8 +590,8 @@ test("mapa de diputados: una zona por departamento, la lista con cada diputado, 
   assert.equal((portada.match(/class="zona"/g) ?? []).length, m.zonas.length);
   assert.ok(portada.includes(`href="${rutas.mapaDiputados()}#${m.zonas[0].ancla}"`));
   assert.ok(portada.includes('class="mapa-lista" hidden') && portada.includes('id="mapa-detalle"'), "En la portada, la lista oculta alimenta el detalle");
-  // Orden de la portada (#92): más "rebeldes", coincidencia, test, MCP y API (#218), leyes por tema, mapa y votaciones.
-  const orden = ['data-analisis="rankings"', 'data-analisis="coincidencia"', 'id="test-portada"', 'class="usar-datos"', 'id="titulo-cuadro-temas"', 'id="mapa-portada"', 'data-analisis="votaciones"'].map((m) => portada.indexOf(m));
+  // Orden de la portada (#92): más "rebeldes", coincidencia, votan parecido, palabras (#194), test, MCP y API (#218), leyes por tema, mapa y votaciones.
+  const orden = ['data-analisis="rankings"', 'data-analisis="coincidencia"', 'data-analisis="parecidos"', `id="${rutas.anclaPalabras}"`, 'id="test-portada"', 'class="usar-datos"', 'id="titulo-cuadro-temas"', 'id="mapa-portada"', 'data-analisis="votaciones"'].map((m) => portada.indexOf(m));
   assert.ok(orden.every((n, i) => n >= 0 && (i === 0 || n > orden[i - 1])), `Orden de la portada ${orden}`);
   assert.ok(texto(rutas.mapaDiputados()).includes(fijo(textos.legisladores.mapa.diputadosEnEjercicioEnEl)));
   assert.ok(html.includes("Natural Earth"));
@@ -767,8 +768,12 @@ test("API pública: cada archivo publicado, su documentación, CORS y su índice
 
   // CORS solo para la API: /api/contacto es de otro servicio.
   const reglas = readFileSync(join(dist, "_headers"), "utf-8").split(/\r?\n/).filter((l) => l.trim() && !l.startsWith("#"));
-  assert.deepEqual(reglas.filter((l) => !/^\s/.test(l)), [`${rutas.carpetaApi()}*`]);
-  assert.ok(reglas.some((l) => l.trim() === "Access-Control-Allow-Origin: *"));
+  const deDebate = [`${rutas.debate()}indice/*`, `${rutas.debate()}textos/*`, rutas.debateGuia()];
+  assert.deepEqual(reglas.filter((l) => !/^\s/.test(l)), [`${rutas.carpetaApi()}*`, ...deDebate]);
+  const conCors = reglas.flatMap((l, i) => (l.trim() === "Access-Control-Allow-Origin: *" ? [reglas.slice(0, i).findLast((x) => !/^\s/.test(x))] : []));
+  assert.deepEqual(conCors, [`${rutas.carpetaApi()}*`]);
+  // Los archivos del buscador de debates no salen en los buscadores (#198).
+  for (const d of deDebate) assert.equal(reglas[reglas.indexOf(d) + 1].trim(), "X-Robots-Tag: noindex", d);
   const redirecciones = readFileSync(join(dist, "_redirects"), "utf-8");
   assert.ok(redirecciones.includes(`${rutas.carpetaApi()} ${rutas.archivoApi(INDICE)} 200`));
   assert.ok(!existsSync(join(dist, rutas.apiContacto())));
@@ -1537,4 +1542,34 @@ test("los viajes oficiales están en su página, en el menú y en cada ficha (#1
     assert.equal([...pagina.matchAll(/<i class="m-[a-z]+" title=/g)].length, v.paises.reduce((n, x) => n + x.total, 0), p.url);
     for (const c of v.listas) assert.ok(pagina.includes(rutas.viajesDeCamara(c, bloque.nombre)), `${p.url} ${c}`);
   }
+});
+
+test("Debate: primero las nubes y después el buscador, con todos los archivos que puede pedir (#194, #198)", () => {
+  const url = rutas.debate();
+  const html = leer(url);
+  assert.ok(!/<meta name="robots"[^>]*noindex/.test(html));
+  const orden = ['id="mas-usadas"', `id="${rutas.anclaPalabrasPartidos}"`, 'id="por-trimestre"', 'id="por-diputado"', `id="${rutas.anclaBuscadorDebate}"`, "data-debates"].map((x) => html.indexOf(x));
+  assert.ok(orden.every((n, i) => n > 0 && (!i || n > orden[i - 1])), `Orden ${orden}`);
+  const bytes = statSync(pagina(url)).size;
+  assert.ok(bytes < 1_000_000, `${url} pesa ${bytes} bytes`);
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.debate}"`), "Sin la sección en la metodología");
+  const abrir = (ruta) => JSON.parse(readFileSync(join(dist, ruta), "utf-8"));
+  const guia = abrir(rutas.debateGuia());
+  guia.primeras.forEach((palabra, n) => assert.ok(Object.hasOwn(abrir(rutas.debateIndice(n)), palabra), palabra));
+  guia.inicioTextos.forEach((desde, n) => assert.equal(abrir(rutas.debateTextos(n))[0].desde, desde));
+  assert.ok(!existsSync(join(dist, "datos", "propios", "debates")), "El texto de los debates está dos veces");
+});
+
+test("las nubes de cada partido están en Debate y en Partidos, lo que más se repite en Debate y en la portada, y aclaran que son de Diputados (#194)", () => {
+  const { partidos } = palabras();
+  for (const url of [rutas.debate(), rutas.partidos(), rutas.inicio()]) {
+    const html = leer(url);
+    assert.equal([...html.matchAll(/data-nube-partido="/g)].length, url === rutas.inicio() ? 0 : partidos.length, url);
+    assert.equal(html.includes('data-panel="frases"'), url !== rutas.partidos(), url);
+    assert.ok(html.includes(textos.debate.aviso.split("**")[1]), `${url} no aclara que es solo Diputados`);
+    for (const [, destino] of html.matchAll(/href="(\/debate\/[^"]*)" data-sugerida/g)) assert.ok(destino.endsWith(`#${rutas.anclaBuscadorDebate}`), destino);
+  }
+  const html = leer(rutas.partidos());
+  const [unidad, nubes, temas] = [rutas.anclaUnidadDeVoto, rutas.anclaPalabrasPartidos, rutas.anclaProyectosPorPartido].map((x) => html.indexOf(`id="${x}"`));
+  assert.ok(unidad < nubes && nubes < temas);
 });
