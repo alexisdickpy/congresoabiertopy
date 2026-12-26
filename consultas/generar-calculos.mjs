@@ -108,10 +108,10 @@ asunto("mas_proyectos", {
 });
 asunto("mas_leyes", {
   frase: pl.map((c) => { const f = orden(c.filas, (x) => x.ley)[0]; return `En ${c.nombre}, quien tiene más proyectos que ya son ley es ${f.nombre} (${f.sigla}): ${f.ley} de los ${f.total} que presentó.`; }).join(" "),
-  que: "qué legislador es autor de más o menos leyes, o tiene más o menos proyectos aprobados",
+  que: "qué legislador es autor de más o menos leyes, o tiene más o menos proyectos aprobados, en total, sin decir un tema",
   datos: pl.map((c) => `En ${c.nombre}, quienes figuran como autores de más proyectos que ya son ley: ${orden(c.filas, (f) => f.ley).slice(0, 5).map((f) => `${f.nombre} (${f.sigla}), ${f.ley} de ${f.total}`).join("; ")}. ${conMenos(c, "ley")}`),
   listas: pl.map((c) => ({ titulo: c.nombre, elementos: orden(c.filas, (f) => f.ley).slice(0, 10).map((f) => fila(f.nombre, `${f.ley} de ${f.total} proyectos (${pct(f.ley, f.total)})`, f.ley, { detalle: f.sigla, enlace: f.url })) })),
-  enlace: rutas.proyectosPresentados(), avisos: ["Se cuentan los proyectos que ya son ley, no los aprobados por una sola cámara. Una ley con varios autores cuenta para cada uno.", NO_SUMAR], seguir: ["¿Quién presentó más proyectos?"],
+  enlace: rutas.proyectosPresentados(), avisos: ["Se cuentan los proyectos que ya son ley, no los aprobados por una sola cámara, y solo los presentados desde julio de 2023. Una ley con varios autores cuenta para cada uno.", NO_SUMAR], seguir: ["¿Quién presentó más proyectos?"],
 });
 
 // Parecidos
@@ -146,18 +146,25 @@ asunto("legisladores_parecidos", {
   enlace: rutas.parecidos(), avisos: ["Solo cuenta las votaciones en que hubo desacuerdo. Votar parecido no significa que se pongan de acuerdo."], seguir: ["¿Quién vota parecido a Raúl Latorre?", "¿Qué partidos votan más parecido?"],
 });
 const ap = apo.apoyo(P);
+// Cuántos de cada partido están en el grupo "casi siempre a favor", de los que tienen votos suficientes.
+const apoyoPorPartido = (c) => {
+  const v = c.vistas.find((x) => x.gobierno === apo.CONSOLIDADO);
+  return v.siglas
+    .map((sigla) => ({ sigla, si: v.grupos[0].filter((n) => c.personas[n].sigla === sigla).length, total: v.grupos.flat().filter((n) => c.personas[n].sigla === sigla).length }))
+    .sort((a, b) => b.si / b.total - a.si / a.total || b.total - a.total);
+};
 asunto("apoyo_ejecutivo", {
-  que: "quiénes apoyaron o votaron con el Poder Ejecutivo o el gobierno",
+  que: "quiénes o qué partidos apoyaron o votaron con el Poder Ejecutivo o el gobierno",
   datos: ap.camaras.map((c, i) => {
     const v = c.vistas.find((x) => x.gobierno === apo.CONSOLIDADO);
     return `En ${comp[i].nombre}, con ${v.votaciones.length} votaciones sobre pedidos del Ejecutivo: ${v.grupos[0].length} votaron a favor casi siempre, ${v.grupos[1].length} a veces y ${v.grupos[2].length} casi nunca.`;
-  }),
+  }).concat(ap.camaras.map((c, i) => `Por partido, legisladores de ${comp[i].nombre} que votaron casi siempre a favor de lo que pidió el Ejecutivo: ${apoyoPorPartido(c).map((x) => `${x.sigla}, ${x.si} de ${x.total} (${pct(x.si, x.total)})`).join("; ")}.`)),
   listas: ap.camaras.map((c, i) => {
     const v = c.vistas.find((x) => x.gobierno === apo.CONSOLIDADO);
     const t = v.grupos.reduce((s, g) => s + g.length, 0);
     return { titulo: comp[i].nombre, elementos: ["Casi siempre a favor", "A veces a favor", "Casi nunca a favor"].map((n, k) => fila(n, `${v.grupos[k].length} (${pct(v.grupos[k].length, t)})`, v.grupos[k].length)) };
-  }),
-  enlace: rutas.apoyo(), avisos: ["Cuenta solo las votaciones en que hubo desacuerdo sobre lo que pidió el Ejecutivo."], seguir: ["¿Qué senadores votan parecido?"],
+  }).concat(ap.camaras.map((c, i) => ({ titulo: `${comp[i].nombre}: votaron casi siempre a favor, por partido`, elementos: apoyoPorPartido(c).map((x) => fila(x.sigla, `${x.si} de ${x.total} (${pct(x.si, x.total)})`, x.si / x.total)) }))),
+  enlace: rutas.apoyo(), avisos: ["Cuenta solo las votaciones en que hubo desacuerdo sobre lo que pidió el Ejecutivo. El partido es el actual."], seguir: ["¿Qué senadores votan parecido?"],
 });
 const pp = porPartido.proyectosPorPartido(P);
 asunto("temas_de_partidos", {

@@ -151,13 +151,19 @@ const dia = (a, m, d) => new Date(Date.UTC(a, m, d)).toISOString().slice(0, 10);
 /** Período que pide la pregunta. `hoy` es una fecha "AAAA-MM-DD". */
 export function fechas(texto, hoy) {
   const n = normalizar(texto);
-  const [a, m] = hoy.split("-").map(Number);
+  const [a, m, d] = hoy.split("-").map(Number);
   const anio = (x) => ({ desde: `${x}-01-01`, hasta: `${x}-12-31` });
   const mes = n.match(new RegExp(`\\b(${MESES.join("|").replace("septiembre", "sep?tiembre|setiembre")})(?: de(?:l)?)?(?: (20\\d\\d))?\\b`));
   if (mes && mes[1] !== undefined) {
     const i = /^se/.test(mes[1]) ? 8 : MESES.indexOf(mes[1]);
     const x = Number(mes[2] ?? (i + 1 > m ? a - 1 : a));
     return { desde: dia(x, i, 1), hasta: dia(x, i + 1, 0) };
+  }
+  // Las semanas empiezan el lunes.
+  const semana = /\besta semana\b/.test(n) ? 0 : /\bsemana (pasada|anterior)\b/.test(n) ? 1 : null;
+  if (semana !== null) {
+    const lunes = d - ((new Date(`${hoy}T00:00:00Z`).getUTCDay() + 6) % 7) - 7 * semana;
+    return { desde: dia(a, m - 1, lunes), hasta: dia(a, m - 1, lunes + 6) };
   }
   if (/\beste mes\b/.test(n)) return { desde: dia(a, m - 1, 1), hasta: dia(a, m, 0) };
   if (/\b(el )?mes pasado\b/.test(n)) return { desde: dia(a, m - 2, 1), hasta: dia(a, m - 1, 0) };
@@ -195,7 +201,7 @@ export function metrica(texto) {
 
 // Palabras de la pregunta que no son el tema.
 const RELLENO = new Set(
-  "a al con de del el en la las lo los o u y e para por x que q se su sus un una unos unas es son fue ser era hay ay ahi algun alguna algunos algunas sobre acerca respecto relacion tema temas tiene tienen tenga tengan ver cual cuales como cuando donde quien quienes kien cuanto cuanta cuantos cuantas me te le les nos si no ya ese esa eso este esta esto mas muy todo toda todos todas ley leyes lei leis proyecto proyectos projecto projectos expediente voto votos votar votaron votacion votaciones boto botos resultado resultados senado senador senadora senadores senadoras diputado diputada diputados diputadas camara camaras congreso nacional nacionales legislador legisladora legisladores partido bancada sancionada sancionadas sancionado sancionados promulgado promulgados promulgada promulgadas convertido convertidos convirtieron convirtio aprobada aprobadas aprobado aprobados aprobo aprobaron tramite estado existe existen busca buscar buscame quiero kiero saber sabes mostrame mostrar dame pasame decime contame info informacion datos lista che year año años ano anos pasado ultimo ultima ultimos ultimas ultimamente recientes reciente nuevo nueva nuevos nuevas ingreso presentado presentados presentada presentaron presento paso favor contra porfa favor durante desde hasta entre estan esta vigente vigentes actual actualmente algo cosa cosas fueron hubo habia hacer trata tratan refiere referente figura figuran abstuvo abstencion abstenciones ausente ausencias falto faltas historial vez veces salio salieron quedo ingresaron ayer hoy mes meses semana semanas dia dias cada nominal nominales registro registros"
+  "a al con de del el en la las lo los o u y e para por x que q se su sus un una unos unas es son fue ser era hay ay ahi algun alguna algunos algunas sobre acerca respecto relacion tema temas tiene tienen tenga tengan ver cual cuales como cuando donde quien quienes kien cuanto cuanta cuantos cuantas me te le les nos si no ya ese esa eso este esta esto mas muy todo toda todos todas ley leyes lei leis proyecto proyectos projecto projectos expediente voto votos votar votaron votacion votaciones boto botos resultado resultados senado senador senadora senadores senadoras diputado diputada diputados diputadas camara camaras congreso nacional nacionales legislador legisladora legisladores partido bancada sancionada sancionadas sancionado sancionados rechazado rechazados archivado archivados retirado retirados vetado vetados logro lograron convertir sancionaron promulgado promulgados promulgada promulgadas convertido convertidos convirtieron convirtio aprobada aprobadas aprobado aprobados aprobo aprobaron tramite estado existe existen busca buscar buscame quiero kiero saber sabes mostrame mostrar dame pasame decime contame info informacion datos lista che year año años ano anos pasado ultimo ultima ultimos ultimas ultimamente recientes reciente nuevo nueva nuevos nuevas ingreso presentado presentados presentada presentaron presento paso favor contra porfa favor durante desde hasta entre estan esta vigente vigentes actual actualmente algo cosa cosas fueron hubo habia hacer trata tratan refiere referente figura figuran abstuvo abstencion abstenciones ausente ausencias falto faltas historial vez veces salio salieron quedo ingresaron ayer hoy mes meses semana semanas dia dias cada nominal nominales registro registros"
     .split(" "),
 );
 const RELLENO_CON_SONIDO = [...RELLENO].filter((p) => p.length >= 5).map(conSonido);

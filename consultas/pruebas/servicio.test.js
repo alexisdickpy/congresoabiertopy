@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { contexto } from "../../mcp/pruebas/apoyo.js";
-import { vocabulario, vocabularioListo } from "../extraer.js";
+import { fechas, vocabulario, vocabularioListo } from "../extraer.js";
 import { entorno } from "../local.mjs";
 import { idsCon } from "../respuestas.js";
 import { consultar, entender, atender, claveDeVisitante, conMemoria } from "../servicio.js";
@@ -114,9 +114,24 @@ test("los proyectos aprobados no se confunden con los presentados", async () => 
     const r = await consultar({ sitio: SITIO, pedir: contexto().pedir, modelo: async () => ({ choices: [{ message: { content: contenido } }] }), vocabulario: vocabularioListo(palabras), hoy: "2026-12-26" }, pregunta);
     return r.entendido?.datos.asunto ?? r.estado;
   };
-  for (const p of ["y quien tiene mas proyectos aprobados", "¿Qué senador logró más proyectos sancionados?", "¿Quién tiene más proyectos convertidos en ley?", "quién presentó más proyectos que son ley", "¿A quién le aprobaron más proyectos?", "¿Qué diputado tiene menos proyectos aprobados?"]) assert.equal(await con(p), "mas_leyes", p);
+  for (const p of ["y quien tiene mas proyectos aprobados", "¿Qué senador logró más proyectos sancionados?", "¿Quién tiene más proyectos convertidos en ley?", "quién presentó más proyectos que son ley", "¿A quién le aprobaron más proyectos?", "¿Quién logró convertir en ley más proyectos?", "¿Qué diputado tiene menos proyectos aprobados?"]) assert.equal(await con(p), "mas_leyes", p);
   for (const p of ["¿Quién presentó más proyectos?", "¿Qué diputado tiene más proyectos?"]) assert.equal(await con(p), "mas_proyectos", p);
   for (const p of ["¿Quién tiene más proyectos rechazados?", "¿Qué senador tiene más proyectos con media sanción?", "¿Quién tiene más proyectos sin aprobar?", "¿Qué partido tiene más proyectos aprobados?"]) assert.equal(await con(p), "sin_datos", p);
+  const tipo = async (pregunta, mas) => {
+    const contenido = JSON.stringify({ tipo: "asunto", persona: "", ley: "", texto: "", metrica: "", asunto: "mas_leyes", relacionadas: [], ...mas });
+    const r = await consultar({ sitio: SITIO, pedir: contexto().pedir, modelo: async () => ({ choices: [{ message: { content: contenido } }] }), vocabulario: vocabularioListo(palabras), hoy: "2026-12-26" }, pregunta);
+    return [r.entendido?.tipo ?? r.estado, r.entendido?.datos.asunto ?? r.entendido?.datos.aprobados].filter(Boolean).join(" ");
+  };
+  assert.equal(await tipo("¿Quién tiene más proyectos aprobados sobre salud?"), "autores_por_tema true");
+  assert.equal(await tipo("proyectos aprobados sobre educación"), "buscar_leyes");
+  assert.equal(await tipo("¿Cuántos proyectos se aprobaron en 2025?", { asunto: "cuantos_proyectos" }), "buscar_leyes");
+  assert.equal(await tipo("¿Cuántos proyectos se aprobaron?", { asunto: "cuantos_proyectos" }), "asunto cuantas_leyes");
+  assert.equal(await tipo("¿Quién tiene más proyectos rechazados?", { tipo: "ranking_de_legisladores", texto: "rechazados", metrica: "distinto", asunto: "" }), "sin_datos");
   const calculos = JSON.parse(fs.readFileSync(new URL("../calculos.json", import.meta.url)));
   for (const t of Object.values(calculos.temas)) assert.ok(t.aprobados.proyectos <= t.proyectos);
+});
+
+test("esta semana y la semana pasada, de lunes a domingo", () => {
+  assert.deepEqual(fechas("leyes de la semana pasada", "2026-12-26"), { desde: "2026-12-14", hasta: "2026-12-20" });
+  assert.deepEqual(fechas("leyes de esta semana", "2027-01-03"), { desde: "2026-12-28", hasta: "2027-01-03" });
 });

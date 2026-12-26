@@ -154,7 +154,7 @@ const DE_FICHA = /\b(viaj\w*|sueldo|salario|dieta|gana|cobra|percibe|patrimonio|
 const PIDE_QUIEN = /\bquien(es)?\b|\b(que|cual|cuales) (legislador|senador|diputad|parlamentari)/;
 
 // "Proyectos aprobados" son los que ya son ley. La media sanción es otra cosa, y los demás estados no tienen ranking.
-const APROBADOS = /\bproyect\w*\b.*\b(aprobad[oa]s?|aprob(o|aron)|sancionad[oa]s?|promulgad[oa]s?|convertid[oa]s?|convirtieron|convirtio|(son|fueron|es|volvieron|hicieron) ley(es)?)\b|\baprob(o|aron)\b.*\bproyect/;
+const APROBADOS = /\bproyect\w*\b.*\b(sancion|promulg)(o|aron)\b|\bconv(ert|irt)\w* .*\bley(es)?\b.*\bproyect|\bproyect\w*\b.*\b(aprobad[oa]s?|aprob(o|aron)|sancionad[oa]s?|promulgad[oa]s?|convertid[oa]s?|convirtieron|convirtio|(son|fueron|es|volvieron|hicieron) ley(es)?)\b|\baprob(o|aron)\b.*\bproyect/;
 const NO_ES_LEY = /\bmedia sancion\b|\b(no|sin) (\w+ )?(aprob|sancion|promulg|convert|convirti|son ley)/;
 const OTRO_ESTADO = /\bproyect\w*\b.*\b(rechazad|archivad|retirad|vetad|pendiente|en tramite|sin aprobar|media sancion|no aprobad)/;
 const COMPARA = /\b(mas|menos|mayor|menor)\b/;
@@ -195,7 +195,10 @@ function corregir(tipo, d, pregunta) {
     d.asunto = "mas_leyes";
     return "asunto";
   }
+  // Con un tema, el total general no contesta: "quién tiene más proyectos aprobados sobre salud".
+  if (tipo === "asunto" && !d.persona && d.texto && ["mas_proyectos", "mas_leyes"].includes(d.asunto)) tipo = PIDE_QUIEN.test(n) ? "autores_por_tema" : "buscar_proyectos";
   // Sin persona ni autores, los proyectos aprobados son las leyes.
+  if (tipo === "asunto" && d.asunto === "cuantos_proyectos" && d.aprobados && !d.persona) d.asunto = "cuantas_leyes";
   if (tipo === "buscar_proyectos" && d.aprobados && !d.persona && !d.expediente && !PIDE_QUIEN.test(n)) tipo = "buscar_leyes";
   if (!d.persona && ((claro === "quien_lo_hace" && !deLegisladores) || (["mas_proyectos", "mas_leyes"].includes(claro) && (["ranking_de_legisladores", "aclarar", "asunto"].includes(tipo) || (["buscar_leyes", "buscar_proyectos"].includes(tipo) && !d.texto))))) {
     d.asunto = claro;
@@ -265,7 +268,10 @@ export function interpretar(pregunta, elegido, legisladores, hoy, { minimo = MIN
     d.metrica ??= elegido.metrica || undefined;
     d.asunto = (tipo === "asunto" && ASUNTOS.includes(elegido.asunto) && elegido.asunto) || asuntoPorPalabras(pregunta);
     if (asuntoPorPalabras(pregunta) === "declaraciones_juradas") d.asunto = "declaraciones_juradas";
+    const propio = d.texto;
     d.texto = temaDelModelo(elegido.texto ?? "", pregunta, d.persona);
+    // El modelo a veces se olvida del tema al elegir un total: "más proyectos aprobados sobre salud".
+    if (!d.texto && !d.persona && ["mas_proyectos", "mas_leyes"].includes(d.asunto) && /\b(sobre|acerca)\b/.test(normalizar(pregunta))) d.texto = propio;
   }
   if (["buscar_leyes", "buscar_proyectos"].includes(tipo) && d.texto && !d.persona && !d.personaAmbigua) {
     const quien = autor(d.texto, pregunta, legisladores, d.camara);
