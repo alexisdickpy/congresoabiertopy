@@ -110,6 +110,9 @@ const CON_INTERROGATIVO = /^(¿?\s*)?(y |pero |entonces )?(que|quien|quienes|cua
 /** El texto que escribió el modelo, sin formato y sin un "Sí," que no responde a nada ("¿Cuántos hay?" "Sí, hay 45"). */
 export function textoDe(salida, pregunta = "") {
   const t = String(salida?.choices?.[0]?.message?.content ?? salida?.response ?? "").trim().replace(/^["“]|["”]$/g, "").replace(/\*\*/g, "").replace(/\s+/g, " ");
+  // "No. Los registros muestran que viajó 4 veces": el no contradice lo que sigue.
+  const resto = t.replace(/^no[,.]\s+/i, "");
+  if (resto !== t && !/\b(no|ya|ningun\w*|nunca|tampoco|sin|solo)\b/.test(normalizar(resto))) return resto[0].toUpperCase() + resto.slice(1);
   if (!CON_INTERROGATIVO.test(normalizar(pregunta)) && !/^y\b/.test(normalizar(pregunta)) && !/\b(mucho|poco|bien|mal)\b/.test(normalizar(pregunta)) && /\?|^(es|son|hay|tiene|existe)\b/.test(pregunta)) return t;
   return t.replace(/^(sí|no)[,.]\s+(\p{L})/iu, (_, __, l) => l.toUpperCase());
 }

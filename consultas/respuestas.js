@@ -90,6 +90,14 @@ async function buscarPorTitulo(ctx, conjunto, texto, relacionadas = []) {
     // Una expresión que está en muchos títulos ("presupuesto") no dice nada sobre lo que se preguntó.
     if (ids.length <= MAXIMO_RELACIONADOS) for (const id of ids) if (!exactos.includes(id)) cuenta.set(id, (cuenta.get(id) ?? 0) + 1);
   }
+  // Si nada se parece y el tema tiene tres palabras o más, sirven los títulos a los que les falta una ("gasto público").
+  const p = terminos(texto);
+  if (!exactos.length && !cuenta.size && p.length > 2) {
+    for (const falta of p) {
+      const ids = idsCon(indice, p.filter((x) => x !== falta));
+      if (ids.length <= MAXIMO_RELACIONADOS) for (const id of ids) cuenta.set(id, 1);
+    }
+  }
   return { exactos, relacionados: [...cuenta].sort((a, b) => b[1] - a[1]).map(([id]) => id) };
 }
 const fecha = (iso) => iso.split("-").reverse().join("/");
@@ -187,7 +195,7 @@ async function relacionadosDe(ctx, conjunto, d, relacionadas, elemento) {
   const { total, registros } = enPeriodo(await leerTexto(ctx, `${conjunto}.json`), clave, d, ids, (id) => `/api/v1/${conjunto}/${id}.json`);
   if (!total) return null;
   const que = conjunto === "leyes" ? plural(total, "ley", "leyes") : plural(total, "proyecto de ley", "proyectos de ley");
-  return { resumen: exactos.length ? `${que} sobre “${d.texto}”.` : `Ningún título dice “${d.texto}”, pero encontré ${que} que podrían estar relacionados. Es una búsqueda aproximada.`, listas: [lista(exactos.length ? "Resultados" : "Podrían estar relacionados", total, registros.map(elemento))], avisos: [AVISO_APROXIMADO] };
+  return { fija: !exactos.length, resumen: exactos.length ? `${que} sobre “${d.texto}”.` : `Ningún título dice “${d.texto}”, pero encontré ${que} que podrían estar relacionados. Es una búsqueda aproximada.`, listas: [lista(exactos.length ? "Resultados" : "Podrían estar relacionados", total, registros.map(elemento))], avisos: [AVISO_APROXIMADO] };
 }
 
 async function buscarLeyesOProyectos(ctx, conjunto, d) {
@@ -302,6 +310,7 @@ const RESPUESTAS = {
     listas.push(lista(aproximado ? "Proyectos que podrían estar relacionados" : "Proyectos", ids.length, registros.map(elementoProyecto(ctx))));
     return {
       meta,
+      fija: aproximado,
       resumen: `${aproximado ? "Resultado aproximado: encontré" : "Encontré"} ${plural(ids.length, "proyecto de ley", "proyectos de ley")} ${aproximado ? `que ${ids.length === 1 ? "podría" : "podrían"} tratar de “${d.texto}”` : `sobre “${d.texto}”`}. ${listas.slice(0, -1).map((l) => `En ${l.titulo.split(" ")[0]}, quien figura en más es ${l.elementos[0].titulo}, con ${l.elementos[0].cifras}.`).join(" ")}`,
       listas,
       enlace,
@@ -468,11 +477,13 @@ const RESPUESTAS = {
     };
   },
 
-  async ficha_de_partido(ctx, d) {
+  async ficha_de_partido(ctx, d, pregunta) {
     const { meta, datos } = await leer(ctx, `partidos/${d.partido}.json`);
     const p = datos._propio;
+    const temas = calculos.asuntos.temas_de_partidos.listas.flatMap((l) => l.elementos.filter((x) => x.enlace === RUTAS.partido(d.partido)).map((x) => `En ${l.titulo}, el tema con más proyectos es ${x.detalle}: ${x.cifras}.`));
     return {
       meta,
+      frase: /\btemas?\b|\bocupa/.test(normalizar(pregunta)) && temas.length ? temas.join(" ") : `${p.nombre}: ${p.porCamara.map((c) => `${num(c.legisladoresEnEjercicio)} en ${nombreDeCamara(c.camara)}`).join(" y ")}, en ejercicio.`,
       resumen: `${p.nombre}${p.sigla ? ` (${p.sigla})` : ""}.`,
       cifras: [
         ...p.porCamara.map((c) => ({ etiqueta: `${nombreDeCamara(c.camara)}, en ejercicio`, valor: num(c.legisladoresEnEjercicio) })),

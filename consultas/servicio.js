@@ -9,6 +9,7 @@ import { comprobar, hechos, pedidoRedaccion, textoDe } from "./redactar.js";
 export const MODELO = "@cf/zai-org/glm-4.7-flash";
 export const MAXIMO_PREGUNTA = 300;
 const ESPERA_MODELO = 9000;
+const DE_LO_ANTERIOR = /\b(de )?(esas|esos|ellas|ellos)\b/i;
 const ESPERA_REINTENTO = 4000;
 const ESPERA_REDACCION = 8000;
 
@@ -118,7 +119,10 @@ export async function consultar(ctx, original, persona, anterior) {
   const elegida = persona && legisladores.find((l) => l._propio.slug === persona);
   const elegido = await entender(ctx, original, legisladores, anterior);
   const completa = anterior && typeof elegido.completa === "string" ? elegido.completa.trim().slice(0, MAXIMO_PREGUNTA) : "";
-  const pregunta = completa || original;
+  // "¿Cuáles de esas son de 2026?" sigue hablando del tema anterior, aunque el modelo no lo repita.
+  const sobreLoAnterior = anterior && DE_LO_ANTERIOR.test(original);
+  const pregunta = sobreLoAnterior ? `${anterior} ${original.replace(DE_LO_ANTERIOR, "")}`.slice(0, MAXIMO_PREGUNTA) : completa || original;
+  if (sobreLoAnterior && !elegido.texto) elegido.texto = extraer(anterior, legisladores, ctx.hoy).texto ?? "";
   const consulta = interpretar(pregunta, elegido, legisladores, ctx.hoy, { conModelo: true, vocabulario: ctx.vocabulario, persona: elegida?._propio.slug });
 
   if (consulta.tipo === "sin_datos") return cuerpo("sin_datos", { pregunta, mensaje: MENSAJES.sin_datos, enlaces: enlacesDeBusqueda(ctx.sitio), seguir: EJEMPLOS });

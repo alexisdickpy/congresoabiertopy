@@ -57,3 +57,9 @@ test("no deja decir que no hay cuando el programa encontró", () => {
   assert.ok(!comprobar("No hay registros de leyes sancionadas en 2026.", datos, "¿Cuántas leyes salieron este año?").bien);
   assert.ok(comprobar("En 2026 se sancionaron 113 leyes.", datos, "¿Cuántas leyes salieron este año?").bien);
 });
+
+test("quita un no que contradice lo que sigue, y deja el que corresponde", () => {
+  const salida = (t) => ({ choices: [{ message: { content: t } }] });
+  assert.equal(textoDe(salida("No. Los registros muestran que viajó 4 veces."), "¿Natalicio Chase viajó?"), "Los registros muestran que viajó 4 veces.");
+  assert.equal(textoDe(salida("No, ya no figura en ejercicio."), "¿Kattya González sigue siendo senadora?"), "No, ya no figura en ejercicio.");
+});

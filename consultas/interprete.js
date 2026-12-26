@@ -129,7 +129,7 @@ const POR_PALABRAS = [
   ["cuantas_votaciones", /cuant[ao]s votaciones/],
   ["cuantos_legisladores", /cuant[ao]s (legisladores|parlamentarios|senadores|diputados)( \w+)? hay|cuant[ao]s (legisladores|parlamentarios|senadores|diputados)$/],
   ["mas_proyectos", /(presento|presentaron|tiene|tienen) (mas|menos) proyectos( en total)?$|(mas|menos) proyectos (presento|tiene)/],
-  ["mas_leyes", /\b(mas|menos) leyes (tiene|presento|logro)|(senador|diputad|legislador|quien)\w* .*(tiene|autor|logro) .*\b(mas|menos) leyes/],
+  ["mas_leyes", /\b(mas|menos) leyes (tiene|presento|logro|hizo)|(senador|diputad|legislador|quien)\w* .*(tiene|autor|logro|hizo) .*\b(mas|menos) leyes/],
   ["temas_de_proyectos", /tema.*proyectos/],
   ["temas_de_leyes", /tema.*(mas|menos) (leyes|sancion)/],
   ["cuantos_proyectos", /cuant[ao]s proyectos/],
@@ -191,6 +191,16 @@ function corregir(tipo, d, pregunta) {
   const lugar = n.match(/\b(?:diputad|senador|legislador)\w* (?:son |es |hay )?(?:de|del|por) (\w+)/)?.[1];
   if (tipo === "lista_de_legisladores" && !d.partido && !d.departamento && lugar && !/^(la|el|los|las|paraguay|congreso|camara|hoy|ahora|este|esta|ambas|cada)$/.test(lugar)) return "aclarar";
   if (tipo === "aclarar" && d.asunto) return "asunto";
+  // Con fechas, el total sale del listado: el general es de todo el período.
+  if (tipo === "asunto" && (d.desde || d.hasta)) {
+    if (d.asunto === "cuantos_proyectos") return "buscar_proyectos";
+    if (d.asunto === "cuantas_leyes") return "buscar_leyes";
+  }
+  if (d.persona && /\bcuantas leyes (tiene|hizo|presento|logro)\b/.test(n)) return "ficha_de_legislador";
+  if (!d.persona && tipo === "ranking_de_legisladores" && ["viajes", "salarios"].includes(claro)) {
+    d.asunto = claro;
+    return "asunto";
+  }
   if (tipo === "asunto" && d.asunto === "cuantos_legisladores" && d.partido) return "lista_de_legisladores";
   if (tipo === "aclarar" && d.departamento && !d.persona) return "lista_de_legisladores";
   if (SIN_RESPUESTA.includes(tipo)) return tipo;

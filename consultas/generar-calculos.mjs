@@ -93,17 +93,23 @@ asunto("temas_de_proyectos", {
   enlace: rutas.proyectos(), avisos: ["Los temas son una clasificación de Congreso Abierto. Un proyecto puede tener más de uno."], seguir: ["¿Qué legislador presentó más proyectos sobre Salud?"],
 });
 const pl = porLeg.proyectosPorLegislador(P);
+const conMenos = (c, k) => {
+  const v = c.filas.filter((f) => f.vigente);
+  const minimo = Math.min(...v.map((f) => f[k]));
+  const son = v.filter((f) => f[k] === minimo);
+  return `De los que están en ejercicio en ${c.nombre}, los que menos tienen son ${son.length > 4 ? `${son.length} legisladores` : son.map((f) => `${f.nombre} (${f.sigla})`).join("; ")}, con ${minimo}.`;
+};
 asunto("mas_proyectos", {
   frase: pl.map((c) => { const f = orden(c.filas, (x) => x.total)[0]; return `En ${c.nombre}, quien figura como autor de más proyectos de ley es ${f.nombre} (${f.sigla}), con ${f.total}.`; }).join(" "),
   que: "qué legislador presentó más o menos proyectos de ley en total, sin decir un tema",
-  datos: pl.map((c) => `En ${c.nombre}, quienes figuran como autores de más proyectos de ley: ${orden(c.filas, (f) => f.total).slice(0, 5).map((f) => `${f.nombre} (${f.sigla}), ${f.total}, de los que ${f.ley} son ley`).join("; ")}. Sin ningún proyecto: ${c.filas.filter((f) => !f.total && f.vigente).length} en ejercicio.`),
+  datos: pl.map((c) => `En ${c.nombre}, quienes figuran como autores de más proyectos de ley: ${orden(c.filas, (f) => f.total).slice(0, 5).map((f) => `${f.nombre} (${f.sigla}), ${f.total}, de los que ${f.ley} son ley`).join("; ")}. ${conMenos(c, "total")}`),
   listas: pl.map((c) => ({ titulo: c.nombre, elementos: orden(c.filas, (f) => f.total).slice(0, 10).map((f) => fila(f.nombre, `${plural(f.total, "proyecto", "proyectos")}; ${f.ley} son ley (${pct(f.ley, f.total)})`, f.total, { detalle: f.sigla, enlace: f.url })) })),
   enlace: rutas.proyectosPresentados(), avisos: ["Un proyecto con varios autores cuenta para cada uno. Presentar más no significa trabajar mejor.", NO_SUMAR], seguir: ["¿Quién tiene más leyes de su autoría?", "¿Qué legislador presentó más proyectos sobre Salud?"],
 });
 asunto("mas_leyes", {
   frase: pl.map((c) => { const f = orden(c.filas, (x) => x.ley)[0]; return `En ${c.nombre}, quien figura como autor de más leyes es ${f.nombre} (${f.sigla}), con ${f.ley}.`; }).join(" "),
-  que: "qué legislador es autor de más leyes sancionadas",
-  datos: pl.map((c) => `En ${c.nombre}, quienes figuran como autores de más proyectos que ya son ley: ${orden(c.filas, (f) => f.ley).slice(0, 5).map((f) => `${f.nombre} (${f.sigla}), ${f.ley}`).join("; ")}.`),
+  que: "qué legislador es autor de más o menos leyes sancionadas",
+  datos: pl.map((c) => `En ${c.nombre}, quienes figuran como autores de más proyectos que ya son ley: ${orden(c.filas, (f) => f.ley).slice(0, 5).map((f) => `${f.nombre} (${f.sigla}), ${f.ley}`).join("; ")}. ${conMenos(c, "ley")}`),
   listas: pl.map((c) => ({ titulo: c.nombre, elementos: orden(c.filas, (f) => f.ley).slice(0, 10).map((f) => fila(f.nombre, `${f.ley} de ${f.total} proyectos (${pct(f.ley, f.total)})`, f.ley, { detalle: f.sigla, enlace: f.url })) })),
   enlace: rutas.proyectosPresentados(), avisos: ["Una ley con varios autores cuenta para cada uno.", NO_SUMAR], seguir: ["¿Quién presentó más proyectos?"],
 });
@@ -112,6 +118,7 @@ asunto("mas_leyes", {
 const cuadros = coin.coincidencia(P).cuadros;
 asunto("partidos_parecidos", {
   frase: cuadros.map((c, i) => { const l = portada.paresConPorcentaje(c); const x = l[0]; const z = l.at(-1); return `En ${comp[i].nombre}, los que más coinciden al votar son ${x.a} y ${x.b} (${x.porcentajeTexto}), y los que menos, ${z.a} y ${z.b} (${z.porcentajeTexto}).`; }).join(" "),
+  fija: true,
   que: "qué partidos votan más parecido o más distinto entre sí",
   datos: cuadros.map((c, i) => {
     const l = portada.paresConPorcentaje(c);
@@ -170,7 +177,7 @@ for (const g of gv) for (const p of g.personas) if (!p.otraCamara) de(slugDe(p.u
 asunto("viajes", {
   frase: gv.map((g) => `En ${g.nombre}, quien más viajó es ${g.personas[0].nombre} (${g.personas[0].sigla}), con ${g.personas[0].total} viajes.`).join(" "),
   que: "quién viajó más, viajes oficiales, a qué países viajan",
-  datos: gv.map((g) => `Según la lista de ${g.id === "senado" ? "la Cámara de Senadores (desde julio de 2023)" : "la Cámara de Diputados"}, hay ${g.total} viajes realizados. Quienes más viajaron: ${g.personas.slice(0, 5).map((p) => `${p.nombre} (${p.sigla}), ${p.total}`).join("; ")}. Los países más visitados: ${g.paises.slice(0, 3).map((p) => `${p.nombre}, ${p.total}`).join("; ")}.`),
+  datos: gv.map((g) => `Según la lista de ${g.id === "senado" ? "la Cámara de Senadores (desde julio de 2023)" : "la Cámara de Diputados"}, hay ${g.total} viajes realizados. Quienes más viajaron: ${g.personas.slice(0, 5).map((p) => `${p.nombre} (${p.sigla}), ${p.total}`).join("; ")}. Los países más visitados: ${g.paises.slice(0, 3).map((p) => `${p.nombre}, ${p.total}`).join("; ")}. La lista solo incluye a quienes viajaron: no dice quién viajó menos.`),
   listas: gv.map((g) => ({ titulo: `${g.nombre} con más viajes`, elementos: g.personas.slice(0, 8).map((p) => fila(p.nombre, `${p.total} de ${g.total} viajes (${pct(p.total, g.total)})`, p.total, { detalle: p.sigla, enlace: p.url })) })),
   enlace: rutas.viajesOficiales(), fuente: "Cámara de Senadores y Cámara de Diputados, listas de viajes oficiales", avisos: ["Las dos cámaras publican sus viajes de forma distinta: no se comparan ni se suman."], seguir: ["¿Cuánto gana un senador?", "¿Quién presentó más proyectos?"],
 });

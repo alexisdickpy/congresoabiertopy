@@ -23,7 +23,15 @@ La comprobación detecta cifras y nombres ajenos a los datos, no todos los error
 
 ## Medición del chat
 
-MEDIDA
+Con el modelo real y los datos publicados, 26/12/2026: **132 de 136 preguntas bien entendidas (97 %)**.
+
+- Ese número no es una medición independiente. 121 de esas preguntas ya se habían usado para corregir. De las 15 nuevas, acertó 11.
+- "Bien entendida" solo mira el tipo de consulta. Al leer las 136 respuestas aparecieron otros errores de sentido, que se corrigieron después; puede haber más.
+- Consumo: unas 18 neuronas por pregunta, cerca de 550 preguntas por día dentro de la cuota gratuita.
+- Demora: 1,6 segundos la mitad de las veces y 10 en la más lenta.
+- Procesamiento en una computadora: entre 2 y 10 ms por pregunta. Falta medirlo en Cloudflare, donde el plan gratuito da 10 ms.
+
+Las preguntas están en `medicion/conversacion-1.json` a `conversacion-5.json`. Todas ya se usaron para corregir.
 
 ## Medición de la interpretación (24/12/2026)
 

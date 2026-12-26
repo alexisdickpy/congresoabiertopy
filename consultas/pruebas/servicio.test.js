@@ -5,7 +5,7 @@ import { contexto } from "../../mcp/pruebas/apoyo.js";
 import { vocabulario, vocabularioListo } from "../extraer.js";
 import { entorno } from "../local.mjs";
 import { idsCon } from "../respuestas.js";
-import { entender, atender, claveDeVisitante, conMemoria } from "../servicio.js";
+import { consultar, entender, atender, claveDeVisitante, conMemoria } from "../servicio.js";
 import palabras from "../vocabulario.json" with { type: "json" };
 
 const SITIO = "https://congresoabiertopy.com";
@@ -95,4 +95,11 @@ test("preguntas que antes contestaban otra cosa", async () => {
   const de = async (pregunta) => (await preguntar({ pregunta }));
   assert.equal((await de("¿Reciben plata de algún partido?")).entendido.datos.asunto, "quien_lo_hace");
   assert.equal((await de("¿Qué diputado presentó menos proyectos?")).entendido.datos.asunto, "mas_proyectos");
+});
+
+test("una pregunta sobre «esas» conserva el tema de la anterior", async () => {
+  const contenido = JSON.stringify({ tipo: "buscar_leyes", persona: "", ley: "", texto: "", metrica: "", asunto: "", relacionadas: [] });
+  const modelo = async () => ({ choices: [{ message: { content: contenido } }] });
+  const r = await consultar({ sitio: SITIO, pedir: contexto().pedir, modelo, vocabulario: vocabularioListo(palabras), hoy: "2026-12-26" }, "¿cuáles de esas son de 2026?", undefined, "leyes sobre salud");
+  assert.match(r.entendido.texto, /salud.*2026/);
 });
