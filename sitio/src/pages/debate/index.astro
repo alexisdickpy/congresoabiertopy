@@ -30,10 +30,10 @@ const escuchar = audios();
 const ver = videos();
 const porcentaje = (x: number) => x.toLocaleString("es-PY", { style: "percent", maximumFractionDigits: 1 });
 const cobertura = [
-  [tx.videos.cobertura.videosDiputados, ver.diputados.sesiones.length, ver.diputados.total],
   [tx.videos.cobertura.videosSenado, ver.senado.sesiones.length, ver.senado.total],
-  [tx.videos.cobertura.audiosDiputados, escuchar.sesiones.length, escuchar.oficiales],
+  [tx.videos.cobertura.videosDiputados, ver.diputados.sesiones.length, ver.diputados.total],
 ] as [string, number, number][];
+const coberturaAudios = [[tx.videos.cobertura.audiosDiputados, escuchar.sesiones.length, escuchar.oficiales]] as [string, number, number][];
 const valores = {
   fuente: crudo(p.datos.fuente),
   leido: fecha(p.datos.leido),
@@ -162,6 +162,15 @@ const secciones = [
   <section id={rutas.anclaAudios} aria-labelledby="titulo-audios">
     <h2 id="titulo-audios">{tx.audios.titulo}</h2>
     <p class="lectura">{fill(tx.audios.intro, { audios: numero(escuchar.total), desde: fecha(escuchar.sesiones[0].fecha) })}</p>
+    <ul class="cobertura">
+      {coberturaAudios.map(([nombre, cantidad, total]) => (
+        <li>
+          <span>{nombre}</span>
+          <strong>{fill(tx.videos.cobertura.cifra, { cantidad, total, porcentaje: porcentaje(cantidad / total) })}</strong>
+          <span class="pista" aria-hidden="true"><span style={`width:${((cantidad / total) * 100).toFixed(1)}%`}></span></span>
+        </li>
+      ))}
+    </ul>
     <AudiosSesiones />
   </section>
 

@@ -3249,14 +3249,14 @@ content:
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}, {total}."
       - name: audios
-        label: "Escuchar las sesiones"
+        label: "Audios de las sesiones"
         type: object
         fields:
           - name: titulo
-            label: "Escuchar las sesiones de Diputados"
+            label: "Audios de las sesiones de Diputados"
             type: string
           - name: intro
-            label: "Elige una sesión o un diputado y toca una cara para escuchar. S…"
+            label: "Son solo audios, y solo de Diputados: {audios} grabaciones ofic…"
             type: text
             description: "Partes automáticas, no las borres ni les cambies el nombre: {audios}, {desde}."
           - name: explorador
@@ -3381,21 +3381,21 @@ content:
                 label: "Mostrar más"
                 type: string
       - name: videos
-        label: "Ver las sesiones"
+        label: "Videos de las sesiones"
         type: object
         fields:
           - name: titulo
-            label: "Ver las sesiones de las dos cámaras"
+            label: "Videos de las sesiones en YouTube"
             type: string
           - name: intro
-            label: "La grabación oficial de cada sesión, desde julio de 2023, y lo …"
+            label: "Los videos oficiales del Senado y de Diputados, desde julio de …"
             type: text
           - name: cobertura
             label: "cobertura"
             type: object
             fields:
               - name: titulo
-                label: "De cada 100 sesiones, cuántas tienen grabación"
+                label: "De cada 100 sesiones, cuántas tienen video"
                 type: string
               - name: videosDiputados
                 label: "Videos de Diputados"
@@ -3404,7 +3404,7 @@ content:
                 label: "Videos del Senado"
                 type: string
               - name: audiosDiputados
-                label: "Audios de Diputados, desde 2025"
+                label: "Sesiones con audio, desde 2025"
                 type: string
               - name: cifra
                 label: "{cantidad} de {total} ({porcentaje})"
