@@ -1,0 +1,888 @@
+{
+  "aviso": "**Versión de prueba.** Esta página es un experimento y no forma parte del sitio publicado. Puede tener errores o cambiar sin aviso.",
+  "portada": {
+    "titulo": "Laboratorio",
+    "descripcion": "Pruebas de Congreso Abierto con nuevas fuentes públicas del Congreso Nacional.",
+    "intro": "Acá probamos análisis con fuentes públicas que el sitio todavía no usa. Lo que funcione bien podrá pasar después a [Congreso Abierto]({inicio}).",
+    "verPrueba": "Ver la prueba",
+    "verIssue": "Detalle y avance",
+    "listas": "Para ver ahora",
+    "pendientes": "Próximas pruebas",
+    "pruebas": [
+      {
+        "clave": "palabras",
+        "titulo": "Palabras de los debates",
+        "texto": "Qué palabras se repiten en los debates de Diputados, en general, por partido, por diputado y a lo largo del tiempo.",
+        "issue": 194
+      },
+      {
+        "titulo": "Qué dijo cada diputado",
+        "texto": "Buscá una palabra o una frase en los debates de Diputados: quién la dijo, cuándo y en qué página del diario oficial.",
+        "issue": 198,
+        "clave": "debates"
+      },
+      {
+        "titulo": "Palabras del Senado",
+        "texto": "El mismo análisis para los senadores, si sus actas recogen lo que dijo cada uno.",
+        "issue": 204
+      },
+      {
+        "titulo": "Más votaciones de Diputados",
+        "texto": "Votaciones de proyectos, mociones y controles de quórum que Diputados publica por sesión y que no están en los datos abiertos del Congreso.",
+        "issue": 195,
+        "clave": "votaciones"
+      },
+      {
+        "titulo": "Escuchar las sesiones",
+        "texto": "El audio oficial de cada orador y de cada proyecto debatido en Diputados. Muchas sesiones no tienen transcripción.",
+        "issue": 196,
+        "clave": "audios"
+      },
+      {
+        "titulo": "Videos del Senado",
+        "texto": "La grabación oficial de cada sesión, junto a lo que se votó ese día.",
+        "issue": 197,
+        "clave": "videos"
+      },
+      {
+        "titulo": "Viajes oficiales",
+        "texto": "A dónde viajó cada legislador, para qué y con qué informe, según las listas de cada cámara.",
+        "issue": 199,
+        "clave": "viajes"
+      },
+      {
+        "titulo": "Salarios de los legisladores",
+        "texto": "Cuánto figura cada mes para cada senador y diputado en la nómina oficial de su cámara.",
+        "issue": 52,
+        "clave": "salarios"
+      },
+      {
+        "titulo": "Asistencia a las sesiones de Diputados",
+        "texto": "Quiénes figuran presentes o ausentes en la planilla oficial de cada sesión. Es otra cifra, aparte de las ausencias al votar.",
+        "issue": 200,
+        "clave": "asistencia"
+      },
+      {
+        "titulo": "Quórum en el Senado",
+        "texto": "Si las actas permiten contar las sesiones que no se hicieron por falta de quórum.",
+        "issue": 201
+      },
+      {
+        "titulo": "Autores de leyes con varios proyectos",
+        "texto": "Algunas leyes reúnen varios proyectos. En esta versión de Estadísticas, \"Por partido de sus autores\" cuenta a los autores de todos.",
+        "issue": 191,
+        "clave": "estadisticas"
+      },
+      {
+        "titulo": "Preguntale a los datos",
+        "texto": "Escribí una pregunta con tus palabras y la respuesta sale de los datos del sitio.",
+        "issue": 169,
+        "clave": "consultas"
+      },
+      {
+        "titulo": "Preguntale a un partido",
+        "texto": "Elegí un partido y una propuesta: cómo votó en cada cámara y qué hicieron los demás.",
+        "issue": 100,
+        "clave": "preguntale"
+      }
+    ]
+  },
+  "palabras": {
+    "titulo": "Palabras de los debates",
+    "descripcion": "Qué palabras se repiten en los debates de la Cámara de Diputados de Paraguay.",
+    "intro": "Contamos las palabras que dijeron los diputados en {sesiones} sesiones, del {desde} al {hasta}: {palabras} palabras en total.",
+    "lectura": "Repetir una palabra no dice si se habló a favor o en contra. El Senado todavía no está incluido.",
+    "buscador": {
+      "titulo": "Buscar una palabra",
+      "boton": "Buscar",
+      "etiqueta": "Palabra o frase corta",
+      "ejemplos": "Por ejemplo:",
+      "sugerencias": [
+        "Itaipú",
+        "salud",
+        "corrupción",
+        "caja fiscal",
+        "Hambre Cero",
+        "transporte público"
+      ],
+      "sinJavascript": "El buscador necesita JavaScript. El resto de la página funciona sin él.",
+      "cargando": "Cargando…",
+      "error": "No se pudieron cargar los datos. Probá de nuevo en un momento.",
+      "sinResultados": "No está entre los términos contados. Puede que se haya dicho menos de {minimo} veces o que sea una palabra de enlace.",
+      "parecidos": "También se dijo",
+      "usos": "Se dijo {usos} veces.",
+      "porPartido": "Por partido",
+      "porTrimestre": "A lo largo del tiempo",
+      "porDiputado": "Quiénes la usan más",
+      "sinDiputados": "Nadie la usó lo suficiente para comparar.",
+      "unidad": "Usos cada 10.000 palabras dichas",
+      "columnaTrimestre": "Trimestre",
+      "columnaUsos": "Usos",
+      "columnaTasa": "Cada 10.000",
+      "verTabla": "Ver los números"
+    },
+    "masUsadas": {
+      "titulo": "Lo que más se repite",
+      "intro": "Sin contar palabras de enlace, saludos ni términos del trámite, como “proyecto” o “dictamen”.",
+      "palabras": "Palabras",
+      "frases": "Frases",
+      "ver": "Mostrar",
+      "numeros": "Ver los números"
+    },
+    "partidos": {
+      "titulo": "Las palabras de cada partido",
+      "intro": "En cada nube están las palabras que ese partido usa bastante más que los demás. El tamaño muestra cuántas veces las dijo.",
+      "tamano": "{diputados} · {palabras} palabras",
+      "unDiputado": "1 diputado habló",
+      "variosDiputados": "{cantidad} diputados hablaron",
+      "sinMinimo": "Habló menos de {minimo} palabras: no alcanza para comparar.",
+      "nota": "Se usa el partido actual de cada diputado para todo el período. En los partidos con un solo diputado, son las palabras de esa persona."
+    },
+    "tiempo": {
+      "titulo": "De qué se habló en cada momento",
+      "intro": "Las palabras que se destacaron en cada trimestre frente al resto del período. La altura de cada barra muestra cuánto se habló.",
+      "trimestre": "{orden} trimestre",
+      "ordenes": [
+        "1.er",
+        "2.º",
+        "3.er",
+        "4.º"
+      ],
+      "palabras": "{palabras} palabras",
+      "elegir": "Elegir un trimestre",
+      "reproducir": "Ver pasar el tiempo",
+      "pausar": "Pausar",
+      "nombre": "{orden} trimestre de {anio}"
+    },
+    "diputados": {
+      "titulo": "Las palabras de cada diputado",
+      "intro": "Elegí una cara y mirá qué palabras usa más que el resto, en al menos {sesiones} sesiones.",
+      "filtro": "Buscar por nombre o partido",
+      "sinMinimo": "Menos de {minimo} palabras: no alcanza para comparar.",
+      "ninguno": "Nadie coincide con ese nombre.",
+      "perfil": "Ver su ficha"
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "**Fuente:** el [Diario de Sesiones]({fuente}), la transcripción oficial de la Cámara de Diputados. Prevalece siempre el documento oficial.",
+        "**Qué se cuenta:** solo lo que dijeron los diputados. No entran la conducción de la sesión, la lectura de Secretaría ni los invitados. Si un diputado lee un texto, cuenta como dicho por él.",
+        "**Quién habla:** se toma del encabezado de cada intervención. Se pudo unir a un diputado el {atribuido} del texto que no es de la conducción ni de Secretaría.",
+        "**Sesiones cubiertas:** las que ya tienen diario publicado, que suele salir semanas después. No todas las sesiones lo tienen.",
+        "**Palabras distintivas:** se comparan los usos de cada grupo con los del resto y se descartan las diferencias que pueden ser casualidad. Un término necesita al menos {usos} usos.",
+        "**Listas:** de las variantes de una palabra, como “público” y “pública”, se muestra solo una, con sus propios usos. Tampoco aparecen los nombres de pila sueltos. Todo eso se puede buscar.",
+        "**Guaraní:** se cuenta igual, pero se escribe de varias formas en la transcripción, así que sus palabras pueden aparecer repartidas. Las que llevan puso no entran en las listas, pero se pueden buscar.",
+        "**Última lectura:** {leido}."
+      ],
+      "descargar": "Descargar los conteos (JSON)"
+    },
+    "nube": {
+      "usos": "{usos} usos",
+      "razon": ", ×{veces} que el resto",
+      "casiSolo": ", casi nadie más la usa"
+    },
+    "ayuda": "Más grande, más repetida. Tocá cualquier palabra para ver quién la usa y cuándo."
+  },
+  "votaciones": {
+    "titulo": "Más votaciones de Diputados",
+    "descripcion": "Votaciones de la Cámara de Diputados de Paraguay que no están en los datos abiertos del Congreso.",
+    "intro": "La Cámara publica una planilla por cada votación. Leímos las de {desde} a {hasta} y encontramos **{nuevas} votaciones que no están en los datos abiertos** del Congreso, la fuente que usa este sitio.",
+    "cifras": {
+      "proyecto": "sobre proyectos",
+      "mocion": "sobre mociones",
+      "quorum": "controles de quórum"
+    },
+    "meses": {
+      "titulo": "Qué se suma",
+      "intro": "Votaciones de Diputados por mes. Los datos abiertos llegan hasta el {ultima}.",
+      "abiertas": "Ya estaban en los datos abiertos",
+      "nuevas": "Se suman con las planillas",
+      "detalle": "{mes}: {abiertas} ya estaban, {nuevas} se suman",
+      "tabla": "Ver los números",
+      "mes": "Mes"
+    },
+    "explorador": {
+      "titulo": "Explorar las votaciones",
+      "ayuda": "Cada punto es un diputado. Tocá una votación para ver quién votó qué.",
+      "tipo": "Tipo",
+      "todas": "Todas",
+      "tipos": {
+        "proyecto": "Proyectos",
+        "mocion": "Mociones",
+        "quorum": "Quórum"
+      },
+      "buscar": "Buscar por tema, expediente o resultado",
+      "diputado": "Ver el voto de",
+      "cualquiera": "Elegir un diputado",
+      "soloNuevas": "Solo las que no estaban en los datos abiertos",
+      "cuenta": "{cantidad} votaciones",
+      "una": "1 votación",
+      "ninguna": "Ninguna votación coincide.",
+      "mas": "Mostrar más",
+      "cargando": "Cargando…",
+      "error": "No se pudieron cargar los datos. Probá de nuevo en un momento.",
+      "sinJavascript": "El explorador necesita JavaScript. También podés descargar los datos al final de la página.",
+      "si": "Sí",
+      "no": "No",
+      "blanco": "En blanco",
+      "votos": "votos",
+      "noFigura": "{nombre} no figura en la planilla",
+      "voto": "{nombre}: {voto}",
+      "significa": "Qué se votaba",
+      "resultado": "Resultado",
+      "nueva": "No está en los datos abiertos",
+      "yaEstaba": "También está en los datos abiertos",
+      "planilla": "Planilla oficial",
+      "expediente": "Expediente {numero}",
+      "cerrar": "Cerrar",
+      "sinResultado": "Sin resultado publicado",
+      "presentes": "La planilla solo nombra a quienes votaron. No dice por qué faltan los demás.",
+      "tipoDe": {
+        "proyecto": "Proyecto",
+        "mocion": "Moción",
+        "quorum": "Control de quórum"
+      }
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "**Fuente:** las planillas de [Sesión Digital]({fuente}), de la Cámara de Diputados. Prevalece siempre el documento oficial.",
+        "**Control de cada planilla:** se usa solo si la cantidad de nombres coincide con el total que declara y si cada nombre corresponde a un único diputado. De {planillas} planillas se usaron {usadas}. Las otras {excluidas} figuran abajo, con el motivo.",
+        "**Comparación:** {coinciden} votaciones están en las dos fuentes. En {identicas} el voto de cada diputado es el mismo; en las otras {distintas} cambia al menos uno, y acá se muestra el de la planilla. Otras {sinPlanilla} de los datos abiertos no encontraron una planilla que se pueda usar.",
+        "**Sí y No:** significan lo que dice cada planilla. En algunas, “Sí” es rechazar.",
+        "**Resultado:** es el que declara la planilla. Puede no coincidir con el grupo más votado, porque algunas decisiones exigen una mayoría especial.",
+        "**Tipos:** proyecto, moción o control de quórum es una clasificación propia, según el texto de la planilla.",
+        "**Ausentes:** no se deducen. Quien no figura pudo no estar o no haber votado.",
+        "**Período:** la Cámara publica estas planillas desde enero de 2025. Para 2023 y 2024 no encontramos planillas.",
+        "**Última lectura:** {leido}."
+      ],
+      "excluidas": "Planillas que no se usaron ({cantidad})",
+      "descargar": "Descargar las votaciones (JSON)"
+    }
+  },
+  "debates": {
+    "titulo": "Qué dijo cada diputado",
+    "descripcion": "Buscador en los debates de la Cámara de Diputados de Paraguay.",
+    "intro": "Buscá una palabra o una frase en {intervenciones} intervenciones de {sesiones} sesiones, del {desde} al {hasta}. Cada resultado lleva a su página del diario oficial.",
+    "buscador": {
+      "etiqueta": "Palabra o frase",
+      "boton": "Buscar",
+      "quien": "Quién habla",
+      "todos": "Todos",
+      "ejemplos": "Por ejemplo:",
+      "sugerencias": [
+        "Itaipú",
+        "caja fiscal",
+        "Hambre Cero",
+        "transporte público",
+        "voto en contra"
+      ],
+      "sinJavascript": "El buscador necesita JavaScript. Los diarios completos están en el [sitio de la Cámara]({fuente}).",
+      "cargando": "Buscando…",
+      "error": "No se pudieron cargar los datos. Probá de nuevo en un momento.",
+      "ninguno": "No aparece en los diarios publicados.",
+      "ningunoFiltro": "No hay resultados con ese filtro.",
+      "comun": "Esas palabras son demasiado comunes. Sumá alguna más específica.",
+      "una": "1 intervención",
+      "varias": "{cantidad} intervenciones",
+      "sesion": "en 1 sesión",
+      "sesiones": "en {cantidad} sesiones",
+      "como": "Cómo buscar",
+      "frase": "Frase exacta",
+      "sueltas": "Todas las palabras",
+      "quienes": "Quiénes lo dijeron",
+      "quienesNota": "Cantidad de intervenciones. Quien habla más, aparece más. Tocá una cara para ver solo las suyas.",
+      "verMas": "Ver a todos",
+      "cuando": "Cuándo",
+      "cuandoNota": "Intervenciones por trimestre. Tocá una barra para ver solo ese período.",
+      "trimestre": "{orden} trimestre de {anio}",
+      "ordenes": [
+        "1.er",
+        "2.º",
+        "3.er",
+        "4.º"
+      ],
+      "quitar": "Quitar filtros",
+      "resultados": "Lo que se dijo",
+      "orden": "De lo más reciente a lo más antiguo.",
+      "sinAtribuir": "Sin atribuir a un diputado",
+      "rotulo": "En el diario figura como “{rotulo}”.",
+      "sesionTipo": {
+        "ORDINARIA": "Sesión ordinaria",
+        "EXTRAORDINARIA": "Sesión extraordinaria",
+        "ESPECIAL": "Sesión especial",
+        "PREPARATORIA": "Sesión preparatoria"
+      },
+      "sesionSola": "Sesión",
+      "pagina": "Página {pagina} del diario oficial (PDF)",
+      "otraVez": "Aparece 1 vez más en esta intervención.",
+      "otrasVeces": "Aparece {cantidad} veces más en esta intervención.",
+      "mas": "Mostrar más",
+      "parecidas": "También se dijo:"
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "**Fuente:** el [Diario de Sesiones]({fuente}), la transcripción oficial de la Cámara de Diputados. Prevalece siempre el documento oficial: antes de citar, abrí el enlace a la página.",
+        "**Los fragmentos son literales** y breves. Para entender qué quiso decir alguien hay que leer la intervención completa. No hay resúmenes ni se clasifica a nadie a favor o en contra.",
+        "**Quién habla** se toma del encabezado de cada intervención. Si no corresponde con seguridad a un único diputado, como los invitados, figura sin atribuir y con el rótulo del diario. Si alguien lee un texto, figura como dicho por esa persona.",
+        "**Qué no entra:** la conducción de la sesión ni la lectura de Secretaría. Donde el diario intercala una decisión, como “-APROBADO-”, se marca el corte con […].",
+        "**Cómo busca:** no distingue tildes ni mayúsculas, y busca la palabra tal como se escribe: “jubilado” no trae “jubilados”. Las palabras muy comunes al final de la frase, como “de” o “la”, no se tienen en cuenta.",
+        "**Sesiones cubiertas:** las que ya tienen diario publicado, que suele salir semanas después. No todas lo tienen. El Senado no está incluido.",
+        "**Si no aparece,** puede ser que se haya transcripto de otra forma. No prueba que no se haya dicho.",
+        "**Partido:** el actual de cada diputado.",
+        "**Reutilización:** la Ley 1328/98 de derecho de autor excluye de su protección los textos oficiales de carácter legislativo, con la obligación de respetar el texto y citar la fuente.",
+        "**Última lectura:** {leido}."
+      ]
+    }
+  },
+  "audios": {
+    "titulo": "Escuchar las sesiones",
+    "descripcion": "Audios oficiales de las sesiones de la Cámara de Diputados de Paraguay, por orador y por tema.",
+    "intro": "Elegí una sesión o un diputado y escuchá el audio oficial, sin buscarlo en la grabación completa. Hay {audios} audios de {sesiones} sesiones, del {desde} al {hasta}.",
+    "paraQue": "**Para qué sirve:** {sinDiario} de esas sesiones no tienen transcripción en el listado oficial, así que el audio es la forma de saber qué se dijo. En las demás, permite comprobar una frase en la voz de quien la dijo.",
+    "explorador": {
+      "sesion": "Sesión",
+      "diputado": "Diputado",
+      "elegir": "Elegir un diputado",
+      "anterior": "← Anterior",
+      "siguiente": "Siguiente →",
+      "cargando": "Cargando…",
+      "error": "No se pudieron cargar los datos. Probá de nuevo en un momento.",
+      "sinJavascript": "Para elegir y escuchar hace falta JavaScript. Los audios también están en la [página de la Cámara]({fuente}).",
+      "oradores": "Oradores",
+      "oradoresNota": "En el orden en que hablaron. Tocá una cara para escuchar.",
+      "temas": "Temas tratados",
+      "temasNota": "El debate de cada punto, con todas las voces en un mismo audio.",
+      "tramite": "Trámite de la sesión",
+      "sinOradores": "La página de esta sesión no tiene audios por orador.",
+      "transcripcion": "Leer la transcripción (PDF)",
+      "sinTranscripcion": "Sin transcripción en el listado oficial",
+      "oficial": "Página oficial de la sesión",
+      "archivo": "Audio oficial",
+      "expediente": "Expediente {numero}",
+      "deDiputado": "{cantidad} audios de {nombre}",
+      "unoDeDiputado": "1 audio de {nombre}",
+      "ficha": "Ver su ficha",
+      "escuchar": "Escuchar",
+      "suena": "Ahora suena",
+      "cerrar": "Cerrar",
+      "proximo": "Siguiente",
+      "sinUnir": "Nombre sin confirmar",
+      "dudoso": "El nombre del archivo no coincide con este orador: el audio puede ser de otra persona.",
+      "noSuena": "No se pudo reproducir. Probá con el enlace al audio oficial.",
+      "tipos": {
+        "ORDINARIA": "Ordinaria",
+        "EXTRAORDINARIA": "Extraordinaria",
+        "ESPECIAL": "Especial",
+        "PREPARATORIA": "Preparatoria"
+      },
+      "mas": "Mostrar más"
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "**Fuente:** [Sesión Digital]({fuente}), de la Cámara de Diputados. Los audios se escuchan desde el sitio de la Cámara: acá no se copian ni se modifican.",
+        "**Quiénes figuran:** los que la Cámara lista con audio propio, casi siempre los del espacio de oradores. Quienes hablaron durante el debate de un proyecto están dentro del audio de ese tema, sin separar.",
+        "**No es una medida de trabajo.** La cantidad o la duración de los audios no dice cuánto trabajó alguien ni cuánto habló en total.",
+        "**Nombres:** se unen a un diputado solo si hay una única opción. Los que no se pudieron confirmar figuran como los escribe la Cámara.",
+        "**Temas y resultados:** con el texto que publica la página de cada sesión.",
+        "**Transcripción:** se enlaza el Diario de Sesiones que lleva la fecha y el código de la sesión. “Sin transcripción” quiere decir que no figura en el [listado oficial](https://diputados.gov.py/sesiones/diario-sesiones) que leímos: puede publicarse después.",
+        "**Período:** la Cámara publica estas páginas desde enero de 2025.",
+        "**Última lectura:** {leido}."
+      ],
+      "descargar": "Descargar la lista (JSON)"
+    }
+  },
+  "videos": {
+    "titulo": "Videos del Senado",
+    "descripcion": "Grabaciones oficiales de las sesiones de la Cámara de Senadores de Paraguay, con lo que se votó en cada una.",
+    "intro": "La grabación oficial de cada sesión del Senado, junto a los proyectos que se votaron ese día.",
+    "alcance": "Hay video de {cantidad} de las {total} sesiones del período, del {desde} al {hasta}.",
+    "sesion": "{tipo} N.º {numero}",
+    "tipos": {
+      "ORDINARIA": "Ordinaria",
+      "EXTRAORDINARIA": "Extraordinaria",
+      "PREPARATORIA": "Preparatoria"
+    },
+    "horario": "De {inicio} a {fin}",
+    "desdeHora": "Desde las {inicio}",
+    "ver": "Ver en YouTube",
+    "verParte": "Ver parte {n} en YouTube",
+    "oficial": "Sesión en SILpy",
+    "seVoto": "Qué se votó",
+    "verMas": "Ver {cantidad} más",
+    "sinNominal": "No figuran votaciones nominales en los datos abiertos. Eso no quiere decir que no se haya votado.",
+    "sinUnir": {
+      "titulo": "Otros videos del canal",
+      "intro": "Estos videos no se pudieron unir a una sesión por su título. Se muestran con el título original.",
+      "formato": "El título no indica tipo y número de sesión.",
+      "no coincide": "El título no coincide con la fecha, el tipo o el número que figuran en la lista oficial de sesiones.",
+      "sin sesión": "No encontramos esa sesión en las fuentes que consultamos.",
+      "ver": "Ver los {cantidad} videos"
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "**Fuente:** el [canal del Diario de Sesiones de la Cámara de Senadores]({canal}). Los videos se ven en YouTube: acá solo están los enlaces.",
+        "**A qué sesión corresponde:** cada video se une a una sesión solo si coinciden la fecha, el tipo y el número con la [lista de actas del Senado]({actas}) o con los datos abiertos del Congreso. En algunas sesiones los datos confirman la fecha y el número, pero no el tipo: ahí se usa el del título y se avisa.",
+        "**Qué se votó:** solo las votaciones nominales, que son las que registran el voto de cada senador. El Senado también decide sin votación nominal, y eso no figura acá.",
+        "**Diputados:** sus videos no llevan la fecha en el título, así que no se pueden unir con seguridad. Sus sesiones se pueden [escuchar por orador]({audios}).",
+        "**Última lectura:** {leido}."
+      ]
+    },
+    "verVotacion": "Ver la votación",
+    "tipoDelTitulo": "Ordinaria o extraordinaria, según el título del video.",
+    "sesiones": "Sesiones",
+    "buscador": {
+      "buscar": "Buscar una sesión",
+      "anio": "Año",
+      "todos": "Todos",
+      "ayuda": "Por palabras del proyecto, autor, fecha o número: “pensión”, “diciembre 2026”, “16/12/2026”. Busca en los proyectos con votación nominal, no en lo que se dice en el video.",
+      "ninguna": "Ninguna sesión coincide. Probá con menos palabras o con otro año.",
+      "una": "1 sesión",
+      "varias": "{cantidad} sesiones"
+    }
+  },
+  "viajes": {
+    "titulo": "Viajes oficiales (versión de prueba)",
+    "descripcion": "Versión de prueba: viajes oficiales de los legisladores de Paraguay publicados por la Cámara de Senadores y la Cámara de Diputados, con enlace a los informes.",
+    "intro": "Para qué viajan los legisladores, a dónde y quiénes, según las listas que publica cada cámara.",
+    "separadas": "**Cada cámara publica cosas distintas,** así que sus viajes van por separado y no se pueden comparar.",
+    "camaras": {
+      "senado": "Senado",
+      "diputados": "Diputados"
+    },
+    "alcance": {
+      "senado": "Viajes al exterior y dentro del país, de {desde} a {hasta}. La lista del Senado incluye las misiones del Congreso Nacional, con algunos diputados, e informa el viático de cada persona.",
+      "diputados": "La lista no informa viáticos. La fecha es la que figura en ella: a veces es la del viaje y a veces la de entrega del informe."
+    },
+    "buscador": {
+      "buscar": "Buscar un viaje",
+      "anio": "Año",
+      "todos": "Todos",
+      "ayuda": "Por legislador, destino, motivo o fecha: “Uruguay”, “Panamá”, “marzo 2026”.",
+      "ninguna": "Ningún viaje coincide. Probá con menos palabras, con otro año o con la otra lista.",
+      "una": "1 resultado. Puede reunir a varios legisladores que viajaron juntos.",
+      "varias": "{cantidad} resultados. Cada uno puede reunir a varios legisladores que viajaron juntos."
+    },
+    "tipos": {
+      "exterior": "Al exterior",
+      "interior": "Dentro del país"
+    },
+    "congreso": "Misión del Congreso Nacional",
+    "rango": "Del {desde} al {hasta}",
+    "undia": "El {desde}",
+    "enLista": "Fecha en la lista: {fecha}",
+    "otraFecha": "El mismo informe figura también con fecha {fechas}.",
+    "fechaDudosa": "La fecha figura así en la lista oficial y parece un error.",
+    "fechaDudosaMes": "La fecha figura así en la lista oficial de {mes} y parece un error.",
+    "viatico": "Viático asignado: Gs. {asignado} · devuelto: Gs. {devuelto}",
+    "noRealizado": "Figura como viaje no realizado",
+    "grupo": "{nombre}: la lista no los nombra. Los nombres pueden estar en el informe.",
+    "informe": "Ver informe",
+    "sinInforme": "La lista no enlaza un informe.",
+    "verLista": "Lista oficial del mes",
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "**Fuentes:** las listas de transparencia de la [Cámara de Senadores]({senado}) y de la [Cámara de Diputados]({diputados}). Los informes se abren en el sitio de cada cámara.",
+        "**Solo legisladores del período 2023-2028.** Quedan afuera los funcionarios y las personas que no pudimos identificar como legisladores: {otrasSenado} registros en la lista del Senado y {otrasDiputados} en la de Diputados. La lista del Senado no indica el cargo, así que puede faltar algún legislador escrito de otra forma.",
+        "**Un viaje, varias personas:** en el Senado juntamos a quienes figuran con las mismas fechas, el mismo destino y el mismo motivo. Cada uno conserva su viático y su informe.",
+        "**Gráficos:** no cuentan los viajes que la lista da por no realizados ({noRealizados}, todos del Senado), los repetidos ({repetidos}) ni los de Diputados que no nombran a los legisladores ({sinNombres}). El motivo sale de las palabras de la lista. “Otros parlamentos internacionales” reúne al Parlatino, la Unión Interparlamentaria, ParlAmericas, Eurolat y otros encuentros interparlamentarios.",
+        "**Una aclaración sobre el Parlasur:** la lista de septiembre de 2023 dice “LXXXXIX Sesión Ordinaria” sin nombrar al organismo. La contamos como del Parlasur porque está entre su sesión LXXXVIII y la XC.",
+        "**Viáticos:** los montos son los que publica el Senado. No incluyen los pasajes ni otros gastos que la lista no menciona. “No realizado” aparece solo cuando la lista lo dice: haber devuelto todo el viático no significa no haber viajado.",
+        "**Lo que no muestra:** los viajes que las cámaras no publicaron en estas listas. Que alguien no figure no quiere decir que no haya viajado."
+      ]
+    },
+    "lista": "Buscar en todos los viajes",
+    "elegirCamara": "Elegir cámara",
+    "leido": "Lista oficial leída el {fecha}.",
+    "graficos": {
+      "unViaje": "1 viaje",
+      "nViajes": "{n} viajes",
+      "viaje": "viaje",
+      "viajes": "viajes",
+      "verDe": "de {nombre}, ver en la lista",
+      "cifras": {
+        "viajes": "viajes",
+        "legisladores": "legisladores",
+        "paises": "países de destino"
+      },
+      "unidad": "Contamos un viaje por cada legislador: si van cinco al mismo lugar, son cinco. No contamos los que figuran como no realizados.",
+      "motivos": {
+        "parlasur": "Parlasur",
+        "parlamentos": "Otros parlamentos internacionales",
+        "exterior": "Otros viajes al exterior",
+        "interior": "Dentro del país"
+      },
+      "para": {
+        "titulo": "Para qué viajaron"
+      },
+      "quienes": {
+        "titulo": "Quiénes figuran en más viajes",
+        "puesto": "Puesto",
+        "parlasur": "{n} del Parlasur",
+        "nota": "Tocá la cantidad para ver los viajes. Más viajes no es mejor ni peor: algunos cargos, como representar al país en el Parlasur, incluyen sesiones en el exterior.",
+        "mas": "Ver los otros {n} legisladores"
+      },
+      "otraCamara": {
+        "senado": "Diputados",
+        "diputados": "Senado"
+      },
+      "donde": {
+        "titulo": "A dónde",
+        "nota": "En el centro está Asunción. La distancia de cada país es la real; la dirección, aproximada. Tocá un país para ver sus viajes.",
+        "etiqueta": "Destinos según su distancia a Asunción. Los más frecuentes: {paises}.",
+        "km": "{km} km",
+        "mas": "Ver los otros {n} países",
+        "interior": "Además hubo {n} viajes dentro del país."
+      },
+      "cuando": {
+        "titulo": "Cuándo",
+        "nota": {
+          "senado": "El mes con más viajes fue {mes}: {n}.",
+          "diputados": "El mes con más viajes fue {mes}: {n}. Es la fecha que figura en la lista: a veces es la del viaje y a veces la de entrega del informe."
+        }
+      }
+    }
+  },
+  "salarios": {
+    "titulo": "Salarios de los legisladores",
+    "descripcion": "Dieta y gastos de representación de cada senador y diputado de Paraguay, mes a mes, según la nómina que publica cada cámara.",
+    "intro": "Cuánto figura cada mes para cada legislador en la nómina oficial de su cámara.",
+    "separadas": "**No es el sueldo neto.** Son los montos de la nómina, que cada cámara arma a su manera: por eso van por separado y no se pueden comparar.",
+    "elegirCamara": "Elegir cámara",
+    "camaras": {
+      "senado": "Senado",
+      "diputados": "Diputados"
+    },
+    "leido": "Nóminas leídas el {fecha}.",
+    "verNomina": "Ver la nómina oficial",
+    "mes": {
+      "titulo": "En {mes}",
+      "cuantos": "por mes para {n} de los {total} {quienes}",
+      "quienes": {
+        "senado": "senadores",
+        "diputados": "diputados"
+      }
+    },
+    "conceptos": {
+      "dieta": "Dieta",
+      "representacion": "Gastos de representación",
+      "responsabilidad": "Bonificación por responsabilidad",
+      "otros": "Otros gastos del personal",
+      "aguinaldo": "Aguinaldo",
+      "viaticos": "Pasajes y viáticos"
+    },
+    "devengado": {
+      "diputados": "Presupuestado, como figura en la nómina. El monto “devengado” es de {devengado}: un {porcentaje} % menos, igual para todos.",
+      "senado": "La nómina pone el mismo monto como presupuestado y como devengado."
+    },
+    "distintos": {
+      "titulo": "Quiénes figuran con otro monto",
+      "nota": "Las presidencias y las vicepresidencias de cada cámara tienen gastos de representación más altos. Quien asume durante el mes puede figurar sin ellos.",
+      "iguales": "Los otros {n} figuran con {monto} cada uno",
+      "desglose": "Dieta {dieta} · Gastos de representación {representacion}",
+      "noFigura": "no figuran",
+      "devengado": "Devengado: {monto}"
+    },
+    "general": {
+      "titulo": "Cómo cambió",
+      "nota": "El monto que más se repite cada mes: {cambios}.",
+      "cambio": "{monto} desde {mes}",
+      "sinNomina": "La cámara no publicó la nómina de {meses}.",
+      "incompleta": "La de {mes} está publicada incompleta: nombra a {n} de los {total}."
+    },
+    "persona": {
+      "titulo": "Buscar un legislador",
+      "etiqueta": "Legislador",
+      "elegir": "Elegí un nombre",
+      "nota": "Montos presupuestados de cada mes. Los pasajes y viáticos figuran solo en el detalle.",
+      "sinDatos": "Sin datos en la nómina",
+      "sinNomina": "Sin nómina publicada",
+      "incompleta": "Nómina incompleta",
+      "palido": "En tono más suave: montos que la nómina pone sin devengar (devengado: 0).",
+      "deOtroMes": "corresponde a {mes}",
+      "detalle": "Ver los montos mes por mes",
+      "columnas": {
+        "mes": "Nómina",
+        "concepto": "Concepto",
+        "presupuestado": "Presupuestado",
+        "devengado": "Devengado"
+      },
+      "ficha": "Ver su ficha",
+      "error": "No se pudieron cargar los datos. Probá de nuevo en un rato."
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "**Fuentes:** las nóminas mensuales que cada cámara publica por la Ley 5189/2014: [Senado]({senado}) y [Diputados]({diputados}), desde julio de 2023.",
+        "**Solo legisladores.** Las nóminas incluyen a todo el personal. De ahí tomamos únicamente el nombre del legislador, el mes, el concepto y los montos.",
+        "**Presupuestado y devengado** son los nombres de las columnas de la nómina, que no explica su diferencia. En Diputados, el devengado de la dieta y de los gastos de representación es menor en el mismo porcentaje para todos: {descuentos}. La excepción es un pago de febrero de 2025, que figura con los dos montos iguales.",
+        "**En el Senado**, los dos montos son iguales, salvo en pocos casos en que el devengado es menor o es 0. La nómina no explica por qué. Que sean iguales no quiere decir que no haya descuentos.",
+        "**Pagos de otro mes:** cuando la nómina del Senado aclara que un pago corresponde a un mes anterior, lo indicamos. No es un aumento.",
+        "**Aguinaldo:** la nómina de Diputados lo incluye en diciembre, sin monto devengado. La del Senado no lo incluye en las filas de los senadores.",
+        "**Los huecos quedan como huecos:** no estimamos los meses que faltan ni los montos que no figuran."
+      ]
+    }
+  },
+  "asistencia": {
+    "titulo": "Asistencia a las sesiones de Diputados",
+    "descripcion": "Presentes y ausentes en las sesiones de la Cámara de Diputados de Paraguay, según las planillas de asistencia que publica la Cámara.",
+    "intro": "Quiénes figuran presentes o ausentes en la planilla oficial de cada sesión, desde el {desde} hasta el {hasta}.",
+    "aviso": "**La planilla no dice por qué alguien no estuvo:** puede haber un permiso, una enfermedad o un viaje oficial. Tampoco es lo mismo que las [ausencias en votaciones nominales]({rankings}), que se cuentan voto por voto.",
+    "grafico": {
+      "titulo": "Cuántos diputados estuvieron",
+      "nota": "Cada columna es una sesión. Para sesionar hacen falta {quorum} de los {bancas} diputados.",
+      "quorum": "Quórum: {quorum}",
+      "comenzaron": "Sesiones que comenzaron",
+      "sinQuorum": "No comenzaron por falta de quórum",
+      "promedio": "{n} presentes en promedio, en {sesiones} sesiones",
+      "globo": "{presentes} presentes y {ausentes} ausentes",
+      "ver": "Ver las {n} sesiones y sus planillas",
+      "planilla": "planilla"
+    },
+    "tipos": {
+      "ORDINARIA": "ordinaria",
+      "EXTRAORDINARIA": "extraordinaria"
+    },
+    "listas": {
+      "titulo": "Diputado por diputado",
+      "elegir": "Elegir qué sesiones se cuentan",
+      "botones": {
+        "comenzaron": "Las que comenzaron",
+        "sinQuorum": "Las que no comenzaron"
+      },
+      "notas": {
+        "comenzaron": "Las {n} sesiones que comenzaron. Presente es quien se registró, aunque después se haya retirado.",
+        "sinQuorum": "Las {n} sesiones que no comenzaron porque no se llegó al quórum. Acá figura ausente quien no se registró: la planilla no dice si estaba en el edificio."
+      },
+      "ausentes": "Más ausencias",
+      "presentes": "Más presencias",
+      "sesiones": "{n} de {total} sesiones",
+      "todos": "Ver los {n} diputados, de más a menos ausencias",
+      "empate": "Con el mismo porcentaje, van por orden alfabético.",
+      "minimo": "No entran quienes figuran en menos de {minimo} de esas sesiones, porque asumieron después o dejaron la banca: {nombres}."
+    },
+    "persona": {
+      "titulo": "Buscar un diputado",
+      "etiqueta": "Diputado",
+      "elegir": "Elegí un nombre",
+      "ficha": "Ver su ficha",
+      "resumen": "Presente en {presentes} de {total} ({porcentaje})",
+      "nota": "Cada cuadro es una sesión, de la más antigua a la más nueva. Al tocarlo se abre la planilla oficial.",
+      "P": "Presente",
+      "A": "Ausente",
+      "-": "No figura en la planilla",
+      "error": "No se pudieron cargar los datos. Probá de nuevo en un rato."
+    },
+    "faltan": {
+      "titulo": "Sesiones que faltan",
+      "nota": "De las {total} sesiones de ese período, {n} no se cuentan. No completamos esos datos por nuestra cuenta.",
+      "ver": "Ver cuáles y por qué",
+      "motivos": {
+        "sinEnlace": "La Cámara no enlaza una planilla",
+        "noAbre": "El enlace a la planilla no funciona",
+        "deOtra": "La planilla enlazada es de otra sesión",
+        "noCuadra": "La planilla está incompleta o no permite identificar a los {bancas} diputados",
+        "votaron": "La planilla da por ausente a alguien que votó en esa sesión"
+      }
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "**Fuente:** las planillas de asistencia de [Sesión Digital]({fuente}), de la Cámara de Diputados. Leídas el {leido}. El Senado no está incluido.",
+        "**Desde marzo de 2025:** es la primera planilla publicada que se puede usar.",
+        "**Qué planillas se usan:** las que nombran a los {bancas} diputados y cuyos totales coinciden con la lista de nombres.",
+        "**Presente** quiere decir que figura como tal en la planilla. No indica cuánto tiempo estuvo en la sesión.",
+        "**Partido:** el actual, según los datos abiertos del Congreso.",
+        "**Quórum:** la mitad más uno del total de la Cámara (Constitución, artículo 185)."
+      ]
+    }
+  },
+  "consultas": {
+    "titulo": "Pregúntale a los datos",
+    "descripcion": "Un chat para preguntar en español sobre leyes, proyectos, votaciones, legisladores y partidos de Paraguay.",
+    "intro": "Pregunta como en un chat. Una inteligencia artificial busca en los datos del sitio y te contesta; debajo de cada respuesta están las cifras y la fuente. No guardamos las preguntas: se envían a un servicio de Cloudflare solo para responderlas.",
+    "etiqueta": "Escribe tu pregunta",
+    "boton": "Enviar",
+    "nueva": "Nueva charla",
+    "cerrar": "Cerrar el chat",
+    "asistente": "Congreso Abierto",
+    "tu": "Tú",
+    "saludo": "¡Hola! Soy el asistente de Congreso Abierto. Puedo contarte sobre leyes, proyectos, votaciones, legisladores, partidos, viajes y salarios del Congreso de Paraguay desde 2023. ¿Qué quieres saber?",
+    "sugerencias": [
+      "¿Qué legislador presentó más proyectos sobre salud?",
+      "¿Quién viajó más?",
+      "¿Qué partidos votan más parecido?",
+      "¿Cuántas leyes se sancionaron?"
+    ],
+    "privacidad": "Es una IA y puede equivocarse: comprueba en los enlaces. No escribas datos personales.",
+    "sinJavascript": "Para preguntar hace falta activar JavaScript. Los mismos datos están en [Leyes]({leyes}), [Proyectos]({proyectos}) y [Legisladores]({legisladores}).",
+    "buscar": {
+      "leyes": "Buscar leyes",
+      "proyectos": "Buscar proyectos",
+      "legisladores": "Ver legisladores"
+    },
+    "buscando": "Buscando en los datos…",
+    "vacia": "Escribe una pregunta.",
+    "sinServicio": "No pude conectarme en este momento. Prueba de nuevo en un rato; mientras tanto, los mismos datos se pueden buscar en el sitio.",
+    "entendido": "Lo que busqué: {texto}.",
+    "verDatos": "Ver los datos ({cantidad})",
+    "deTotal": "Se muestran {cantidad} de {total}.",
+    "completa": "Ver la información completa",
+    "fuente": "{cita}. Actualizado el {fecha}.",
+    "nuevaPestana": "(se abre en una pestaña nueva)"
+  },
+  "burbuja": {
+    "titulo": "Chat con los datos del Congreso",
+    "saludo": "¡Hola! ¿Qué quieres saber del Congreso?",
+    "quitarSaludo": "Quitar el saludo",
+    "abrir": "Abrir el chat",
+    "cerrar": "Cerrar el chat",
+    "sugerencias": {
+      "general": [
+        "¿Qué legislador presentó más proyectos sobre salud?",
+        "¿Quién viajó más?",
+        "¿Qué partidos votan más parecido?",
+        "¿Cuántas leyes se sancionaron?"
+      ],
+      "leyes": [
+        "¿Cuáles son las últimas leyes?",
+        "¿Qué tema tiene más leyes?",
+        "¿Quién es autor de más leyes?"
+      ],
+      "ley": [
+        "¿De qué trata la ley {nombre}?",
+        "¿Cómo se votó la ley {nombre}?"
+      ],
+      "legisladores": [
+        "¿Quién presentó más proyectos?",
+        "¿Cuántos legisladores hay?",
+        "¿Qué senadores votan parecido?"
+      ],
+      "legislador": [
+        "¿Qué proyectos presentó {nombre}?",
+        "¿Cuánto gana {nombre}?",
+        "¿Quién vota parecido a {nombre}?"
+      ],
+      "partidos": [
+        "¿Qué partidos votan más parecido?",
+        "¿Qué partido tiene más senadores?",
+        "¿Cuántas bancadas hay?"
+      ],
+      "partido": [
+        "¿De qué temas se ocupa {nombre}?",
+        "¿Qué partidos votan más parecido?"
+      ],
+      "viajes": [
+        "¿Quién viajó más?",
+        "¿A qué país viajan más los senadores?"
+      ],
+      "debate": [
+        "¿Qué palabra se mencionó más en Diputados?",
+        "¿Dónde veo los videos de las sesiones?"
+      ],
+      "votaciones": [
+        "¿Cuál fue la última votación?",
+        "¿Quién falta más a votar en el Senado?",
+        "¿Cuántas votaciones hay?"
+      ],
+      "rankings": [
+        "¿Quién presentó más proyectos?",
+        "¿Qué senador vota más distinto a su partido?",
+        "¿Qué diputados faltan más a las sesiones?"
+      ],
+      "estadisticas": [
+        "¿Cuántas leyes se sancionaron?",
+        "¿Qué tema tiene menos leyes?",
+        "¿Cuántos proyectos están en trámite?"
+      ]
+    }
+  },
+  "preguntale": {
+    "titulo": "Preguntale a un partido",
+    "descripcion": "Cómo votó cada partido en propuestas que llegaron a ser ley, por cámara, según las votaciones nominales del Congreso.",
+    "intro": "Elegí un partido y una propuesta. Todas llegaron a ser ley en este período.",
+    "antes": "¿Votó",
+    "aFavorDe": "a favor de",
+    "cierre": "?",
+    "partido": "Partido",
+    "propuesta": "Propuesta",
+    "todas": "las {cantidad} propuestas",
+    "sinJavascript": "¿Votó {partido} a favor de {propuesta}? Para elegir otro partido u otra propuesta hace falta JavaScript.",
+    "invitacion": "¿Y vos, qué habrías votado? El test usa estas mismas propuestas.",
+    "hacerTest": "Hacer el test de afinidad",
+    "respuestas": {
+      "camaras": {
+        "CAMARA DE SENADORES": "Senado",
+        "CAMARA DE DIPUTADOS": "Diputados"
+      },
+      "respuesta": {
+        "favor": "Sí, a favor",
+        "contra": "No, en contra",
+        "otros": "Abstención o blanco",
+        "sin": "Sin una mayoría",
+        "nadie": "Sin votos emitidos"
+      },
+      "corta": {
+        "favor": "a favor",
+        "contra": "en contra",
+        "otros": "abstención o blanco",
+        "sin": "sin mayoría",
+        "nadie": "sin votos",
+        "sinDatos": "no se puede saber",
+        "ninguno": "Sin legisladores en esa votación"
+      },
+      "votos": {
+        "favor": "A favor",
+        "contra": "En contra",
+        "otros": "Abstención o blanco",
+        "nadie": "No emitió voto"
+      },
+      "grupos": {
+        "favor": "A favor",
+        "contra": "En contra",
+        "otros": "Abstención o blanco",
+        "sin": "Sin mayoría",
+        "nadie": "Sin votos"
+      },
+      "sinDatos": {
+        "titulo": "No se puede saber",
+        "texto": "Los datos oficiales no traen el voto de cada legislador en esta cámara. Por eso no se puede calcular cómo votó cada partido."
+      },
+      "sinLegisladores": "{partido} no tuvo legisladores en esta votación.",
+      "todos": "Todos los partidos",
+      "verVotacion": "Ver la votación del {fecha}",
+      "ley": "Ver la Ley {numero}",
+      "todasTitulo": "{partido}, propuesta por propuesta",
+      "todasNota": "Elegí una para ver los votos."
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "La respuesta es la opción con más votos entre los legisladores del partido que emitieron su voto. En algunos partidos es una sola persona. Es la misma regla del test de afinidad. [Cómo se calcula]({metodologia})",
+        "\"No emitió voto\" reúne a quienes figuran como AUSENTE o NO VOTA en esa votación. No dice si estuvieron en la sesión ni por qué.",
+        "Cada cámara va por separado. Si los datos oficiales no traen el voto de cada legislador, no se puede calcular cómo votó cada partido.",
+        "En cuatro propuestas se suma la votación de Diputados, que el test no usa porque fue casi unánime.",
+        "El partido es el que registran los datos del Congreso para el período. Los independientes no entran, porque no son un partido.",
+        "Son solo las propuestas del test, no todo lo que se votó. No alcanzan para describir a un partido."
+      ]
+    },
+    "cortas": {
+      "organizaciones-sin-fines-de-lucro": "crear un registro de ONG",
+      "alimentacion-escolar": "dar almuerzo escolar a todos",
+      "inscripcion-en-el-padron-electoral": "cambiar la inscripción electoral",
+      "acuerdo-militar-estados-unidos": "aprobar el acuerdo con EE. UU.",
+      "registro-unificado-nacional": "unir Registros Públicos y Catastro",
+      "creditos-de-carbono": "regular los créditos de carbono",
+      "direccion-nacional-de-ingresos-tributarios": "unir impuestos y Aduana en la DNIT",
+      "jubilacion-ips-diez-anos": "cambiar la jubilación del IPS",
+      "jubilaciones-de-legisladores": "reformar la caja de legisladores",
+      "himno-nacional-semanal": "hacer obligatorio el Himno semanal",
+      "carne-cultivada-en-laboratorio": "prohibir la carne de laboratorio",
+      "horario-oficial": "dejar fijo el horario de verano"
+    }
+  }
+}

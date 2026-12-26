@@ -1,0 +1,40 @@
+---
+// Qué dijo cada diputado (#198): buscador en los Diarios de Sesiones de Diputados. Versión de prueba: no se indexa.
+import Base from "../../../layouts/Base.astro";
+import Aviso from "../../../laboratorio/Aviso.astro";
+import Buscador from "../../../laboratorio/BuscadorDebates.astro";
+import { debates } from "../../../laboratorio/debates.js";
+import { palabras } from "../../../laboratorio/palabras.js";
+import textos from "../../../laboratorio/textos.json";
+import { crudo, fill, md } from "../../../lib/contenido.js";
+import * as rutas from "../../../lib/rutas.js";
+const tx = textos.debates;
+const d = debates();
+const { fuente, leido } = palabras().datos;
+const numero = (n: number) => n.toLocaleString("es-PY");
+const fecha = (iso: string) => iso.split("-").reverse().join("/");
+---
+
+<Base titulo={tx.titulo} descripcion={tx.descripcion} indexar={false}>
+  <Aviso />
+  <p class="chico"><a href={rutas.laboratorio()}>← {textos.portada.titulo}</a></p>
+  <h1>{tx.titulo}</h1>
+  <p class="lectura">
+    {fill(tx.intro, { intervenciones: numero(d.intervenciones), sesiones: numero(d.sesiones.length), desde: fecha(d.sesiones[0].fecha), hasta: fecha(d.sesiones.at(-1).fecha) })}
+  </p>
+
+  <Buscador diputados={d.diputados} fuente={fuente} />
+
+  <section aria-labelledby="como-se-hizo">
+    <h2 id="como-se-hizo">{tx.metodo.titulo}</h2>
+    <ul class="lectura chico metodo">
+      {tx.metodo.puntos.map((x) => <li set:html={md(x, { fuente: crudo(fuente), leido: fecha(leido) })} />)}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .metodo li {
+    margin-bottom: var(--espacio-2);
+  }
+</style>

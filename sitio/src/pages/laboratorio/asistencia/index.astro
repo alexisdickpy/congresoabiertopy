@@ -1,0 +1,368 @@
+---
+// Asistencia a las sesiones de Diputados (#200), según las planillas de la Cámara: presentes por sesión, listas y detalle
+// de cada diputado. Las sesiones que no comenzaron por falta de quórum van aparte. No se indexa.
+import Base from "../../../layouts/Base.astro";
+import Aviso from "../../../laboratorio/Aviso.astro";
+import ListaAsistencia from "../../../laboratorio/ListaAsistencia.astro";
+import textos from "../../../laboratorio/textos.json";
+import { asistencia, BANCAS, EN_LISTA, QUORUM } from "../../../laboratorio/asistencia.js";
+import { crudo, fill, md } from "../../../lib/contenido.js";
+import * as rutas from "../../../lib/rutas.js";
+const tx = textos.asistencia;
+const a = asistencia();
+type Grupo = "comenzaron" | "sinQuorum";
+const fecha = (iso: string) => iso.split("-").reverse().join("/");
+const tipo = (t: string) => tx.tipos[t as keyof typeof tx.tipos];
+const lista = (partes: string[]) => new Intl.ListFormat("es", { type: "conjunction" }).format(partes);
+const motivos = Object.entries(tx.faltan.motivos).map(([id, texto]) => ({ texto: fill(texto, { bancas: BANCAS }), sesiones: a.excluidas.filter((x: any) => x.motivo === id) })).filter((m) => m.sesiones.length);
+const metodo = { fuente: crudo("https://diputados.gov.py/sesiones/sesion-digital"), leido: fecha(a.leido), bancas: BANCAS };
+---
+
+<Base titulo={`${tx.titulo} · Laboratorio`} descripcion={`Laboratorio: ${tx.descripcion}`} indexar={false}>
+  <Aviso />
+  <p class="chico"><a href={rutas.laboratorio()}>← {textos.portada.titulo}</a></p>
+  <h1>{tx.titulo}</h1>
+  <p class="lectura">{fill(tx.intro, { desde: fecha(a.desde), hasta: fecha(a.hasta) })}</p>
+  <p class="lectura" set:html={md(tx.aviso, { rankings: crudo(`${rutas.rankings()}#${rutas.anclasRankings.ausentes}`) })} />
+
+  <div class="asistencia" data-datos={rutas.asistenciaDatos()} data-quien={rutas.parametroQuien} data-textos={JSON.stringify({ ...tx.persona, tipos: tx.tipos, grupos: { comenzaron: tx.grafico.comenzaron, sinQuorum: tx.grafico.sinQuorum } })}>
+    <section aria-labelledby="general">
+      <h2 id="general">{tx.grafico.titulo}</h2>
+      <p class="chico texto-suave lectura">{fill(tx.grafico.nota, { quorum: QUORUM, bancas: BANCAS })}</p>
+      <ul class="leyenda">
+        {a.grupos.map((g: any) => <li><i class={`g-${g.id}`}></i><span><strong>{tx.grafico[g.id as Grupo]}</strong><span class="chico texto-suave">{fill(tx.grafico.promedio, { n: g.promedio, sesiones: g.cantidad })}</span></span></li>)}
+        <li><i class="linea"></i><strong>{fill(tx.grafico.quorum, { quorum: QUORUM })}</strong></li>
+      </ul>
+      <div class="grafico" style={`--quorum:${(QUORUM / BANCAS) * 100}%`}>
+        <ol class="sesiones">
+          {a.sesiones.map((s: any, i: number) => {
+            const cuantos = fill(tx.grafico.globo, { presentes: s.presentes.length, ausentes: s.ausentes.length });
+            return (
+              <li data-globo={`${fecha(s.fecha)}, ${tipo(s.tipo)}\n${cuantos}\n${tx.grafico[s.grupo as Grupo]}`}>
+                <span class="solo-lectores">{fecha(s.fecha)}, {tipo(s.tipo)}: {cuantos}</span>
+                <span class={`columna g-${s.grupo}`} aria-hidden="true" style={`height:${(s.presentes.length / BANCAS) * 100}%`}></span>
+                {(i === 0 || a.sesiones[i - 1].fecha.slice(0, 4) !== s.fecha.slice(0, 4)) && <span class="anio" aria-hidden="true">{s.fecha.slice(0, 4)}</span>}
+              </li>
+            );
+          })}
+        </ol>
+        <span class="quorum" aria-hidden="true"></span>
+      </div>
+      <details>
+        <summary>{fill(tx.grafico.ver, { n: a.sesiones.length })}</summary>
+        <ul class="listado chico">
+          {[...a.sesiones].reverse().map((s: any) => <li>{fecha(s.fecha)}, {tipo(s.tipo)}: <strong>{s.presentes.length}</strong> · <a href={s.url}>{tx.grafico.planilla}<span class="solo-lectores"> {fecha(s.fecha)}</span></a></li>)}
+        </ul>
+      </details>
+    </section>
+
+    <section aria-labelledby="diputados">
+      <h2 id="diputados">{tx.listas.titulo}</h2>
+      <div class="selector" role="group" aria-label={tx.listas.elegir} hidden>
+        {a.grupos.map((g: any, i: number) => <button type="button" data-ver={g.id} aria-pressed={i === 0 ? "true" : "false"}>{tx.listas.botones[g.id as Grupo]}</button>)}
+      </div>
+      {a.grupos.map((g: any) => (
+        <div data-grupo={g.id}>
+          <h3>{tx.grafico[g.id as Grupo]}</h3>
+          <p class="chico texto-suave lectura">{fill(tx.listas.notas[g.id as Grupo], { n: g.cantidad })}</p>
+          <div class="columnas">
+            <section><h4>{tx.listas.ausentes}</h4><ListaAsistencia filas={g.porAusencias.slice(0, EN_LISTA)} clave="ausentes" /></section>
+            <section><h4>{tx.listas.presentes}</h4><ListaAsistencia filas={g.porPresencias.slice(0, EN_LISTA)} clave="presentes" /></section>
+          </div>
+          <p class="chico texto-suave lectura nota">{tx.listas.empate}{g.bajoMinimo.length > 0 && ` ${fill(tx.listas.minimo, { minimo: g.minimo, nombres: lista(g.bajoMinimo.map((p: any) => p.nombre)) })}`}</p>
+          <details>
+            <summary>{fill(tx.listas.todos, { n: g.porAusencias.length })}</summary>
+            <ListaAsistencia filas={g.porAusencias} clave="ausentes" dosColumnas />
+          </details>
+        </div>
+      ))}
+    </section>
+
+    <form class="buscar-persona" hidden>
+      <h2>{tx.persona.titulo}</h2>
+      <p>
+        <label for="quien">{tx.persona.etiqueta}</label>
+        <select id="quien">
+          <option value="">{tx.persona.elegir}</option>
+          {a.personas.map((p: any) => <option value={p.id}>{p.nombre} ({p.sigla})</option>)}
+        </select>
+      </p>
+      <div data-persona aria-live="polite"></div>
+    </form>
+
+    <section aria-labelledby="faltan">
+      <h2 id="faltan">{tx.faltan.titulo}</h2>
+      <p class="chico lectura">{fill(tx.faltan.nota, { total: a.sesiones.length + a.excluidas.length, n: a.excluidas.length })}</p>
+      <details>
+        <summary>{tx.faltan.ver}</summary>
+        <dl class="chico">
+          {motivos.map((m) => <><dt>{m.texto} ({m.sesiones.length})</dt><dd>{m.sesiones.map((x: any, i: number) => <>{i > 0 && ", "}<a href={x.pagina}>{fecha(x.fecha)}</a></>)}</dd></>)}
+        </dl>
+      </details>
+    </section>
+  </div>
+
+  <section aria-labelledby="como-se-hizo">
+    <h2 id="como-se-hizo">{tx.metodo.titulo}</h2>
+    <ul class="lectura chico">
+      {tx.metodo.puntos.map((x) => <li set:html={md(x, metodo)} />)}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  import { dibujar } from "../../../laboratorio/personaAsistencia.js";
+
+  const raiz = document.querySelector<HTMLElement>(".asistencia")!;
+  const tx = JSON.parse(raiz.dataset.textos!);
+  const eleccion = raiz.querySelector<HTMLElement>(".selector")!;
+  const botones = [...eleccion.querySelectorAll<HTMLButtonElement>("[data-ver]")];
+  const elegir = (id: string) => {
+    for (const b of botones) b.setAttribute("aria-pressed", String(b.dataset.ver === id));
+    for (const g of raiz.querySelectorAll<HTMLElement>("[data-grupo]")) g.hidden = g.dataset.grupo !== id;
+  };
+  elegir(botones[0].dataset.ver!);
+  eleccion.hidden = false;
+  for (const b of botones) b.addEventListener("click", () => elegir(b.dataset.ver!));
+
+  const form = raiz.querySelector<HTMLFormElement>(".buscar-persona")!;
+  const select = form.querySelector("select")!;
+  const lugar = form.querySelector<HTMLElement>("[data-persona]")!;
+  let pedido: Promise<any> | undefined;
+  const datos = () => (pedido ??= fetch(raiz.dataset.datos!).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch((e) => { pedido = undefined; throw e; }));
+  async function mostrar() {
+    const quien = select.value;
+    if (!quien) return lugar.replaceChildren();
+    try {
+      const d = await datos();
+      if (select.value === quien) lugar.replaceChildren(dibujar(d, quien, tx));
+    } catch {
+      lugar.textContent = tx.error;
+    }
+  }
+  form.hidden = false;
+  form.addEventListener("submit", (e) => e.preventDefault());
+  select.addEventListener("change", () => {
+    mostrar();
+    history.replaceState(null, "", select.value ? `?${new URLSearchParams({ [raiz.dataset.quien!]: select.value })}` : location.pathname);
+  });
+  const quien = new URLSearchParams(location.search).get(raiz.dataset.quien!);
+  if (quien && [...select.options].some((o) => o.value === quien)) {
+    select.value = quien;
+    mostrar().then(() => form.scrollIntoView());
+  }
+
+  // Detalle de cada sesión, con el mouse, al tocarla o con el teclado.
+  const globo = Object.assign(document.createElement("div"), { className: "globo-asistencia", hidden: true });
+  document.body.append(globo);
+  const ubicar = (e: Event) => {
+    const marca = (e.target as Element).closest<HTMLElement>(".asistencia [data-globo]");
+    globo.hidden = !marca;
+    if (!marca) return;
+    const [titulo, ...resto] = marca.dataset.globo!.split("\n");
+    globo.replaceChildren(Object.assign(document.createElement("strong"), { textContent: titulo }), ...resto.map((x) => Object.assign(document.createElement("span"), { textContent: x })));
+    const m = marca.getBoundingClientRect();
+    const { width, height } = globo.getBoundingClientRect();
+    globo.style.left = `${Math.max(8, Math.min(m.left + m.width / 2 - width / 2, document.documentElement.clientWidth - width - 8))}px`;
+    globo.style.top = `${m.top - height - 8 > 0 ? m.top - height - 8 : m.bottom + 8}px`;
+  };
+  document.addEventListener("pointerover", ubicar);
+  document.addEventListener("focusin", ubicar);
+  addEventListener("scroll", () => (globo.hidden = true), { passive: true });
+</script>
+
+<style is:global>
+  /* Global porque el detalle de cada diputado lo arma el navegador. */
+  .asistencia .g-comenzaron { --serie: var(--color-enlace); }
+  .asistencia .g-sinQuorum { --serie: var(--color-acento); }
+  .asistencia .marca-P { --serie: var(--color-acento); }
+  .asistencia .marca-A { --serie: var(--color-borde); }
+  .asistencia :is(p, ol, ul, dl, dd) {
+    margin: 0;
+  }
+  .asistencia :is(ol, ul) {
+    padding: 0;
+    list-style: none;
+  }
+  .asistencia [hidden] {
+    display: none;
+  }
+  .asistencia h4 {
+    margin: var(--espacio-5) 0 var(--espacio-2);
+    font-size: var(--tamano-titulo-3);
+  }
+  .asistencia .leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-3) var(--espacio-6);
+    margin: var(--espacio-4) 0;
+  }
+  .asistencia .leyenda li {
+    display: flex;
+    gap: var(--espacio-2);
+    align-items: baseline;
+  }
+  .asistencia .leyenda li > span > * {
+    display: block;
+  }
+  .asistencia .leyenda i {
+    flex: none;
+    width: var(--tamano-pip);
+    height: var(--tamano-pip);
+    border-radius: var(--radio);
+    background: var(--serie);
+  }
+  .asistencia .grafico {
+    position: relative;
+    max-width: 60rem;
+    margin: var(--espacio-4) 0 var(--espacio-6);
+  }
+  .asistencia .sesiones {
+    display: flex;
+    height: 13rem;
+    border-bottom: var(--borde-ancho) solid var(--color-borde-fuerte);
+  }
+  .asistencia .sesiones li {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    min-width: 0;
+    padding: 0 1px;
+  }
+  .asistencia .sesiones li:hover {
+    background: var(--color-superficie);
+  }
+  .asistencia .columna {
+    width: 100%;
+    border-radius: 3px 3px 0 0;
+    background: var(--serie);
+  }
+  .asistencia .anio {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: var(--espacio-1);
+    color: var(--color-texto-suave);
+    font-size: var(--tamano-minimo);
+  }
+  .asistencia .quorum {
+    position: absolute;
+    right: 0;
+    bottom: var(--quorum);
+    left: 0;
+    border-top: 2px dashed var(--color-texto);
+    pointer-events: none;
+  }
+  .asistencia .leyenda .linea {
+    width: 1.5rem;
+    height: 0;
+    align-self: center;
+    border-top: 2px dashed var(--color-texto);
+    border-radius: 0;
+    background: none;
+  }
+  .asistencia .listado {
+    columns: 17rem;
+    max-width: 60rem;
+    margin-top: var(--espacio-3);
+  }
+  .asistencia .listado li {
+    padding: var(--espacio-1) 0;
+    break-inside: avoid;
+  }
+  .asistencia .selector {
+    display: flex;
+    margin: var(--espacio-4) 0;
+  }
+  .asistencia .selector[hidden] {
+    display: none;
+  }
+  .asistencia .selector button {
+    border-color: var(--color-borde-fuerte);
+    border-radius: 0;
+    color: var(--color-texto);
+  }
+  .asistencia .selector button + button {
+    border-left: 0;
+  }
+  .asistencia .selector button[aria-pressed="true"] {
+    border-color: var(--color-acento);
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  .asistencia .columnas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 0 var(--espacio-6);
+  }
+  .asistencia .nota {
+    margin: var(--espacio-3) 0;
+  }
+  .asistencia .buscar-persona select {
+    width: 100%;
+    max-width: 30rem;
+  }
+  .asistencia .quien {
+    display: flex;
+    gap: var(--espacio-3);
+    align-items: center;
+    margin: var(--espacio-5) 0 var(--espacio-2);
+  }
+  .asistencia .quien img {
+    width: var(--tamano-foto-lista);
+    height: var(--tamano-foto-lista);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .asistencia .cuadros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    max-width: 60rem;
+    margin-top: var(--espacio-2);
+  }
+  .asistencia .cuadros a {
+    display: block;
+    width: var(--tamano-cuadro-sesion);
+    height: var(--tamano-cuadro-sesion);
+    border-radius: var(--radio);
+    background: var(--serie);
+  }
+  .asistencia :is(.cuadros a, .leyenda i).marca-A {
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+  }
+  .asistencia :is(.cuadros a, .leyenda i).marca-\- {
+    border: var(--borde-ancho) dashed var(--color-borde-fuerte);
+    background: none;
+  }
+  .asistencia dt {
+    margin-top: var(--espacio-3);
+    font-weight: var(--peso-fuerte);
+  }
+  @media (max-width: 48rem) {
+    .asistencia .sesiones li {
+      padding: 0 0.4px;
+    }
+  }
+  .globo-asistencia {
+    position: fixed;
+    z-index: 10;
+    max-width: min(20rem, calc(100vw - 1rem));
+    padding: var(--espacio-2) var(--espacio-3);
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-radius: var(--radio);
+    background: var(--color-superficie);
+    color: var(--color-texto);
+    font-size: var(--tamano-minimo);
+    line-height: 1.4;
+    pointer-events: none;
+  }
+  .globo-asistencia[hidden] {
+    display: none;
+  }
+  .globo-asistencia > * {
+    display: block;
+  }
+</style>

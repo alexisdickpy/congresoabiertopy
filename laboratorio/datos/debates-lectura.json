@@ -1,0 +1,30 @@
+{
+ "fuente": "https://diputados.gov.py/sesiones/diario-sesiones",
+ "leido": "2026-12-25",
+ "descartados": {
+  "https://diputados.gov.py/storage/diarios/24-05-23-1-SE.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE-03-04-23.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE-07-06-23.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE-08-03-23.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE-10-05-23.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE-14-06-23.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE-15-03-23.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE-17-05-23.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE-19-04-2023.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE-21-06-23.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE-24-04-2023.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE-30-01-2023.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE1-03-05-23.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE1-22-03-23.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE1-28-06-23.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE1-29-03-2023.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE2-03-05-23.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE2-22-03-23.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE2-28-06-23.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SE3-29-03-2023.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SO-08-03-2023.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SO-12-04-2023.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SO-14-06-23.pdf": "es anterior al período",
+  "https://diputados.gov.py/storage/diarios/SP-30-06-2023.pdf": "es anterior al período"
+ }
+}

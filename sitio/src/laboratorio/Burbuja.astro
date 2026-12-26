@@ -1,0 +1,143 @@
+---
+// Burbuja de chat (#169), abajo a la derecha en todas las páginas de la versión de prueba. Abre la página del chat
+// en una ventana. No se abre sola y no pide nada al servicio hasta que la persona pregunta: el saludo es un texto fijo.
+import textos from "./textos.json";
+import * as rutas from "../lib/rutas.js";
+const tx = textos.burbuja;
+const direccion = `${rutas.consultas()}?${rutas.parametroVentana}`;
+---
+
+<div class="burbuja" hidden data-direccion={direccion}>
+  <div class="saludo" hidden>
+    <button type="button" class="abrir-saludo">{tx.saludo}</button>
+    <button type="button" class="quitar-saludo" aria-label={tx.quitarSaludo}><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+  </div>
+  <div class="ventana" id="ventana-chat" role="dialog" aria-label={tx.titulo} hidden></div>
+  <button type="button" class="boton" aria-expanded="false" aria-controls="ventana-chat" aria-label={tx.abrir} data-abrir={tx.abrir} data-cerrar={tx.cerrar}>
+    <svg class="icono-chat" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-7L7.5 20v-3.5H5A1.5 1.5 0 0 1 3.5 15V6A1.5 1.5 0 0 1 5 4.5ZM8 9h8M8 12.5h5" /></svg>
+    <svg class="icono-cerrar" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+  </button>
+</div>
+
+<script>
+  import { iniciarBurbuja } from "./burbuja.js";
+  // Donde ya está el chat, y dentro de su propia ventana, no va la burbuja.
+  for (const b of document.querySelectorAll<HTMLElement>(".burbuja")) if (!document.querySelector(".chat")) iniciarBurbuja(b);
+</script>
+
+<style>
+  .burbuja {
+    --lado: 3.5rem;
+    --margen: var(--espacio-4);
+  }
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .boton {
+    position: fixed;
+    right: var(--margen);
+    bottom: calc(var(--margen) + env(safe-area-inset-bottom));
+    z-index: 21;
+    display: grid;
+    place-items: center;
+    width: var(--lado);
+    height: var(--lado);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+    box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 30%);
+    cursor: pointer;
+    transition: transform 0.15s ease-out;
+  }
+  .boton:hover {
+    transform: scale(1.06);
+  }
+  .boton[aria-expanded="false"] .icono-cerrar,
+  .boton[aria-expanded="true"] .icono-chat {
+    display: none;
+  }
+  .ventana {
+    position: fixed;
+    right: var(--margen);
+    bottom: calc(var(--margen) * 2 + var(--lado));
+    z-index: 20;
+    width: min(26rem, calc(100vw - 2 * var(--margen)));
+    height: min(42rem, calc(100dvh - var(--lado) - 3 * var(--margen)));
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-radius: 1.125rem;
+    background: var(--color-fondo);
+    box-shadow: 0 0.75rem 2.5rem rgb(0 0 0 / 35%);
+    overflow: hidden;
+  }
+  .ventana :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .saludo {
+    position: fixed;
+    right: var(--margen);
+    bottom: calc(var(--margen) * 2 + var(--lado));
+    z-index: 20;
+    display: flex;
+    align-items: flex-start;
+    max-width: min(18rem, calc(100vw - 2 * var(--margen)));
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-radius: 1.125rem 1.125rem 0.25rem 1.125rem;
+    background: var(--color-fondo);
+    box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 25%);
+    animation: asomar 0.25s ease-out;
+  }
+  .burbuja[hidden],
+  .saludo[hidden],
+  .ventana[hidden] {
+    display: none;
+  }
+  .saludo button {
+    border: 0;
+    background: transparent;
+    color: var(--color-texto);
+    font: inherit;
+    cursor: pointer;
+  }
+  .abrir-saludo {
+    padding: var(--espacio-3) 0 var(--espacio-3) var(--espacio-4);
+    text-align: left;
+  }
+  .quitar-saludo {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+  }
+  @keyframes asomar {
+    from { opacity: 0; transform: translateY(0.5rem); }
+  }
+  /* En el celular ocupa toda la pantalla; el botón de cerrar queda en la barra del chat. */
+  @media (max-width: 40rem) {
+    .ventana {
+      inset: 0;
+      width: auto;
+      height: 100dvh;
+      border: 0;
+      border-radius: 0;
+      z-index: 22;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .saludo { animation: none; }
+    .boton { transition: none; }
+  }
+  @media print {
+    .burbuja { display: none; }
+  }
+</style>

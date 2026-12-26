@@ -1,0 +1,397 @@
+---
+// Ventana del chat "Pregúntale a los datos" (#169). El funcionamiento está en chat.js. Se muestra solo con JavaScript.
+import textos from "./textos.json";
+import { MAXIMO_PREGUNTA } from "./consultas.js";
+import * as rutas from "../lib/rutas.js";
+const tx = textos.consultas;
+/** Para cuando el servicio no contesta. */
+const enlaces = [[tx.buscar.leyes, rutas.leyes()], [tx.buscar.proyectos, rutas.proyectos()], [tx.buscar.legisladores, rutas.legisladores()]].map(([texto, ruta]) => ({ texto, enlace: rutas.absoluta(ruta) }));
+/** El símbolo del encabezado: x, y y radio de cada punto gris. */
+const puntos = [[0, -100, 22], [-50, -86.6, 17], [-86.6, -50, 15], [-100, 0, 14], [-86.6, 50, 15], [-50, 86.6, 17], [0, 100, 22]];
+---
+
+<section class="chat" hidden aria-label={tx.titulo} data-servicio={rutas.apiConsultas()} data-local={rutas.apiConsultasLocal()} data-textos={JSON.stringify(tx)} data-sugerencias={JSON.stringify(textos.burbuja.sugerencias)} data-ventana={rutas.parametroVentana} data-enlaces={JSON.stringify(enlaces)}>
+  <template><span class="simbolo" aria-hidden="true"><svg viewBox="-118 -125 214 250">{puntos.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}<circle class="arriba" cx="61.06" cy="-72.77" r="31" /><circle class="abajo" cx="61.06" cy="72.77" r="31" /></svg></span></template>
+  <div class="barra-chat">
+    <p><span class="en-linea" aria-hidden="true"></span>{tx.asistente}</p>
+    <div class="acciones">
+      <button type="button" class="nueva" hidden>{tx.nueva}</button>
+      <button type="button" class="cerrar" hidden aria-label={tx.cerrar}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
+    </div>
+  </div>
+  <div class="zona" tabindex="0" role="log" aria-live="polite" aria-label={tx.titulo}>
+    <div class="charla">
+      <div class="mensaje asistente">
+        <span class="simbolo" aria-hidden="true"><svg viewBox="-118 -125 214 250">{puntos.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}<circle class="arriba" cx="61.06" cy="-72.77" r="31" /><circle class="abajo" cx="61.06" cy="72.77" r="31" /></svg></span>
+        <div class="globo"><p class="texto">{tx.saludo}</p></div>
+      </div>
+      <div class="sugerencias">{tx.sugerencias.map((s) => <button type="button" class="sugerencia" data-pregunta={s}>{s}</button>)}</div>
+    </div>
+  </div>
+  <form>
+    <label class="solo-lectores" for="pregunta">{tx.etiqueta}</label>
+    <textarea id="pregunta" rows="1" maxlength={MAXIMO_PREGUNTA} placeholder={tx.etiqueta} enterkeyhint="send" autocomplete="off" aria-describedby="privacidad-chat"></textarea>
+    <button type="submit" aria-label={tx.boton}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+  </form>
+  <p class="privacidad" id="privacidad-chat">{tx.privacidad}</p>
+</section>
+
+<script>
+  import { iniciarChat } from "./chat.js";
+  for (const c of document.querySelectorAll<HTMLElement>(".chat")) iniciarChat(c);
+</script>
+
+<style>
+  .chat {
+    --radio-chat: 1.125rem;
+    display: flex;
+    flex-direction: column;
+    max-width: 52rem;
+    /* Mide lo que ocupa la charla y crece con ella; desde este alto, se desplaza por dentro. */
+    max-height: max(26rem, min(46rem, calc(100dvh - 8rem)));
+    scroll-margin: var(--espacio-4);
+    border: var(--borde-ancho) solid var(--color-borde);
+    border-radius: var(--radio-chat);
+    background: var(--color-fondo);
+    overflow: hidden;
+  }
+  .chat[hidden] {
+    display: none;
+  }
+  .barra-chat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.25rem;
+    padding: 0 var(--espacio-4);
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
+    background: var(--color-superficie);
+  }
+  .barra-chat p {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    margin: 0;
+    font-weight: var(--peso-fuerte);
+  }
+  .en-linea {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-logo-abajo);
+  }
+  .nueva {
+    padding: var(--espacio-1) var(--espacio-3);
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-radius: 99rem;
+    background: transparent;
+    color: var(--color-texto);
+    font: inherit;
+    font-size: var(--tamano-chico);
+    cursor: pointer;
+  }
+  .acciones {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-1);
+  }
+  .cerrar {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: calc(var(--espacio-3) * -1);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-texto);
+    cursor: pointer;
+  }
+  .cerrar[hidden],
+  .nueva[hidden] {
+    display: none;
+  }
+  .zona {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: var(--espacio-5) var(--espacio-4);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .charla {
+    display: grid;
+    gap: var(--espacio-4);
+    align-content: start;
+  }
+  form {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--espacio-2);
+    margin: 0 var(--espacio-4);
+    padding: var(--espacio-2);
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-radius: 1.625rem;
+    background: var(--color-superficie);
+  }
+  form:focus-within {
+    border-color: var(--color-acento);
+    box-shadow: 0 0 0 var(--borde-ancho) var(--color-acento);
+  }
+  textarea {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    max-height: 8rem;
+    margin: 0;
+    padding: var(--espacio-2) var(--espacio-3);
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1.5;
+    resize: none;
+  }
+  form button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+    cursor: pointer;
+  }
+  form button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .privacidad {
+    margin: var(--espacio-2) var(--espacio-5) var(--espacio-3);
+    color: var(--color-texto-suave);
+    font-size: var(--tamano-minimo);
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  /* Los mensajes los crea el navegador. */
+  .chat :global(.mensaje) {
+    display: flex;
+    gap: var(--espacio-3);
+    min-width: 0;
+    animation: entrar 0.25s ease-out;
+  }
+  .chat :global(.persona) {
+    justify-content: flex-end;
+  }
+  .chat :global(.globo) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .chat :global(.persona .globo) {
+    max-width: 80%;
+    padding: var(--espacio-3) var(--espacio-4);
+    border-radius: var(--radio-chat) var(--radio-chat) 0.25rem var(--radio-chat);
+    background: var(--color-marca);
+  }
+  .chat :global(.asistente .globo) {
+    flex: 1;
+    padding-top: var(--espacio-1);
+  }
+  .chat :global(.simbolo) {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--color-logo-fondo);
+    border: var(--borde-ancho) solid var(--color-borde);
+  }
+  .chat :global(.simbolo svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: var(--color-logo-puntos);
+  }
+  .chat :global(.simbolo .arriba) {
+    fill: var(--color-logo-arriba);
+  }
+  .chat :global(.simbolo .abajo) {
+    fill: var(--color-logo-abajo);
+  }
+  .chat :global(.globo p) {
+    max-width: none;
+    margin: 0;
+  }
+  .chat :global(.globo > * + *) {
+    margin-top: var(--espacio-3);
+  }
+  .chat :global(.texto) {
+    font-size: 1.0625rem;
+  }
+  .chat :global(.datos) {
+    padding: var(--espacio-3) var(--espacio-4);
+    border: var(--borde-ancho) solid var(--color-borde);
+    border-radius: 0.75rem;
+    font-size: var(--tamano-chico);
+  }
+  .chat :global(.datos h3) {
+    margin: 0 0 var(--espacio-2);
+    font-family: var(--fuente-texto);
+    font-size: var(--tamano-chico);
+    font-weight: var(--peso-fuerte);
+  }
+  .chat :global(details.datos h3),
+  .chat :global(.datos * + h3) {
+    margin-top: var(--espacio-4);
+  }
+  .chat :global(.datos summary) {
+    color: var(--color-enlace);
+    cursor: pointer;
+  }
+  .chat :global(.filas) {
+    display: grid;
+    gap: var(--espacio-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chat :global(.renglon) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--espacio-3);
+  }
+  .chat :global(.cifra) {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--peso-fuerte);
+  }
+  .chat :global(.barra) {
+    display: block;
+    height: var(--alto-barra-fina);
+    margin-top: var(--espacio-1);
+    border-radius: 99rem;
+    background: var(--color-superficie);
+    overflow: hidden;
+  }
+  .chat :global(.barra span) {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-acento);
+  }
+  .chat :global(.suave),
+  .chat :global(.pie) {
+    color: var(--color-texto-suave);
+    font-size: var(--tamano-minimo);
+  }
+  .chat :global(.pie p + p) {
+    margin-top: var(--espacio-1);
+  }
+  .chat :global(.cifras) {
+    display: grid;
+    gap: var(--espacio-2);
+    margin: var(--espacio-3) 0 0;
+  }
+  .chat :global(.cifras div) {
+    display: grid;
+    grid-template-columns: minmax(8rem, 2fr) 3fr;
+    gap: var(--espacio-3);
+  }
+  .chat :global(.cifras dt) {
+    color: var(--color-texto-suave);
+  }
+  .chat :global(.cifras dd) {
+    margin: 0;
+    font-weight: var(--peso-fuerte);
+  }
+  .chat :global(.enlaces) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2) var(--espacio-4);
+  }
+  .chat :global(.sugerencias) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2);
+    padding-left: 3rem;
+  }
+  .chat :global(.sugerencia) {
+    padding: var(--espacio-2) var(--espacio-4);
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-radius: 1.25rem;
+    background: transparent;
+    color: var(--color-texto);
+    font: inherit;
+    font-size: var(--tamano-chico);
+    text-align: left;
+    cursor: pointer;
+  }
+  .chat :global(.sugerencia:hover) {
+    border-color: var(--color-acento);
+    background: var(--color-superficie);
+  }
+  .chat :global(.sugerencia .suave) {
+    display: block;
+  }
+  .chat :global(.puntos) {
+    display: inline-flex;
+    gap: 0.3rem;
+    padding: var(--espacio-2) 0;
+  }
+  .chat :global(.puntos i) {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-texto-suave);
+    animation: pensar 1.2s infinite ease-in-out;
+  }
+  .chat :global(.puntos i:nth-child(2)) {
+    animation-delay: 0.15s;
+  }
+  .chat :global(.puntos i:nth-child(3)) {
+    animation-delay: 0.3s;
+  }
+  @keyframes -global-pensar {
+    0%, 60%, 100% { opacity: 0.3; transform: none; }
+    30% { opacity: 1; transform: translateY(-0.25rem); }
+  }
+  @keyframes -global-entrar {
+    from { opacity: 0; transform: translateY(0.4rem); }
+  }
+  @media (max-width: 48rem) {
+    .chat {
+      max-height: max(26rem, calc(100dvh - 6rem));
+    }
+    .zona {
+      padding: var(--espacio-4) var(--espacio-3);
+    }
+    form {
+      margin: 0 var(--espacio-3);
+    }
+    .chat :global(.simbolo) {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+    .chat :global(.simbolo svg) {
+      width: 1rem;
+      height: 1rem;
+    }
+    .chat :global(.sugerencias) {
+      padding-left: 0;
+    }
+    .chat :global(.cifras div) {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chat :global(.mensaje),
+    .chat :global(.puntos i) {
+      animation: none;
+    }
+  }
+</style>

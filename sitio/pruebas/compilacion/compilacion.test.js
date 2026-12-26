@@ -1061,7 +1061,11 @@ test("cada página tiene título y descripción únicos, URL canónica e imagen 
     descripciones.set(descripcion, url);
     // Las páginas fuera de los buscadores (el test de afinidad preliminar) no llevan canónica ni og:url.
     const indexable = !html.includes('<meta name="robots" content="noindex">');
-    assert.ok(indexable || (esPreliminar() && url === rutas.testAfinidad()), `${url} no se indexa`);
+    // Tampoco las del Laboratorio (#193), que además llevan su aviso de versión de prueba.
+    const deLaboratorio = url.startsWith(rutas.laboratorio());
+    assert.equal(deLaboratorio, html.includes("data-laboratorio"), `Aviso del Laboratorio en ${url}`);
+    assert.ok(!deLaboratorio || !indexable, `${url} no se debe indexar`);
+    assert.ok(indexable || deLaboratorio || (esPreliminar() && url === rutas.testAfinidad()), `${url} no se indexa`);
     if (indexable) {
       assert.equal(etiqueta(html, /<link rel="canonical" href="([^"]*)"/), rutas.absoluta(url));
       assert.equal(metaPropiedad(html, "og:url"), rutas.absoluta(url));
@@ -1095,7 +1099,7 @@ test("sitemap.xml con todas las páginas indexables y robots.txt que lo anuncia"
   const enSitemap = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   // El buscador y, mientras sus preguntas sean preliminares, el test de afinidad no se indexan.
   const fuera = [rutas.buscar(), ...(esPreliminar() ? [rutas.testAfinidad()] : [])];
-  const paginas = todasLasPaginas().filter((u) => !fuera.includes(u)).map(rutas.absoluta);
+  const paginas = todasLasPaginas().filter((u) => !fuera.includes(u) && !u.startsWith(rutas.laboratorio())).map(rutas.absoluta);
   assert.deepEqual([...enSitemap].sort(), [...paginas].sort());
   const robots = readFileSync(join(dist, "robots.txt"), "utf-8");
   assert.ok(robots.includes(`Sitemap: ${rutas.absoluta(rutas.sitemap())}`));
@@ -1514,6 +1518,82 @@ test("página de partidos: cuadros de coincidencia, nota de la composición, tí
   for (const p of perfilesDePartidos(periodo)) {
     assert.ok(texto(p.url).includes("vistas desde la perspectiva del partido"), `${p.url} no tiene la nueva redacción`);
   }
+});
+
+test("el buscador de debates tiene todos los archivos que puede pedir (#198)", () => {
+  const abrir = (url) => JSON.parse(readFileSync(join(dist, url), "utf-8"));
+  const guia = abrir(rutas.debatesGuia());
+  guia.primeras.forEach((palabra, n) => assert.ok(Object.hasOwn(abrir(rutas.debatesIndice(n)), palabra), palabra));
+  guia.inicioTextos.forEach((desde, n) => assert.equal(abrir(rutas.debatesTextos(n))[0].desde, desde));
+  assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.debates()}"`));
+});
+
+test("la página de audios ofrece las mismas sesiones que sus datos (#196)", () => {
+  const { sesiones, diputados } = JSON.parse(readFileSync(join(dist, rutas.audiosDatos()), "utf-8"));
+  const html = leer(rutas.audios());
+  for (const s of sesiones) assert.ok(html.includes(`value="${s.id}"`), s.id);
+  for (const d of diputados) {
+    assert.ok(existsSync(pagina(d.url)), d.url);
+    if (d.foto) assert.ok(existsSync(join(dist, d.foto)), d.foto);
+  }
+});
+
+test("Preguntale a un partido se lee sin JavaScript y enlaza páginas que existen (#100)", () => {
+  const html = leer(rutas.preguntale());
+  const respuesta = html.split('class="respuesta"')[1].split('class="invitacion"')[0];
+  const enlaces = [...respuesta.matchAll(/href="(\/(?:votacion|leyes)\/[^"]+)"/g)].map(([, url]) => url);
+  assert.ok(enlaces.length >= 2);
+  for (const [, url] of html.matchAll(/"(?:url|ley)":"(\/[^"]+)"/g)) enlaces.push(url);
+  for (const url of enlaces) assert.ok(existsSync(pagina(url)), url);
+  assert.ok(html.includes(`href="${rutas.testAfinidad()}"`));
+  assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.preguntale()}"`));
+});
+
+test("los videos del Senado se enlazan sin cargar nada de YouTube (#197)", () => {
+  const html = leer(rutas.videos());
+  assert.ok(html.includes("https://www.youtube.com/watch?v="));
+  assert.ok(!/<(iframe|script|img|link)[^>]*(youtube|ytimg)/i.test(html));
+  for (const [, url] of html.matchAll(/href="(\/votacion\/[^"]+)"/g)) assert.ok(existsSync(pagina(url)), url);
+});
+
+test("los viajes van en dos listas separadas y enlazan a fichas que existen (#199)", () => {
+  const html = leer(rutas.viajes());
+  for (const camara of ["senado", "diputados"]) assert.ok(html.includes(`data-lista="${camara}"`), camara);
+  assert.equal(html.match(/class="graficos-viajes"/g)?.length, 2);
+  assert.equal(html.match(/Lista oficial leída el \d\d\/\d\d\/20\d\d\./g)?.length, 2);
+  for (const [, url] of html.matchAll(/href="(\/legisladores\/[^"]+\/)"/g)) assert.ok(existsSync(pagina(url)), url);
+  assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.viajes()}"`));
+});
+
+test("los salarios van por cámara, enlazan a fichas que existen y no traen cédulas (#52)", () => {
+  const html = leer(rutas.salarios());
+  assert.match(html, /<meta name="robots" content="[^"]*noindex/);
+  for (const camara of ["senado", "diputados"]) assert.ok(html.includes(`data-seccion="${camara}"`), camara);
+  for (const [, url] of html.matchAll(/href="(\/legisladores\/[^"]+\/)"/g)) assert.ok(existsSync(pagina(url)), url);
+  assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.salarios()}"`));
+  const datos = JSON.parse(readFileSync(join(dist, rutas.salariosDatos()), "utf-8"));
+  for (const c of Object.values(datos)) for (const p of Object.values(c.personas)) assert.deepEqual(Object.keys(p).sort(), ["filas", "foto", "nombre", "sigla", "url"]);
+});
+
+test("la asistencia separa las sesiones sin quórum y enlaza a fichas que existen (#200)", () => {
+  const html = leer(rutas.asistencia());
+  assert.match(html, /<meta name="robots" content="[^"]*noindex/);
+  for (const grupo of ["comenzaron", "sinQuorum"]) assert.ok(html.includes(`data-grupo="${grupo}"`), grupo);
+  for (const [, url] of html.matchAll(/href="(\/legisladores\/[^"]+\/)"/g)) assert.ok(existsSync(pagina(url)), url);
+  const datos = JSON.parse(readFileSync(join(dist, rutas.asistenciaDatos()), "utf-8"));
+  for (const p of Object.values(datos.personas)) assert.equal(p.marcas.length, datos.sesiones.length);
+  assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.asistencia()}"`));
+});
+
+test("la página de consultas apunta al servicio y no se indexa (#169)", () => {
+  const html = leer(rutas.consultas());
+  assert.ok(html.includes(`data-servicio="${rutas.apiConsultas()}"`));
+  assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.consultas()}"`));
+  assert.match(html, /<meta name="robots" content="[^"]*noindex/);
+});
+
+test("la burbuja de chat está en todas las páginas, oculta hasta que haya JavaScript (#169)", () => {
+  for (const url of todasLasPaginas()) assert.match(leer(url), /<div class="burbuja" hidden data-direccion="\/laboratorio\/consultas\/\?ventana"/, url);
 });
 
 test("Pregúntale a un partido va debajo de las bancadas, se lee sin JavaScript y enlaza páginas que existen (#100)", () => {

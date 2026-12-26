@@ -1,0 +1,338 @@
+---
+// Palabras de los debates de Diputados (#194): buscador y nubes de palabras, en general y las distintivas de
+// cada partido, trimestre y diputado (laboratorio/palabras.js). Sin JavaScript se ven todas las nubes seguidas.
+// Versión de prueba: no se indexa.
+import Base from "../../../layouts/Base.astro";
+import FotoLegislador from "../../../components/FotoLegislador.astro";
+import Aviso from "../../../laboratorio/Aviso.astro";
+import Buscador from "../../../laboratorio/BuscadorPalabras.astro";
+import Nube from "../../../laboratorio/Nube.astro";
+import textos from "../../../laboratorio/textos.json";
+import { MINIMO_DIPUTADO, MINIMO_PARTIDO, MINIMO_SESIONES, MINIMO_USOS, palabras } from "../../../laboratorio/palabras.js";
+import { crudo, fill, md } from "../../../lib/contenido.js";
+import * as rutas from "../../../lib/rutas.js";
+const tx = textos.palabras;
+const p = palabras();
+const numero = (n: number) => n.toLocaleString("es-PY");
+const fecha = (iso: string) => iso.split("-").reverse().join("/");
+const listas = [
+  { id: "palabras", titulo: tx.masUsadas.palabras, filas: p.masUsadas },
+  { id: "frases", titulo: tx.masUsadas.frases, filas: p.frases },
+];
+const cuantos = (n: number) => (n === 1 ? tx.partidos.unDiputado : fill(tx.partidos.variosDiputados, { cantidad: n }));
+const orden = (t: any) => tx.tiempo.ordenes[Number(t.id.at(-1)) - 1];
+const nombreTrimestre = (t: any) => fill(tx.tiempo.nombre, { orden: orden(t), anio: t.id.slice(0, 4) });
+const masHablado = Math.max(...p.trimestres.map((t: any) => t.palabras));
+const anios = [...new Set(p.trimestres.map((t: any) => t.id.slice(0, 4)))] as string[];
+const primero = p.diputados.find((d: any) => d.compara).id;
+const valores = {
+  fuente: crudo(p.datos.fuente),
+  leido: fecha(p.datos.leido),
+  atribuido: `${(p.atribuido * 100).toLocaleString("es-PY", { maximumFractionDigits: 1 })}%`,
+  usos: MINIMO_USOS,
+};
+---
+
+<Base titulo={tx.titulo} descripcion={tx.descripcion} indexar={false}>
+  <Aviso />
+  <p class="chico"><a href={rutas.laboratorio()}>← {textos.portada.titulo}</a></p>
+  <h1>{tx.titulo}</h1>
+  <p class="lectura">
+    {fill(tx.intro, { sesiones: numero(p.sesiones.length), desde: fecha(p.sesiones[0].fecha), hasta: fecha(p.sesiones.at(-1).fecha), palabras: numero(p.totalTodos) })}
+  </p>
+  <p class="lectura chico texto-suave">{tx.lectura}</p>
+
+  <section aria-labelledby="mas-usadas" data-elector data-inicial="palabras">
+    <h2 id="mas-usadas">{tx.masUsadas.titulo}</h2>
+    <p class="lectura">{tx.ayuda}</p>
+    <div class="selector" role="group" aria-label={tx.masUsadas.ver} data-botones hidden>
+      {listas.map((l) => <button type="button" data-elige={l.id}>{l.titulo}</button>)}
+    </div>
+    {listas.map((l) => (
+      <div data-panel={l.id}>
+        <Nube lista={l.filas} nombre={l.titulo} medidas={{ ancho: 1100, alto: 500, minimo: 15, maximo: l.id === "frases" ? 60 : 92 }} chica={{ ancho: 380, alto: 520, minimo: 14, maximo: l.id === "frases" ? 32 : 54, cuantas: l.id === "frases" ? 24 : 48 }} />
+        <details class="chico">
+          <summary>{tx.masUsadas.numeros}</summary>
+          <ol class="numeros">{l.filas.map((t: any) => <li>{t.texto} <span class="texto-suave">{numero(t.usos)}</span></li>)}</ol>
+        </details>
+      </div>
+    ))}
+    <p class="lectura chico texto-suave">{tx.masUsadas.intro}</p>
+  </section>
+
+  <Buscador minimo={p.datos.minimos.palabra} />
+
+  <section aria-labelledby="por-partido">
+    <h2 id="por-partido">{tx.partidos.titulo}</h2>
+    <p class="lectura">{tx.partidos.intro}</p>
+    <ul class="tarjetas">
+      {p.partidos.map((g: any) => (
+        <li class={g.clase} data-partido={g.id}>
+          <h3 class="solo-lectores">{g.nombre}</h3>
+          {g.compara ? <Nube lista={g.distintivas} nombre={g.nombre} sigla={g.sigla} medidas={{ ancho: 460, alto: 330, minimo: 15, maximo: 40, centro: 44 }} /> : <p class="chico">{g.sigla}: {fill(tx.partidos.sinMinimo, { minimo: numero(MINIMO_PARTIDO) })}</p>}
+          <p class="chico texto-suave pie"><a href={rutas.partidos(g.id)}>{g.nombre}</a><br />{fill(tx.partidos.tamano, { diputados: cuantos(g.diputados), palabras: numero(g.palabras) })}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="lectura chico texto-suave">{tx.partidos.nota}</p>
+  </section>
+
+  <section aria-labelledby="por-trimestre" data-elector data-inicial={p.trimestres.at(-1).id}>
+    <h2 id="por-trimestre">{tx.tiempo.titulo}</h2>
+    <p class="lectura">{tx.tiempo.intro}</p>
+    <div class="linea-tiempo" role="group" aria-label={tx.tiempo.elegir} data-botones hidden>
+      {anios.map((a) => {
+        const suyos = p.trimestres.filter((t: any) => t.id.startsWith(a));
+        return (
+          <div class="anio" style={`flex:${suyos.length}`}>
+            <div class="barras-tiempo">
+              {suyos.map((t: any) => (
+                <button type="button" data-elige={t.id} aria-label={nombreTrimestre(t)} title={`${nombreTrimestre(t)}: ${fill(tx.tiempo.palabras, { palabras: numero(t.palabras) })}`}>
+                  <span style={`height:${((t.palabras / masHablado) * 100).toFixed(1)}%`}></span>
+                </button>
+              ))}
+            </div>
+            <span class="chico">{a}</span>
+          </div>
+        );
+      })}
+    </div>
+    <p data-botones hidden><button type="button" data-reproducir data-pausar={tx.tiempo.pausar}>{tx.tiempo.reproducir}</button></p>
+    {p.trimestres.map((t: any) => (
+      <div data-panel={t.id}>
+        <h3>{nombreTrimestre(t)}</h3>
+        <Nube lista={t.distintivas} nombre={nombreTrimestre(t)} medidas={{ ancho: 1000, alto: 380, minimo: 18, maximo: 74 }} chica={{ ancho: 380, alto: 400, minimo: 14, maximo: 42, cuantas: 24 }} />
+      </div>
+    ))}
+  </section>
+
+  <section aria-labelledby="por-diputado" data-elector data-inicial={primero}>
+    <h2 id="por-diputado">{tx.diputados.titulo}</h2>
+    <p class="lectura">{fill(tx.diputados.intro, { sesiones: MINIMO_SESIONES })}</p>
+    <div class="diputados">
+      <div data-botones hidden>
+        <p class="filtro">
+          <label for="filtro-diputados">{tx.diputados.filtro}</label>
+          <input type="search" id="filtro-diputados" autocomplete="off" />
+        </p>
+        <ul class="caras" data-caras>
+          {p.diputados.map((d: any) => (
+            <li data-nombre={`${d.nombre} ${d.sigla}`}>
+              <button type="button" data-elige={d.id} aria-label={`${d.nombre}, ${d.sigla}`} title={`${d.nombre} (${d.sigla})`}><FotoLegislador persona={{ ...d, fotoChica: d.foto }} /></button>
+            </li>
+          ))}
+        </ul>
+        <p class="chico" data-ninguno hidden role="status">{tx.diputados.ninguno}</p>
+      </div>
+      <div class="elegido">
+        {p.diputados.map((d: any) => (
+          <div class={d.clase} data-panel={d.id}>
+            <h3>{d.nombre} <span class="chico texto-suave">{d.sigla}</span></h3>
+            <p class="chico texto-suave">{fill(tx.tiempo.palabras, { palabras: numero(d.palabras) })} · <a href={d.url}>{tx.diputados.perfil}</a></p>
+            {d.distintivas.length ? (
+              <Nube lista={d.distintivas} nombre={d.nombre} medidas={{ ancho: 560, alto: 420, minimo: 17, maximo: 46, centro: 72 }}><FotoLegislador persona={{ ...d, fotoChica: d.foto }} /></Nube>
+            ) : (
+              <p>{fill(tx.diputados.sinMinimo, { minimo: numero(MINIMO_DIPUTADO) })}</p>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="como-se-hizo">
+    <h2 id="como-se-hizo">{tx.metodo.titulo}</h2>
+    <ul class="lectura chico metodo">
+      {tx.metodo.puntos.map((x) => <li set:html={md(x, valores)} />)}
+    </ul>
+    <p class="chico"><a href={rutas.palabrasDatos()} download="palabras-diputados.json">{tx.metodo.descargar}</a></p>
+  </section>
+</Base>
+
+<script>
+  import { normalizar } from "../../../lib/texto.js";
+
+  // Elector: los botones con data-elige muestran un solo panel de su sección.
+  const electores = new Map<HTMLElement, (id: string) => void>();
+  for (const seccion of document.querySelectorAll<HTMLElement>("[data-elector]")) {
+    const botones = [...seccion.querySelectorAll<HTMLElement>("[data-elige]")];
+    const paneles = [...seccion.querySelectorAll<HTMLElement>("[data-panel]")];
+    const elegir = (id: string) => {
+      for (const b of botones) b.setAttribute("aria-pressed", String(b.dataset.elige === id));
+      for (const x of paneles) x.hidden = x.dataset.panel !== id;
+    };
+    electores.set(seccion, elegir);
+    for (const b of botones) b.addEventListener("click", () => elegir(b.dataset.elige!));
+    for (const x of seccion.querySelectorAll<HTMLElement>("[data-botones]")) x.hidden = false;
+    elegir(seccion.dataset.inicial!);
+  }
+
+  // Recorrido por los trimestres: solo si se lo pide, y se detiene al elegir uno a mano.
+  const boton = document.querySelector<HTMLElement>("[data-reproducir]")!;
+  const seccion = boton.closest<HTMLElement>("[data-elector]")!;
+  const trimestres = [...seccion.querySelectorAll<HTMLElement>("[data-elige]")];
+  const rotulo = boton.textContent!;
+  let reloj: ReturnType<typeof setInterval> | undefined;
+  const parar = () => {
+    clearInterval(reloj);
+    reloj = undefined;
+    boton.textContent = rotulo;
+  };
+  boton.addEventListener("click", () => {
+    if (reloj) return parar();
+    let k = 0;
+    const paso = () => {
+      electores.get(seccion)!(trimestres[k].dataset.elige!);
+      if (++k === trimestres.length) parar();
+    };
+    boton.textContent = boton.dataset.pausar!;
+    reloj = setInterval(paso, 2200);
+    paso();
+  });
+  for (const t of trimestres) t.addEventListener("click", parar);
+
+  const campo = document.querySelector<HTMLInputElement>("#filtro-diputados")!;
+  const caras = [...document.querySelectorAll<HTMLElement>("[data-caras] > li")];
+  const ninguno = document.querySelector<HTMLElement>("[data-ninguno]")!;
+  campo.addEventListener("input", () => {
+    const partes = normalizar(campo.value).split(/\s+/).filter(Boolean);
+    const quedan = caras.filter((c) => {
+      const nombre = normalizar(c.dataset.nombre!);
+      return !(c.hidden = !partes.every((x: string) => nombre.includes(x)));
+    });
+    ninguno.hidden = quedan.length > 0;
+    if (partes.length && quedan.length) quedan[0].querySelector("button")!.click();
+  });
+</script>
+
+<style>
+  section {
+    margin-bottom: var(--espacio-7);
+  }
+  [hidden] {
+    display: none !important;
+  }
+  .selector {
+    display: flex;
+    margin-bottom: var(--espacio-4);
+  }
+  .selector button {
+    border-color: var(--color-borde-fuerte);
+    border-radius: 0;
+    color: var(--color-texto);
+  }
+  .selector button + button {
+    border-left: 0;
+  }
+  .selector button[aria-pressed="true"] {
+    border-color: var(--color-acento);
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  details {
+    margin: var(--espacio-3) 0;
+  }
+  .numeros {
+    columns: 11rem;
+    margin-top: var(--espacio-3);
+  }
+  .tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr));
+    gap: var(--espacio-4);
+    margin: 0 0 var(--espacio-4);
+    padding: 0;
+    list-style: none;
+  }
+  .tarjetas > li {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--espacio-3);
+    padding: var(--espacio-4);
+    border-radius: var(--radio);
+    background: var(--color-superficie);
+  }
+  .pie {
+    margin: 0;
+    text-align: center;
+  }
+  .linea-tiempo {
+    display: flex;
+    gap: var(--espacio-3);
+    margin-bottom: var(--espacio-3);
+    text-align: center;
+  }
+  .barras-tiempo {
+    display: flex;
+    gap: 2px;
+    height: 5rem;
+    border-bottom: var(--borde-ancho) solid var(--color-borde-fuerte);
+  }
+  .barras-tiempo button {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .barras-tiempo span {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    background: var(--color-borde-fuerte);
+  }
+  .barras-tiempo button:hover span {
+    background: var(--color-texto-suave);
+  }
+  .barras-tiempo button[aria-pressed="true"] span {
+    background: var(--color-acento);
+  }
+  .diputados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+    gap: var(--espacio-5);
+    align-items: start;
+  }
+  .diputados > div {
+    min-width: 0;
+  }
+  .elegido h3 {
+    margin: 0;
+  }
+  .elegido p {
+    margin-bottom: var(--espacio-3);
+  }
+  .caras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2);
+    max-height: 26rem;
+    margin: 0;
+    padding: var(--espacio-1);
+    overflow-y: auto;
+    list-style: none;
+  }
+  .caras button {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+  }
+  .caras button[aria-pressed="true"] {
+    outline: var(--foco-ancho) solid var(--color-acento);
+    outline-offset: 2px;
+  }
+  .metodo li {
+    margin-bottom: var(--espacio-2);
+  }
+  @media (max-width: 40rem) {
+    .caras {
+      max-height: 13rem;
+    }
+  }
+</style>

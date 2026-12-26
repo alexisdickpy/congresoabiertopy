@@ -1,0 +1,540 @@
+---
+// Buscador en los debates de Diputados (#198): quiénes dijeron lo buscado, cuándo, y cada fragmento con su enlace
+// a la página del diario oficial. Descarga solo los archivos que necesita cada búsqueda (laboratorio/debates.js).
+import textos from "./textos.json";
+import "../components/FotoLegislador.astro";
+import { crudo, md } from "../lib/contenido.js";
+import { debates, parametroBuscar, parametroQuien } from "../lib/rutas.js";
+interface Props {
+  diputados: any[];
+  fuente: string;
+}
+const { diputados, fuente } = Astro.props;
+const tx = textos.debates.buscador;
+---
+
+<section class="debates" data-debates data-base={debates()} data-buscar={parametroBuscar} data-quien={parametroQuien} data-textos={JSON.stringify(tx)}>
+  <noscript><p set:html={md(tx.sinJavascript, { fuente: crudo(fuente) })} /></noscript>
+  <form data-formulario hidden>
+    <div class="campos">
+      <p class="que"><label for="buscar-debate">{tx.etiqueta}</label><input type="search" id="buscar-debate" autocomplete="off" enterkeyhint="search" /></p>
+      <p class="quien">
+        <label for="quien-debate">{tx.quien}</label>
+        <select id="quien-debate"><option value="">{tx.todos}</option>{diputados.map((d) => <option value={d.id}>{d.nombre} ({d.sigla})</option>)}<option value="sin-atribuir">{tx.sinAtribuir}</option></select>
+      </p>
+      <p><button type="submit">{tx.boton}</button></p>
+    </div>
+    <p class="chico">
+      {tx.ejemplos}
+      {tx.sugerencias.map((s, i) => <Fragment>{i > 0 && " · "}<a href={`?${parametroBuscar}=${encodeURIComponent(s)}`} data-sugerida={s}>{s}</a></Fragment>)}
+    </p>
+  </form>
+  <p role="status" class="estado" data-estado></p>
+  <div data-resultado></div>
+</section>
+
+<script>
+  import { fill } from "../lib/rellenar.js";
+  import { archivoDe, conTodas, fragmento, lugaresDeFrase, parecidas, planear, porIntervencion, ubicar } from "./buscadorDebates.js";
+
+  const caja = document.querySelector<HTMLElement>("[data-debates]")!;
+  const tx = JSON.parse(caja.dataset.textos!);
+  const formulario = caja.querySelector<HTMLFormElement>("[data-formulario]")!;
+  const campo = formulario.querySelector<HTMLInputElement>("input")!;
+  const selector = formulario.querySelector<HTMLSelectElement>("select")!;
+  const estado = caja.querySelector<HTMLElement>("[data-estado]")!;
+  const salida = caja.querySelector<HTMLElement>("[data-resultado]")!;
+  const POR_TANDA = 10;
+  // En el celular, menos caras: que los fragmentos no queden tan abajo.
+  const CARAS = matchMedia("(max-width: 40rem)").matches ? 6 : 12;
+  const numero = (n: number) => n.toLocaleString("es-PY");
+  const fecha = (iso: string) => iso.split("-").reverse().join("/");
+
+  /** Elemento con texto seguro: nada de los datos ni de lo que se escribe se interpreta como HTML. */
+  function el(etiqueta: string, { clase, texto, ...atributos }: Record<string, string> = {}, ...hijos: (Node | string)[]) {
+    const e = document.createElement(etiqueta);
+    if (clase) e.className = clase;
+    if (texto !== undefined) e.textContent = texto;
+    for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, v);
+    e.append(...hijos);
+    return e;
+  }
+
+  // Cada archivo se pide una sola vez. Si falla, se puede volver a pedir.
+  const pedidos = new Map<string, Promise<any>>();
+  function pedir(archivo: string) {
+    if (!pedidos.has(archivo)) {
+      const p = fetch(`${caja.dataset.base}${archivo}.json`).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+      p.catch(() => pedidos.delete(archivo));
+      pedidos.set(archivo, p);
+    }
+    return pedidos.get(archivo)!;
+  }
+
+  let guia: any;
+  async function preparar() {
+    if (guia) return;
+    const g = await pedir("guia");
+    const inicios: number[] = [];
+    const quienes: number[] = [];
+    let total = 0;
+    for (let k = 0; k < g.hablas.length; k += 2) {
+      quienes.push(g.hablas[k]);
+      inicios.push(total);
+      total += g.hablas[k + 1] + 1;
+    }
+    let primera = 0;
+    const deSesion = g.sesiones.map((s: any) => (primera += s.intervenciones) - s.intervenciones);
+    guia = { ...g, inicios, quienes, total, deSesion, comunes: new Set(g.comunes) };
+  }
+  const sesionDe = (n: number) => ubicar(guia.deSesion, n);
+  const trimestreDe = (iso: string) => `${iso.slice(0, 4)}-${Math.ceil(Number(iso.slice(5, 7)) / 3)}`;
+  const nombreTrimestre = (t: string) => fill(tx.trimestre, { orden: tx.ordenes[Number(t.slice(5)) - 1], anio: t.slice(0, 4) });
+  /** Todos los sin atribuir van juntos en las caras y en el filtro. */
+  const SIN = "sin-atribuir";
+  const idDe = (n: number) => guia.personas[guia.quienes[n]].id ?? SIN;
+
+  // Lo que se está viendo.
+  let vista: any = null;
+  let turno = 0;
+
+  async function buscar(texto: string, quien: string, { historial = false } = {}) {
+    const mio = ++turno;
+    campo.value = texto;
+    selector.value = quien;
+    if (historial) {
+      const p = new URLSearchParams();
+      if (texto.trim()) p.set(caja.dataset.buscar!, texto.trim());
+      if (quien) p.set(caja.dataset.quien!, quien);
+      history.pushState(null, "", p.size ? `?${p}` : location.pathname);
+    }
+    vista = null;
+    salida.replaceChildren();
+    if (!texto.trim() && !quien) return void (estado.textContent = "");
+    estado.textContent = tx.cargando;
+    try {
+      await preparar();
+      const plan = planear(texto, guia.comunes);
+      if (texto.trim() && !plan.sueltas.length) return void (mio === turno && (estado.textContent = tx.comun));
+      const nombres = [...new Set([...plan.frase.map((f: any) => f.palabra), ...plan.sueltas])];
+      const entradas = new Map<string, any>();
+      let otras: any[] = [];
+      await Promise.all(
+        nombres.map(async (p) => {
+          const archivo = await pedir(`indice/${archivoDe(guia.primeras, p)}`);
+          if (Object.hasOwn(archivo, p)) entradas.set(p, archivo[p]);
+          if (plan.largo === 1) otras = parecidas(p, archivo);
+        }),
+      );
+      if (mio !== turno) return;
+      const frase = plan.largo ? porIntervencion(lugaresDeFrase(plan, entradas), guia.inicios) : guia.inicios.map((x: number, n: number) => ({ n, lugares: [x] })).filter((x: any) => idDe(x.n) === quien);
+      const sueltas = plan.sueltas.length > 1 ? conTodas(plan, entradas, guia.inicios) : [];
+      vista = { plan, frase, sueltas, otras, modo: frase.length || !sueltas.length ? "frase" : "sueltas", quien, trimestre: "", visibles: POR_TANDA, todas: false };
+      dibujar();
+    } catch {
+      if (mio === turno) {
+        estado.textContent = tx.error;
+        salida.replaceChildren();
+      }
+    }
+  }
+
+  function foto(persona: any) {
+    if (persona.rotulo || !persona.id) return el("span", { clase: "foto-legislador anonima", "aria-hidden": "true" }, el("span", { clase: "iniciales", texto: "?" }));
+    const iniciales = persona.corto.split(" ").map((x: string) => x[0]).join("").slice(0, 2);
+    return el("span", { clase: `foto-legislador ${persona.clase}` }, persona.foto ? el("img", { src: persona.foto, alt: "", loading: "lazy", width: "128", height: "128" }) : el("span", { clase: "iniciales", "aria-hidden": "true", texto: iniciales }));
+  }
+
+  function quienes(lista: any[]) {
+    const cuenta = new Map<string, number>();
+    for (const x of lista) cuenta.set(idDe(x.n), (cuenta.get(idDe(x.n)) ?? 0) + 1);
+    const orden = [...cuenta].sort((a, b) => b[1] - a[1]);
+    const mayor = orden[0]?.[1] ?? 1;
+    const ul = el("ul", { clase: "caras" });
+    for (const [id, n] of vista.todas ? orden : orden.slice(0, CARAS)) {
+      const p = guia.personas.find((x: any) => x.id === id) ?? { corto: tx.sinAtribuir };
+      const imagen = foto(p);
+      // El área de la foto crece con la cantidad, con un mínimo para que se reconozca la cara.
+      imagen.style.setProperty("--lado", `${Math.max(2.5, 5.5 * Math.sqrt(n / mayor)).toFixed(2)}rem`);
+      const b = el("button", { type: "button", "aria-pressed": String(vista.quien === id), title: p.nombre ? `${p.nombre} (${p.sigla})` : p.corto }, el("span", { clase: "hueco" }, imagen), el("span", { clase: "nombre", texto: p.corto }), el("strong", { texto: numero(n) }));
+      b.addEventListener("click", () => cambiar({ quien: vista.quien === id ? "" : id }));
+      ul.append(el("li", {}, b));
+    }
+    const partes: Node[] = [el("h3", { texto: tx.quienes }), el("p", { clase: "chico texto-suave", texto: tx.quienesNota }), ul];
+    if (!vista.todas && orden.length > CARAS) {
+      const b = el("button", { type: "button", clase: "chico", texto: `${tx.verMas} (${numero(orden.length)})` });
+      b.addEventListener("click", () => cambiar({ todas: true }));
+      partes.push(el("p", {}, b));
+    }
+    return el("div", { clase: "quienes" }, ...partes);
+  }
+
+  function cuando(lista: any[]) {
+    const cuenta = new Map<string, number>(guia.sesiones.map((s: any) => [trimestreDe(s.fecha), 0]));
+    for (const x of lista) {
+      const t = trimestreDe(guia.sesiones[sesionDe(x.n)].fecha);
+      cuenta.set(t, cuenta.get(t)! + 1);
+    }
+    const mayor = Math.max(...cuenta.values(), 1);
+    const barras = el("div", { clase: "barras", role: "group", "aria-label": tx.cuando });
+    let anio = "";
+    for (const [t, n] of cuenta) {
+      const nuevo = t.slice(0, 4) !== anio;
+      anio = t.slice(0, 4);
+      const barra = el("span", { clase: "barra" });
+      barra.style.height = n ? `max(3px, ${((n / mayor) * 100).toFixed(1)}%)` : "0";
+      const nombre = `${nombreTrimestre(t)}: ${numero(n)}`;
+      const b = el("button", { type: "button", title: nombre, "aria-label": nombre, "aria-pressed": String(vista.trimestre === t) }, el("span", { clase: "valor", texto: n === mayor ? numero(n) : "" }), el("span", { clase: "alto" }, barra), el("span", { clase: "rotulo", texto: nuevo ? anio : "" }));
+      if (!n) b.setAttribute("disabled", "");
+      b.addEventListener("click", () => cambiar({ trimestre: vista.trimestre === t ? "" : t }));
+      barras.append(b);
+    }
+    return el("div", { clase: "cuando" }, el("h3", { texto: tx.cuando }), el("p", { clase: "chico texto-suave", texto: tx.cuandoNota }), barras);
+  }
+
+  /** Fragmento de una intervención. Descarga uno o dos archivos de texto. */
+  async function traer(x: any) {
+    const { plan, modo } = vista;
+    const lugar = x.lugares[0];
+    const inicio = guia.inicios[x.n];
+    const cierre = (guia.inicios[x.n + 1] ?? guia.total) - 1;
+    const largo = !plan.largo ? 0 : modo === "frase" ? plan.largo : 1;
+    const contexto = plan.largo ? 28 : 45;
+    const a = ubicar(guia.inicioTextos, Math.max(inicio, lugar - contexto));
+    const b = ubicar(guia.inicioTextos, Math.min(cierre - 1, lugar + largo + contexto));
+    const archivos = await Promise.all(Array.from({ length: b - a + 1 }, (_, k) => pedir(`textos/${a + k}`)));
+    return fragmento(archivos.flat(), { n: x.n, inicio, cierre, lugar, largo, contexto, marcar: modo === "sueltas" ? new Set(plan.sueltas) : undefined });
+  }
+
+  function tarjeta(x: any) {
+    const p = guia.personas[guia.quienes[x.n]];
+    const s = guia.sesiones[sesionDe(x.n)];
+    const cita = el("blockquote", { texto: "…" });
+    const enlace = el("a", { href: s.url });
+    const pie = el("p", { clase: "chico pie" }, enlace);
+    const li = el("li", { "aria-busy": "true" },
+      foto(p),
+      el("div", {},
+        el("p", { clase: "autor" }, p.rotulo ? el("strong", { texto: tx.sinAtribuir }) : el("a", { href: p.url, texto: p.nombre }), p.rotulo ? "" : ` ${p.sigla}`),
+        ...(p.rotulo ? [el("p", { clase: "chico", texto: fill(tx.rotulo, { rotulo: p.rotulo }) })] : []),
+        el("p", { clase: "chico texto-suave" }, el("time", { datetime: s.fecha, texto: fecha(s.fecha) }), ` · ${tx.sesionTipo[s.tipo] ?? tx.sesionSola}`),
+        cita, pie));
+    const veces = vista.plan.largo && vista.modo === "frase" ? x.lugares.length - 1 : 0;
+    if (veces) pie.append(el("span", { clase: "texto-suave", texto: veces === 1 ? tx.otraVez : fill(tx.otrasVeces, { cantidad: numero(veces) }) }));
+    traer(x)
+      .then((f: any) => {
+        if (!f) throw new Error("sin fragmento");
+        cita.replaceChildren(f.antes ? "… " : "", ...f.partes.map((t: any) => (t.marca ? el("mark", { texto: t.texto }) : t.texto)), f.despues ? " …" : "");
+        enlace.setAttribute("href", `${s.url.replaceAll(" ", "%20")}#page=${f.pagina}`);
+        enlace.textContent = fill(tx.pagina, { pagina: f.pagina });
+      })
+      .catch(() => (cita.textContent = tx.error))
+      .finally(() => li.removeAttribute("aria-busy"));
+    return li;
+  }
+
+  function dibujar() {
+    const { plan, modo, quien, trimestre, visibles } = vista;
+    const base: any[] = modo === "frase" ? vista.frase : vista.sueltas;
+    const deQuien = (x: any) => !quien || idDe(x.n) === quien;
+    const deCuando = (x: any) => !trimestre || trimestreDe(guia.sesiones[sesionDe(x.n)].fecha) === trimestre;
+    const lista = base.filter((x) => deQuien(x) && deCuando(x)).reverse();
+    const sesiones = new Set(lista.map((x) => sesionDe(x.n))).size;
+    estado.textContent = lista.length
+      ? `${lista.length === 1 ? tx.una : fill(tx.varias, { cantidad: numero(lista.length) })} ${sesiones === 1 ? tx.sesion : fill(tx.sesiones, { cantidad: numero(sesiones) })}`
+      : base.length ? tx.ningunoFiltro : tx.ninguno;
+
+    const partes: Node[] = [];
+    if (plan.sueltas.length > 1 && vista.sueltas.length) {
+      const modos = el("div", { clase: "selector", role: "group", "aria-label": tx.como });
+      for (const [id, nombre, suyas] of [["frase", tx.frase, vista.frase], ["sueltas", tx.sueltas, vista.sueltas]] as const) {
+        const b = el("button", { type: "button", "aria-pressed": String(modo === id), texto: `${nombre} (${numero(suyas.length)})` });
+        if (!suyas.length) b.setAttribute("disabled", "");
+        b.addEventListener("click", () => cambiar({ modo: id }));
+        modos.append(b);
+      }
+      partes.push(modos);
+    }
+    if (vista.otras.length) {
+      const p = el("p", { clase: "chico" }, `${tx.parecidas} `);
+      vista.otras.forEach(([palabra, n]: any, i: number) => p.append(i ? " · " : "", el("a", { href: `?${caja.dataset.buscar}=${encodeURIComponent(palabra)}`, "data-sugerida": palabra, texto: palabra }), ` (${numero(n)})`));
+      partes.push(p);
+    }
+    if (base.length) {
+      const paneles = el("div", { clase: "paneles" });
+      if (plan.largo) paneles.append(quienes(base.filter(deCuando)));
+      paneles.append(cuando(base.filter(deQuien)));
+      partes.push(paneles);
+      const titulo = el("div", { clase: "titulo" }, el("h3", { texto: tx.resultados }));
+      if ((quien && plan.largo) || trimestre) {
+        const b = el("button", { type: "button", clase: "chico", texto: tx.quitar });
+        b.addEventListener("click", () => cambiar({ quien: plan.largo ? "" : quien, trimestre: "" }));
+        titulo.append(b);
+      }
+      const ul = el("ul", { clase: "dichos" }, ...lista.slice(0, visibles).map(tarjeta));
+      partes.push(titulo, el("p", { clase: "chico texto-suave", texto: tx.orden }), ul);
+      if (lista.length > visibles) {
+        const mas = el("button", { type: "button", texto: tx.mas });
+        mas.addEventListener("click", () => {
+          const nuevas = lista.slice(vista.visibles, vista.visibles + POR_TANDA).map(tarjeta);
+          vista.visibles += POR_TANDA;
+          ul.append(...nuevas);
+          if (lista.length <= vista.visibles) mas.remove();
+          nuevas[0].querySelector("a")?.focus();
+        });
+        partes.push(el("p", {}, mas));
+      }
+    }
+    salida.replaceChildren(...partes);
+  }
+
+  /** Cambia un filtro y conserva el foco en el mismo botón. */
+  function cambiar(cambios: Record<string, unknown>) {
+    const foco = document.activeElement?.getAttribute("title");
+    Object.assign(vista, { visibles: POR_TANDA }, cambios);
+    if ("quien" in cambios) {
+      selector.value = vista.quien;
+      const p = new URLSearchParams(location.search);
+      if (vista.quien) p.set(caja.dataset.quien!, vista.quien);
+      else p.delete(caja.dataset.quien!);
+      history.replaceState(null, "", `?${p}`);
+    }
+    dibujar();
+    if (foco) [...salida.querySelectorAll<HTMLElement>("button[title]")].find((b) => b.title === foco)?.focus();
+  }
+
+  const segunDireccion = () => {
+    const p = new URLSearchParams(location.search);
+    buscar(p.get(caja.dataset.buscar!) ?? "", p.get(caja.dataset.quien!) ?? "");
+  };
+  formulario.hidden = false;
+  formulario.addEventListener("submit", (e) => {
+    e.preventDefault();
+    buscar(campo.value, selector.value, { historial: true });
+  });
+  selector.addEventListener("change", () => buscar(campo.value, selector.value, { historial: true }));
+  caja.addEventListener("click", (e) => {
+    const a = (e.target as Element).closest<HTMLElement>("a[data-sugerida]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    buscar(a.dataset.sugerida!, selector.value, { historial: true });
+  });
+  addEventListener("popstate", segunDireccion);
+  if (location.search) segunDireccion();
+</script>
+
+<style is:global>
+  .debates {
+    margin: var(--espacio-5) 0 var(--espacio-7);
+  }
+  .debates [hidden] {
+    display: none !important;
+  }
+  .debates .campos {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+    gap: 0 var(--espacio-3);
+    align-items: end;
+  }
+  .debates .campos p {
+    min-width: 0;
+    margin-bottom: var(--espacio-3);
+  }
+  .debates .campos input,
+  .debates .campos select {
+    width: 100%;
+    max-width: none;
+  }
+  .debates .estado {
+    min-height: 1.6em;
+    margin: var(--espacio-4) 0;
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-2);
+    line-height: var(--interlineado-titulo);
+  }
+  .debates .selector {
+    display: flex;
+    margin-bottom: var(--espacio-4);
+  }
+  .debates .selector button {
+    border-color: var(--color-borde-fuerte);
+    border-radius: 0;
+    color: var(--color-texto);
+  }
+  .debates .selector button + button {
+    border-left: 0;
+  }
+  .debates .selector button[aria-pressed="true"] {
+    border-color: var(--color-acento);
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  .debates button:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+  .debates .paneles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+    gap: var(--espacio-5);
+    margin-bottom: var(--espacio-5);
+  }
+  .debates .paneles > * {
+    min-width: 0;
+  }
+  .debates h3 {
+    margin: 0 0 var(--espacio-1);
+  }
+  .debates .caras {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr));
+    gap: 0 var(--espacio-2);
+    margin: 0 0 var(--espacio-3);
+    padding: 0;
+    list-style: none;
+  }
+  /* Foto, nombre y cantidad comparten renglón con las de al lado, y cada fila mide lo que su foto más grande. */
+  .debates .caras li,
+  .debates .caras button {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    justify-items: center;
+  }
+  .debates .caras button {
+    width: 100%;
+    padding: var(--espacio-2) var(--espacio-1);
+    border-color: transparent;
+    background: none;
+    color: var(--color-texto);
+    font-size: var(--tamano-chico);
+    font-weight: var(--peso-normal);
+    line-height: 1.25;
+    text-align: center;
+  }
+  .debates .caras button:hover {
+    background: var(--color-superficie);
+  }
+  .debates .caras button[aria-pressed="true"] {
+    border-color: var(--color-acento);
+    background: var(--color-superficie);
+  }
+  .debates .hueco {
+    display: grid;
+    place-items: end center;
+    margin-bottom: var(--espacio-2);
+  }
+  .debates .anonima {
+    border-style: dashed;
+  }
+  .debates .barras {
+    display: flex;
+    gap: 2px;
+  }
+  .debates .barras button {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--color-texto);
+    font-size: var(--tamano-chico);
+    font-weight: var(--peso-normal);
+  }
+  .debates .barras button:disabled {
+    opacity: 1;
+  }
+  .debates .valor,
+  .debates .rotulo {
+    height: 1.5em;
+    white-space: nowrap;
+  }
+  .debates .valor {
+    align-self: center;
+  }
+  .debates .alto {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    height: 9rem;
+    border-bottom: var(--borde-ancho) solid var(--color-borde-fuerte);
+  }
+  .debates .barra {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    background: var(--color-acento);
+  }
+  .debates .barras:has([aria-pressed="true"]) button:not([aria-pressed="true"]) .barra {
+    background: var(--color-borde-fuerte);
+  }
+  .debates .barras button:enabled:hover .alto {
+    background: var(--color-superficie);
+  }
+  .debates .titulo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-3);
+  }
+  .debates .dichos {
+    max-width: 52rem;
+    margin: 0 0 var(--espacio-4);
+    padding: 0;
+    list-style: none;
+  }
+  .debates .dichos > li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--espacio-4);
+    padding: var(--espacio-4) 0;
+    border-top: var(--borde-ancho) solid var(--color-borde);
+  }
+  .debates .dichos > li > .foto-legislador {
+    --lado: 4rem;
+  }
+  .debates .dichos p {
+    margin: 0;
+  }
+  .debates .autor a {
+    font-weight: var(--peso-fuerte);
+  }
+  .debates blockquote {
+    margin: var(--espacio-3) 0;
+    padding: 0;
+    border: 0;
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-3);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .debates mark {
+    padding: 0 0.1em;
+    border-radius: 2px;
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+  }
+  .debates .pie {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-1) var(--espacio-4);
+  }
+  @media (max-width: 40rem) {
+    .debates .campos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .debates .campos button {
+      width: 100%;
+    }
+    .debates .dichos > li {
+      gap: var(--espacio-3);
+    }
+    .debates .dichos > li > .foto-legislador {
+      --lado: 3rem;
+    }
+  }
+</style>

@@ -1,0 +1,3177 @@
+{
+ "canal": "https://www.youtube.com/channel/UCRVeQhiqhUAxRRUod7F-K3A",
+ "leido": "2026-12-26",
+ "sesiones": [
+  {
+   "id": null,
+   "fecha": "2023-07-05",
+   "tipo": "ORDINARIA",
+   "inicio": "09:01",
+   "fin": "14:16",
+   "url": "https://silpy.congreso.gov.py/sesion/108833",
+   "videos": [
+    {
+     "id": "RNwPmq40L20",
+     "desde": 2062
+    },
+    {
+     "id": "scdJSJyw4hw",
+     "desde": null
+    },
+    {
+     "id": "iC8taE9Lkz8",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-07-12",
+   "tipo": "ORDINARIA",
+   "inicio": "09:14",
+   "fin": "15:25",
+   "url": "https://silpy.congreso.gov.py/sesion/108835",
+   "videos": [
+    {
+     "id": "RQjwVp_iQgI",
+     "desde": 2174
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-07-19",
+   "tipo": "ORDINARIA",
+   "inicio": "09:23",
+   "fin": "14:50",
+   "url": "https://silpy.congreso.gov.py/sesion/108837",
+   "videos": [
+    {
+     "id": "PToZIuHjZaQ",
+     "desde": 2609
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-07-26",
+   "tipo": "ORDINARIA",
+   "inicio": "09:23",
+   "fin": "13:58",
+   "url": "https://silpy.congreso.gov.py/sesion/108839",
+   "videos": [
+    {
+     "id": "r08ckLHPX8M",
+     "desde": 2658
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-08-02",
+   "tipo": "ORDINARIA",
+   "inicio": "09:09",
+   "fin": "17:04",
+   "url": "https://silpy.congreso.gov.py/sesion/108841",
+   "videos": [
+    {
+     "id": "2Ffb_njREwc",
+     "desde": 1525
+    },
+    {
+     "id": "WlIBC9ns_s8",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-08-09",
+   "tipo": "ORDINARIA",
+   "inicio": "09:22",
+   "fin": "18:01",
+   "url": "https://silpy.congreso.gov.py/sesion/108845",
+   "videos": [
+    {
+     "id": "kZ1bDrbpQmg",
+     "desde": 2775
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-08-14",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "15:30",
+   "fin": "17:46",
+   "url": "https://silpy.congreso.gov.py/sesion/108847",
+   "videos": []
+  },
+  {
+   "id": null,
+   "fecha": "2023-08-23",
+   "tipo": "ORDINARIA",
+   "inicio": "09:51",
+   "fin": "14:48",
+   "url": "https://silpy.congreso.gov.py/sesion/108857",
+   "videos": [
+    {
+     "id": "dtLEMY4euXY",
+     "desde": null
+    },
+    {
+     "id": "nk_nieZi2Lg",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-08-30",
+   "tipo": "ORDINARIA",
+   "inicio": "09:28",
+   "fin": "16:50",
+   "url": "https://silpy.congreso.gov.py/sesion/108866",
+   "videos": [
+    {
+     "id": "UWJn2G_Dzlc",
+     "desde": 2978
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-09-06",
+   "tipo": "ORDINARIA",
+   "inicio": "09:37",
+   "fin": "17:45",
+   "url": "https://silpy.congreso.gov.py/sesion/108877",
+   "videos": [
+    {
+     "id": "QKYvLUoMPI8",
+     "desde": 3975
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-09-13",
+   "tipo": "ORDINARIA",
+   "inicio": "09:30",
+   "fin": "16:23",
+   "url": "https://silpy.congreso.gov.py/sesion/108879",
+   "videos": [
+    {
+     "id": "vezSDklzDw8",
+     "desde": 3141
+    },
+    {
+     "id": "S4v4K9AGQDM",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-09-20",
+   "tipo": "ORDINARIA",
+   "inicio": "09:44",
+   "fin": "15:24",
+   "url": "https://silpy.congreso.gov.py/sesion/108880",
+   "videos": [
+    {
+     "id": "M7d8uiGjDV4",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-09-27",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:29",
+   "fin": "13:13",
+   "url": "https://silpy.congreso.gov.py/sesion/108884",
+   "videos": [
+    {
+     "id": "ff1BzyCh8UE",
+     "desde": 6925
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-10-04",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:32",
+   "fin": "15:47",
+   "url": null,
+   "videos": [
+    {
+     "id": "beCEfEvd85o",
+     "desde": 257
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-10-04",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "15:26",
+   "fin": "15:37",
+   "url": null,
+   "videos": [
+    {
+     "id": "beCEfEvd85o",
+     "desde": 17897
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-10-11",
+   "tipo": "ORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108890",
+   "videos": []
+  },
+  {
+   "id": null,
+   "fecha": "2023-10-18",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:10",
+   "fin": "12:34",
+   "url": "https://silpy.congreso.gov.py/sesion/108894",
+   "videos": [
+    {
+     "id": "13ekOjWnHzQ",
+     "desde": 643
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-10-25",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:26",
+   "fin": "15:23",
+   "url": "https://silpy.congreso.gov.py/sesion/108897",
+   "videos": []
+  },
+  {
+   "id": null,
+   "fecha": "2023-11-01",
+   "tipo": "ORDINARIA",
+   "inicio": "09:41",
+   "fin": "14:07",
+   "url": "https://silpy.congreso.gov.py/sesion/108900",
+   "videos": []
+  },
+  {
+   "id": null,
+   "fecha": "2023-11-08",
+   "tipo": "ORDINARIA",
+   "inicio": "09:41",
+   "fin": "14:04",
+   "url": "https://silpy.congreso.gov.py/sesion/108912",
+   "videos": [
+    {
+     "id": "MKARsop7qAQ",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-11-13",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://silpy.congreso.gov.py/sesion/108914",
+   "videos": []
+  },
+  {
+   "id": null,
+   "fecha": "2023-11-15",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:31",
+   "fin": "15:22",
+   "url": "https://silpy.congreso.gov.py/sesion/108917",
+   "videos": [
+    {
+     "id": "K2CzwF3-Zhs",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-11-22",
+   "tipo": "ORDINARIA",
+   "inicio": "09:30",
+   "fin": "15:55",
+   "url": "https://silpy.congreso.gov.py/sesion/108922",
+   "videos": [
+    {
+     "id": "g5TxjLLVN20",
+     "desde": 2370
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-11-28",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "14:22",
+   "fin": null,
+   "url": null,
+   "videos": [
+    {
+     "id": "FkBHPus-VKY",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-11-29",
+   "tipo": "ORDINARIA",
+   "inicio": "09:42",
+   "fin": "14:29",
+   "url": "https://silpy.congreso.gov.py/sesion/108934",
+   "videos": [
+    {
+     "id": "ofqJC9cyZBY",
+     "desde": 721
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-12-06",
+   "tipo": "ORDINARIA",
+   "inicio": "10:36",
+   "fin": "15:14",
+   "url": "https://silpy.congreso.gov.py/sesion/108943",
+   "videos": [
+    {
+     "id": "HgTP543PdrI",
+     "desde": 2994
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-12-13",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "13:41",
+   "fin": "14:18",
+   "url": null,
+   "videos": [
+    {
+     "id": "EXgEEBfZJuQ",
+     "desde": 255
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-12-13",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "13:47",
+   "fin": "13:58",
+   "url": null,
+   "videos": [
+    {
+     "id": "EXgEEBfZJuQ",
+     "desde": 615
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-12-20",
+   "tipo": "ORDINARIA",
+   "inicio": "11:08",
+   "fin": "17:39",
+   "url": "https://silpy.congreso.gov.py/sesion/108963",
+   "videos": [
+    {
+     "id": "eqet8DN3o8I",
+     "desde": 2879
+    },
+    {
+     "id": "4ab-3qhvmRU",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2023-12-20",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "11:11",
+   "fin": "11:36",
+   "url": "https://silpy.congreso.gov.py/sesion/108964",
+   "videos": [
+    {
+     "id": "eqet8DN3o8I",
+     "desde": 3059
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-03-05",
+   "tipo": "PREPARATORIA",
+   "inicio": "10:23",
+   "fin": null,
+   "url": null,
+   "videos": [
+    {
+     "id": "RadsyJIiRvs",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-03-06",
+   "tipo": "ORDINARIA",
+   "inicio": "09:28",
+   "fin": "15:39",
+   "url": "https://silpy.congreso.gov.py/sesion/109052",
+   "videos": [
+    {
+     "id": "md9y8lhdpGY",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-03-13",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:40",
+   "fin": null,
+   "url": null,
+   "videos": [
+    {
+     "id": "OCDvt2t6YhQ",
+     "desde": 396
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-03-20",
+   "tipo": "ORDINARIA",
+   "inicio": "09:30",
+   "fin": "16:39",
+   "url": "https://silpy.congreso.gov.py/sesion/109142",
+   "videos": [
+    {
+     "id": "QkdjSxvA-8g",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-03-26",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:31",
+   "fin": "12:52",
+   "url": "https://silpy.congreso.gov.py/sesion/109152",
+   "videos": [
+    {
+     "id": "30ZHnK4-SS8",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-04-03",
+   "tipo": "ORDINARIA",
+   "inicio": "09:30",
+   "fin": "14:45",
+   "url": "https://silpy.congreso.gov.py/sesion/109162",
+   "videos": [
+    {
+     "id": "78VPILlMfec",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-04-10",
+   "tipo": "ORDINARIA",
+   "inicio": "09:30",
+   "fin": "13:44",
+   "url": "https://silpy.congreso.gov.py/sesion/109212",
+   "videos": [
+    {
+     "id": "B1GTfRID5uY",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-04-17",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:00",
+   "fin": "13:34",
+   "url": "https://silpy.congreso.gov.py/sesion/109242",
+   "videos": [
+    {
+     "id": "A-SI-MJuZ-s",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-04-24",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:45",
+   "fin": null,
+   "url": null,
+   "videos": []
+  },
+  {
+   "id": null,
+   "fecha": "2024-04-24",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "12:00",
+   "fin": null,
+   "url": null,
+   "videos": [
+    {
+     "id": "eL-m1B1oDJs",
+     "desde": 5766
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-04-30",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:00",
+   "fin": "14:01",
+   "url": "https://silpy.congreso.gov.py/sesion/109292",
+   "videos": [
+    {
+     "id": "hGgDFPMW2hk",
+     "desde": 1116
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-05-08",
+   "tipo": "ORDINARIA",
+   "inicio": "09:23",
+   "fin": "14:05",
+   "url": "https://silpy.congreso.gov.py/sesion/109322",
+   "videos": [
+    {
+     "id": "EEtss-xj8lc",
+     "desde": 106
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-05-09",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:01",
+   "fin": "11:35",
+   "url": "https://silpy.congreso.gov.py/sesion/109323",
+   "videos": [
+    {
+     "id": "fPjnacYvgig",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-05-22",
+   "tipo": "ORDINARIA",
+   "inicio": "09:53",
+   "fin": "14:38",
+   "url": "https://silpy.congreso.gov.py/sesion/109362",
+   "videos": [
+    {
+     "id": "kYgrJSiU0jo",
+     "desde": 1731
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-05-29",
+   "tipo": "ORDINARIA",
+   "inicio": "09:35",
+   "fin": "12:54",
+   "url": "https://silpy.congreso.gov.py/sesion/109382",
+   "videos": [
+    {
+     "id": "uFAnhsVEjqQ",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-06-05",
+   "tipo": "ORDINARIA",
+   "inicio": "09:42",
+   "fin": "13:20",
+   "url": "https://silpy.congreso.gov.py/sesion/109392",
+   "videos": [
+    {
+     "id": "7469iGIYrbY",
+     "desde": 626
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-06-12",
+   "tipo": "ORDINARIA",
+   "inicio": "10:20",
+   "fin": "12:44",
+   "url": "https://silpy.congreso.gov.py/sesion/109422",
+   "videos": [
+    {
+     "id": "mpkfP1pas8w",
+     "desde": 2988
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-06-19",
+   "tipo": "ORDINARIA",
+   "inicio": "10:21",
+   "fin": "15:58",
+   "url": "https://silpy.congreso.gov.py/sesion/109442",
+   "videos": [
+    {
+     "id": "4cl5s8uLxZs",
+     "desde": 2899
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-06-26",
+   "tipo": "ORDINARIA",
+   "inicio": "09:35",
+   "fin": "15:06",
+   "url": "https://silpy.congreso.gov.py/sesion/109453",
+   "videos": [
+    {
+     "id": "at0DR05P-UM",
+     "desde": 208
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-07-03",
+   "tipo": "ORDINARIA",
+   "inicio": "09:54",
+   "fin": "14:16",
+   "url": "https://silpy.congreso.gov.py/sesion/109472",
+   "videos": [
+    {
+     "id": "Rxqj40yH9p4",
+     "desde": 1440
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-07-10",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:49",
+   "fin": "10:51",
+   "url": null,
+   "videos": [
+    {
+     "id": "cyfWua0xDUQ",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-07-17",
+   "tipo": "ORDINARIA",
+   "inicio": "09:33",
+   "fin": "14:57",
+   "url": "https://silpy.congreso.gov.py/sesion/109532",
+   "videos": [
+    {
+     "id": "zCF4tqx3L2Q",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-07-17",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "13:09",
+   "fin": null,
+   "url": null,
+   "videos": []
+  },
+  {
+   "id": null,
+   "fecha": "2024-07-24",
+   "tipo": "ORDINARIA",
+   "inicio": "10:01",
+   "fin": "16:06",
+   "url": "https://silpy.congreso.gov.py/sesion/109572",
+   "videos": [
+    {
+     "id": "UGZHpmKpiOU",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-07-31",
+   "tipo": "ORDINARIA",
+   "inicio": "09:34",
+   "fin": "16:11",
+   "url": "https://silpy.congreso.gov.py/sesion/109592",
+   "videos": [
+    {
+     "id": "PAu3lQWCqKY",
+     "desde": null
+    },
+    {
+     "id": "5MRIB6P1umk",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-08-07",
+   "tipo": "ORDINARIA",
+   "inicio": "10:10",
+   "fin": "17:42",
+   "url": "https://silpy.congreso.gov.py/sesion/109622",
+   "videos": [
+    {
+     "id": "477kGJnX2T8",
+     "desde": 1727
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-08-07",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "17:28",
+   "fin": "17:39",
+   "url": "https://silpy.congreso.gov.py/sesion/109642",
+   "videos": [
+    {
+     "id": "477kGJnX2T8",
+     "desde": 28007
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-08-14",
+   "tipo": "ORDINARIA",
+   "inicio": "10:47",
+   "fin": "17:21",
+   "url": "https://silpy.congreso.gov.py/sesion/109672",
+   "videos": [
+    {
+     "id": "slwkzzirRv0",
+     "desde": 3121
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-08-20",
+   "tipo": "ORDINARIA",
+   "inicio": "09:34",
+   "fin": "12:26",
+   "url": null,
+   "videos": [
+    {
+     "id": "chTbVny9_3I",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-08-20",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "11:44",
+   "fin": "12:07",
+   "url": null,
+   "videos": [
+    {
+     "id": "chTbVny9_3I",
+     "desde": 7184
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-08-27",
+   "tipo": "ORDINARIA",
+   "inicio": "09:33",
+   "fin": "11:44",
+   "url": null,
+   "videos": [
+    {
+     "id": "ZsvHH9OSYxc",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-09-03",
+   "tipo": "ORDINARIA",
+   "inicio": "09:40",
+   "fin": "15:39",
+   "url": "https://silpy.congreso.gov.py/sesion/109772",
+   "videos": [
+    {
+     "id": "Y4VP4NBVooc",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-09-10",
+   "tipo": "ORDINARIA",
+   "inicio": "09:33",
+   "fin": "13:43",
+   "url": "https://silpy.congreso.gov.py/sesion/109802",
+   "videos": [
+    {
+     "id": "7oyFKraFIqg",
+     "desde": 193
+    },
+    {
+     "id": "o5e4Miv9y00",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-09-17",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:40",
+   "fin": "15:48",
+   "url": "https://silpy.congreso.gov.py/sesion/109842",
+   "videos": [
+    {
+     "id": "-joY8WMgTz8",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-09-24",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:12",
+   "fin": "12:53",
+   "url": "https://silpy.congreso.gov.py/sesion/109882",
+   "videos": [
+    {
+     "id": "VfAz9Xi7G_I",
+     "desde": 100
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-10-01",
+   "tipo": "ORDINARIA",
+   "inicio": "10:12",
+   "fin": "14:45",
+   "url": "https://silpy.congreso.gov.py/sesion/109892",
+   "videos": [
+    {
+     "id": "PhxKmk_zKUc",
+     "desde": 2466
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-10-08",
+   "tipo": "ORDINARIA",
+   "inicio": "10:23",
+   "fin": "15:27",
+   "url": "https://silpy.congreso.gov.py/sesion/109912",
+   "videos": [
+    {
+     "id": "n3VkrfZyHjM",
+     "desde": 3442
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-10-15",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:43",
+   "fin": "15:19",
+   "url": "https://silpy.congreso.gov.py/sesion/109962",
+   "videos": [
+    {
+     "id": "PVrHmYgJBJQ",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-10-22",
+   "tipo": "ORDINARIA",
+   "inicio": "10:28",
+   "fin": "15:25",
+   "url": "https://silpy.congreso.gov.py/sesion/109972",
+   "videos": [
+    {
+     "id": "KS5OUcP-PXs",
+     "desde": 2320
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-10-29",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:43",
+   "fin": "14:00",
+   "url": null,
+   "videos": [
+    {
+     "id": "cCFk2cJ3KeY",
+     "desde": null
+    },
+    {
+     "id": "ruo1IIxpdTQ",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-10-29",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "12:15",
+   "fin": "12:33",
+   "url": null,
+   "videos": [
+    {
+     "id": "cCFk2cJ3KeY",
+     "desde": 8978
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-10-29",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "12:47",
+   "fin": "13:58",
+   "url": null,
+   "videos": [
+    {
+     "id": "ruo1IIxpdTQ",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-11-05",
+   "tipo": "ORDINARIA",
+   "inicio": "09:53",
+   "fin": "14:22",
+   "url": "https://silpy.congreso.gov.py/sesion/110052",
+   "videos": [
+    {
+     "id": "XdhxsgkF714",
+     "desde": 1258
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-11-11",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "14:30",
+   "fin": "19:41",
+   "url": null,
+   "videos": [
+    {
+     "id": "aiZNfJtItg0",
+     "desde": 99
+    },
+    {
+     "id": "byRBaEdbeLI",
+     "desde": null
+    },
+    {
+     "id": "DDjMAOMdtsk",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-11-12",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:51",
+   "fin": "12:45",
+   "url": "https://silpy.congreso.gov.py/sesion/110092",
+   "videos": [
+    {
+     "id": "fAtqOCONH9M",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-11-19",
+   "tipo": "ORDINARIA",
+   "inicio": "09:47",
+   "fin": "15:10",
+   "url": "https://silpy.congreso.gov.py/sesion/110122",
+   "videos": [
+    {
+     "id": "xnf0XXq75C8",
+     "desde": 764
+    },
+    {
+     "id": "_LIytgvOpic",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-11-26",
+   "tipo": "ORDINARIA",
+   "inicio": "09:54",
+   "fin": "15:08",
+   "url": "https://silpy.congreso.gov.py/sesion/110152",
+   "videos": [
+    {
+     "id": "wg5XccPO_IM",
+     "desde": 649
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-12-03",
+   "tipo": "ORDINARIA",
+   "inicio": "10:04",
+   "fin": "13:02",
+   "url": "https://silpy.congreso.gov.py/sesion/110193",
+   "videos": [
+    {
+     "id": "sn7cZYme8QA",
+     "desde": 1634
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-12-03",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "13:10",
+   "fin": "14:03",
+   "url": "https://silpy.congreso.gov.py/sesion/110202",
+   "videos": [
+    {
+     "id": "YL5KAW7fc_U",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-12-10",
+   "tipo": "ORDINARIA",
+   "inicio": "10:05",
+   "fin": "15:48",
+   "url": "https://silpy.congreso.gov.py/sesion/110242",
+   "videos": [
+    {
+     "id": "SP-UtsCeIok",
+     "desde": 1769
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-12-10",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "13:26",
+   "fin": null,
+   "url": null,
+   "videos": [
+    {
+     "id": "SP-UtsCeIok",
+     "desde": 13829
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-12-10",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "14:40",
+   "fin": "14:53",
+   "url": null,
+   "videos": [
+    {
+     "id": "SP-UtsCeIok",
+     "desde": 18269
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-12-17",
+   "tipo": "ORDINARIA",
+   "inicio": "10:35",
+   "fin": "19:16",
+   "url": "https://silpy.congreso.gov.py/sesion/110282",
+   "videos": [
+    {
+     "id": "ON68wpo1hyI",
+     "desde": 2851
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-12-17",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "18:25",
+   "fin": "19:03",
+   "url": null,
+   "videos": [
+    {
+     "id": "ON68wpo1hyI",
+     "desde": 31051
+    }
+   ]
+  },
+  {
+   "id": null,
+   "fecha": "2024-12-17",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "18:25",
+   "fin": "19:03",
+   "url": null,
+   "videos": [
+    {
+     "id": "ON68wpo1hyI",
+     "desde": 31051
+    }
+   ]
+  },
+  {
+   "id": "250122-SE",
+   "fecha": "2025-01-22",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:35",
+   "fin": null,
+   "url": "https://diario-sesiones.diputados.gov.py/250122-SE/index.htm",
+   "videos": [
+    {
+     "id": "EvuyIjC-d-o",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250205-SE",
+   "fecha": "2025-02-05",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:35",
+   "fin": null,
+   "url": "https://diario-sesiones.diputados.gov.py/250205-SE/index.htm",
+   "videos": [
+    {
+     "id": "L16abfGVZQs",
+     "desde": 271
+    }
+   ]
+  },
+  {
+   "id": "250218-SE",
+   "fecha": "2025-02-18",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:30",
+   "fin": null,
+   "url": "https://diario-sesiones.diputados.gov.py/250218-SE/index.htm",
+   "videos": [
+    {
+     "id": "k_Dhw9ZIrOY",
+     "desde": 184
+    }
+   ]
+  },
+  {
+   "id": "250304-SO",
+   "fecha": "2025-03-04",
+   "tipo": "ORDINARIA",
+   "inicio": "09:38",
+   "fin": "13:18",
+   "url": "https://diario-sesiones.diputados.gov.py/250304-SO/index.htm",
+   "videos": [
+    {
+     "id": "MSR20lvSSa4",
+     "desde": 525
+    }
+   ]
+  },
+  {
+   "id": "250311-SO",
+   "fecha": "2025-03-11",
+   "tipo": "ORDINARIA",
+   "inicio": "09:34",
+   "fin": "17:05",
+   "url": "https://diario-sesiones.diputados.gov.py/250311-SO/index.htm",
+   "videos": [
+    {
+     "id": "HW3X23sCbjI",
+     "desde": 282
+    },
+    {
+     "id": "VhiPm4YC5GI",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250318-SO",
+   "fecha": "2025-03-18",
+   "tipo": "ORDINARIA",
+   "inicio": "09:35",
+   "fin": "14:25",
+   "url": "https://diario-sesiones.diputados.gov.py/250318-SO/index.htm",
+   "videos": [
+    {
+     "id": "HoBe5VXf9co",
+     "desde": 227
+    },
+    {
+     "id": "6zbecTrtYSs",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250325-SO",
+   "fecha": "2025-03-25",
+   "tipo": "ORDINARIA",
+   "inicio": "09:54",
+   "fin": "15:33",
+   "url": "https://diario-sesiones.diputados.gov.py/250325-SO/index.htm",
+   "videos": [
+    {
+     "id": "xDDveZfFOjY",
+     "desde": 1177
+    }
+   ]
+  },
+  {
+   "id": "250401-SO",
+   "fecha": "2025-04-01",
+   "tipo": "ORDINARIA",
+   "inicio": "09:45",
+   "fin": "14:20",
+   "url": "https://diario-sesiones.diputados.gov.py/250401-SO/index.htm",
+   "videos": [
+    {
+     "id": "-G1YUIgkaLE",
+     "desde": 291
+    }
+   ]
+  },
+  {
+   "id": "250408-SO",
+   "fecha": "2025-04-08",
+   "tipo": "ORDINARIA",
+   "inicio": "09:57",
+   "fin": "14:20",
+   "url": "https://diario-sesiones.diputados.gov.py/250408-SO/index.htm",
+   "videos": [
+    {
+     "id": "BgtXvxG0T54",
+     "desde": 1872
+    },
+    {
+     "id": "mZNKd7XmyzM",
+     "desde": null
+    },
+    {
+     "id": "-rpnZNlKW3k",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250410-SE",
+   "fecha": "2025-04-10",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:36",
+   "fin": "10:40",
+   "url": "https://diario-sesiones.diputados.gov.py/250410-SE/index.htm",
+   "videos": [
+    {
+     "id": "PbhbHyig0YM",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250422-SO",
+   "fecha": "2025-04-22",
+   "tipo": "ORDINARIA",
+   "inicio": "10:50",
+   "fin": "16:20",
+   "url": "https://diario-sesiones.diputados.gov.py/250422-SO/index.htm",
+   "videos": [
+    {
+     "id": "yZ0n517Cso0",
+     "desde": 4524
+    },
+    {
+     "id": "dwTlp045HBw",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250422-SE",
+   "fecha": "2025-04-22",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "16:21",
+   "fin": "16:22",
+   "url": "https://diario-sesiones.diputados.gov.py/250422-SE/index.htm",
+   "videos": [
+    {
+     "id": "dwTlp045HBw",
+     "desde": 15030
+    }
+   ]
+  },
+  {
+   "id": "250429-SO",
+   "fecha": "2025-04-29",
+   "tipo": "ORDINARIA",
+   "inicio": "10:07",
+   "fin": "17:33",
+   "url": "https://diario-sesiones.diputados.gov.py/250429-SO/index.htm",
+   "videos": [
+    {
+     "id": "QxLC-mtcWx4",
+     "desde": 2855
+    }
+   ]
+  },
+  {
+   "id": "250506-SO",
+   "fecha": "2025-05-06",
+   "tipo": "ORDINARIA",
+   "inicio": "10:02",
+   "fin": "16:33",
+   "url": "https://diario-sesiones.diputados.gov.py/250506-SO/index.htm",
+   "videos": [
+    {
+     "id": "P1-QMB-l5f0",
+     "desde": 2263
+    },
+    {
+     "id": "OstdLfWJoqQ",
+     "desde": null
+    },
+    {
+     "id": "Scz0I1knBBM",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250513-SO",
+   "fecha": "2025-05-13",
+   "tipo": "ORDINARIA",
+   "inicio": "09:47",
+   "fin": "16:48",
+   "url": "https://diario-sesiones.diputados.gov.py/250513-SO/index.htm",
+   "videos": [
+    {
+     "id": "V3d9kZLdBX8",
+     "desde": null
+    },
+    {
+     "id": "KtMTICiiDFA",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250520SO",
+   "fecha": "2025-05-20",
+   "tipo": "ORDINARIA",
+   "inicio": "10:29",
+   "fin": "11:08",
+   "url": "https://diario-sesiones.diputados.gov.py/250520SO/index.htm",
+   "videos": [
+    {
+     "id": "o048vDwYeRY",
+     "desde": 4146
+    }
+   ]
+  },
+  {
+   "id": "250520SE",
+   "fecha": "2025-05-20",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "11:48",
+   "fin": "11:50",
+   "url": "https://diario-sesiones.diputados.gov.py/250520SE/index.htm",
+   "videos": [
+    {
+     "id": "NeT_gEcKTqc",
+     "desde": 408
+    }
+   ]
+  },
+  {
+   "id": "250523SE",
+   "fecha": "2025-05-23",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:59",
+   "fin": "10:02",
+   "url": "https://diario-sesiones.diputados.gov.py/250523SE/index.htm",
+   "videos": [
+    {
+     "id": "xtG37et6gBU",
+     "desde": 330
+    }
+   ]
+  },
+  {
+   "id": "250527SO",
+   "fecha": "2025-05-27",
+   "tipo": "ORDINARIA",
+   "inicio": "10:04",
+   "fin": "16:55",
+   "url": "https://diario-sesiones.diputados.gov.py/250527SO/index.htm",
+   "videos": [
+    {
+     "id": "9cie1rhYxFQ",
+     "desde": 2237
+    }
+   ]
+  },
+  {
+   "id": "250527SE",
+   "fecha": "2025-05-27",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:25",
+   "fin": "10:40",
+   "url": "https://diario-sesiones.diputados.gov.py/250527SE/index.htm",
+   "videos": [
+    {
+     "id": "9cie1rhYxFQ",
+     "desde": 3497
+    }
+   ]
+  },
+  {
+   "id": "250603SO",
+   "fecha": "2025-06-03",
+   "tipo": "ORDINARIA",
+   "inicio": "10:07",
+   "fin": "14:34",
+   "url": "https://diario-sesiones.diputados.gov.py/250603SO/index.htm",
+   "videos": [
+    {
+     "id": "Buf77iGOScE",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250610SO",
+   "fecha": "2025-06-10",
+   "tipo": "ORDINARIA",
+   "inicio": "09:48",
+   "fin": "11:41",
+   "url": "https://diario-sesiones.diputados.gov.py/250610SO/index.htm",
+   "videos": [
+    {
+     "id": "DSQrlYNVO6Q",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250611SE",
+   "fecha": "2025-06-11",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:22",
+   "fin": "14:06",
+   "url": "https://diario-sesiones.diputados.gov.py/250611SE/index.htm",
+   "videos": [
+    {
+     "id": "kayAgGEmw1s",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250617SO",
+   "fecha": "2025-06-17",
+   "tipo": "ORDINARIA",
+   "inicio": "09:32",
+   "fin": "09:34",
+   "url": "https://diario-sesiones.diputados.gov.py/250617SO/index.htm",
+   "videos": []
+  },
+  {
+   "id": "250617SE",
+   "fecha": "2025-06-17",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:50",
+   "fin": "13:40",
+   "url": "https://diario-sesiones.diputados.gov.py/250617SE/index.htm",
+   "videos": [
+    {
+     "id": "buKpZcPPOFM",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250624SO",
+   "fecha": "2025-06-24",
+   "tipo": "ORDINARIA",
+   "inicio": "09:28",
+   "fin": "16:11",
+   "url": "https://diario-sesiones.diputados.gov.py/250624SO/index.htm",
+   "videos": [
+    {
+     "id": "vjBXS1fQ-SA",
+     "desde": null
+    },
+    {
+     "id": "pKm1k0zNTdg",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250701SO",
+   "fecha": "2025-07-01",
+   "tipo": "ORDINARIA",
+   "inicio": "09:34",
+   "fin": "15:02",
+   "url": "https://diario-sesiones.diputados.gov.py/250701SO/index.htm",
+   "videos": [
+    {
+     "id": "LKU8nIUws3E",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250708SO",
+   "fecha": "2025-07-08",
+   "tipo": "ORDINARIA",
+   "inicio": "09:33",
+   "fin": "16:28",
+   "url": "https://diario-sesiones.diputados.gov.py/250708SO/index.htm",
+   "videos": [
+    {
+     "id": "qVyyTVhhInA",
+     "desde": 326
+    }
+   ]
+  },
+  {
+   "id": "250715SO",
+   "fecha": "2025-07-15",
+   "tipo": "ORDINARIA",
+   "inicio": "10:06",
+   "fin": "15:58",
+   "url": "https://diario-sesiones.diputados.gov.py/250715SO/index.htm",
+   "videos": [
+    {
+     "id": "yUzabbZRJnk",
+     "desde": 2415
+    },
+    {
+     "id": "gA5L9XbVzGc",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250722SO",
+   "fecha": "2025-07-22",
+   "tipo": "ORDINARIA",
+   "inicio": "10:22",
+   "fin": "16:51",
+   "url": "https://diario-sesiones.diputados.gov.py/250722SO/index.htm",
+   "videos": [
+    {
+     "id": "LZRdJPUhk8U",
+     "desde": 3595
+    }
+   ]
+  },
+  {
+   "id": "250729SO",
+   "fecha": "2025-07-29",
+   "tipo": "ORDINARIA",
+   "inicio": "10:21",
+   "fin": "13:38",
+   "url": "https://diario-sesiones.diputados.gov.py/250729SO/index.htm",
+   "videos": [
+    {
+     "id": "8hpG6C5SBko",
+     "desde": 3363
+    }
+   ]
+  },
+  {
+   "id": "250811SE",
+   "fecha": "2025-08-11",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "14:31",
+   "fin": "17:32",
+   "url": "https://diario-sesiones.diputados.gov.py/250811SE/index.htm",
+   "videos": [
+    {
+     "id": "wW3dHzMVi8Y",
+     "desde": 239
+    }
+   ]
+  },
+  {
+   "id": "250812SO",
+   "fecha": "2025-08-12",
+   "tipo": "ORDINARIA",
+   "inicio": "10:33",
+   "fin": "14:57",
+   "url": "https://diario-sesiones.diputados.gov.py/250812SO/index.htm",
+   "videos": [
+    {
+     "id": "El9M0B4AJio",
+     "desde": 3889
+    },
+    {
+     "id": "QqqgLRb4wtI",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250819SO",
+   "fecha": "2025-08-19",
+   "tipo": "ORDINARIA",
+   "inicio": "09:31",
+   "fin": "14:56",
+   "url": "https://diario-sesiones.diputados.gov.py/250819SO/index.htm",
+   "videos": [
+    {
+     "id": "D8qRPwq-PBs",
+     "desde": null
+    },
+    {
+     "id": "SVkyPVOS7HQ",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250819SE",
+   "fecha": "2025-08-19",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:18",
+   "fin": "13:24",
+   "url": "https://diario-sesiones.diputados.gov.py/250819SE/index.htm",
+   "videos": [
+    {
+     "id": "D8qRPwq-PBs",
+     "desde": 2801
+    }
+   ]
+  },
+  {
+   "id": "250819SE-2",
+   "fecha": "2025-08-19",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "14:57",
+   "fin": "15:00",
+   "url": "https://diario-sesiones.diputados.gov.py/250819SE-2/index.htm",
+   "videos": [
+    {
+     "id": "SVkyPVOS7HQ",
+     "desde": 4562
+    }
+   ]
+  },
+  {
+   "id": "250826SO",
+   "fecha": "2025-08-26",
+   "tipo": "ORDINARIA",
+   "inicio": "09:57",
+   "fin": null,
+   "url": "https://diario-sesiones.diputados.gov.py/250826SO/index.htm",
+   "videos": [
+    {
+     "id": "AVWW9nlWn3c",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250826SE",
+   "fecha": "2025-08-26",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:05",
+   "fin": "13:50",
+   "url": "https://diario-sesiones.diputados.gov.py/250826SE/index.htm",
+   "videos": [
+    {
+     "id": "AVWW9nlWn3c",
+     "desde": 218
+    }
+   ]
+  },
+  {
+   "id": "250902SO",
+   "fecha": "2025-09-02",
+   "tipo": "ORDINARIA",
+   "inicio": "10:25",
+   "fin": "16:01",
+   "url": "https://diario-sesiones.diputados.gov.py/250902SO/index.htm",
+   "videos": [
+    {
+     "id": "VrMFbZsBEEU",
+     "desde": 2879
+    },
+    {
+     "id": "TYWDrc-s7Ok",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250902SE",
+   "fecha": "2025-09-02",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "11:56",
+   "fin": "13:01",
+   "url": "https://diario-sesiones.diputados.gov.py/250902SE/index.htm",
+   "videos": [
+    {
+     "id": "TYWDrc-s7Ok",
+     "desde": 1679
+    }
+   ]
+  },
+  {
+   "id": "250909SO",
+   "fecha": "2025-09-09",
+   "tipo": "ORDINARIA",
+   "inicio": "09:43",
+   "fin": "13:20",
+   "url": "https://diario-sesiones.diputados.gov.py/250909SO/index.htm",
+   "videos": [
+    {
+     "id": "cxW3f7TkG5I",
+     "desde": 782
+    }
+   ]
+  },
+  {
+   "id": "250916SO",
+   "fecha": "2025-09-16",
+   "tipo": "ORDINARIA",
+   "inicio": "09:47",
+   "fin": "09:50",
+   "url": "https://diario-sesiones.diputados.gov.py/250916SO/index.htm",
+   "videos": [
+    {
+     "id": "jMUmiQtmfto",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "250916SE",
+   "fecha": "2025-09-16",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:30",
+   "fin": null,
+   "url": "https://diario-sesiones.diputados.gov.py/250916SE/index.htm",
+   "videos": [
+    {
+     "id": "-rnWeQyJBU4",
+     "desde": 256
+    }
+   ]
+  },
+  {
+   "id": "250916SE2",
+   "fecha": "2025-09-16",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "11:35",
+   "fin": "11:37",
+   "url": "https://diario-sesiones.diputados.gov.py/250916SE2/index.htm",
+   "videos": []
+  },
+  {
+   "id": "250923SO",
+   "fecha": "2025-09-23",
+   "tipo": "ORDINARIA",
+   "inicio": "10:03",
+   "fin": "15:13",
+   "url": "https://diario-sesiones.diputados.gov.py/250923SO/index.htm",
+   "videos": [
+    {
+     "id": "_nfykbrLtOM",
+     "desde": 1726
+    }
+   ]
+  },
+  {
+   "id": "250930SO",
+   "fecha": "2025-09-30",
+   "tipo": "ORDINARIA",
+   "inicio": "10:12",
+   "fin": "13:56",
+   "url": "https://diario-sesiones.diputados.gov.py/250930SO/index.htm",
+   "videos": [
+    {
+     "id": "38eL18zcG00",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "251007SO",
+   "fecha": "2025-10-07",
+   "tipo": "ORDINARIA",
+   "inicio": "10:01",
+   "fin": "10:06",
+   "url": "https://diario-sesiones.diputados.gov.py/251007SO/index.htm",
+   "videos": [
+    {
+     "id": "8GslzDcuV2Y",
+     "desde": 2710
+    }
+   ]
+  },
+  {
+   "id": "251007SE",
+   "fecha": "2025-10-07",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:49",
+   "fin": "12:55",
+   "url": "https://diario-sesiones.diputados.gov.py/251007SE/index.htm",
+   "videos": [
+    {
+     "id": "2sX6PWHvxH8",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "251014SO",
+   "fecha": "2025-10-14",
+   "tipo": "ORDINARIA",
+   "inicio": "10:18",
+   "fin": "15:59",
+   "url": "https://diario-sesiones.diputados.gov.py/251014SO/index.htm",
+   "videos": [
+    {
+     "id": "2m_VtPdaD6M",
+     "desde": 2823
+    }
+   ]
+  },
+  {
+   "id": "251021SO",
+   "fecha": "2025-10-21",
+   "tipo": "ORDINARIA",
+   "inicio": "10:06",
+   "fin": "11:17",
+   "url": "https://diario-sesiones.diputados.gov.py/251021SO/index.htm",
+   "videos": [
+    {
+     "id": "OP8qrJMaoCQ",
+     "desde": 1936
+    }
+   ]
+  },
+  {
+   "id": "251028SO",
+   "fecha": "2025-10-28",
+   "tipo": "ORDINARIA",
+   "inicio": "10:35",
+   "fin": "15:34",
+   "url": "https://diario-sesiones.diputados.gov.py/251028SO/index.htm",
+   "videos": [
+    {
+     "id": "sIHU38KqBew",
+     "desde": 3205
+    }
+   ]
+  },
+  {
+   "id": "251104SO",
+   "fecha": "2025-11-04",
+   "tipo": "ORDINARIA",
+   "inicio": "10:22",
+   "fin": "13:53",
+   "url": "https://diario-sesiones.diputados.gov.py/251104SO/index.htm",
+   "videos": [
+    {
+     "id": "5AIu2EhIIOA",
+     "desde": 1204
+    }
+   ]
+  },
+  {
+   "id": "251111SO",
+   "fecha": "2025-11-11",
+   "tipo": "ORDINARIA",
+   "inicio": "09:53",
+   "fin": "11:01",
+   "url": "https://diario-sesiones.diputados.gov.py/251111SO/index.htm",
+   "videos": [
+    {
+     "id": "91ZG7U1x7hw",
+     "desde": 1042
+    }
+   ]
+  },
+  {
+   "id": "251111SE",
+   "fecha": "2025-11-11",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "11:01",
+   "fin": "16:24",
+   "url": "https://diario-sesiones.diputados.gov.py/251111SE/index.htm",
+   "videos": [
+    {
+     "id": "91ZG7U1x7hw",
+     "desde": 5122
+    },
+    {
+     "id": "xp2eRdwdo7U",
+     "desde": null
+    },
+    {
+     "id": "8hTUYT-CZUI",
+     "desde": null
+    },
+    {
+     "id": "kDKBPPTx8ts",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "251111SE2",
+   "fecha": "2025-11-11",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "16:25",
+   "fin": "17:12",
+   "url": "https://diario-sesiones.diputados.gov.py/251111SE2/index.htm",
+   "videos": [
+    {
+     "id": "rTF-M-5bSRQ",
+     "desde": 606
+    }
+   ]
+  },
+  {
+   "id": "251118SO",
+   "fecha": "2025-11-18",
+   "tipo": "ORDINARIA",
+   "inicio": "10:18",
+   "fin": "16:38",
+   "url": "https://diario-sesiones.diputados.gov.py/251118SO/index.htm",
+   "videos": [
+    {
+     "id": "PenSVk1Xd6A",
+     "desde": 2164
+    }
+   ]
+  },
+  {
+   "id": "251125SO",
+   "fecha": "2025-11-25",
+   "tipo": "ORDINARIA",
+   "inicio": "11:06",
+   "fin": "16:50",
+   "url": "https://diario-sesiones.diputados.gov.py/251125SO/index.htm",
+   "videos": [
+    {
+     "id": "R9NOR_MePRU",
+     "desde": 288
+    }
+   ]
+  },
+  {
+   "id": "251202SO",
+   "fecha": "2025-12-02",
+   "tipo": "ORDINARIA",
+   "inicio": "10:56",
+   "fin": "16:28",
+   "url": "https://diario-sesiones.diputados.gov.py/251202SO/index.htm",
+   "videos": [
+    {
+     "id": "QhLPqlR8DgE",
+     "desde": 133
+    }
+   ]
+  },
+  {
+   "id": "251202SE",
+   "fecha": "2025-12-02",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "14:26",
+   "fin": "16:07",
+   "url": "https://diario-sesiones.diputados.gov.py/251202SE/index.htm",
+   "videos": [
+    {
+     "id": "QhLPqlR8DgE",
+     "desde": 12733
+    }
+   ]
+  },
+  {
+   "id": "251209SO",
+   "fecha": "2025-12-09",
+   "tipo": "ORDINARIA",
+   "inicio": "11:00",
+   "fin": "15:25",
+   "url": "https://diario-sesiones.diputados.gov.py/251209SO/index.htm",
+   "videos": [
+    {
+     "id": "uS9oetOQzTQ",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "251216SO",
+   "fecha": "2025-12-16",
+   "tipo": "ORDINARIA",
+   "inicio": "11:52",
+   "fin": "18:02",
+   "url": "https://diario-sesiones.diputados.gov.py/251216SO/index.htm",
+   "videos": [
+    {
+     "id": "vHy-88jZ8Pg",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260205SE",
+   "fecha": "2026-02-05",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "08:56",
+   "fin": "09:20",
+   "url": "https://diario-sesiones.diputados.gov.py/260205SE/index.htm",
+   "videos": []
+  },
+  {
+   "id": "260205SE3",
+   "fecha": "2026-02-05",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:20",
+   "fin": "15:10",
+   "url": "https://diario-sesiones.diputados.gov.py/260205SE3/index.htm",
+   "videos": [
+    {
+     "id": "3ZS9_eD8AB4",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260205SE2",
+   "fecha": "2026-02-05",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:27",
+   "fin": "12:49",
+   "url": "https://diario-sesiones.diputados.gov.py/260205SE2/index.htm",
+   "videos": [
+    {
+     "id": "3ZS9_eD8AB4",
+     "desde": 1541
+    }
+   ]
+  },
+  {
+   "id": "260303SO",
+   "fecha": "2026-03-03",
+   "tipo": "ORDINARIA",
+   "inicio": "10:22",
+   "fin": "15:04",
+   "url": "https://diario-sesiones.diputados.gov.py/260303SO/index.htm",
+   "videos": [
+    {
+     "id": "kL5IvjKgWAA",
+     "desde": 2727
+    }
+   ]
+  },
+  {
+   "id": "260310SO",
+   "fecha": "2026-03-10",
+   "tipo": "ORDINARIA",
+   "inicio": "09:34",
+   "fin": "09:36",
+   "url": "https://diario-sesiones.diputados.gov.py/260310SO/index.htm",
+   "videos": [
+    {
+     "id": "OtQl8idhet0",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260310SE",
+   "fecha": "2026-03-10",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:53",
+   "fin": "15:40",
+   "url": "https://diario-sesiones.diputados.gov.py/260310SE/index.htm",
+   "videos": [
+    {
+     "id": "MrQkNvVVXdo",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260317SO",
+   "fecha": "2026-03-17",
+   "tipo": "ORDINARIA",
+   "inicio": "09:42",
+   "fin": "19:07",
+   "url": "https://diario-sesiones.diputados.gov.py/260317SO/index.htm",
+   "videos": [
+    {
+     "id": "EkEvgr0IXUw",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260317SE",
+   "fecha": "2026-03-17",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:10",
+   "fin": "14:05",
+   "url": "https://diario-sesiones.diputados.gov.py/260317SE/index.htm",
+   "videos": [
+    {
+     "id": "EkEvgr0IXUw",
+     "desde": 1285
+    }
+   ]
+  },
+  {
+   "id": "260324SO",
+   "fecha": "2026-03-24",
+   "tipo": "ORDINARIA",
+   "inicio": "10:55",
+   "fin": "14:18",
+   "url": "https://diario-sesiones.diputados.gov.py/260324SO/index.htm",
+   "videos": [
+    {
+     "id": "EZKDFV49aaI",
+     "desde": 1405
+    }
+   ]
+  },
+  {
+   "id": "260324SE",
+   "fecha": "2026-03-24",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "11:59",
+   "fin": "14:16",
+   "url": "https://diario-sesiones.diputados.gov.py/260324SE/index.htm",
+   "videos": [
+    {
+     "id": "EZKDFV49aaI",
+     "desde": 5245
+    }
+   ]
+  },
+  {
+   "id": "260331SO",
+   "fecha": "2026-03-31",
+   "tipo": "ORDINARIA",
+   "inicio": "09:37",
+   "fin": "09:38",
+   "url": "https://diario-sesiones.diputados.gov.py/260331SO/index.htm",
+   "videos": []
+  },
+  {
+   "id": "260331SE",
+   "fecha": "2026-03-31",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:53",
+   "fin": "12:47",
+   "url": "https://diario-sesiones.diputados.gov.py/260331SE/index.htm",
+   "videos": [
+    {
+     "id": "4B5StHsR-4o",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260331SE2",
+   "fecha": "2026-03-31",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "12:43",
+   "fin": "12:46",
+   "url": "https://diario-sesiones.diputados.gov.py/260331SE2/index.htm",
+   "videos": [
+    {
+     "id": "4B5StHsR-4o",
+     "desde": 10096
+    }
+   ]
+  },
+  {
+   "id": "260407SO",
+   "fecha": "2026-04-07",
+   "tipo": "ORDINARIA",
+   "inicio": "09:43",
+   "fin": "09:46",
+   "url": "https://diario-sesiones.diputados.gov.py/260407SO/index.htm",
+   "videos": []
+  },
+  {
+   "id": "260407SE",
+   "fecha": "2026-04-07",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:16",
+   "fin": "13:27",
+   "url": "https://diario-sesiones.diputados.gov.py/260407SE/index.htm",
+   "videos": [
+    {
+     "id": "_6L768XdhJ8",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260407SE2",
+   "fecha": "2026-04-07",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "11:44",
+   "fin": "13:15",
+   "url": "https://diario-sesiones.diputados.gov.py/260407SE2/index.htm",
+   "videos": [
+    {
+     "id": "_6L768XdhJ8",
+     "desde": 4515
+    }
+   ]
+  },
+  {
+   "id": "260414SO",
+   "fecha": "2026-04-14",
+   "tipo": "ORDINARIA",
+   "inicio": "10:01",
+   "fin": "14:11",
+   "url": "https://diario-sesiones.diputados.gov.py/260414SO/index.htm",
+   "videos": [
+    {
+     "id": "X0ECahGaRRs",
+     "desde": null
+    },
+    {
+     "id": "WSVlI2PYvMQ",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260421SO",
+   "fecha": "2026-04-21",
+   "tipo": "ORDINARIA",
+   "inicio": "10:37",
+   "fin": "15:17",
+   "url": "https://diario-sesiones.diputados.gov.py/260421SO/index.htm",
+   "videos": [
+    {
+     "id": "cCjZPTm0Llw",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260428SO",
+   "fecha": "2026-04-28",
+   "tipo": "ORDINARIA",
+   "inicio": "10:08",
+   "fin": "14:25",
+   "url": "https://diario-sesiones.diputados.gov.py/260428SO/index.htm",
+   "videos": [
+    {
+     "id": "Z7WhEtB5KBE",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260505SO",
+   "fecha": "2026-05-05",
+   "tipo": "ORDINARIA",
+   "inicio": "10:21",
+   "fin": "13:18",
+   "url": "https://diario-sesiones.diputados.gov.py/260505SO/index.htm",
+   "videos": [
+    {
+     "id": "hY67ZnQfTsw",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260505SE",
+   "fecha": "2026-05-05",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "13:45",
+   "fin": "13:50",
+   "url": "https://diario-sesiones.diputados.gov.py/260505SE/index.htm",
+   "videos": []
+  },
+  {
+   "id": "260512SO",
+   "fecha": "2026-05-12",
+   "tipo": "ORDINARIA",
+   "inicio": "10:29",
+   "fin": "15:43",
+   "url": "https://diario-sesiones.diputados.gov.py/260512SO/index.htm",
+   "videos": [
+    {
+     "id": "DQ52vuplVGg",
+     "desde": 74
+    },
+    {
+     "id": "lKOSVEj1nsw",
+     "desde": null
+    },
+    {
+     "id": "4HKY4d2O8LU",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260512SE",
+   "fecha": "2026-05-12",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "13:47",
+   "fin": "14:52",
+   "url": "https://diario-sesiones.diputados.gov.py/260512SE/index.htm",
+   "videos": [
+    {
+     "id": "lKOSVEj1nsw",
+     "desde": 6971
+    }
+   ]
+  },
+  {
+   "id": "260519SO",
+   "fecha": "2026-05-19",
+   "tipo": "ORDINARIA",
+   "inicio": "10:07",
+   "fin": "14:58",
+   "url": "https://diario-sesiones.diputados.gov.py/260519SO/index.htm",
+   "videos": [
+    {
+     "id": "boiIOzb8MHs",
+     "desde": null
+    },
+    {
+     "id": "wx8X828Gtjc",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260526SO",
+   "fecha": "2026-05-26",
+   "tipo": "ORDINARIA",
+   "inicio": "09:48",
+   "fin": "09:50",
+   "url": "https://diario-sesiones.diputados.gov.py/260526SO/index.htm",
+   "videos": []
+  },
+  {
+   "id": "260526SE",
+   "fecha": "2026-05-26",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:00",
+   "fin": "14:24",
+   "url": "https://diario-sesiones.diputados.gov.py/260526SE/index.htm",
+   "videos": [
+    {
+     "id": "Ggsv5dQNrPo",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260602SO",
+   "fecha": "2026-06-02",
+   "tipo": "ORDINARIA",
+   "inicio": "09:53",
+   "fin": "11:16",
+   "url": "https://diario-sesiones.diputados.gov.py/260602SO/index.htm",
+   "videos": [
+    {
+     "id": "pEnvTuMey9U",
+     "desde": 1155
+    }
+   ]
+  },
+  {
+   "id": "260609SO",
+   "fecha": "2026-06-09",
+   "tipo": "ORDINARIA",
+   "inicio": "09:33",
+   "fin": "09:36",
+   "url": "https://diario-sesiones.diputados.gov.py/260609SO/index.htm",
+   "videos": []
+  },
+  {
+   "id": "260609SE",
+   "fecha": "2026-06-09",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:01",
+   "fin": "13:14",
+   "url": "https://diario-sesiones.diputados.gov.py/260609SE/index.htm",
+   "videos": [
+    {
+     "id": "3oB2OOphmNA",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260616SO",
+   "fecha": "2026-06-16",
+   "tipo": "ORDINARIA",
+   "inicio": "09:55",
+   "fin": "13:36",
+   "url": "https://diario-sesiones.diputados.gov.py/260616SO/index.htm",
+   "videos": [
+    {
+     "id": "oajkwI72lAY",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260623SO",
+   "fecha": "2026-06-23",
+   "tipo": "ORDINARIA",
+   "inicio": "10:20",
+   "fin": "13:57",
+   "url": "https://diario-sesiones.diputados.gov.py/260623SO/index.htm",
+   "videos": [
+    {
+     "id": "8Z1CS6nq5NE",
+     "desde": 108
+    }
+   ]
+  },
+  {
+   "id": "260706SE",
+   "fecha": "2026-07-06",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "14:26",
+   "fin": "16:33",
+   "url": "https://diario-sesiones.diputados.gov.py/260706SE/index.htm",
+   "videos": [
+    {
+     "id": "CQrMTXqhKDU",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260707SO",
+   "fecha": "2026-07-07",
+   "tipo": "ORDINARIA",
+   "inicio": "09:39",
+   "fin": "09:50",
+   "url": "https://diario-sesiones.diputados.gov.py/260707SO/index.htm",
+   "videos": []
+  },
+  {
+   "id": "260707SE",
+   "fecha": "2026-07-07",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:13",
+   "fin": "13:31",
+   "url": "https://diario-sesiones.diputados.gov.py/260707SE/index.htm",
+   "videos": [
+    {
+     "id": "SYd8aFz3jH0",
+     "desde": 276
+    }
+   ]
+  },
+  {
+   "id": "260707SE2",
+   "fecha": "2026-07-07",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "12:12",
+   "fin": "13:29",
+   "url": "https://diario-sesiones.diputados.gov.py/260707SE2/index.htm",
+   "videos": [
+    {
+     "id": "SYd8aFz3jH0",
+     "desde": 7416
+    }
+   ]
+  },
+  {
+   "id": "260714SO",
+   "fecha": "2026-07-14",
+   "tipo": "ORDINARIA",
+   "inicio": "09:50",
+   "fin": "09:51",
+   "url": "https://diario-sesiones.diputados.gov.py/260714SO/index.htm",
+   "videos": [
+    {
+     "id": "kz2u3BSfc80",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260714SE",
+   "fecha": "2026-07-14",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:10",
+   "fin": "14:06",
+   "url": "https://diario-sesiones.diputados.gov.py/260714SE/index.htm",
+   "videos": [
+    {
+     "id": "xTVJDSZUIno",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260721SO",
+   "fecha": "2026-07-21",
+   "tipo": "ORDINARIA",
+   "inicio": "09:42",
+   "fin": "14:11",
+   "url": "https://diario-sesiones.diputados.gov.py/260721SO/index.htm",
+   "videos": [
+    {
+     "id": "u_UFIwQhdg4",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260728SO",
+   "fecha": "2026-07-28",
+   "tipo": "ORDINARIA",
+   "inicio": "10:00",
+   "fin": "13:24",
+   "url": "https://diario-sesiones.diputados.gov.py/260728SO/index.htm",
+   "videos": [
+    {
+     "id": "QnKKLS1Qh_o",
+     "desde": 128
+    }
+   ]
+  },
+  {
+   "id": "260804SO",
+   "fecha": "2026-08-04",
+   "tipo": "ORDINARIA",
+   "inicio": "09:30",
+   "fin": "09:34",
+   "url": "https://diario-sesiones.diputados.gov.py/260804SO/index.htm",
+   "videos": []
+  },
+  {
+   "id": "260804SE",
+   "fecha": "2026-08-04",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:04",
+   "fin": "13:00",
+   "url": "https://diario-sesiones.diputados.gov.py/260804SE/index.htm",
+   "videos": [
+    {
+     "id": "vg4-6GiZMWI",
+     "desde": null
+    },
+    {
+     "id": "JESYzc1AOZ8",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260811SO",
+   "fecha": "2026-08-11",
+   "tipo": "ORDINARIA",
+   "inicio": "09:31",
+   "fin": "09:33",
+   "url": "https://diario-sesiones.diputados.gov.py/260811SO/index.htm",
+   "videos": [
+    {
+     "id": "8R73aNSIrxA",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260811SE",
+   "fecha": "2026-08-11",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:19",
+   "fin": "14:30",
+   "url": "https://diario-sesiones.diputados.gov.py/260811SE/index.htm",
+   "videos": [
+    {
+     "id": "8R73aNSIrxA",
+     "desde": 2853
+    }
+   ]
+  },
+  {
+   "id": "260812SE",
+   "fecha": "2026-08-12",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:59",
+   "fin": "12:03",
+   "url": "https://diario-sesiones.diputados.gov.py/260812SE/index.htm",
+   "videos": [
+    {
+     "id": "QkD0AG6qjrE",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260818SO",
+   "fecha": "2026-08-18",
+   "tipo": "ORDINARIA",
+   "inicio": "09:33",
+   "fin": "17:20",
+   "url": "https://diario-sesiones.diputados.gov.py/260818SO/index.htm",
+   "videos": [
+    {
+     "id": "7cqhCg-i-g8",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260825SO",
+   "fecha": "2026-08-25",
+   "tipo": "ORDINARIA",
+   "inicio": "09:31",
+   "fin": "09:35",
+   "url": "https://diario-sesiones.diputados.gov.py/260825SO/index.htm",
+   "videos": []
+  },
+  {
+   "id": "260825SE",
+   "fecha": "2026-08-25",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:30",
+   "fin": "12:07",
+   "url": "https://diario-sesiones.diputados.gov.py/260825SE/index.htm",
+   "videos": [
+    {
+     "id": "SzL5Vf304Ls",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260831SE",
+   "fecha": "2026-08-31",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "14:32",
+   "fin": "15:57",
+   "url": "https://diario-sesiones.diputados.gov.py/260831SE/index.htm",
+   "videos": [
+    {
+     "id": "ZR6qrRruVUQ",
+     "desde": 406
+    }
+   ]
+  },
+  {
+   "id": "260901SO",
+   "fecha": "2026-09-01",
+   "tipo": "ORDINARIA",
+   "inicio": "09:34",
+   "fin": "09:36",
+   "url": "https://diario-sesiones.diputados.gov.py/260901SO/index.htm",
+   "videos": [
+    {
+     "id": "OrP3qhKoa6g",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260901SE",
+   "fecha": "2026-09-01",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:51",
+   "fin": "15:28",
+   "url": "https://diario-sesiones.diputados.gov.py/260901SE/index.htm",
+   "videos": [
+    {
+     "id": "j9gq7fGliSU",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260901SE2",
+   "fecha": "2026-09-01",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "12:45",
+   "fin": "15:11",
+   "url": "https://diario-sesiones.diputados.gov.py/260901SE2/index.htm",
+   "videos": [
+    {
+     "id": "j9gq7fGliSU",
+     "desde": 9880
+    }
+   ]
+  },
+  {
+   "id": "260908SO",
+   "fecha": "2026-09-08",
+   "tipo": "ORDINARIA",
+   "inicio": "09:29",
+   "fin": "09:30",
+   "url": "https://diario-sesiones.diputados.gov.py/260908SO/index.htm",
+   "videos": []
+  },
+  {
+   "id": "260908SE",
+   "fecha": "2026-09-08",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:29",
+   "fin": "15:03",
+   "url": "https://diario-sesiones.diputados.gov.py/260908SE/index.htm",
+   "videos": [
+    {
+     "id": "8uLvYrterrU",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260915SO",
+   "fecha": "2026-09-15",
+   "tipo": "ORDINARIA",
+   "inicio": "09:32",
+   "fin": "13:10",
+   "url": "https://diario-sesiones.diputados.gov.py/260915SO/index.htm",
+   "videos": [
+    {
+     "id": "tgK7fkcAXNY",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260922SO",
+   "fecha": "2026-09-22",
+   "tipo": "ORDINARIA",
+   "inicio": "09:36",
+   "fin": "13:11",
+   "url": "https://diario-sesiones.diputados.gov.py/260922SO/index.htm",
+   "videos": [
+    {
+     "id": "59q1wher4js",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "260929SO",
+   "fecha": "2026-09-29",
+   "tipo": "ORDINARIA",
+   "inicio": "09:29",
+   "fin": "09:31",
+   "url": "https://diario-sesiones.diputados.gov.py/260929SO/index.htm",
+   "videos": []
+  },
+  {
+   "id": "260929SE",
+   "fecha": "2026-09-29",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:57",
+   "fin": "12:01",
+   "url": "https://diario-sesiones.diputados.gov.py/260929SE/index.htm",
+   "videos": [
+    {
+     "id": "2St459mjZCw",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "261006SO",
+   "fecha": "2026-10-06",
+   "tipo": "ORDINARIA",
+   "inicio": "09:36",
+   "fin": "12:35",
+   "url": "https://diario-sesiones.diputados.gov.py/261006SO/index.htm",
+   "videos": [
+    {
+     "id": "u4g97BLHCFQ",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "261013SO",
+   "fecha": "2026-10-13",
+   "tipo": "ORDINARIA",
+   "inicio": "09:41",
+   "fin": "09:45",
+   "url": "https://diario-sesiones.diputados.gov.py/261013SO/index.htm",
+   "videos": []
+  },
+  {
+   "id": "261013SE",
+   "fecha": "2026-10-13",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:52",
+   "fin": "13:55",
+   "url": "https://diario-sesiones.diputados.gov.py/261013SE/index.htm",
+   "videos": [
+    {
+     "id": "OQpE_6H1gOU",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "261020SO",
+   "fecha": "2026-10-20",
+   "tipo": "ORDINARIA",
+   "inicio": "09:34",
+   "fin": "13:04",
+   "url": "https://diario-sesiones.diputados.gov.py/261020SO/index.htm",
+   "videos": [
+    {
+     "id": "fbkOvzcWzps",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "261027SO",
+   "fecha": "2026-10-27",
+   "tipo": "ORDINARIA",
+   "inicio": "09:36",
+   "fin": "14:58",
+   "url": "https://diario-sesiones.diputados.gov.py/261027SO/index.htm",
+   "videos": [
+    {
+     "id": "slkuQ8mFlVI",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "261028SE",
+   "fecha": "2026-10-28",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:31",
+   "fin": "09:33",
+   "url": "https://diario-sesiones.diputados.gov.py/261028SE/index.htm",
+   "videos": []
+  },
+  {
+   "id": "261028SE2",
+   "fecha": "2026-10-28",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:00",
+   "fin": "11:13",
+   "url": "https://diario-sesiones.diputados.gov.py/261028SE2/index.htm",
+   "videos": [
+    {
+     "id": "pxcKarSQd8A",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "261104SE",
+   "fecha": "2026-11-04",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:35",
+   "fin": "15:10",
+   "url": "https://diario-sesiones.diputados.gov.py/261104SE/index.htm",
+   "videos": [
+    {
+     "id": "X3YCuOD27Xo",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "261105SE2",
+   "fecha": "2026-11-05",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": null,
+   "fin": null,
+   "url": "https://diario-sesiones.diputados.gov.py/261105SE2/index.htm",
+   "videos": []
+  },
+  {
+   "id": "261105SE",
+   "fecha": "2026-11-05",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:34",
+   "fin": "14:31",
+   "url": "https://diario-sesiones.diputados.gov.py/261105SE/index.htm",
+   "videos": [
+    {
+     "id": "8OuQKEfZOYs",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "261110SO",
+   "fecha": "2026-11-10",
+   "tipo": "ORDINARIA",
+   "inicio": "09:40",
+   "fin": "11:10",
+   "url": "https://diario-sesiones.diputados.gov.py/261110SO/index.htm",
+   "videos": [
+    {
+     "id": "EKN9PORhzGY",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "261112SE",
+   "fecha": "2026-11-12",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:37",
+   "fin": "19:08",
+   "url": "https://diario-sesiones.diputados.gov.py/261112SE/index.htm",
+   "videos": [
+    {
+     "id": "KjPQQDtv4PQ",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "261117SO",
+   "fecha": "2026-11-17",
+   "tipo": "ORDINARIA",
+   "inicio": "09:38",
+   "fin": "15:06",
+   "url": "https://diario-sesiones.diputados.gov.py/261117SO/index.htm",
+   "videos": [
+    {
+     "id": "TUjzshRdS1U",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "261124SO",
+   "fecha": "2026-11-24",
+   "tipo": "ORDINARIA",
+   "inicio": "09:39",
+   "fin": "09:40",
+   "url": "https://diario-sesiones.diputados.gov.py/261124SO/index.htm",
+   "videos": [
+    {
+     "id": "vlTxyM7TL-I",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "261124SE",
+   "fecha": "2026-11-24",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:16",
+   "fin": "11:58",
+   "url": "https://diario-sesiones.diputados.gov.py/261124SE/index.htm",
+   "videos": [
+    {
+     "id": "vlTxyM7TL-I",
+     "desde": 2257
+    }
+   ]
+  },
+  {
+   "id": "261201SO",
+   "fecha": "2026-12-01",
+   "tipo": "ORDINARIA",
+   "inicio": "09:41",
+   "fin": "09:43",
+   "url": "https://diario-sesiones.diputados.gov.py/261201SO/index.htm",
+   "videos": []
+  },
+  {
+   "id": "261201SE",
+   "fecha": "2026-12-01",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "10:03",
+   "fin": "12:47",
+   "url": "https://diario-sesiones.diputados.gov.py/261201SE/index.htm",
+   "videos": [
+    {
+     "id": "qXNk5mh9XdI",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "261201SE2",
+   "fecha": "2026-12-01",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "11:37",
+   "fin": "11:50",
+   "url": "https://diario-sesiones.diputados.gov.py/261201SE2/index.htm",
+   "videos": []
+  },
+  {
+   "id": "261202SE",
+   "fecha": "2026-12-02",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "09:36",
+   "fin": "11:22",
+   "url": "https://diario-sesiones.diputados.gov.py/261202SE/index.htm",
+   "videos": [
+    {
+     "id": "MHO9IsCl0R0",
+     "desde": null
+    }
+   ]
+  },
+  {
+   "id": "261202SE2",
+   "fecha": "2026-12-02",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "11:23",
+   "fin": "11:54",
+   "url": "https://diario-sesiones.diputados.gov.py/261202SE2/index.htm",
+   "videos": [
+    {
+     "id": "MHO9IsCl0R0",
+     "desde": 6414
+    }
+   ]
+  },
+  {
+   "id": "261214SE",
+   "fecha": "2026-12-14",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "14:32",
+   "fin": "18:26",
+   "url": "https://diario-sesiones.diputados.gov.py/261214SE/index.htm",
+   "videos": [
+    {
+     "id": "aVvF9l8JcNE",
+     "desde": 387
+    }
+   ]
+  },
+  {
+   "id": "261215SO",
+   "fecha": "2026-12-15",
+   "tipo": "ORDINARIA",
+   "inicio": "10:48",
+   "fin": "16:43",
+   "url": "https://diario-sesiones.diputados.gov.py/261215SO/index.htm",
+   "videos": [
+    {
+     "id": "BNlzl69bDIs",
+     "desde": 4756
+    }
+   ]
+  },
+  {
+   "id": "261221SE",
+   "fecha": "2026-12-21",
+   "tipo": "EXTRAORDINARIA",
+   "inicio": "14:32",
+   "fin": "17:34",
+   "url": "https://diario-sesiones.diputados.gov.py/261221SE/index.htm",
+   "videos": [
+    {
+     "id": "0aA-_jfkrPA",
+     "desde": null
+    }
+   ]
+  }
+ ]
+}

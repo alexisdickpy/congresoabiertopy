@@ -1,0 +1,271 @@
+---
+// Buscador de una palabra (#194): usos por partido, por trimestre y diputados que más la usan, siempre cada
+// 10.000 palabras dichas. Los conteos se descargan recién con la primera búsqueda.
+import { palabrasDatos, parametroPalabra } from "../lib/rutas.js";
+import textos from "./textos.json";
+interface Props {
+  minimo: number;
+}
+const { minimo } = Astro.props;
+const tx = textos.palabras.buscador;
+---
+
+<section class="buscador" aria-labelledby="buscar-palabra" data-buscador data-url={palabrasDatos()} data-parametro={parametroPalabra} data-minimo={minimo} data-textos={JSON.stringify(tx)}>
+  <h2 id="buscar-palabra">{tx.titulo}</h2>
+  <noscript><p>{tx.sinJavascript}</p></noscript>
+  <form data-formulario hidden>
+    <label for="palabra">{tx.etiqueta}</label>
+    <div class="linea">
+      <input type="search" id="palabra" autocomplete="off" />
+      <button type="submit">{tx.boton}</button>
+    </div>
+    <p class="chico">
+      {tx.ejemplos}
+      {tx.sugerencias.map((s, i) => <Fragment>{i > 0 && " · "}<a href={`?${parametroPalabra}=${encodeURIComponent(s)}`} data-palabra={s}>{s}</a></Fragment>)}
+    </p>
+  </form>
+  <div data-resultado aria-live="polite"></div>
+</section>
+
+<script>
+  import { fill } from "../lib/rellenar.js";
+  import { buscarTermino, cadaDiezMil } from "./buscador.js";
+
+  const caja = document.querySelector<HTMLElement>("[data-buscador]")!;
+  const tx = JSON.parse(caja.dataset.textos!);
+  const formulario = caja.querySelector<HTMLFormElement>("[data-formulario]")!;
+  const campo = formulario.querySelector("input")!;
+  const salida = caja.querySelector<HTMLElement>("[data-resultado]")!;
+  const parametro = caja.dataset.parametro!;
+  const numero = (n: number, decimales = 0) => n.toLocaleString("es-PY", { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
+  formulario.hidden = false;
+
+  /** Elemento con texto seguro: nada de lo que se escribe se interpreta como HTML. */
+  function el(etiqueta: string, { clase, texto, ...atributos }: Record<string, string> = {}, ...hijos: Node[]) {
+    const e = document.createElement(etiqueta);
+    if (clase) e.className = clase;
+    if (texto !== undefined) e.textContent = texto;
+    for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, v);
+    e.append(...hijos);
+    return e;
+  }
+
+  let pedido: Promise<any> | undefined;
+  const cargar = () => (pedido ??= fetch(caja.dataset.url!).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch((e) => ((pedido = undefined), Promise.reject(e))));
+
+  const enlace = (t: any) => el("a", { href: `?${parametro}=${encodeURIComponent(t[0])}`, "data-palabra": t[0], texto: t[1] });
+
+  /** Círculos cuya área crece con la tasa: un partido o la foto de un diputado. */
+  function circulos(titulo: string, filas: { nombre: Node; clase: string; tasa: number; usos: number; foto?: string | null }[], mayor: number) {
+    const maximo = Math.max(...filas.map((f) => f.tasa), 0.0001);
+    const lista = el("ul", { clase: "circulos" });
+    for (const f of filas) {
+      const disco = el("span", { clase: "disco" });
+      const lado = Math.sqrt(f.tasa / maximo) * mayor;
+      disco.style.width = `${lado.toFixed(2)}rem`;
+      if (f.foto) disco.append(el("img", { src: f.foto, alt: "" }));
+      const hueco = el("span", { clase: "hueco", "aria-hidden": "true" }, disco);
+      hueco.style.height = `${mayor}rem`;
+      lista.append(el("li", { clase: f.clase, title: `${tx.columnaUsos}: ${numero(f.usos)}` }, hueco, el("span", { clase: "nombre" }, f.nombre), el("strong", { texto: numero(f.tasa, 1) })));
+    }
+    return el("div", {}, el("h4", { texto: titulo }), lista);
+  }
+
+  function trimestres(datos: any, usos: number[]) {
+    const filas = datos.trimestres.map((t: any, i: number) => ({ id: t.id.replace("-", " "), usos: usos[i], tasa: cadaDiezMil(usos[i], t.palabras) }));
+    const maximo = Math.max(...filas.map((f: any) => f.tasa), 0.0001);
+    const columnas = el("div", { clase: "columnas-tiempo", "aria-hidden": "true" });
+    let anio = "";
+    for (const f of filas) {
+      const barra = el("span", { clase: "columna" });
+      barra.style.height = `${(f.tasa / maximo) * 100}%`;
+      const nuevo = f.id.slice(0, 4) !== anio;
+      anio = f.id.slice(0, 4);
+      columnas.append(
+        el("div", { clase: "trimestre", title: `${f.id}: ${numero(f.tasa, 1)}` },
+          el("span", { clase: "valor", texto: f.tasa === maximo ? numero(f.tasa, 1) : "" }),
+          el("span", { clase: "alto" }, barra),
+          el("span", { clase: "rotulo", texto: nuevo ? anio : "" })),
+      );
+    }
+    const cuerpo = el("tbody");
+    for (const f of filas) cuerpo.append(el("tr", {}, el("th", { scope: "row", texto: f.id }), el("td", { texto: numero(f.usos) }), el("td", { texto: numero(f.tasa, 1) })));
+    const cabeza = el("tr", {}, ...[tx.columnaTrimestre, tx.columnaUsos, tx.columnaTasa].map((c) => el("th", { scope: "col", texto: c })));
+    return el("div", { clase: "tiempo" }, el("h4", { texto: tx.porTrimestre }), columnas,
+      el("details", { clase: "chico" }, el("summary", { texto: tx.verTabla }), el("table", {}, el("thead", {}, cabeza), cuerpo)));
+  }
+
+  async function mostrar(texto: string, { desplazar = false, historial = false } = {}) {
+    if (!texto.trim()) return;
+    campo.value = texto;
+    if (!pedido) salida.replaceChildren(el("p", { texto: tx.cargando }));
+    let datos: any;
+    try {
+      datos = await cargar();
+    } catch {
+      salida.replaceChildren(el("p", { texto: tx.error }));
+      return;
+    }
+    const { exacto, parecidos } = buscarTermino(datos.terminos, texto);
+    const partes: Node[] = [];
+    if (exacto) {
+      const [, forma, usos, porPartido, porTrimestre, quienes] = exacto;
+      campo.value = forma;
+      const personas = [];
+      for (let k = 0; k < quienes.length; k += 2) {
+        const d = datos.diputados[quienes[k]];
+        personas.push({ nombre: el("a", { href: d.url, texto: d.corto }), clase: d.clase, foto: d.foto, tasa: cadaDiezMil(quienes[k + 1], d.palabras), usos: quienes[k + 1] });
+      }
+      const partidos = datos.partidos
+        .map((x: any, i: number) => ({ nombre: document.createTextNode(x.sigla), clase: x.clase, tasa: cadaDiezMil(porPartido[i], x.palabras), usos: porPartido[i] }))
+        .sort((a: any, b: any) => b.tasa - a.tasa);
+      partes.push(
+        el("h3", { texto: forma }),
+        el("p", { texto: `${fill(tx.usos, { usos: numero(usos) })} ${tx.unidad}:` }),
+        el("div", { clase: "resultado" },
+          trimestres(datos, porTrimestre),
+          circulos(tx.porPartido, partidos, 5),
+          personas.length ? circulos(tx.porDiputado, personas, 6) : el("div", {}, el("h4", { texto: tx.porDiputado }), el("p", { clase: "chico", texto: tx.sinDiputados }))),
+      );
+    } else partes.push(el("p", { texto: fill(tx.sinResultados, { minimo: caja.dataset.minimo }) }));
+    if (parecidos.length) {
+      const nube = el("p", { clase: "parecidos" });
+      const mayor = Math.max(...parecidos.map((t: any) => t[2]));
+      for (const t of parecidos) {
+        const a = enlace(t);
+        a.style.fontSize = `${(0.9 + 1.1 * Math.sqrt(t[2] / mayor)).toFixed(2)}rem`;
+        nube.append(a, " ");
+      }
+      partes.push(el("h4", { texto: tx.parecidos }), nube);
+    }
+    salida.replaceChildren(...partes);
+    if (historial) history.pushState(null, "", `?${parametro}=${encodeURIComponent(texto)}`);
+    if (desplazar) caja.scrollIntoView({ block: "start" });
+  }
+
+  const deLaDireccion = () => new URLSearchParams(location.search).get(parametro) ?? "";
+  formulario.addEventListener("submit", (e) => {
+    e.preventDefault();
+    mostrar(campo.value, { historial: true });
+  });
+  // Las palabras de toda la página abren el buscador sin recargar.
+  document.addEventListener("click", (e) => {
+    const a = (e.target as Element).closest<HTMLElement>("a[data-palabra]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    mostrar(a.dataset.palabra!, { desplazar: true, historial: true });
+  });
+  addEventListener("popstate", () => (deLaDireccion() ? mostrar(deLaDireccion()) : salida.replaceChildren()));
+  if (deLaDireccion()) mostrar(deLaDireccion());
+</script>
+
+<style is:global>
+  .buscador {
+    margin: var(--espacio-5) 0 var(--espacio-6);
+    padding: var(--espacio-4) 0;
+    border-block: var(--borde-ancho) solid var(--color-borde);
+    scroll-margin-top: var(--espacio-4);
+  }
+  .buscador h2 {
+    margin-top: 0;
+  }
+  .buscador .linea {
+    display: flex;
+    gap: var(--espacio-2);
+  }
+  .buscador .linea input {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 28rem;
+  }
+  .buscador .resultado {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: var(--espacio-5);
+  }
+  .buscador .resultado > * {
+    min-width: 0;
+  }
+  .buscador h4 {
+    margin: 0 0 var(--espacio-2);
+  }
+  .buscador .circulos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .buscador .circulos li {
+    flex: 0 0 5.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: var(--tamano-chico);
+    line-height: 1.25;
+    text-align: center;
+  }
+  .buscador .hueco {
+    display: grid;
+    place-items: end center;
+    margin-bottom: var(--espacio-2);
+  }
+  .buscador .disco {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-partido);
+    box-shadow: 0 0 0 var(--borde-grueso) var(--borde-partido, var(--color-partido));
+  }
+  .buscador .disco img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .buscador .parecidos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--espacio-1) var(--espacio-4);
+  }
+  .buscador .parecidos a {
+    font-weight: var(--peso-fuerte);
+    text-decoration: none;
+  }
+  .columnas-tiempo {
+    display: flex;
+    gap: 2px;
+  }
+  .columnas-tiempo .trimestre {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    font-size: var(--tamano-chico);
+  }
+  .columnas-tiempo .valor,
+  .columnas-tiempo .rotulo {
+    height: 1.5em;
+    white-space: nowrap;
+  }
+  .columnas-tiempo .valor {
+    align-self: center;
+  }
+  .columnas-tiempo .alto {
+    display: flex;
+    align-items: flex-end;
+    height: 8rem;
+    border-bottom: var(--borde-ancho) solid var(--color-borde-fuerte);
+  }
+  .columnas-tiempo .columna {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    background: var(--color-acento);
+  }
+  .columnas-tiempo .trimestre:hover .alto {
+    background: var(--color-superficie);
+  }
+</style>
