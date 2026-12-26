@@ -136,6 +136,7 @@ export const anclasMetodologia = {
   salarios: "salarios",
   viajes: "viajes-oficiales",
   debate: "palabras-de-los-debates",
+  masVotaciones: "mas-votaciones-de-diputados",
   avisos: "avisos-del-bot-de-telegram",
   glosario: "glosario",
 };
@@ -201,6 +202,11 @@ export const votaciones = (anio) => (anio ? `/votaciones/${encodeURIComponent(an
 export const votacion = (idVotacion) => `${carpetaVotaciones()}${encodeURIComponent(idVotacion)}/`;
 /** Carpeta de las páginas propias de las votaciones, que marcan "Votaciones" en el menú. */
 export const carpetaVotaciones = () => "/votacion/";
+/** Sección de /votaciones/ con las votaciones que publica solo la Cámara de Diputados (#195), una abierta con ?votacion=…, y lo que descarga. */
+export const anclaMasVotaciones = "mas-votaciones-de-diputados";
+export const parametroVotacion = "votacion";
+export const masVotaciones = (id) => `${votaciones()}${id ? `?${parametroVotacion}=${encodeURIComponent(id)}` : ""}#${anclaMasVotaciones}`;
+export const masVotacionesDatos = () => `${votaciones()}diputados.json`;
 /** Decisiones del plenario sobre proyectos de ley sin votación nominal publicada. */
 export const decisionesSinNominal = () => "/votaciones/sin-votacion-nominal/";
 /**
@@ -281,4 +287,5 @@ export const parametroEstadoVotos = "estado";
 export const parametroBusqueda = "q";
 
 /** Votación en SILpy, para las que no están en datos/ (otra legislatura o enlace no resuelto). */
+export const expedienteSilpy = (idProyecto) => `https://silpy.congreso.gov.py/expediente/${idProyecto}`;
 export const votacionSilpy = (idVotacion) => `https://silpy.congreso.gov.py/votacion/${idVotacion}`;

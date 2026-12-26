@@ -2,7 +2,9 @@
 // Un registro oficial de ley: valores tal como los publica el Congreso, con su iniciativa,
 // autores y votaciones (preparados por lib/ficha.js).
 import { decisionesDeProyecto } from "../lib/decisiones.js";
+import { masVotacionesDe } from "../lib/masVotaciones.js";
 import Autores from "./Autores.astro";
+import MasVotacionesLey from "./MasVotacionesLey.astro";
 import Votaciones from "./Votaciones.astro";
 import { textos, fill, md, crudo } from "../lib/contenido.js";
 const tx = textos.leyes.registro;
@@ -16,6 +18,7 @@ interface Props {
 const { registro: r, detalle, encabezado } = Astro.props;
 const sinDato = txc.sinDato;
 const decisiones = decisionesDeProyecto(r.periodo, r.idProyecto);
+const deLaCamara = masVotacionesDe(r.idProyecto);
 const nivel = encabezado ? 3 : 2;
 const Subtitulo = `h${nivel}`;
 const datos = [
@@ -66,6 +69,7 @@ const datos = [
     }
   </ul>
   <Votaciones votaciones={detalle.votaciones} periodo={detalle.periodo} nivel={nivel} />
+  {deLaCamara.length > 0 && <MasVotacionesLey votaciones={deLaCamara} nivel={nivel} />}
   {
     decisiones.length > 0 && (
       <Fragment>
