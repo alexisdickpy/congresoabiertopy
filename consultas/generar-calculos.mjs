@@ -107,11 +107,11 @@ asunto("mas_proyectos", {
   enlace: rutas.proyectosPresentados(), avisos: ["Un proyecto con varios autores cuenta para cada uno. Presentar más no significa trabajar mejor.", NO_SUMAR], seguir: ["¿Quién tiene más leyes de su autoría?", "¿Qué legislador presentó más proyectos sobre Salud?"],
 });
 asunto("mas_leyes", {
-  frase: pl.map((c) => { const f = orden(c.filas, (x) => x.ley)[0]; return `En ${c.nombre}, quien figura como autor de más leyes es ${f.nombre} (${f.sigla}), con ${f.ley}.`; }).join(" "),
-  que: "qué legislador es autor de más o menos leyes sancionadas",
-  datos: pl.map((c) => `En ${c.nombre}, quienes figuran como autores de más proyectos que ya son ley: ${orden(c.filas, (f) => f.ley).slice(0, 5).map((f) => `${f.nombre} (${f.sigla}), ${f.ley}`).join("; ")}. ${conMenos(c, "ley")}`),
+  frase: pl.map((c) => { const f = orden(c.filas, (x) => x.ley)[0]; return `En ${c.nombre}, quien tiene más proyectos que ya son ley es ${f.nombre} (${f.sigla}): ${f.ley} de los ${f.total} que presentó.`; }).join(" "),
+  que: "qué legislador es autor de más o menos leyes, o tiene más o menos proyectos aprobados",
+  datos: pl.map((c) => `En ${c.nombre}, quienes figuran como autores de más proyectos que ya son ley: ${orden(c.filas, (f) => f.ley).slice(0, 5).map((f) => `${f.nombre} (${f.sigla}), ${f.ley} de ${f.total}`).join("; ")}. ${conMenos(c, "ley")}`),
   listas: pl.map((c) => ({ titulo: c.nombre, elementos: orden(c.filas, (f) => f.ley).slice(0, 10).map((f) => fila(f.nombre, `${f.ley} de ${f.total} proyectos (${pct(f.ley, f.total)})`, f.ley, { detalle: f.sigla, enlace: f.url })) })),
-  enlace: rutas.proyectosPresentados(), avisos: ["Una ley con varios autores cuenta para cada uno.", NO_SUMAR], seguir: ["¿Quién presentó más proyectos?"],
+  enlace: rutas.proyectosPresentados(), avisos: ["Se cuentan los proyectos que ya son ley, no los aprobados por una sola cámara. Una ley con varios autores cuenta para cada uno.", NO_SUMAR], seguir: ["¿Quién presentó más proyectos?"],
 });
 
 // Parecidos
@@ -242,15 +242,19 @@ const camaraDe = todos.map((l) => CLAVE[l.camara]);
 const delPeriodo = new Map(proy.map((x) => [x.id, x]));
 const autores = {};
 const porTema = {};
+const leyesPorTema = {};
+const esLey = (x) => x.estado === "PUBLICADO";
 for (const x of dat.fuente(P, "expedientes.json")) {
   if (x.tipoProyecto !== exp.PROYECTO_DE_LEY || !delPeriodo.has(x.idProyecto)) continue;
   const i = posicion.get(Number(x.idLegislador));
   if (i === undefined || (autores[x.idProyecto] ??= []).includes(i)) continue;
   autores[x.idProyecto].push(i);
-  for (const t of delPeriodo.get(x.idProyecto).temas.temas) ((porTema[t.id] ??= {})[i] ??= 0), porTema[t.id][i]++;
+  const p = delPeriodo.get(x.idProyecto);
+  for (const t of p.temas.temas) for (const cuenta of esLey(p) ? [porTema, leyesPorTema] : [porTema]) ((cuenta[t.id] ??= {})[i] ??= 0), cuenta[t.id][i]++;
 }
+const porCamara = (cuenta = {}) => Object.fromEntries(["senadores", "diputados"].map((c) => [c, Object.entries(cuenta).filter(([i]) => camaraDe[i] === c).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([i, n]) => [Number(i), n])]));
 const temasSalida = Object.fromEntries(
-  tem.temas().filter((t) => !t.reserva && porTema[t.id]).map((t) => [t.id, { nombre: t.nombre, corto: t.nombreCorto, proyectos: temaP.find((x) => x.id === t.id)?.cantidad ?? 0, ...Object.fromEntries(["senadores", "diputados"].map((c) => [c, Object.entries(porTema[t.id]).filter(([i]) => camaraDe[i] === c).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([i, n]) => [Number(i), n])])) }]),
+  tem.temas().filter((t) => !t.reserva && porTema[t.id]).map((t) => [t.id, { nombre: t.nombre, corto: t.nombreCorto, proyectos: temaP.find((x) => x.id === t.id)?.cantidad ?? 0, ...porCamara(porTema[t.id]), aprobados: { proyectos: proy.filter((x) => esLey(x) && x.temas.temas.some((y) => y.id === t.id)).length, ...porCamara(leyesPorTema[t.id]) } }]),
 );
 
 // La barra de cada fila es la parte de la mayor de su lista.
@@ -262,7 +266,7 @@ for (const a of Object.values(asuntos)) {
     l.elementos = l.elementos.map(({ valor, ...x }) => ({ ...x, barra: Math.round(100 * (esParte ? valor : valor / mayor)) }));
   }
 }
-const salida = { actualizado: new Date().toISOString().slice(0, 10), asuntos, personas, cercanos, slugs, nombres: todos.map((l) => l.nombre), camaras: camaraDe, autores, temas: temasSalida };
+const salida = { actualizado: new Date().toISOString().slice(0, 10), asuntos, personas, cercanos, slugs, nombres: todos.map((l) => l.nombre), camaras: camaraDe, autores, sonLey: proy.filter((x) => esLey(x) && autores[x.id]).map((x) => x.id), temas: temasSalida };
 fs.writeFileSync(`${aqui}calculos.json`, JSON.stringify(salida) + "\n");
 console.log(Math.round(fs.statSync(`${aqui}calculos.json`).size / 1024), "KB");
 for (const [k, a] of Object.entries(asuntos)) console.log(`- ${k}: ${a.datos.join(" ").slice(0, 330)}`);

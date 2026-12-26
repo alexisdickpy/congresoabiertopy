@@ -153,6 +153,12 @@ const DE_PERSONA = new Set(["viajes", "salarios", "asistencia_diputados", "palab
 const DE_FICHA = /\b(viaj\w*|sueldo|salario|dieta|gana|cobra|percibe|patrimonio|parecid[oa]s?|similar(es)?|coincide\w*|asistencia|sesiones)\b/;
 const PIDE_QUIEN = /\bquien(es)?\b|\b(que|cual|cuales) (legislador|senador|diputad|parlamentari)/;
 
+// "Proyectos aprobados" son los que ya son ley. La media sanción es otra cosa, y los demás estados no tienen ranking.
+const APROBADOS = /\bproyect\w*\b.*\b(aprobad[oa]s?|aprob(o|aron)|sancionad[oa]s?|promulgad[oa]s?|convertid[oa]s?|convirtieron|convirtio|(son|fueron|es|volvieron|hicieron) ley(es)?)\b|\baprob(o|aron)\b.*\bproyect/;
+const NO_ES_LEY = /\bmedia sancion\b|\b(no|sin) (\w+ )?(aprob|sancion|promulg|convert|convirti|son ley)/;
+const OTRO_ESTADO = /\bproyect\w*\b.*\b(rechazad|archivad|retirad|vetad|pendiente|en tramite|sin aprobar|media sancion|no aprobad)/;
+const COMPARA = /\b(mas|menos|mayor|menor)\b/;
+
 const FALTA_A_SESIONES = /\b(falt|ausent|asist)\w*\b.*\bsesion(es)?\b/;
 
 const NECESITA = {
@@ -182,6 +188,15 @@ function corregir(tipo, d, pregunta) {
   // Lo que preguntan sobre el sitio, y los que más o menos presentaron, cuando no se nombra a nadie ni un tema.
   const claro = asuntoPorPalabras(pregunta);
   const deLegisladores = /\b(senador|diputad|legislador|parlamentari|partidos)/.test(n);
+  if (APROBADOS.test(n) && !NO_ES_LEY.test(n)) d.aprobados = true;
+  // Quién tiene más proyectos aprobados, no quién presentó más. De los rechazados o archivados no hay un ranking.
+  if (!d.persona && !d.personaAmbigua && !d.texto && COMPARA.test(n) && (PIDE_QUIEN.test(n) || d.asunto === "mas_proyectos" || d.asunto === "mas_leyes") && (d.aprobados || OTRO_ESTADO.test(n))) {
+    if (!d.aprobados || /\bpartidos?\b/.test(n)) return "sin_datos";
+    d.asunto = "mas_leyes";
+    return "asunto";
+  }
+  // Sin persona ni autores, los proyectos aprobados son las leyes.
+  if (tipo === "buscar_proyectos" && d.aprobados && !d.persona && !d.expediente && !PIDE_QUIEN.test(n)) tipo = "buscar_leyes";
   if (!d.persona && ((claro === "quien_lo_hace" && !deLegisladores) || (["mas_proyectos", "mas_leyes"].includes(claro) && (["ranking_de_legisladores", "aclarar", "asunto"].includes(tipo) || (["buscar_leyes", "buscar_proyectos"].includes(tipo) && !d.texto))))) {
     d.asunto = claro;
     return "asunto";

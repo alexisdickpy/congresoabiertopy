@@ -1,0 +1,14 @@
+[
+  {"pregunta": "y quien tiene mas proyectos aprobados", "tipo": ["asunto:mas_leyes"], "anterior": "¿Quién presentó más proyectos?"},
+  {"pregunta": "¿Qué senador tiene más proyectos aprobados?", "tipo": ["asunto:mas_leyes"]},
+  {"pregunta": "¿A quién le aprobaron más proyectos en Diputados?", "tipo": ["asunto:mas_leyes"]},
+  {"pregunta": "¿Quién tiene más proyectos aprobados sobre salud?", "tipo": ["autores_por_tema"]},
+  {"pregunta": "¿y cuántos fueron aprobados?", "tipo": ["proyectos_de_legislador", "ficha_de_legislador"], "anterior": "¿Qué proyectos presentó Rocío Abed?"},
+  {"pregunta": "¿Qué proyectos aprobados tiene Lizarella Valiente?", "tipo": ["proyectos_de_legislador", "ficha_de_legislador"]},
+  {"pregunta": "¿Quién tiene más proyectos rechazados?", "tipo": ["sin_datos", "aclarar"]},
+  {"pregunta": "proyectos aprobados sobre educación", "tipo": ["buscar_leyes"]},
+  {"pregunta": "¿Quién presentó más proyectos?", "tipo": ["asunto:mas_proyectos"]},
+  {"pregunta": "¿Quién logró convertir en ley más proyectos?", "tipo": ["asunto:mas_leyes"]},
+  {"pregunta": "¿Cuántos proyectos se aprobaron en 2025?", "tipo": ["buscar_leyes"]},
+  {"pregunta": "¿Qué partido tiene más proyectos aprobados?", "tipo": ["sin_datos", "aclarar"]}
+]

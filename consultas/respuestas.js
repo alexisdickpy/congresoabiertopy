@@ -4,6 +4,7 @@ import { buscarEnIndice, ErrorDeConsulta, leer, leerTexto, metaDe, normalizar, r
 import { HERRAMIENTAS, OFICIAL, PAGINAS } from "../mcp/herramientas.js";
 import { DEPARTAMENTOS_CON_NOMBRE } from "./extraer.js";
 import calculos from "./calculos.json" with { type: "json" };
+const SON_LEY = new Set(calculos.sonLey);
 
 /** Elementos que se muestran de cada lista. */
 export const MAXIMO = 10;
@@ -128,9 +129,9 @@ export async function describir(ctx, { tipo, datos: d }, pregunta) {
     case "votos_de_legislador":
       return `Votos${d.sentido ? ` ${SENTIDOS[d.sentido]}` : ""} de ${quien}${d.ley ? ` en la ley ${d.ley}` : sobre(d.texto)}${periodo(d)}`;
     case "proyectos_de_legislador":
-      return `Proyectos de ley de ${quien}${sobre(d.texto)}`;
+      return `Proyectos de ley${d.aprobados ? " que ya son ley" : ""} de ${quien}${sobre(d.texto)}`;
     case "autores_por_tema":
-      return `Quiénes presentaron proyectos de ley${sobre(d.texto)}${cam ? ` en la ${cam[1]}` : ""}`;
+      return `Quiénes presentaron proyectos${d.aprobados ? " que ya son ley" : " de ley"}${sobre(d.texto)}${cam ? ` en la ${cam[1]}` : ""}`;
     case "ficha_de_legislador":
       return `Ficha de ${quien}`;
     case "lista_de_legisladores": {
@@ -261,7 +262,7 @@ const RESPUESTAS = {
     if (!d.texto) {
       if (!todos.length) return { meta, ...vacio(`${nombre} no figura como autor de ningún proyecto de ley del período.`, enlace), seguir };
       const son = todos.filter((x) => x.estadoProyecto === "PUBLICADO").length;
-      return { meta, seguir, resumen: `${nombre} figura como autor de ${plural(todos.length, "proyecto de ley", "proyectos de ley")}. Ya son ley: ${son} (${parte(son, todos.length)}).`, listas: [lista("Del más reciente al más antiguo", todos.length, todos.slice(0, MAXIMO).map(elemento))], enlace };
+      return { meta, seguir, resumen: `${nombre} figura como autor de ${plural(todos.length, "proyecto de ley", "proyectos de ley")}. Ya son ley: ${son} (${parte(son, todos.length)}).`, listas: [d.aprobados && son ? lista("Los que ya son ley, del más reciente al más antiguo", son, todos.filter((x) => x.estadoProyecto === "PUBLICADO").slice(0, MAXIMO).map(elemento)) : lista("Del más reciente al más antiguo", todos.length, todos.slice(0, MAXIMO).map(elemento))], enlace };
     }
     const { exactos, relacionados } = await buscarPorTitulo(ctx, "proyectos", d.texto, relacionadas);
     const tema = temaDe(d.texto);
@@ -280,25 +281,27 @@ const RESPUESTAS = {
     const camaras = Object.entries(CAMARAS).filter(([k]) => !d.camara || k === d.camara);
     const persona = ([i, n], total) => ({ titulo: calculos.nombres[i], cifras: `${plural(n, "proyecto", "proyectos")} (${total === 1 ? "el único" : `${parte(n, total)} de los ${total}`})`, n, enlace: ctx.web(RUTAS.legislador(calculos.slugs[i])) });
     const armar = (l) => conBarras(l, (x) => x.n).map(({ n, ...x }) => x);
+    const cuales = d.aprobados ? "que ya son ley " : "";
     if (id) {
-      const t = calculos.temas[id];
+      const t = { ...calculos.temas[id], ...(d.aprobados ? calculos.temas[id].aprobados : {}) };
       const { meta } = await leer(ctx, "estadisticas.json");
-      const listas = camaras.map(([k, [, , nombre]]) => lista(`${nombre} con más proyectos sobre ${t.nombre}`, t[k].length, armar(t[k].map((x) => persona(x, t.proyectos)))));
+      const listas = camaras.map(([k, [, , nombre]]) => lista(`${nombre} con más proyectos ${cuales}sobre ${t.nombre}`, t[k].length, armar(t[k].map((x) => persona(x, t.proyectos)))));
       return {
         meta,
-        resumen: `Hay ${num(t.proyectos)} proyectos de ley sobre ${t.nombre}. ${listas.filter((l) => l.total).map((l, i) => `En ${camaras[i][1][2]}, ${l.elementos[0].titulo} es quien figura como autor de más: ${l.elementos[0].cifras}.`).join(" ")}`,
+        resumen: `Hay ${num(t.proyectos)} proyectos ${cuales || "de ley "}sobre ${t.nombre}. ${listas.filter((l) => l.total).map((l) => `En ${l.titulo.split(" ")[0]}, ${l.elementos[0].titulo} es quien figura como autor de más: ${l.elementos[0].cifras}.`).join(" ")}`,
         listas,
         enlace: ctx.web(`${RUTAS.proyectos}?tema=${id}`),
         avisos: ["Los temas son una clasificación de Congreso Abierto. Un proyecto con varios autores cuenta para cada uno."],
         seguir: [`proyectos sobre ${t.corto}`, "¿Quién presentó más proyectos?"],
       };
     }
-    const { exactos, relacionados } = await buscarPorTitulo(ctx, "proyectos", d.texto, relacionadas);
+    let { exactos, relacionados } = await buscarPorTitulo(ctx, "proyectos", d.texto, relacionadas);
+    if (d.aprobados) [exactos, relacionados] = [exactos, relacionados].map((l) => l.filter((p) => SON_LEY.has(p)));
     const aproximado = exactos.length < 3;
     const ids = aproximado ? [...exactos, ...relacionados] : exactos;
     const crudo = await leerTexto(ctx, "proyectos.json");
     const meta = metaDe(crudo);
-    if (!ids.length) return { meta, ...vacio(`No encontré ningún proyecto de ley con “${d.texto}” ni palabras parecidas en el título.`, enlace) };
+    if (!ids.length) return { meta, ...vacio(`No encontré ningún proyecto ${cuales || "de ley "}con “${d.texto}” ni palabras parecidas en el título.`, enlace) };
     const cuenta = {};
     for (const p of ids) for (const i of calculos.autores[p] ?? []) cuenta[i] = (cuenta[i] ?? 0) + 1;
     const orden = Object.entries(cuenta).sort((a, b) => b[1] - a[1]);
@@ -311,7 +314,7 @@ const RESPUESTAS = {
     return {
       meta,
       fija: aproximado,
-      resumen: `${aproximado ? "Resultado aproximado: encontré" : "Encontré"} ${plural(ids.length, "proyecto de ley", "proyectos de ley")} ${aproximado ? `que ${ids.length === 1 ? "podría" : "podrían"} tratar de “${d.texto}”` : `sobre “${d.texto}”`}. ${listas.slice(0, -1).map((l) => `En ${l.titulo.split(" ")[0]}, quien figura en más es ${l.elementos[0].titulo}, con ${l.elementos[0].cifras}.`).join(" ")}`,
+      resumen: `${aproximado ? "Resultado aproximado: encontré" : "Encontré"} ${plural(ids.length, "proyecto", "proyectos")} ${d.aprobados ? (ids.length === 1 ? "que ya es ley" : "que ya son ley") : "de ley"} ${aproximado ? `${d.aprobados ? "y " : ""}` : ""}${aproximado ? `que ${ids.length === 1 ? "podría" : "podrían"} tratar de “${d.texto}”` : `sobre “${d.texto}”`}. ${listas.slice(0, -1).map((l) => `En ${l.titulo.split(" ")[0]}, quien figura en más es ${l.elementos[0].titulo}, con ${l.elementos[0].cifras}.`).join(" ")}`,
       listas,
       enlace,
       avisos: [AVISO_APROXIMADO],

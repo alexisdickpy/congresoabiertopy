@@ -14,12 +14,12 @@ export const TIPOS = {
   proyectos_de_legislador: {
     herramienta: "leer_datos (legisladores/…/proyectos)",
     descripcion: "Qué proyectos de ley presentó UNA persona nombrada, o si presentó alguno sobre un tema.",
-    usa: ["persona", "texto"],
+    usa: ["persona", "texto", "aprobados"],
   },
   autores_por_tema: {
     herramienta: null,
     descripcion: "QUIÉN o QUIÉNES presentaron proyectos sobre un tema, o quién presentó más sobre ese tema.",
-    usa: ["texto", "camara"],
+    usa: ["texto", "camara", "aprobados"],
   },
   lista_de_legisladores: {
     herramienta: "buscar_legisladores",

@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
@@ -104,4 +105,18 @@ test("una pregunta sobre «esas» conserva el tema de la anterior", async () => 
   const modelo = async () => ({ choices: [{ message: { content: contenido } }] });
   const r = await consultar({ sitio: SITIO, pedir: contexto().pedir, modelo, vocabulario: vocabularioListo(palabras), hoy: "2026-12-26" }, "¿cuáles de esas son de 2026?", undefined, "leyes sobre salud");
   assert.match(r.entendido.texto, /salud.*2026/);
+});
+
+test("los proyectos aprobados no se confunden con los presentados", async () => {
+  // El modelo elige mal a propósito: el programa lo corrige.
+  const con = async (pregunta, mas = {}) => {
+    const contenido = JSON.stringify({ tipo: "asunto", persona: "", ley: "", texto: "", metrica: "", asunto: "mas_proyectos", relacionadas: [], ...mas });
+    const r = await consultar({ sitio: SITIO, pedir: contexto().pedir, modelo: async () => ({ choices: [{ message: { content: contenido } }] }), vocabulario: vocabularioListo(palabras), hoy: "2026-12-26" }, pregunta);
+    return r.entendido?.datos.asunto ?? r.estado;
+  };
+  for (const p of ["y quien tiene mas proyectos aprobados", "¿Qué senador logró más proyectos sancionados?", "¿Quién tiene más proyectos convertidos en ley?", "quién presentó más proyectos que son ley", "¿A quién le aprobaron más proyectos?", "¿Qué diputado tiene menos proyectos aprobados?"]) assert.equal(await con(p), "mas_leyes", p);
+  for (const p of ["¿Quién presentó más proyectos?", "¿Qué diputado tiene más proyectos?"]) assert.equal(await con(p), "mas_proyectos", p);
+  for (const p of ["¿Quién tiene más proyectos rechazados?", "¿Qué senador tiene más proyectos con media sanción?", "¿Quién tiene más proyectos sin aprobar?", "¿Qué partido tiene más proyectos aprobados?"]) assert.equal(await con(p), "sin_datos", p);
+  const calculos = JSON.parse(fs.readFileSync(new URL("../calculos.json", import.meta.url)));
+  for (const t of Object.values(calculos.temas)) assert.ok(t.aprobados.proyectos <= t.proyectos);
 });
