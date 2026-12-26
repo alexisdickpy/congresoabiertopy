@@ -22,6 +22,7 @@ import { asistencia, asistenciaDe } from "../../src/lib/asistencia.js";
 import { guaranies, salarioDe } from "../../src/lib/salarios.js";
 import { viajes, viajesDe } from "../../src/lib/viajes.js";
 import { masVotaciones } from "../../src/lib/masVotaciones.js";
+import { videos } from "../../src/lib/grabaciones.js";
 import { palabras } from "../../src/lib/palabras.js";
 import { sesionesDiputados } from "../../src/lib/sesiones.js";
 import { composicionPorBancada } from "../../src/lib/bancadas.js";
@@ -1549,7 +1550,7 @@ test("Debate: primero las nubes y después el buscador, con todos los archivos q
   const url = rutas.debate();
   const html = leer(url);
   assert.ok(!/<meta name="robots"[^>]*noindex/.test(html));
-  const orden = ['id="mas-usadas"', `id="${rutas.anclaPalabrasPartidos}"`, 'id="por-trimestre"', 'id="por-diputado"', `id="${rutas.anclaBuscadorDebate}"`, "data-debates"].map((x) => html.indexOf(x));
+  const orden = ['id="mas-usadas"', `id="${rutas.anclaPalabrasPartidos}"`, 'id="por-trimestre"', 'id="por-diputado"', `id="${rutas.anclaBuscadorDebate}"`, "data-debates", `id="${rutas.anclaAudios}"`, `id="${rutas.anclaVideos}"`, 'id="como-se-hizo"'].map((x) => html.indexOf(x));
   assert.ok(orden.every((n, i) => n > 0 && (!i || n > orden[i - 1])), `Orden ${orden}`);
   const bytes = statSync(pagina(url)).size;
   assert.ok(bytes < 1_000_000, `${url} pesa ${bytes} bytes`);
@@ -1591,4 +1592,18 @@ test("más votaciones de Diputados: sección aparte con su fuente, el motivo de 
   const conLey = votaciones.filter((v) => v.ley);
   assert.ok(conLey.length > 50);
   for (const v of conLey) assert.ok(leer(v.ley.url).includes(`href="${rutas.masVotaciones(v.id)}"`), v.id);
+});
+
+test("Debate termina con los audios y videos oficiales, sin cargar nada de otros sitios (#196, #197, #236)", () => {
+  const html = leer(rutas.debate());
+  const v = videos();
+  assert.ok(html.includes(`id="${rutas.anclaAudios}"`) && html.includes(`id="${rutas.anclaVideos}"`));
+  for (const camara of [v.diputados, v.senado]) assert.ok(html.includes(`${camara.sesiones.length} de ${camara.total}`), "Falta la cobertura");
+  // Los audios y los videos se piden solo al tocarlos.
+  assert.ok(!/<(iframe|img|source|audio)[^>]+src="https?:/.test(html), "Carga algo de otro sitio");
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.grabaciones}"`), "Sin la sección en la metodología");
+  const abrir = (ruta) => JSON.parse(readFileSync(join(dist, ruta), "utf-8"));
+  assert.equal(abrir(rutas.debateVideosDatos()).senado.length, v.senado.sesiones.length);
+  const audios = abrir(rutas.debateAudiosDatos());
+  for (const d of audios.diputados) assert.ok(existsSync(join(dist, d.url, "index.html")), d.url);
 });

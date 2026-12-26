@@ -2450,6 +2450,336 @@
           "descripcion": "Página del PDF y texto dicho en ella. `[…]` reemplaza una decisión que anota el diario, como “-APROBADO-”."
         }
       ]
+    },
+    "audios-diputados": {
+      "descripcion": "Audios oficiales de las sesiones de la Cámara de Diputados que publica Sesión Digital, desde enero de 2025. Son enlaces: los audios no se copian.",
+      "archivos": [
+        "propios/audios-diputados.json"
+      ],
+      "campos": [
+        {
+          "campo": "fuente",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Página donde la cámara publica las sesiones."
+        },
+        {
+          "campo": "leido",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Última lectura (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "sesiones",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Una por sesión, de la más antigua a la más reciente."
+        },
+        {
+          "campo": "sesiones.id",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Código de la sesión en Sesión Digital."
+        },
+        {
+          "campo": "sesiones.fecha",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Fecha de la sesión (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "sesiones.tipo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Tipo de sesión."
+        },
+        {
+          "campo": "sesiones.titulo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Título de la página de la sesión."
+        },
+        {
+          "campo": "sesiones.url",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Página oficial de la sesión."
+        },
+        {
+          "campo": "sesiones.diario",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Diario de Sesiones en PDF; `null` si no figura en el listado oficial."
+        },
+        {
+          "campo": "sesiones.audios",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Audios, en el orden de la página."
+        },
+        {
+          "campo": "sesiones.audios.url",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Audio oficial (MP3)."
+        },
+        {
+          "campo": "sesiones.audios.hora",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Hora que figura en la página; `null` si no figura."
+        },
+        {
+          "campo": "sesiones.audios.segundos",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "Duración calculada; `null` si no se pudo."
+        },
+        {
+          "campo": "sesiones.audios.bytes",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "Tamaño del archivo; `null` si el enlace no respondió."
+        },
+        {
+          "campo": "sesiones.audios.orador",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Orador, como lo escribe la cámara. Solo en los audios de un orador."
+        },
+        {
+          "campo": "sesiones.audios.idLegislador",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "Diputado al que se unió; `null` si no se pudo unir con seguridad."
+        },
+        {
+          "campo": "sesiones.audios.dudoso",
+          "origen": "propio",
+          "tipo": "booleano",
+          "descripcion": "Si el nombre del archivo contradice al orador anunciado."
+        },
+        {
+          "campo": "sesiones.audios.asunto",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Tema tratado, como lo escribe la cámara. Solo en los audios de un tema."
+        },
+        {
+          "campo": "sesiones.audios.expediente",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Expediente del tema; `null` si no figura."
+        },
+        {
+          "campo": "sesiones.audios.proyecto",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "Identificador del proyecto en los datos oficiales; `null` si no se pudo unir."
+        },
+        {
+          "campo": "sesiones.audios.resultado",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Resultado que declara la página; `null` si no figura."
+        }
+      ]
+    },
+    "videos-diputados": {
+      "descripcion": "Sesiones de la Cámara de Diputados y sus grabaciones en el canal oficial de YouTube, unidas por horario. Está solo en el repositorio del proyecto; en el sitio se consulta en la página Debate. Se renueva cada semana, como piden las condiciones de YouTube.",
+      "archivos": [
+        "propios/videos-diputados.json"
+      ],
+      "campos": [
+        {
+          "campo": "canal",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Canal oficial."
+        },
+        {
+          "campo": "leido",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Última lectura (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "sesiones",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Todas las sesiones, de la más antigua a la más reciente."
+        },
+        {
+          "campo": "sesiones.id",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Código en Sesión Digital; `null` antes de 2025."
+        },
+        {
+          "campo": "sesiones.fecha",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Fecha (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "sesiones.tipo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Tipo de sesión."
+        },
+        {
+          "campo": "sesiones.inicio",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Hora de apertura, de Sesión Digital o del Diario de Sesiones; `null` si no figura."
+        },
+        {
+          "campo": "sesiones.fin",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Hora de cierre; `null` si no se conoce."
+        },
+        {
+          "campo": "sesiones.url",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Página oficial de la sesión; `null` si no se encontró."
+        },
+        {
+          "campo": "sesiones.videos",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Videos de la sesión, en orden; vacía si no se encontró ninguno."
+        },
+        {
+          "campo": "sesiones.videos.id",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Identificador del video en YouTube."
+        },
+        {
+          "campo": "sesiones.videos.desde",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "Segundo del video en que se abre la sesión; `null` si es desde el comienzo o no se sabe."
+        }
+      ]
+    },
+    "videos-senado": {
+      "descripcion": "Grabaciones de las sesiones de la Cámara de Senadores en su canal oficial de YouTube. Está solo en el repositorio del proyecto; en el sitio se consulta en la página Debate. Se renueva cada semana, como piden las condiciones de YouTube.",
+      "archivos": [
+        "propios/videos-senado.json"
+      ],
+      "campos": [
+        {
+          "campo": "canal",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Canal oficial."
+        },
+        {
+          "campo": "actas",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Página de actas que confirma las sesiones recientes."
+        },
+        {
+          "campo": "leido",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Última lectura (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "ultima",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "Número de la última sesión conocida."
+        },
+        {
+          "campo": "sesiones",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Sesiones con video, de la más antigua a la más reciente."
+        },
+        {
+          "campo": "sesiones.numero",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "Número de sesión en el período."
+        },
+        {
+          "campo": "sesiones.fecha",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Fecha (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "sesiones.tipo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Tipo de sesión."
+        },
+        {
+          "campo": "sesiones.inicio",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Hora de inicio en la página de actas; `null` si no figura."
+        },
+        {
+          "campo": "sesiones.fin",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Hora de cierre; `null` si no figura."
+        },
+        {
+          "campo": "sesiones.url",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Sesión en SILpy; `null` si no se encontró."
+        },
+        {
+          "campo": "sesiones.videos",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Identificadores de los videos en YouTube, en orden."
+        },
+        {
+          "campo": "sesiones.tipoDelTitulo",
+          "origen": "propio",
+          "tipo": "booleano",
+          "descripcion": "Si el tipo de sesión sale solo del título del video."
+        },
+        {
+          "campo": "sinUnir",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Videos que no se pudieron unir a una sesión."
+        },
+        {
+          "campo": "sinUnir.id",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Identificador del video en YouTube."
+        },
+        {
+          "campo": "sinUnir.titulo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Título original."
+        },
+        {
+          "campo": "sinUnir.fecha",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Fecha del título; `null` si no la tiene."
+        },
+        {
+          "campo": "sinUnir.motivo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Por qué no se unió."
+        }
+      ]
     }
   }
 }

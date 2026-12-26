@@ -95,6 +95,15 @@ export const anclaBuscadorDebate = "buscador";
 /** Lo que se dijo con una palabra; con `quien`, solo un diputado (idLegislador). */
 export const dichoEnDebate = (texto, quien) =>
   `${debate()}?${new URLSearchParams({ [parametrosDebate.buscar]: texto, ...(quien ? { [parametrosDebate.quien]: quien } : {}) })}#${anclaBuscadorDebate}`;
+/** Audios y videos de las sesiones (#196, #197, #236), al final de /debate/, con los datos que descargan. */
+export const anclaAudios = "escuchar";
+export const anclaVideos = "ver";
+export const debateAudiosDatos = () => `${debate()}audios.json`;
+export const debateVideosDatos = () => `${debate()}videos.json`;
+export const parametrosAudios = { sesion: "sesion", quien: "escuchar" };
+export const debateAudios = (sesion) => `${debate()}?${parametrosAudios.sesion}=${encodeURIComponent(sesion)}#${anclaAudios}`;
+/** Un video, desde el segundo en que empieza la sesión. */
+export const youtube = (id, desde) => `https://www.youtube.com/watch?v=${id}${desde ? `&t=${desde}s` : ""}`;
 /** Sección de la portada con lo que más se repite en los debates. */
 export const anclaPalabras = "palabras";
 /** Sección de /partidos/ y de /debate/ con las palabras de cada partido. */
@@ -136,6 +145,7 @@ export const anclasMetodologia = {
   salarios: "salarios",
   viajes: "viajes-oficiales",
   debate: "palabras-de-los-debates",
+  grabaciones: "audios-y-videos-de-las-sesiones",
   masVotaciones: "mas-votaciones-de-diputados",
   avisos: "avisos-del-bot-de-telegram",
   glosario: "glosario",

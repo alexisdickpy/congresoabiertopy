@@ -2923,6 +2923,10 @@ content:
       - name: aviso
         label: "**Por ahora, solo Diputados.** Vamos a intentar incorporar al S…"
         type: text
+      - name: avisoVideos
+        label: "Del Senado ya están los [videos de sus sesiones]({videos})."
+        type: string
+        description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
       - name: lectura
         label: "Repetir una palabra no dice si se habló a favor o en contra."
         type: string
@@ -3244,6 +3248,286 @@ content:
             label: "{cantidad} de {total}"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}, {total}."
+      - name: audios
+        label: "Escuchar las sesiones"
+        type: object
+        fields:
+          - name: titulo
+            label: "Escuchar las sesiones de Diputados"
+            type: string
+          - name: intro
+            label: "Elige una sesión o un diputado y toca una cara para escuchar. S…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {audios}, {desde}."
+          - name: explorador
+            label: "explorador"
+            type: object
+            fields:
+              - name: sesion
+                label: "Sesión"
+                type: string
+              - name: diputado
+                label: "Diputado"
+                type: string
+              - name: elegir
+                label: "Elegir un diputado"
+                type: string
+              - name: anterior
+                label: "← Anterior"
+                type: string
+              - name: siguiente
+                label: "Siguiente →"
+                type: string
+              - name: cargando
+                label: "Cargando…"
+                type: string
+              - name: error
+                label: "No se pudieron cargar los datos. Prueba de nuevo en un momento."
+                type: text
+              - name: sinJavascript
+                label: "Para elegir y escuchar hace falta JavaScript. Los audios tambié…"
+                type: text
+                description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+              - name: oradores
+                label: "Oradores"
+                type: string
+              - name: oradoresNota
+                label: "En el orden en que hablaron. Toca una cara para escuchar."
+                type: string
+              - name: temas
+                label: "Temas tratados"
+                type: string
+              - name: temasNota
+                label: "El debate de cada punto, con todas las voces en un mismo audio."
+                type: text
+              - name: tramite
+                label: "Trámite de la sesión"
+                type: string
+              - name: sinOradores
+                label: "La página de esta sesión no tiene audios por orador."
+                type: string
+              - name: transcripcion
+                label: "Leer la transcripción (PDF)"
+                type: string
+              - name: sinTranscripcion
+                label: "Sin transcripción en el listado oficial"
+                type: string
+              - name: video
+                label: "Ver el video"
+                type: string
+              - name: videoParte
+                label: "Ver el video, parte {n}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+              - name: oficial
+                label: "Página oficial de la sesión"
+                type: string
+              - name: archivo
+                label: "Audio oficial"
+                type: string
+              - name: expediente
+                label: "Expediente {numero}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {numero}."
+              - name: deDiputado
+                label: "{cantidad} audios de {nombre}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}, {nombre}."
+              - name: unoDeDiputado
+                label: "1 audio de {nombre}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {nombre}."
+              - name: ficha
+                label: "Ver su ficha"
+                type: string
+              - name: escuchar
+                label: "Escuchar"
+                type: string
+              - name: suena
+                label: "Ahora suena"
+                type: string
+              - name: cerrar
+                label: "Cerrar"
+                type: string
+              - name: proximo
+                label: "Siguiente"
+                type: string
+              - name: sinUnir
+                label: "Nombre sin confirmar"
+                type: string
+              - name: dudoso
+                label: "El nombre del archivo no coincide con este orador: el audio pue…"
+                type: text
+              - name: noSuena
+                label: "No se pudo reproducir. Prueba con el enlace al audio oficial."
+                type: text
+              - name: tipos
+                label: "tipos"
+                type: object
+                fields:
+                  - name: ORDINARIA
+                    label: "Ordinaria"
+                    type: string
+                  - name: EXTRAORDINARIA
+                    label: "Extraordinaria"
+                    type: string
+                  - name: ESPECIAL
+                    label: "Especial"
+                    type: string
+                  - name: PREPARATORIA
+                    label: "Preparatoria"
+                    type: string
+              - name: mas
+                label: "Mostrar más"
+                type: string
+      - name: videos
+        label: "Ver las sesiones"
+        type: object
+        fields:
+          - name: titulo
+            label: "Ver las sesiones de las dos cámaras"
+            type: string
+          - name: intro
+            label: "La grabación oficial de cada sesión, desde julio de 2023, y lo …"
+            type: text
+          - name: cobertura
+            label: "cobertura"
+            type: object
+            fields:
+              - name: titulo
+                label: "De cada 100 sesiones, cuántas tienen grabación"
+                type: string
+              - name: videosDiputados
+                label: "Videos de Diputados"
+                type: string
+              - name: videosSenado
+                label: "Videos del Senado"
+                type: string
+              - name: audiosDiputados
+                label: "Audios de Diputados, desde 2025"
+                type: string
+              - name: cifra
+                label: "{cantidad} de {total} ({porcentaje})"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}, {total}, {porcentaje}."
+              - name: nota
+                label: "De Diputados falta el video de {cantidad} sesiones: {breves} du…"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}, {breves}."
+          - name: explorador
+            label: "explorador"
+            type: object
+            fields:
+              - name: camara
+                label: "Cámara"
+                type: string
+              - name: camaras
+                label: "camaras"
+                type: object
+                fields:
+                  - name: diputados
+                    label: "Diputados"
+                    type: string
+                  - name: senado
+                    label: "Senado"
+                    type: string
+              - name: sinJavascript
+                label: "Las grabaciones necesitan JavaScript para elegirse. Los videos …"
+                type: text
+                description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+              - name: cargando
+                label: "Cargando…"
+                type: string
+              - name: error
+                label: "No se pudieron cargar los datos. Prueba de nuevo en un momento."
+                type: text
+              - name: buscar
+                label: "Buscar una sesión"
+                type: string
+              - name: anio
+                label: "Año"
+                type: string
+              - name: todos
+                label: "Todos"
+                type: string
+              - name: ayuda
+                label: "Por palabras del proyecto, fecha o tipo: “pensión”, “diciembre …"
+                type: text
+              - name: ninguna
+                label: "Ninguna sesión coincide. Prueba con menos palabras o con otro a…"
+                type: text
+              - name: una
+                label: "1 sesión"
+                type: string
+              - name: varias
+                label: "{cantidad} sesiones"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+              - name: sesion
+                label: "{tipo} N.º {numero}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {tipo}, {numero}."
+              - name: horario
+                label: "De {inicio} a {fin}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {inicio}, {fin}."
+              - name: desdeHora
+                label: "Desde las {inicio}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {inicio}."
+              - name: ver
+                label: "Ver en YouTube"
+                type: string
+              - name: verParte
+                label: "Ver parte {n} en YouTube"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+              - name: empieza
+                label: "El video se abre donde empieza la sesión, en {minuto}."
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {minuto}."
+              - name: audios
+                label: "Escuchar por orador"
+                type: string
+              - name: oficial
+                label: "Sesión en el sitio oficial"
+                type: string
+              - name: seVoto
+                label: "Qué se votó"
+                type: string
+              - name: verMas
+                label: "Ver {cantidad} más"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+              - name: verUno
+                label: "Ver 1 más"
+                type: string
+              - name: verVotacion
+                label: "Ver la votación"
+                type: string
+              - name: sinNominal
+                label: "No encontramos votaciones nominales de proyectos en esta sesión…"
+                type: text
+              - name: sinSeparar
+                label: "Ese día hubo dos sesiones del mismo tipo: hay votaciones en los…"
+                type: text
+              - name: tipoDelTitulo
+                label: "Ordinaria o extraordinaria, según el título del video."
+                type: string
+              - name: mas
+                label: "Mostrar más"
+                type: string
+          - name: sinUnir
+            label: "sinUnir"
+            type: object
+            fields:
+              - name: ver
+                label: "Otros {cantidad} videos del canal del Senado"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+              - name: intro
+                label: "No se pudieron unir a una sesión por su título, que se muestra …"
+                type: text
       - name: metodo
         label: "metodo"
         type: object
@@ -4977,6 +5261,9 @@ content:
           - name: palabrasDeDebates
             label: "Cuántas veces dijo cada palabra cada diputado en los debates de…"
             type: text
+          - name: audiosDeDiputados
+            label: "Audios oficiales de las sesiones de la Cámara de Diputados, por…"
+            type: text
           - name: viajesOficiales
             label: "Viajes oficiales de los legisladores según las listas que publi…"
             type: text
@@ -5465,8 +5752,8 @@ content:
         label: Secciones
         type: object
         list:
-          min: 44
-          max: 44
+          min: 45
+          max: 45
           collapsible:
             collapsed: true
             summary: "{titulo}"
