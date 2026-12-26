@@ -9,6 +9,7 @@ import Encabezado from "../components/Encabezado.astro";
 import Paginador from "../components/Paginador.astro";
 import PiePagina from "../components/PiePagina.astro";
 import { imagenDe, nombreSitio, versionar } from "../lib/seo.js";
+import Burbuja from "../laboratorio/Burbuja.astro";
 import * as rutas from "../lib/rutas.js";
 import { textos } from "../lib/contenido.js";
 import { contador, EVENTO_BOT_CLIC, EVENTO_TEST_CLIC } from "../lib/contador.js";
@@ -67,5 +68,6 @@ const json = datos && JSON.stringify(datos).replace(/</g, "\\u003c");
     </main>
     <PiePagina />
     <Paginador />
+    <Burbuja />
   </body>
 </html>

@@ -1,6 +1,7 @@
 // Chat de "Pregúntale a los datos" (#169): dibuja la charla y habla con el servicio. Se usa en el navegador.
 // Todo lo que llega del servicio se escribe como texto, nunca como HTML. La charla vive solo en la página abierta.
 import { enlaceSeguro, fechaDeActualizacion, preguntar } from "./consultas.js";
+import { sugerenciasDe } from "./burbuja.js";
 import { fill } from "../lib/rellenar.js";
 
 /** Filas a la vista de la primera lista; las demás quedan dentro de "Ver los datos". */
@@ -22,6 +23,23 @@ export function iniciarChat(raiz) {
   const servicio = location.hostname === "localhost" ? raiz.dataset.local : raiz.dataset.servicio;
   const [zona, charla, form, campo, boton, nueva] = [".zona", ".charla", "form", "textarea", "[type=submit]", ".nueva"].map((s) => raiz.querySelector(s));
   const simbolo = raiz.querySelector("template").content;
+  // Dentro de la burbuja: sugerencias de la página donde se abrió y un botón para cerrar.
+  if (new URLSearchParams(location.search).has(raiz.dataset.ventana)) {
+    const lugar = new URLSearchParams(location.hash.slice(1));
+    charla.querySelector(".sugerencias").replaceChildren(
+      ...sugerenciasDe(JSON.parse(raiz.dataset.sugerencias), lugar.get("seccion") ?? "", lugar.get("nombre")).map((s) => {
+        const b = el("button", "sugerencia", s);
+        b.type = "button";
+        b.dataset.pregunta = s;
+        return b;
+      }),
+    );
+    const cerrar = raiz.querySelector(".cerrar");
+    const avisar = () => parent.postMessage("cerrar-chat", location.origin);
+    cerrar.hidden = window === window.top;
+    cerrar.addEventListener("click", avisar);
+    addEventListener("keydown", (e) => e.key === "Escape" && avisar());
+  }
   const inicial = [...charla.children].map((x) => x.cloneNode(true));
   let anterior;
   let turno = 0;

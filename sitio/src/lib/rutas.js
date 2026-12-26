@@ -192,6 +192,8 @@ export const asistencia = () => `${laboratorio()}asistencia/`;
 export const asistenciaDatos = () => `${asistencia()}datos.json`;
 /** Consultas en lenguaje natural (#169): página, servicio que responde y servicio local para probarla. */
 export const consultas = () => `${laboratorio()}consultas/`;
+/** Con este parámetro la página muestra solo el chat: es lo que abre la burbuja. */
+export const parametroVentana = "ventana";
 export const apiConsultas = () => "https://congresoabiertopy.com/api/consultas";
 export const apiConsultasLocal = () => "http://localhost:8790/api/consultas";
 /** Preguntale a un partido (#100). Lo elegido: ?partido=…&propuesta=… */

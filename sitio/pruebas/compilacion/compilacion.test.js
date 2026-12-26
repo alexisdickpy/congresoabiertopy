@@ -1592,6 +1592,10 @@ test("la página de consultas apunta al servicio y no se indexa (#169)", () => {
   assert.match(html, /<meta name="robots" content="[^"]*noindex/);
 });
 
+test("la burbuja de chat está en todas las páginas, oculta hasta que haya JavaScript (#169)", () => {
+  for (const url of todasLasPaginas()) assert.match(leer(url), /<div class="burbuja" hidden data-direccion="\/laboratorio\/consultas\/\?ventana"/, url);
+});
+
 test("Pregúntale a un partido va debajo de las bancadas, se lee sin JavaScript y enlaza páginas que existen (#100)", () => {
   const html = leer(rutas.partidos());
   const [antes, resto] = html.split(`id="${rutas.anclaPreguntaPartido}"`);

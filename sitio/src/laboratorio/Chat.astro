@@ -10,11 +10,14 @@ const enlaces = [[tx.buscar.leyes, rutas.leyes()], [tx.buscar.proyectos, rutas.p
 const puntos = [[0, -100, 22], [-50, -86.6, 17], [-86.6, -50, 15], [-100, 0, 14], [-86.6, 50, 15], [-50, 86.6, 17], [0, 100, 22]];
 ---
 
-<section class="chat" hidden aria-label={tx.titulo} data-servicio={rutas.apiConsultas()} data-local={rutas.apiConsultasLocal()} data-textos={JSON.stringify(tx)} data-enlaces={JSON.stringify(enlaces)}>
+<section class="chat" hidden aria-label={tx.titulo} data-servicio={rutas.apiConsultas()} data-local={rutas.apiConsultasLocal()} data-textos={JSON.stringify(tx)} data-sugerencias={JSON.stringify(textos.burbuja.sugerencias)} data-ventana={rutas.parametroVentana} data-enlaces={JSON.stringify(enlaces)}>
   <template><span class="simbolo" aria-hidden="true"><svg viewBox="-118 -125 214 250">{puntos.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}<circle class="arriba" cx="61.06" cy="-72.77" r="31" /><circle class="abajo" cx="61.06" cy="72.77" r="31" /></svg></span></template>
   <div class="barra-chat">
     <p><span class="en-linea" aria-hidden="true"></span>{tx.asistente}</p>
-    <button type="button" class="nueva" hidden>{tx.nueva}</button>
+    <div class="acciones">
+      <button type="button" class="nueva" hidden>{tx.nueva}</button>
+      <button type="button" class="cerrar" hidden aria-label={tx.cerrar}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
+    </div>
   </div>
   <div class="zona" tabindex="0" role="log" aria-live="polite" aria-label={tx.titulo}>
     <div class="charla">
@@ -86,6 +89,24 @@ const puntos = [[0, -100, 22], [-50, -86.6, 17], [-86.6, -50, 15], [-100, 0, 14]
     font-size: var(--tamano-chico);
     cursor: pointer;
   }
+  .acciones {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-1);
+  }
+  .cerrar {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: calc(var(--espacio-3) * -1);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-texto);
+    cursor: pointer;
+  }
+  .cerrar[hidden],
   .nueva[hidden] {
     display: none;
   }

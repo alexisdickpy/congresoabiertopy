@@ -708,6 +708,7 @@
     "etiqueta": "Escribe tu pregunta",
     "boton": "Enviar",
     "nueva": "Nueva charla",
+    "cerrar": "Cerrar el chat",
     "asistente": "Congreso Abierto",
     "tu": "Tú",
     "saludo": "¡Hola! Soy el asistente de Congreso Abierto. Puedo contarte sobre leyes, proyectos, votaciones, legisladores, partidos, viajes y salarios del Congreso de Paraguay desde 2023. ¿Qué quieres saber?",
@@ -733,6 +734,72 @@
     "completa": "Ver la información completa",
     "fuente": "{cita}. Actualizado el {fecha}.",
     "nuevaPestana": "(se abre en una pestaña nueva)"
+  },
+  "burbuja": {
+    "titulo": "Chat con los datos del Congreso",
+    "saludo": "¡Hola! ¿Qué quieres saber del Congreso?",
+    "quitarSaludo": "Quitar el saludo",
+    "abrir": "Abrir el chat",
+    "cerrar": "Cerrar el chat",
+    "sugerencias": {
+      "general": [
+        "¿Qué legislador presentó más proyectos sobre salud?",
+        "¿Quién viajó más?",
+        "¿Qué partidos votan más parecido?",
+        "¿Cuántas leyes se sancionaron?"
+      ],
+      "leyes": [
+        "¿Cuáles son las últimas leyes?",
+        "¿Qué tema tiene más leyes?",
+        "¿Quién es autor de más leyes?"
+      ],
+      "ley": [
+        "¿De qué trata la ley {nombre}?",
+        "¿Cómo se votó la ley {nombre}?"
+      ],
+      "legisladores": [
+        "¿Quién presentó más proyectos?",
+        "¿Cuántos legisladores hay?",
+        "¿Qué senadores votan parecido?"
+      ],
+      "legislador": [
+        "¿Qué proyectos presentó {nombre}?",
+        "¿Cuánto gana {nombre}?",
+        "¿Quién vota parecido a {nombre}?"
+      ],
+      "partidos": [
+        "¿Qué partidos votan más parecido?",
+        "¿Qué partido tiene más senadores?",
+        "¿Cuántas bancadas hay?"
+      ],
+      "partido": [
+        "¿De qué temas se ocupa {nombre}?",
+        "¿Qué partidos votan más parecido?"
+      ],
+      "viajes": [
+        "¿Quién viajó más?",
+        "¿A qué país viajan más los senadores?"
+      ],
+      "debate": [
+        "¿Qué palabra se mencionó más en Diputados?",
+        "¿Dónde veo los videos de las sesiones?"
+      ],
+      "votaciones": [
+        "¿Cuál fue la última votación?",
+        "¿Quién falta más a votar en el Senado?",
+        "¿Cuántas votaciones hay?"
+      ],
+      "rankings": [
+        "¿Quién presentó más proyectos?",
+        "¿Qué senador vota más distinto a su partido?",
+        "¿Qué diputados faltan más a las sesiones?"
+      ],
+      "estadisticas": [
+        "¿Cuántas leyes se sancionaron?",
+        "¿Qué tema tiene menos leyes?",
+        "¿Cuántos proyectos están en trámite?"
+      ]
+    }
   },
   "preguntale": {
     "titulo": "Preguntale a un partido",

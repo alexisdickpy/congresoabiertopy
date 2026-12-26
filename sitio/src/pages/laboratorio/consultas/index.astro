@@ -11,6 +11,9 @@ const tx = textos.consultas;
 ---
 
 <Base titulo={tx.titulo} descripcion={tx.descripcion} indexar={false}>
+  <script is:inline define:vars={{ parametro: rutas.parametroVentana }}>
+    if (new URLSearchParams(location.search).has(parametro)) document.documentElement.dataset.ventana = "";
+  </script>
   <Aviso />
   <p class="chico"><a href={rutas.laboratorio()}>← {textos.portada.titulo}</a></p>
   <h1>{tx.titulo}</h1>
@@ -18,3 +21,26 @@ const tx = textos.consultas;
   <noscript><p class="lectura" set:html={md(tx.sinJavascript, { leyes: crudo(rutas.leyes()), proyectos: crudo(rutas.proyectos()), legisladores: crudo(rutas.legisladores()) })} /></noscript>
   <Chat />
 </Base>
+
+<style is:global>
+  /* Dentro de la burbuja se ve solo el chat. */
+  html[data-ventana] {
+    overflow: hidden;
+  }
+  html[data-ventana] body > :not(main),
+  html[data-ventana] main > :not(.chat) {
+    display: none;
+  }
+  html[data-ventana] main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  html[data-ventana] main > .chat {
+    max-width: none;
+    height: 100dvh;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+</style>
