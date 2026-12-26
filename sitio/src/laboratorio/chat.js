@@ -55,7 +55,11 @@ export function iniciarChat(raiz) {
     a.rel = "noopener";
     return a;
   }
-  const alFinal = () => zona.scrollTo({ top: zona.scrollHeight, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  /** Desplaza la charla hasta `top`. Como la caja crece con ella, primero la deja entera a la vista. */
+  function desplazar(top) {
+    raiz.scrollIntoView({ block: "nearest" });
+    zona.scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
 
   /** Mensaje del asistente, con el símbolo del sitio al lado. */
   const delAsistente = (...partes) => el("div", "mensaje asistente", simbolo.cloneNode(true), el("div", "globo", el("span", "solo-lectores", `${tx.asistente}: `), ...partes));
@@ -126,7 +130,7 @@ export function iniciarChat(raiz) {
     charla.append(espera);
     campo.value = "";
     ajustar();
-    alFinal();
+    desplazar(zona.scrollHeight);
     const d = await preguntar(servicio, { pregunta, persona, anterior });
     // Si mientras tanto se empezó otra charla, esta respuesta ya no va.
     if (este !== turno) return;
@@ -137,7 +141,7 @@ export function iniciarChat(raiz) {
     boton.disabled = false;
     const suya = [...charla.querySelectorAll(".persona")].at(-1);
     // Se ve desde la pregunta: una respuesta larga no obliga a subir.
-    zona.scrollTo({ top: suya.offsetTop - zona.offsetTop - 12, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    desplazar(suya.offsetTop - zona.offsetTop - 12);
   }
 
   /** El campo crece con lo escrito, hasta el máximo del estilo. */
