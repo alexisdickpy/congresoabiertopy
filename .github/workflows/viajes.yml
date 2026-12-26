@@ -1,8 +1,9 @@
-# Actualización semanal de los viajes oficiales de Diputados para la versión de prueba (#199, #215).
+# Actualización semanal de los viajes oficiales (#199, #215).
 #
 # - Corre desde main, porque GitHub solo ejecuta las tareas programadas de la rama principal, pero lee y
-#   confirma en la rama laboratorio: no cambia nada del sitio publicado.
-# - Solo Diputados. El sitio del Senado rechaza los pedidos de GitHub (error 403) y no se intenta evitarlo.
+#   confirma en la rama laboratorio. Después copia los datos de las dos cámaras a main, solo si pasan las pruebas del sitio.
+# - Lee solo Diputados. El sitio del Senado rechaza los pedidos de GitHub (error 403) y no se intenta evitarlo: lo lee los
+#   domingos laboratorio.tarea_senado, desde una computadora, y lo sube a la rama laboratorio.
 # - Si la lista no responde o viene incompleta, se conserva la última copia y la ejecución queda como fallida
 #   (GitHub avisa por correo). También avisa si hay un nombre o un país para revisar a mano.
 name: Viajes oficiales
@@ -68,5 +69,31 @@ jobs:
           fi
           cd sitio
           npm ci --silent
-          node pruebas/unidad/viajes.test.js || { echo "::error::Los datos nuevos no pasan las pruebas de la página: puede ser un país que falta en PAISES."; revisar=1; }
+          node pruebas/unidad/laboratorio-viajes.test.js || { echo "::error::Los datos nuevos no pasan las pruebas de la página: puede ser un país que falta en PAISES."; revisar=1; }
           exit $revisar
+
+      # Va aunque haya algo para revisar en la versión de prueba: aquí deciden las pruebas del sitio. Si no pasan, queda la
+      # última copia y la ejecución termina con error.
+      - name: Copiar los viajes a main
+        if: ${{ !cancelled() }}
+        run: |
+          git fetch -q --depth 1 origin main
+          git worktree add -q --detach "$RUNNER_TEMP/main" FETCH_HEAD
+          ln -s "$PWD/sitio/node_modules" "$RUNNER_TEMP/main/sitio/node_modules"
+          git show origin/laboratorio:laboratorio/datos/viajes.json > "$RUNNER_TEMP/main/datos/propios/viajes.json"
+          cd "$RUNNER_TEMP/main/sitio"
+          node pruebas/unidad/viajes.test.js
+          cd ..
+          git add datos/propios/viajes.json
+          if git diff --cached --quiet; then
+            echo "Nada que confirmar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Viajes oficiales actualizados"
+          for intento in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase origin main
+          done
+          exit 1

@@ -1,10 +1,10 @@
 // Viajes oficiales (#199).
 import assert from "node:assert/strict";
 import test from "node:test";
-import textos from "../../src/laboratorio/textos.json" with { type: "json" };
-import { contiene, palabrasDe } from "../../src/laboratorio/filtroVideos.js";
-import { juntar, separarAviso, viajes } from "../../src/laboratorio/viajes.js";
-import { desdeAsuncion, graficos, motivoDe, paisesDe, ubicar } from "../../src/laboratorio/viajesGraficos.js";
+import { contiene, palabrasDe } from "../../src/lib/filtroViajes.js";
+import { juntar, mismoViaje, resumir, separarAviso, viajes, viajesDe } from "../../src/lib/viajes.js";
+import { desdeAsuncion, graficos, motivoDe, paisesDe, recorrer, ubicar } from "../../src/lib/viajesGraficos.js";
+import { textos } from "../textos.js";
 
 test("el aviso de viaje no realizado se separa del motivo", () => {
   for (const x of ["Sesión del Parlasur. Viaje no realizado", "Sesión del Parlasur. (Viaje no realizado)", "Sesión del Parlasur VIAJE NO REALIZADO.", "Sesión del Parlasur. (Viaje no realizado devolvio la totalidad del viático)"]) {
@@ -83,4 +83,33 @@ test("el mapa respeta la distancia real y no superpone países", () => {
       for (const b of puntos.slice(i + 1)) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= a.r + b.r, `${a.nombre} y ${b.nombre}`);
     }
   }
+});
+
+test("un viaje que está en las dos listas cuenta una vez en la ficha", () => {
+  const x = (fecha, hasta, cambios = {}) => ({ paises: ["Uruguay"], motivo: "parlasur", mes: fecha.slice(0, 7), viaje: { fecha, hasta, ...cambios.viaje }, ...cambios.x });
+  const senado = x("2024-06-16", "2024-06-18");
+  assert.ok(mismoViaje(senado, x("2024-06-17")), "durante el viaje");
+  assert.ok(mismoViaje(senado, x("2024-07-01")), "fecha del informe");
+  assert.ok(!mismoViaje(senado, x("2024-07-10")) && !mismoViaje(senado, x("2024-06-10")));
+  assert.ok(!mismoViaje(senado, x("2024-06-17", undefined, { x: { motivo: "exterior" } })) && !mismoViaje(senado, x("2024-06-17", undefined, { x: { paises: ["Chile"] } })));
+  const dudosa = { viaje: { fechaDudosa: true } };
+  assert.ok(mismoViaje(x("2023-03-17", "2023-03-18", dudosa), x("2004-03-18", undefined, dudosa)), "las dos con el año mal escrito");
+  assert.ok(!mismoViaje(senado, x("2004-06-17", undefined, dudosa)));
+  const r = resumir([senado, x("2025-01-01", "2025-01-02")], [x("2024-07-01"), x("2025-05-05", undefined, { x: { paises: ["Chile", "Perú"], motivo: "exterior" } })]);
+  assert.deepEqual([r.total, r.dobles, r.repetidos, r.enPaisesRepetidos], [3, 1, ["Uruguay"], 2]);
+  assert.deepEqual(r.paises.map((p) => [p.nombre, p.total]), [["Uruguay", 2], ["Chile", 1], ["Perú", 1]]);
+});
+
+test("los viajes de cada ficha salen de sus registros en las dos listas", () => {
+  const listas = viajes().camaras.map((c) => recorrer(c).lista);
+  for (const id of new Set(listas.flat().map((x) => x.persona.id))) {
+    const v = viajesDe(id);
+    const registros = listas.flat().filter((x) => x.persona.id === id).length;
+    assert.equal(v.total + v.dobles, registros, `${id}`);
+    assert.equal(v.exterior + v.interior, v.total);
+    assert.ok(v.dobles === 0 || v.listas.length === 2, `${id}`);
+    assert.ok(v.paises.reduce((n, p) => n + p.total, 0) >= v.exterior);
+    assert.ok(v.repetidos.length <= v.paises.length && v.enPaisesRepetidos <= v.total);
+  }
+  assert.deepEqual([viajesDe(-1).total, viajesDe(-1).paises], [0, []]);
 });

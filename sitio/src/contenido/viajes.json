@@ -1,0 +1,116 @@
+{
+  "titulo": "Viajes oficiales",
+  "descripcion": "Viajes oficiales de los legisladores de Paraguay publicados por la Cámara de Senadores y la Cámara de Diputados, con enlace a los informes.",
+  "intro": "Para qué viajan los legisladores y a dónde, según las listas que publica cada cámara.",
+  "separadas": "**Cada cámara publica cosas distintas,** así que sus viajes van por separado y no se pueden comparar.",
+  "camaras": {
+    "senado": "Senado",
+    "diputados": "Diputados"
+  },
+  "alcance": {
+    "senado": "Viajes al exterior y dentro del país, de {desde} a {hasta}. La lista del Senado incluye las misiones del Congreso Nacional, con algunos diputados, e informa el viático de cada persona.",
+    "diputados": "La lista no informa viáticos. La fecha es la que figura en ella: a veces es la del viaje y a veces la de entrega del informe."
+  },
+  "buscador": {
+    "buscar": "Buscar un viaje",
+    "anio": "Año",
+    "todos": "Todos",
+    "ayuda": "Por legislador, destino, motivo o fecha: “Uruguay”, “Panamá”, “marzo 2026”.",
+    "ninguna": "Ningún viaje coincide. Prueba con menos palabras, con otro año o con la otra lista.",
+    "una": "1 resultado. Puede reunir a varios legisladores que viajaron juntos.",
+    "varias": "{cantidad} resultados. Cada uno puede reunir a varios legisladores que viajaron juntos."
+  },
+  "tipos": {
+    "exterior": "Al exterior",
+    "interior": "Dentro del país"
+  },
+  "congreso": "Misión del Congreso Nacional",
+  "rango": "Del {desde} al {hasta}",
+  "undia": "El {desde}",
+  "enLista": "Fecha en la lista: {fecha}",
+  "otraFecha": "El mismo informe figura también con fecha {fechas}.",
+  "fechaDudosa": "La fecha figura así en la lista oficial y parece un error.",
+  "fechaDudosaMes": "La fecha figura así en la lista oficial de {mes} y parece un error.",
+  "viatico": "Viático asignado: Gs. {asignado} · devuelto: Gs. {devuelto}",
+  "noRealizado": "Figura como viaje no realizado",
+  "grupo": "{nombre}: la lista no los nombra. Los nombres pueden estar en el informe.",
+  "informe": "Ver informe",
+  "sinInforme": "La lista no enlaza un informe.",
+  "verLista": "Lista oficial del mes",
+  "metodo": {
+    "titulo": "Cómo se hizo",
+    "puntos": [
+      "**Fuentes:** las listas de transparencia de la [Cámara de Senadores]({senado}) y de la [Cámara de Diputados]({diputados}). Los informes se abren en el sitio de cada cámara.",
+      "**Solo legisladores del período 2023-2028.** Quedan afuera los funcionarios y las personas que no pudimos identificar como legisladores: {otrasSenado} registros en la lista del Senado y {otrasDiputados} en la de Diputados. La lista del Senado no indica el cargo, así que algún legislador escrito de otra forma puede no estar.",
+      "**Un viaje, varias personas:** en el Senado juntamos a quienes figuran con las mismas fechas, el mismo destino y el mismo motivo. Cada uno conserva su viático y su informe.",
+      "**Gráficos:** no cuentan los viajes que la lista da por no realizados ({noRealizados}, todos del Senado), los repetidos ({repetidos}) ni los de Diputados que no nombran a los legisladores ({sinNombres}). El motivo sale de las palabras de la lista. “Otros parlamentos internacionales” reúne al Parlatino, la Unión Interparlamentaria, ParlAmericas, Eurolat y otros encuentros interparlamentarios.",
+      "**Una aclaración sobre el Parlasur:** la lista de septiembre de 2023 dice “LXXXXIX Sesión Ordinaria” sin nombrar al organismo. La contamos como del Parlasur porque está entre su sesión LXXXVIII y la XC.",
+      "**Viáticos:** los montos son los que publica el Senado. No incluyen los pasajes ni otros gastos que la lista no menciona. “No realizado” aparece solo cuando la lista lo dice: haber devuelto todo el viático no significa no haber viajado.",
+      "**Lo que no muestra:** los viajes que las cámaras no publicaron en estas listas. Que alguien no figure no quiere decir que no haya viajado."
+    ]
+  },
+  "lista": "Buscar en todos los viajes",
+  "elegirCamara": "Elegir cámara",
+  "leido": "Lista oficial leída el {fecha}.",
+  "graficos": {
+    "unViaje": "1 viaje",
+    "nViajes": "{n} viajes",
+    "viaje": "viaje",
+    "viajes": "viajes",
+    "verDe": "de {nombre}, ver en la lista",
+    "cifras": {
+      "viajes": "viajes",
+      "legisladores": "legisladores",
+      "paises": "países de destino"
+    },
+    "unidad": "Contamos un viaje por cada legislador: si van cinco al mismo lugar, son cinco. No contamos los que figuran como no realizados.",
+    "motivos": {
+      "parlasur": "Parlasur",
+      "parlamentos": "Otros parlamentos internacionales",
+      "exterior": "Otros viajes al exterior",
+      "interior": "Dentro del país"
+    },
+    "para": {
+      "titulo": "Para qué viajaron"
+    },
+    "quienes": {
+      "titulo": "Quiénes figuran en más viajes",
+      "puesto": "Puesto",
+      "parlasur": "{n} del Parlasur",
+      "nota": "Toca la cantidad para ver los viajes. Más viajes no es mejor ni peor: algunos cargos, como representar al país en el Parlasur, incluyen sesiones en el exterior.",
+      "mas": "Ver los otros {n} legisladores"
+    },
+    "otraCamara": {
+      "senado": "Diputados",
+      "diputados": "Senado"
+    },
+    "donde": {
+      "titulo": "A dónde",
+      "nota": "En el centro está Asunción. La distancia de cada país es la real; la dirección, aproximada. Toca un país para ver sus viajes.",
+      "etiqueta": "Destinos según su distancia a Asunción. Los más frecuentes: {paises}.",
+      "km": "{km} km",
+      "mas": "Ver los otros {n} países",
+      "interior": "Además hubo {n} viajes dentro del país."
+    },
+    "cuando": {
+      "titulo": "Cuándo",
+      "nota": {
+        "senado": "El mes con más viajes fue {mes}: {n}.",
+        "diputados": "El mes con más viajes fue {mes}: {n}. Es la fecha que figura en la lista: a veces es la del viaje y a veces la de entrega del informe."
+      }
+    }
+  },
+  "ficha": {
+    "titulo": "Viajes oficiales ({n})",
+    "aRepetidos": "Viajes a países que se repiten",
+    "seRepiten": "Países que se repiten ({n})",
+    "unaVez": "Países a los que viajó una vez ({n})",
+    "sinFecha": "Sin fecha clara en la lista",
+    "ninguno": "No figura en las listas de [viajes oficiales]({url}) que publican las cámaras. No quiere decir que no haya viajado.",
+    "nota": "Cada punto es un viaje. Un viaje a dos países aparece en los dos. No contamos los que figuran como no realizados. Más viajes no es mejor ni peor: representar al país en el Parlasur incluye sesiones en el exterior. [Cómo se cuenta]({metodologia}).",
+    "enLaLista": {
+      "senado": "Ver sus viajes en la lista del Senado",
+      "diputados": "Ver sus viajes en la lista de Diputados"
+    }
+  }
+}

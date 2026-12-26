@@ -40,8 +40,8 @@ export function motivoDe(motivo) {
   return "noCuadra";
 }
 
-/** Lo que se muestra de cada diputado de `ids` (Set). El partido es el actual que publica la API. */
-function fichas(ids) {
+/** Lo que se muestra de cada legislador de `ids` (Set). El partido es el actual que publica la API. */
+export function fichas(ids) {
   const slugs = new Map(personasDeDatos().flatMap((p) => p.legisladores.map((l) => [l.idLegislador, p.slug])));
   return fuente(PERIODO, "legisladores.json").filter((l) => ids.has(l.idLegislador)).map((l) => ({
     id: l.idLegislador,
@@ -50,6 +50,7 @@ function fichas(ids) {
     clase: clasePartido(l.partidoPolitico),
     partido: legible(l.partidoPolitico),
     vigente: Boolean(l._propio?.vigente),
+    camara: /DIPUTADOS/.test(l.camaraParlamentario) ? "diputados" : "senado",
     url: rutas.legislador(slugs.get(l.idLegislador)),
     foto: existeEnDatos(`fotos/${PERIODO}/${l.idLegislador}.jpg`) ? rutas.fotoChica(PERIODO, l.idLegislador) : null,
   }));

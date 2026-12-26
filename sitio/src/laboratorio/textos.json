@@ -445,8 +445,8 @@
     }
   },
   "viajes": {
-    "titulo": "Viajes oficiales",
-    "descripcion": "Viajes oficiales de los legisladores de Paraguay publicados por la Cámara de Senadores y la Cámara de Diputados, con enlace a los informes.",
+    "titulo": "Viajes oficiales (versión de prueba)",
+    "descripcion": "Versión de prueba: viajes oficiales de los legisladores de Paraguay publicados por la Cámara de Senadores y la Cámara de Diputados, con enlace a los informes.",
     "intro": "Para qué viajan los legisladores, a dónde y quiénes, según las listas que publica cada cámara.",
     "separadas": "**Cada cámara publica cosas distintas,** así que sus viajes van por separado y no se pueden comparar.",
     "camaras": {
