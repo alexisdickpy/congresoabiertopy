@@ -1,0 +1,143 @@
+{
+  "titulo": "¿De qué se habla en el Congreso?",
+  "descripcion": "Las palabras que más se repiten en los debates de la Cámara de Diputados de Paraguay, por partido, por diputado y en el tiempo, y un buscador de lo que dijo cada uno.",
+  "intro": "Análisis de las palabras que se dijeron en los debates, del {desde} al {hasta}.",
+  "aviso": "**Por ahora, solo Diputados.** Vamos a intentar incorporar al Senado.",
+  "lectura": "Repetir una palabra no dice si se habló a favor o en contra.",
+  "ayuda": "Más grande, más repetida. Toca cualquier palabra para ver quién la dijo, cuándo y en qué frase.",
+  "secciones": "En esta página",
+  "cifras": {
+    "sesiones": "sesiones",
+    "diputados": "diputados",
+    "palabras": "palabras"
+  },
+  "masUsadas": {
+    "titulo": "Lo que más se repite",
+    "intro": "Sin contar palabras de enlace, saludos ni términos del trámite, como “proyecto” o “dictamen”.",
+    "palabras": "Palabras",
+    "frases": "Frases",
+    "ver": "Mostrar",
+    "numeros": "Ver los números",
+    "numero": "{usos} ({porcentaje})",
+    "numerosNota": "Usos y porcentaje de todas las palabras dichas."
+  },
+  "partidos": {
+    "titulo": "Las palabras de cada partido",
+    "intro": "En cada nube están las palabras que ese partido usa bastante más que los demás. El tamaño muestra cuántas veces las dijo.",
+    "tamano": "{diputados} · {palabras} palabras ({porcentaje})",
+    "unDiputado": "1 diputado habló",
+    "variosDiputados": "{cantidad} diputados hablaron",
+    "sinMinimo": "Habló menos de {minimo} palabras: no alcanza para comparar.",
+    "nota": "Se usa el partido actual de cada diputado para todo el período. En los partidos con un solo diputado, son las palabras de esa persona.",
+    "enPortada": "Cada nube reúne las palabras que ese partido usa bastante más que los demás. Más grande, más repetida. Toca una para leer qué se dijo.",
+    "verMas": "[Ver el análisis completo y buscar cualquier palabra]({url})"
+  },
+  "tiempo": {
+    "titulo": "De qué se habló en cada momento",
+    "intro": "Las palabras que se destacaron en cada trimestre frente al resto del período. La altura de cada barra muestra cuánto se habló.",
+    "trimestre": "{orden} trimestre",
+    "ordenes": [
+      "1.er",
+      "2.º",
+      "3.er",
+      "4.º"
+    ],
+    "palabras": "{palabras} palabras",
+    "elegir": "Elegir un trimestre",
+    "reproducir": "Ver pasar el tiempo",
+    "pausar": "Pausar",
+    "nombre": "{orden} trimestre de {anio}"
+  },
+  "diputados": {
+    "titulo": "Las palabras de cada diputado",
+    "intro": "Elige una cara y mira qué palabras usa más que el resto, en al menos {sesiones} sesiones.",
+    "filtro": "Buscar por nombre o partido",
+    "sinMinimo": "Menos de {minimo} palabras: no alcanza para comparar.",
+    "ninguno": "Nadie coincide con ese nombre.",
+    "perfil": "Ver su ficha"
+  },
+  "nube": {
+    "usos": "{usos} usos",
+    "razon": ", ×{veces} que el resto",
+    "casiSolo": ", casi nadie más la usa"
+  },
+  "buscador": {
+    "titulo": "Buscar qué dijo cada diputado",
+    "intro": "Escribe una palabra o una frase y mira quién la dijo, cuándo y con qué palabras, en {intervenciones} intervenciones. Cada resultado lleva a su página del diario oficial.",
+    "etiqueta": "Palabra o frase",
+    "boton": "Buscar",
+    "quien": "Quién habla",
+    "todos": "Todos",
+    "ejemplos": "Por ejemplo:",
+    "sugerencias": [
+      "Itaipú",
+      "caja fiscal",
+      "Hambre Cero",
+      "transporte público",
+      "voto en contra"
+    ],
+    "sinJavascript": "El buscador necesita JavaScript. Los diarios completos están en el [sitio de la Cámara]({fuente}).",
+    "cargando": "Buscando…",
+    "error": "No se pudieron cargar los datos. Prueba de nuevo en un momento.",
+    "ninguno": "No aparece en los diarios publicados.",
+    "ningunoFiltro": "No hay resultados con ese filtro.",
+    "comun": "Esas palabras son demasiado comunes. Suma alguna más específica.",
+    "una": "1 intervención",
+    "varias": "{cantidad} intervenciones",
+    "sesion": "en 1 sesión",
+    "sesiones": "en {cantidad} sesiones",
+    "como": "Cómo buscar",
+    "frase": "Frase exacta",
+    "sueltas": "Todas las palabras",
+    "quienes": "Quiénes lo dijeron",
+    "quienesNota": "Cantidad de intervenciones y porcentaje del total. Quien habla más, aparece más. Toca una cara para ver solo las suyas.",
+    "verMas": "Ver a todos",
+    "cuando": "Cuándo",
+    "cuandoNota": "Intervenciones por trimestre. Toca una barra para ver solo ese período.",
+    "trimestre": "{orden} trimestre de {anio}",
+    "ordenes": [
+      "1.er",
+      "2.º",
+      "3.er",
+      "4.º"
+    ],
+    "quitar": "Quitar filtros",
+    "resultados": "Lo que se dijo",
+    "orden": "De lo más reciente a lo más antiguo.",
+    "sinAtribuir": "Sin atribuir a un diputado",
+    "rotulo": "En el diario figura como “{rotulo}”.",
+    "sesionTipo": {
+      "ORDINARIA": "Sesión ordinaria",
+      "EXTRAORDINARIA": "Sesión extraordinaria",
+      "ESPECIAL": "Sesión especial",
+      "PREPARATORIA": "Sesión preparatoria"
+    },
+    "sesionSola": "Sesión",
+    "pagina": "Página {pagina} del diario oficial (PDF)",
+    "otraVez": "Aparece 1 vez más en esta intervención.",
+    "otrasVeces": "Aparece {cantidad} veces más en esta intervención.",
+    "mas": "Mostrar más",
+    "parecidas": "También se dijo:",
+    "cuenta": "{cantidad} ({porcentaje})",
+    "partidos": "En cada partido",
+    "partidosNota": "De todas las intervenciones de sus diputados, en cuántas aparece.",
+    "deTotal": "{cantidad} de {total}"
+  },
+  "metodo": {
+    "titulo": "Cómo se hizo",
+    "puntos": [
+      "**Fuente:** el [Diario de Sesiones]({fuente}), la transcripción oficial de la Cámara de Diputados. Prevalece siempre el documento oficial: antes de citar, abre el enlace a la página.",
+      "**Qué se cuenta:** solo lo que dijeron los diputados. No entran la conducción de la sesión, la lectura de Secretaría ni los invitados. Si un diputado lee un texto, cuenta como dicho por él.",
+      "**Quién habla:** se toma del encabezado de cada intervención. Se pudo unir a un diputado el {atribuido} del texto que no es de la conducción ni de Secretaría.",
+      "**Sesiones cubiertas:** las que ya tienen diario publicado, que suele salir semanas después. No todas las sesiones lo tienen.",
+      "**Palabras distintivas:** se comparan los usos de cada grupo con los del resto y se descartan las diferencias que pueden ser casualidad. Un término necesita al menos {usos} usos.",
+      "**Listas:** de las variantes de una palabra, como “público” y “pública”, se muestra solo una, con sus propios usos. Tampoco aparecen los nombres de pila sueltos. Todo eso se puede buscar.",
+      "**Guaraní:** se cuenta igual, pero se escribe de varias formas en la transcripción, así que sus palabras pueden aparecer repartidas. Las que llevan puso no entran en las listas, pero se pueden buscar.",
+      "**Partido:** el actual de cada diputado, para todo el período.",
+      "**Qué dijo cada uno:** los fragmentos son literales y breves. Para entender qué quiso decir alguien hay que leer la intervención completa. No hay resúmenes ni se clasifica a nadie a favor o en contra. Lo que no se pudo unir con seguridad a un diputado figura sin atribuir, con el rótulo del diario.",
+      "**Cómo busca:** no distingue tildes ni mayúsculas, y busca la palabra tal como se escribe: “jubilado” no trae “jubilados”. Si algo no aparece, puede ser que se haya transcripto de otra forma: no prueba que no se haya dicho.",
+      "**Última lectura:** {leido}. [Más detalles en la metodología]({metodologia})."
+    ],
+    "descargar": "Descargar los conteos (JSON)"
+  }
+}

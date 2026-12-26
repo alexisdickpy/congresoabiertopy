@@ -2,8 +2,8 @@
 # para la versión de prueba (#194, #195, #196, #198, #200, #217, #225).
 #
 # - Corre desde main, porque GitHub solo ejecuta las tareas programadas de la rama principal, pero confirma en la rama
-#   laboratorio. Lo único que llega al sitio publicado son la asistencia (#200) y los salarios (#52): si
-#   pasan las pruebas, se copian a main.
+#   laboratorio. Al sitio publicado llegan la asistencia (#200), los salarios (#52) y los debates
+#   con sus palabras (#194, #198): si pasan las pruebas, se copian a main.
 # - La lista de sesiones, los legisladores y las votaciones oficiales son los de main, que se sincronizan a diario. Se usan
 #   para leer y comparar, y no se confirman en laboratorio.
 # - Lee las sesiones y los diarios nuevos y los de los últimos 60 días, y las nóminas nuevas y las de los últimos 2 meses.
@@ -105,29 +105,37 @@ jobs:
           done
           exit 1
 
-      # El sitio lee estas copias: la página /asistencia-diputados/ y las fichas de los legisladores (#52). Cada archivo pasa
-      # sus propias pruebas; si uno falla, queda su última copia y el otro se publica igual.
-      - name: Copiar la asistencia y los salarios a main
+      # El sitio lee estas copias: la página /asistencia-diputados/, las fichas de los legisladores (#52) y /debate/ (#194).
+      # Cada una pasa sus propias pruebas; si una falla, queda su última versión y las otras se publican igual. Los debates y
+      # sus palabras van juntos: la página los muestra como una sola lectura.
+      - name: Copiar la asistencia, los salarios y los debates a main
         run: |
           git fetch -q --depth 1 origin main
           git worktree add -q --detach "$RUNNER_TEMP/main" FETCH_HEAD
           ln -s "$PWD/sitio/node_modules" "$RUNNER_TEMP/main/sitio/node_modules"
-          for par in asistencia-diputados:asistencia salarios:salarios; do
-            archivo="${par%%:*}.json"
-            cp "laboratorio/datos/$archivo" "$RUNNER_TEMP/main/datos/propios/"
-            if (cd "$RUNNER_TEMP/main/sitio" && node "pruebas/unidad/${par##*:}.test.js"); then
-              git -C "$RUNNER_TEMP/main" add "datos/propios/$archivo"
+          propios="$RUNNER_TEMP/main/datos/propios"
+          # copiar PRUEBA ARCHIVO…: confirma los archivos, ya copiados, si pasan su prueba; si no, vuelve a la versión anterior.
+          copiar() {
+            prueba="$1"; shift
+            if (cd "$RUNNER_TEMP/main/sitio" && node "pruebas/unidad/$prueba.test.js"); then
+              git -C "$propios" add -A -- "$@"
             else
-              git -C "$RUNNER_TEMP/main" checkout -q -- "datos/propios/$archivo"
-              echo "copia-de-$archivo" >> "$RUNNER_TEMP/fallas.txt"
+              git -C "$propios" checkout -q -- "$@"
+              git -C "$propios" clean -fdq -- "$@"
+              echo "copia-de-$prueba" >> "$RUNNER_TEMP/fallas.txt"
             fi
-          done
+          }
+          cp laboratorio/datos/asistencia-diputados.json laboratorio/datos/salarios.json laboratorio/datos/palabras-diputados.json "$propios/"
+          rsync -a --delete laboratorio/datos/debates/ "$propios/debates/"
+          copiar asistencia asistencia-diputados.json
+          copiar salarios salarios.json
+          copiar debate palabras-diputados.json debates
           cd "$RUNNER_TEMP/main"
           if git diff --cached --quiet; then
             echo "Nada que confirmar."
             exit 0
           fi
-          git commit -q -m "Asistencia y salarios actualizados"
+          git commit -q -m "Asistencia, salarios y debates actualizados"
           for intento in 1 2 3; do
             git push origin HEAD:main && exit 0
             git pull --rebase origin main

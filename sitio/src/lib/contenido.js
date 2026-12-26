@@ -14,6 +14,7 @@ import coincidencia from "../contenido/coincidencia.json" with { type: "json" };
 import colabora from "../contenido/colabora.json" with { type: "json" };
 import contacto from "../contenido/contacto.json" with { type: "json" };
 import datos from "../contenido/datos.json" with { type: "json" };
+import debate from "../contenido/debate.json" with { type: "json" };
 import error404 from "../contenido/error404.json" with { type: "json" };
 import estadisticas from "../contenido/estadisticas.json" with { type: "json" };
 import general from "../contenido/general.json" with { type: "json" };
@@ -37,7 +38,7 @@ import { fill } from "./rellenar.js";
 
 export { fill };
 
-export const textos = { api, apoyo, asistencia, asistentes, buscar, coincidencia, colabora, contacto, datos, error404, estadisticas, general, interaccion, legisladores, leyes, metodologia, parecidos, partidos, portada, privacidad, proyectos, rankings, sesiones, sobre, temas, test, viajes, votaciones };
+export const textos = { api, apoyo, asistencia, asistentes, buscar, coincidencia, colabora, contacto, datos, debate, error404, estadisticas, general, interaccion, legisladores, leyes, metodologia, parecidos, partidos, portada, privacidad, proyectos, rankings, sesiones, sobre, temas, test, viajes, votaciones };
 
 const escapar = (valor) => String(valor).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 

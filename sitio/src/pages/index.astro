@@ -5,6 +5,7 @@ import ColaborarPortada from "../components/ColaborarPortada.astro";
 import ComposicionCongreso from "../components/ComposicionCongreso.astro";
 import CuadroTemas from "../components/CuadroTemas.astro";
 import MapaDepartamentos from "../components/MapaDepartamentos.astro";
+import PalabrasPartidos from "../components/PalabrasPartidos.astro";
 import UsarDatosPortada from "../components/UsarDatosPortada.astro";
 import UltimaVotacion from "../components/UltimaVotacion.astro";
 import { leyes } from "../lib/catalogo.js";
@@ -16,6 +17,7 @@ import { datosDelTest } from "../lib/testAfinidad.js";
 import { textos, fill, md, crudo } from "../lib/contenido.js";
 const tx = textos.portada.presentacion;
 const txc = textos.general.comunes;
+const txd = textos.debate;
 
 const vigente = periodos().find((p) => p.vigente);
 const cantidad = leyes().length;
@@ -45,6 +47,13 @@ const mapa = mapaDeDiputados(vigente.id);
     </ul>
   </nav>
   <AnalisisPortada periodo={vigente.id} parte="tarjetas" />
+  <section class="palabras" id={rutas.anclaPalabrasPartidos} aria-labelledby="palabras-portada">
+    <h2 id="palabras-portada"><a href={rutas.debate()}>{txd.titulo}</a></h2>
+    <p class="lectura" set:html={md(txd.aviso)} />
+    <p class="lectura chico">{txd.partidos.enPortada}</p>
+    <PalabrasPartidos />
+    <p class="chico" set:html={md(txd.partidos.verMas, { url: crudo(rutas.debate()) })} />
+  </section>
   <div class="dos-acciones">
     <section aria-labelledby="test-portada">
       <h2 id="test-portada">{txc.testDeAfinidad}</h2>
@@ -101,6 +110,14 @@ const mapa = mapaDeDiputados(vigente.id);
     display: block;
     height: 100%;
     text-align: center;
+  }
+  .palabras {
+    margin-top: var(--espacio-6);
+    border-top: var(--borde-ancho) solid var(--color-borde-fuerte);
+    padding-top: var(--espacio-3);
+  }
+  .palabras h2 {
+    margin-top: 0;
   }
   .dos-acciones {
     display: grid;

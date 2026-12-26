@@ -2,7 +2,8 @@
 // Partidos (#93): empieza con la composición actual de cada cámara (la misma de la portada) y su
 // división en bancadas (lib/bancadas.js, #183), sigue con "Pregúntale a un partido" (#100), con
 // los cuadros de coincidencia entre todos los pares de partidos de cada cámara (#108, los mismos de
-// /coincidencia-de-votos/), con la unidad de voto en cada partido (lib/unidadDeVoto.js, #176) y con los
+// /coincidencia-de-votos/), con la unidad de voto en cada partido (lib/unidadDeVoto.js, #176), con las
+// palabras de cada uno en los debates de Diputados (lib/palabras.js, #194) y con los
 // temas en que se concentran los proyectos de cada partido (lib/proyectosPorPartido.js, #178). Termina con los enlaces a cómo votó cada
 // partido en cada tema: los perfiles (lib/perfilPartidos.js) y las páginas de tema (lib/votosPorTema.js, #37).
 // Esa sección era la página /votos-por-tema/, que ahora redirige aquí (#124). Ninguna cifra suma las dos cámaras.
@@ -10,6 +11,7 @@ import Base from "../../layouts/Base.astro";
 import BancadasPorCamara from "../../components/BancadasPorCamara.astro";
 import ComposicionCongreso from "../../components/ComposicionCongreso.astro";
 import CuadroCoincidencia from "../../components/CuadroCoincidencia.astro";
+import PalabrasPartidos from "../../components/PalabrasPartidos.astro";
 import PreguntaPartido from "../../components/PreguntaPartido.astro";
 import ProyectosPorPartido from "../../components/ProyectosPorPartido.astro";
 import UnidadDeVoto from "../../components/UnidadDeVoto.astro";
@@ -32,6 +34,7 @@ const txb = textos.partidos.bancadas;
 const txg = textos.partidos.pregunta;
 const txu = textos.partidos.unidad;
 const txp = textos.partidos.proyectos;
+const txd = textos.debate;
 const temas = votosPorTema(periodo);
 ---
 
@@ -76,6 +79,14 @@ const temas = votosPorTema(periodo);
     <p class="chico" set:html={md(txu.verPorLegislador, { url1: crudo(rutas.votacionesNominalesOrdenadas("partido")), url2: crudo(rutas.metodologia(rutas.anclasMetodologia.unidadDeVoto)) })} />
   </section>
 
+  <section class="palabras" id={rutas.anclaPalabrasPartidos} aria-labelledby="titulo-palabras">
+    <h2 id="titulo-palabras">{txd.partidos.titulo}</h2>
+    <p class="lectura" set:html={md(txd.aviso)} />
+    <p class="lectura">{txd.partidos.enPortada}</p>
+    <PalabrasPartidos />
+    <p class="chico" set:html={md(txd.partidos.verMas, { url: crudo(rutas.debate()) })} />
+  </section>
+
   <section class="proyectos" id={rutas.anclaProyectosPorPartido} aria-labelledby="titulo-proyectos-por-tema">
     <h2 id="titulo-proyectos-por-tema">{txp.titulo}</h2>
     <p class="lectura">{txp.intro}</p>
@@ -113,6 +124,7 @@ const temas = votosPorTema(periodo);
   .bancadas,
   .pregunta,
   .unidad,
+  .palabras,
   .proyectos {
     margin-bottom: var(--espacio-6);
     scroll-margin-top: var(--espacio-4);

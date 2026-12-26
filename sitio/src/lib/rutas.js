@@ -85,6 +85,18 @@ export const parametrosViajes = { camara: "camara", buscar: "buscar", anio: "ani
 export const viajesDeCamara = (camara, texto) =>
   `${viajesOficiales()}?${new URLSearchParams({ ...(camara === "senado" ? {} : { [parametrosViajes.camara]: camara }), [parametrosViajes.buscar]: texto })}#lista`;
 export const anclaViajes = "viajes";
+/** Debate (#194, #198): palabras de los debates de Diputados y buscador de lo que dijo cada uno (?buscar=…&quien=…), con los archivos que descarga. */
+export const debate = () => "/debate/";
+export const debateGuia = () => `${debate()}guia.json`;
+export const debateIndice = (n) => `${debate()}indice/${n}.json`;
+export const debateTextos = (n) => `${debate()}textos/${n}.json`;
+export const parametrosDebate = { buscar: "buscar", quien: "quien" };
+export const anclaBuscadorDebate = "buscador";
+/** Lo que se dijo con una palabra; con `quien`, solo un diputado (idLegislador). */
+export const dichoEnDebate = (texto, quien) =>
+  `${debate()}?${new URLSearchParams({ [parametrosDebate.buscar]: texto, ...(quien ? { [parametrosDebate.quien]: quien } : {}) })}#${anclaBuscadorDebate}`;
+/** Sección de /partidos/ y de la portada con las palabras de cada partido. */
+export const anclaPalabrasPartidos = "palabras-de-cada-partido";
 /** Bloque del salario en la ficha de un legislador. */
 export const anclaSalario = "salario";
 export const anclasMetodologia = {
@@ -121,6 +133,7 @@ export const anclasMetodologia = {
   asistencia: "asistencia-a-las-sesiones",
   salarios: "salarios",
   viajes: "viajes-oficiales",
+  debate: "palabras-de-los-debates",
   avisos: "avisos-del-bot-de-telegram",
   glosario: "glosario",
 };

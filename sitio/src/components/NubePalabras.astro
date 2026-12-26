@@ -1,0 +1,102 @@
+---
+// Dibuja una nube de palabras (lib/nube.js). Cada palabra lleva a lo que se dijo con ella en /debate/; con `quien`, solo a lo de ese diputado. Con `chica`, además arma otra más
+// angosta para el celular, donde la grande quedaría ilegible. En el centro puede ir una foto (slot) o una sigla.
+import { armarNube } from "../lib/nube.js";
+import { dichoEnDebate } from "../lib/rutas.js";
+import { fill, textos } from "../lib/contenido.js";
+type Medidas = { ancho: number; alto: number; minimo?: number; maximo?: number; centro?: number; cuantas?: number };
+interface Props {
+  lista: { clave: string; texto: string; usos: number; razon?: number }[];
+  nombre: string;
+  medidas: Medidas;
+  chica?: Medidas;
+  sigla?: string;
+  quien?: string;
+}
+const { lista, nombre, medidas, chica, sigla, quien } = Astro.props;
+const conFoto = Astro.slots.has("default");
+const tx = textos.debate.nube;
+const numero = (n: number) => n.toLocaleString("es-PY", { maximumFractionDigits: 1 });
+const detalle = (t: any) => `${t.texto}: ${fill(tx.usos, { usos: numero(t.usos) })}${t.razon ? (t.razon < 100 ? fill(tx.razon, { veces: numero(t.razon) }) : tx.casiSolo) : ""}`;
+const dibujos = [medidas, ...(chica ? [chica] : [])].map((m, i) => ({
+  centro: m.centro ?? 0,
+  clase: chica ? (i ? "solo-celular" : "solo-grande") : "",
+  ...armarNube(lista.slice(0, m.cuantas), m),
+}));
+---
+
+{dibujos.map((d) => (
+  <div class:list={["nube", d.clase]}>
+    <svg viewBox={`${-d.ancho / 2} ${-d.alto / 2} ${d.ancho} ${d.alto}`} role="group" aria-label={nombre}>
+      {sigla && <circle class="disco" r={d.centro} />}
+      {sigla && <text class="sigla" text-anchor="middle" y={d.centro * 0.16} font-size={d.centro * (sigla.length > 4 ? 0.42 : 0.56)}>{sigla}</text>}
+      {d.palabras.map((t: any) => <a href={dichoEnDebate(t.texto, quien)} data-sugerida={t.texto} data-quien={quien}><title>{detalle(t)}</title><text class={`n${t.nivel}`} x={t.x} y={t.y} font-size={t.letra} text-anchor="middle">{t.texto}</text></a>)}
+    </svg>
+    {conFoto && <span class="centro" style={`width:${((2 * d.centro) / d.ancho) * 100}%`}><slot /></span>}
+  </div>
+))}
+
+<style is:global>
+  .nube {
+    position: relative;
+  }
+  .nube svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--fuente-texto);
+    font-weight: 700;
+  }
+  .nube .centro {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    --lado: 100%;
+  }
+  /* El color del partido va mezclado con el del texto, para que se lea en los dos modos. */
+  .nube {
+    --tinta: var(--color-acento);
+  }
+  [class*="partido-"] .nube {
+    --tinta: color-mix(in srgb, var(--color-partido) 45%, var(--color-texto));
+  }
+  .partido-cn .nube {
+    --tinta: color-mix(in srgb, var(--borde-partido) 45%, var(--color-texto));
+  }
+  .nube .n1 {
+    fill: var(--tinta);
+  }
+  .nube .n2 {
+    fill: var(--color-texto);
+  }
+  .nube .n3 {
+    fill: var(--color-texto-suave);
+  }
+  .nube a {
+    text-decoration: none;
+  }
+  .nube a:hover text,
+  .nube a:focus-visible text {
+    fill: var(--color-enlace);
+    text-decoration: underline;
+  }
+  .nube .disco {
+    fill: var(--color-superficie);
+    stroke: var(--borde-partido, var(--color-partido));
+    stroke-width: 4;
+  }
+  .nube .sigla {
+    fill: var(--color-texto);
+  }
+  .nube.solo-celular {
+    display: none;
+  }
+  @media (max-width: 40rem) {
+    .nube.solo-celular {
+      display: block;
+    }
+    .nube.solo-grande {
+      display: none;
+    }
+  }
+</style>
