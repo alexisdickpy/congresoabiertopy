@@ -217,6 +217,8 @@ function corregir(tipo, d, pregunta) {
   if (tipo === "asunto" && d.persona && d.personaFirme !== false && DE_PERSONA.has(d.asunto)) return "ficha_de_legislador";
   if (tipo === "asunto" && d.persona && d.asunto === "mas_proyectos") return "proyectos_de_legislador";
   if (tipo === "buscar_proyectos" && d.texto && PIDE_QUIEN.test(n)) return "autores_por_tema";
+  // "Proyectos sobre transporte" pide los proyectos, no quién los presentó.
+  if (tipo === "autores_por_tema" && !PIDE_QUIEN.test(n) && !/\b(alguien|autor\w*|legislador\w*|senador\w*|diputad\w*|parlamentari\w*|partidos?)\b/.test(n)) return "buscar_proyectos";
   if (tipo === "buscar_leyes" && d.persona && !d.texto) return "ficha_de_legislador";
   if (tipo === "buscar_leyes" && d.ley) tipo = "ficha_de_ley";
   if (["ficha_de_ley", "buscar_leyes"].includes(tipo) && habla) return "resultado_de_votacion";

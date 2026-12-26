@@ -109,3 +109,9 @@ test("quién presentó sobre un tema y qué presentó una persona son consultas 
   assert.equal(pedir("¿Marta Rolón presentó un proyecto sobre salud?", { tipo: "buscar_proyectos", persona: "Marta Rolón", texto: "salud" }).tipo, "proyectos_de_legislador");
   assert.equal(pedir("¿Cuánto gana Marta Rolón?", { tipo: "asunto", asunto: "salarios", persona: "Marta Rolón" }).tipo, "ficha_de_legislador");
 });
+
+test("pedir proyectos sobre un tema no es preguntar quién los presentó", () => {
+  const pedir = (p, e) => interpretar(p, { persona: "", ley: "", metrica: "", asunto: "", relacionadas: [], ...e }, LISTA, HOY, { conModelo: true }).tipo;
+  assert.equal(pedir("proyectos sobre transporte público", { tipo: "autores_por_tema", texto: "transporte público" }), "buscar_proyectos");
+  assert.equal(pedir("¿Alguien presentó algo sobre transporte?", { tipo: "autores_por_tema", texto: "transporte" }), "autores_por_tema");
+});

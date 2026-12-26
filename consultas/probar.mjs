@@ -11,7 +11,7 @@ const PRUEBAS = [
   ["¿Qué senadores tienen más ausencias en votaciones?", "ranking_de_legisladores"],
   ["proyectos sobre transporte público", "buscar_proyectos"],
   ["¿Cómo votó Ovelar?", "aclarar"],
-  ["¿Cuánto gana un senador?", "sin_datos"],
+  ["¿Cuánto gana un senador?", "asunto"],
   ["¿Cómo votó el PLRA la ley 7513?", "resultado_de_votacion"],
 ];
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
