@@ -122,7 +122,7 @@ export function leerSalida(salida) {
 /** Asuntos que se reconocen por sus palabras, para cuando el modelo no elige uno o no contesta. */
 const POR_PALABRAS = [
   ["declaraciones_juradas", /\bpatrimonio\b|declaracion(es)? jurada|\bbienes declar|declar\w* .*bienes|bienes declaro/],
-  ["quien_lo_hace", /\b(son|es|sos|eres) (del congreso|parte del|oficial|un partido|de un partido)\b|\b(reciben|financia\w*) .*(plata|dinero|fondos|partido)|quien(es)? (hace|hizo|esta detras|financia|paga)/],
+  ["quien_lo_hace", /\b(son|es|sos|eres) (del congreso|parte del|oficial|un partido|de un partido)\b|\b(reciben|financia\w*) .*(plata|dinero|fondos|partido)|quien(es)? (hace|hizo|esta detras|financia|paga)( de| a)? (esto|(este|esta|el|la) (sitio|pagina|web|proyecto|chat)|congreso abierto)\b|quien(es)? (les?|los) (paga|financia)/],
   ["contacto", /\b(avis|report|inform)\w* .*\b(error|dato|mal)\b|\b(error|dato mal|equivocad\w)\b.*\b(avis|report|donde|escrib)/],
   ["cuantas_bancadas", /cuant[ao]s bancadas/],
   ["cuantos_partidos", /cuant[ao]s partidos/],
@@ -182,7 +182,7 @@ function corregir(tipo, d, pregunta) {
   // Lo que preguntan sobre el sitio, y los que más o menos presentaron, cuando no se nombra a nadie ni un tema.
   const claro = asuntoPorPalabras(pregunta);
   const deLegisladores = /\b(senador|diputad|legislador|parlamentari|partidos)/.test(n);
-  if (!d.persona && ((claro === "quien_lo_hace" && !deLegisladores) || (["mas_proyectos", "mas_leyes"].includes(claro) && ["ranking_de_legisladores", "aclarar", "asunto"].includes(tipo)))) {
+  if (!d.persona && ((claro === "quien_lo_hace" && !deLegisladores) || (["mas_proyectos", "mas_leyes"].includes(claro) && (["ranking_de_legisladores", "aclarar", "asunto"].includes(tipo) || (["buscar_leyes", "buscar_proyectos"].includes(tipo) && !d.texto))))) {
     d.asunto = claro;
     return "asunto";
   }

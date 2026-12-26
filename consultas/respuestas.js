@@ -327,8 +327,15 @@ const RESPUESTAS = {
     const meta = { cita: r.fuente.cita, actualizado: r.fuente.actualizado, licencia: { nombre: r.fuente.licencia } };
     if (!total) return { meta, ...vacio("No figura ninguna votación nominal con esos datos.", enlace), avisos: [AVISO_AUSENTE] };
     const partes = Object.entries(cantidadPorSentido).map(([s, n]) => `${s}: ${num(n)}`);
+    // Sin redacción del modelo: un "SI" mal contado dice lo contrario de lo que votó una persona.
+    const nombre = calculos.nombres[calculos.slugs.indexOf(d.persona)] ?? "";
+    const frase = total <= 3
+      ? `${nombre ? `${nombre}: ` : ""}${r.votos.map((v) => `el ${v.fechaTramite} figura ${v.sentidoVotacion ?? "sin dato"}`).join("; ")}.`
+      : `${nombre ? `${nombre} figura` : "Figura"} en ${num(total)} votaciones nominales: ${Object.entries(cantidadPorSentido).map(([s, n]) => `${s} en ${num(n)} (${parte(n, total)})`).join(", ")}.`;
     return {
       meta,
+      fija: true,
+      frase,
       resumen: `${plural(total, "votación nominal", "votaciones nominales")}. ${partes.join(" · ")}.`,
       listas: [lista("De la más reciente a la más antigua", total, r.votos.map((v) => ({ titulo: v.sentidoVotacion ?? "Sin dato", detalle: v._propio.tituloCorto, fecha: v.fechaTramite, enlace: v.enlace })))],
       enlace,

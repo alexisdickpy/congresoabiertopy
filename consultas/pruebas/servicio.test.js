@@ -94,6 +94,8 @@ test("si el modelo demora o falla, vale el segundo intento; sin cuota, avisa", a
 test("preguntas que antes contestaban otra cosa", async () => {
   const de = async (pregunta) => (await preguntar({ pregunta }));
   assert.equal((await de("¿Reciben plata de algún partido?")).entendido.datos.asunto, "quien_lo_hace");
+  assert.equal((await de("¿Quién está detrás de esta página?")).entendido.datos.asunto, "quien_lo_hace");
+  assert.equal((await de("¿Quién hizo menos leyes en Diputados?")).entendido.datos.asunto, "mas_leyes");
   assert.equal((await de("¿Qué diputado presentó menos proyectos?")).entendido.datos.asunto, "mas_proyectos");
 });
 

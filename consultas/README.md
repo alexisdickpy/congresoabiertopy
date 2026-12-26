@@ -9,7 +9,7 @@ Cada pregunta pasa por cuatro pasos:
 3. **Redactar.** El modelo escribe una a tres oraciones usando solo los datos hallados.
 4. **Comprobar.** El programa revisa el texto: cada cifra y cada nombre tienen que estar en los datos, y una cifra no puede quedar junto a otra persona. Si algo no coincide, el modelo falla o tarda, se muestra la frase armada por el programa.
 
-La comprobación detecta cifras y nombres ajenos a los datos, no todos los errores de sentido. Por eso la página muestra siempre los datos y el enlace debajo de la respuesta. Lo que el sitio dice de sí mismo (quién lo hace, si es oficial, privacidad) es un texto fijo que el modelo no redacta.
+La comprobación detecta cifras y nombres ajenos a los datos, no todos los errores de sentido. Por eso la página muestra siempre los datos y el enlace debajo de la respuesta. Lo que el sitio dice de sí mismo (quién lo hace, si es oficial, privacidad), los votos de una persona y los resultados aproximados son textos fijos que el modelo no redacta.
 
 | Archivo | Qué hace |
 |---|---|
