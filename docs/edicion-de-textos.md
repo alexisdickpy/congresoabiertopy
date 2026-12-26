@@ -41,5 +41,6 @@ Cada cambio queda registrado en el historial de GitHub y se puede deshacer desde
 
 - `sitio/src/lib/contenido.js` carga los textos y `sitio/src/lib/rellenar.js` completa las partes automáticas.
 - Los scripts del navegador leen solo `sitio/src/contenido/interaccion.json`.
-- Al agregar un texto, hay que agregarlo también en `.pages.yml`. Pages CMS borra al guardar los campos que no figuran ahí, y `sitio/pruebas/unidad/contenido.test.js` comprueba que coincidan.
+- Al agregar un texto, hay que agregarlo también en `.pages.yml`. Pages CMS borra al guardar los campos que no figuran ahí. `sitio/pruebas/unidad/contenido.test.js` comprueba que el archivo sea un YAML válido y que cada texto tenga su campo, en su lugar y con su tipo.
+- Pages CMS también quita del texto los campos que se dejan vacíos. Siguen en `.pages.yml`, para poder completarlos de nuevo.
 - Las pruebas leen los textos con `fijo()` (`sitio/pruebas/textos.js`), para que un cambio de redacción no las rompa.

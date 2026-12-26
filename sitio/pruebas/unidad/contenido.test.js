@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { parse, parseDocument } from "yaml";
 
 import { fill } from "../../src/lib/rellenar.js";
 import { textos } from "../textos.js";
@@ -11,34 +12,42 @@ import { textos } from "../textos.js";
 const raiz = join(process.cwd(), "..");
 const config = readFileSync(join(raiz, ".pages.yml"), "utf-8").replace(/\r/g, "");
 
-/** Nombres de campo de la sección de .pages.yml de un archivo. */
-function camposDe(ruta) {
-  const inicio = config.indexOf(`path: ${ruta}\n`);
-  assert.ok(inicio > 0, `Falta ${ruta} en .pages.yml`);
-  const fin = config.indexOf("\n  - name: ", inicio);
-  return new Set([...config.slice(inicio, fin === -1 ? undefined : fin).matchAll(/name: "?([\w-]+)/g)].map((m) => m[1]));
+/** La configuración leída como la lee el editor: un error de formato detiene las pruebas (#230). */
+const { content: secciones } = parse(config);
+const leerJson = (ruta) => JSON.parse(readFileSync(join(raiz, ruta), "utf-8"));
+
+/**
+ * Diferencias entre un texto y sus campos: lo que el editor borraría al guardar o no podría mostrar. Un campo puede no
+ * estar en el texto: el editor quita los que se dejan vacíos, y siguen en la configuración para poder completarlos.
+ */
+function diferencias(campos, valor, ruta) {
+  const porNombre = new Map(campos.map((c) => [c.name, c]));
+  const problemas = porNombre.size === campos.length ? [] : [`${ruta}: hay campos repetidos`];
+  for (const [clave, v] of Object.entries(valor)) {
+    const campo = porNombre.get(clave);
+    const aqui = `${ruta}.${clave}`;
+    if (!campo) problemas.push(`${aqui}: falta en .pages.yml`);
+    else if (Boolean(campo.list) !== Array.isArray(v)) problemas.push(`${aqui}: uno es una lista y el otro no`);
+    else {
+      for (const e of [v].flat()) {
+        const esObjeto = e !== null && typeof e === "object";
+        if (esObjeto !== (campo.type === "object")) problemas.push(`${aqui}: no es de tipo ${campo.type}`);
+        else if (esObjeto) problemas.push(...diferencias(campo.fields, e, aqui));
+      }
+    }
+  }
+  return problemas;
 }
 
-const claves = (valor) => {
-  if (Array.isArray(valor)) return valor.flatMap(claves);
-  if (valor && typeof valor === "object") return Object.entries(valor).flatMap(([k, v]) => [k, ...claves(v)]);
-  return [];
-};
-
-test("cada campo de los textos editables figura en .pages.yml", () => {
-  for (const [nombre, contenido] of Object.entries(textos)) {
-    const campos = camposDe(`sitio/src/contenido/${nombre}.json`);
-    for (const clave of claves(contenido)) assert.ok(campos.has(clave), `Falta ${nombre}.${clave} en .pages.yml`);
-  }
+test(".pages.yml es un YAML válido, con un nombre distinto para cada sección (#230)", () => {
+  assert.deepEqual(parseDocument(config).errors, []);
+  assert.equal(new Set(secciones.map((s) => s.name)).size, secciones.length, "Dos secciones tienen el mismo nombre");
 });
 
-test("cada campo de los datos propios editables figura en .pages.yml", () => {
-  for (const nombre of ["temas", "partidos", "test-afinidad"]) {
-    const ruta = `datos/propios/${nombre}.json`;
-    const campos = camposDe(ruta);
-    const archivo = JSON.parse(readFileSync(join(raiz, ruta), "utf-8"));
-    for (const clave of claves(archivo)) assert.ok(campos.has(clave), `Falta ${clave} de ${ruta} en .pages.yml`);
-  }
+test("cada texto editable figura en .pages.yml, en su lugar y con su tipo", () => {
+  const rutas = [...Object.keys(textos).map((n) => `sitio/src/contenido/${n}.json`), ...["temas", "partidos", "test-afinidad"].map((n) => `datos/propios/${n}.json`)];
+  assert.deepEqual(secciones.map((s) => s.path).sort(), rutas.sort());
+  assert.deepEqual(secciones.flatMap((s) => diferencias(s.fields, leerJson(s.path), s.path)), []);
 });
 
 // Pages CMS no deja guardar un archivo si una lista con cantidad fija (min/max) tiene otra cantidad: al
