@@ -3095,6 +3095,226 @@ content:
             label: "[Qué bancadas votan igual]({url1}) · [Cómo se calcula]({url2})"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {url1}, {url2}."
+      - name: pregunta
+        label: "Pregúntale a un partido"
+        type: object
+        fields:
+          - name: titulo
+            label: "Pregúntale a un partido"
+            type: string
+          - name: intro
+            label: "Elige un partido y una propuesta para ver cómo votó. Todas lleg…"
+            type: text
+          - name: antes
+            label: "¿Votó"
+            type: string
+          - name: aFavorDe
+            label: "a favor de"
+            type: string
+          - name: cierre
+            label: "?"
+            type: string
+          - name: partido
+            label: "Partido"
+            type: string
+          - name: propuesta
+            label: "Propuesta"
+            type: string
+          - name: todas
+            label: "las {cantidad} propuestas"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: sinJavascript
+            label: "¿Votó {partido} a favor de {propuesta}? Para elegir otro partid…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {partido}, {propuesta}."
+          - name: invitacion
+            label: "¿Y tú, qué habrías votado? El test de afinidad usa estas mismas…"
+            type: text
+          - name: hacerTest
+            label: "Hacer el test"
+            type: string
+          - name: respuestas
+            label: "respuestas"
+            type: object
+            fields:
+              - name: camaras
+                label: "camaras"
+                type: object
+                fields:
+                  - name: senadores
+                    label: "Senado"
+                    type: string
+                  - name: diputados
+                    label: "Diputados"
+                    type: string
+              - name: respuesta
+                label: "respuesta"
+                type: object
+                fields:
+                  - name: favor
+                    label: "Sí, a favor"
+                    type: string
+                  - name: contra
+                    label: "No, en contra"
+                    type: string
+                  - name: otros
+                    label: "Abstención o blanco"
+                    type: string
+                  - name: sin
+                    label: "Sin una mayoría"
+                    type: string
+                  - name: nadie
+                    label: "Sin votos emitidos"
+                    type: string
+              - name: corta
+                label: "corta"
+                type: object
+                fields:
+                  - name: favor
+                    label: "a favor"
+                    type: string
+                  - name: contra
+                    label: "en contra"
+                    type: string
+                  - name: otros
+                    label: "abstención o blanco"
+                    type: string
+                  - name: sin
+                    label: "sin mayoría"
+                    type: string
+                  - name: nadie
+                    label: "sin votos"
+                    type: string
+                  - name: sinDatos
+                    label: "no se puede saber"
+                    type: string
+                  - name: ninguno
+                    label: "Sin legisladores en esa votación"
+                    type: string
+              - name: votos
+                label: "votos"
+                type: object
+                fields:
+                  - name: favor
+                    label: "A favor"
+                    type: string
+                  - name: contra
+                    label: "En contra"
+                    type: string
+                  - name: otros
+                    label: "Abstención o blanco"
+                    type: string
+                  - name: nadie
+                    label: "No emitió voto"
+                    type: string
+              - name: grupos
+                label: "grupos"
+                type: object
+                fields:
+                  - name: favor
+                    label: "A favor"
+                    type: string
+                  - name: contra
+                    label: "En contra"
+                    type: string
+                  - name: otros
+                    label: "Abstención o blanco"
+                    type: string
+                  - name: sin
+                    label: "Sin mayoría"
+                    type: string
+                  - name: nadie
+                    label: "Sin votos"
+                    type: string
+              - name: sinDatos
+                label: "sinDatos"
+                type: object
+                fields:
+                  - name: titulo
+                    label: "No se puede saber"
+                    type: string
+                  - name: texto
+                    label: "Los datos oficiales no traen el voto de cada legislador en esta…"
+                    type: text
+              - name: sinLegisladores
+                label: "{partido} no tuvo legisladores en esta votación."
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {partido}."
+              - name: todos
+                label: "Todos los partidos"
+                type: string
+              - name: verVotacion
+                label: "Ver la votación del {fecha}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {fecha}."
+              - name: ley
+                label: "Ver la Ley {numero}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {numero}."
+              - name: todasTitulo
+                label: "{partido}, propuesta por propuesta"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {partido}."
+              - name: todasNota
+                label: "Elige una para ver los votos."
+                type: string
+              - name: cuenta
+                label: "{cantidad} de {total} ({porcentaje})"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}, {total}, {porcentaje}."
+          - name: metodo
+            label: "metodo"
+            type: object
+            fields:
+              - name: titulo
+                label: "Cómo se hizo"
+                type: string
+              - name: puntos
+                label: "puntos"
+                type: text
+                list: true
+                description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+          - name: cortas
+            label: "cortas"
+            type: object
+            fields:
+              - name: organizaciones-sin-fines-de-lucro
+                label: "crear un registro de ONG"
+                type: string
+              - name: alimentacion-escolar
+                label: "dar almuerzo escolar a todos"
+                type: string
+              - name: inscripcion-en-el-padron-electoral
+                label: "cambiar la inscripción electoral"
+                type: string
+              - name: acuerdo-militar-estados-unidos
+                label: "aprobar el acuerdo con EE. UU."
+                type: string
+              - name: registro-unificado-nacional
+                label: "unir Registros Públicos y Catastro"
+                type: string
+              - name: creditos-de-carbono
+                label: "regular los créditos de carbono"
+                type: string
+              - name: direccion-nacional-de-ingresos-tributarios
+                label: "unir impuestos y Aduana en la DNIT"
+                type: string
+              - name: jubilacion-ips-diez-anos
+                label: "cambiar la jubilación del IPS"
+                type: string
+              - name: jubilaciones-de-legisladores
+                label: "reformar la caja de legisladores"
+                type: string
+              - name: himno-nacional-semanal
+                label: "hacer obligatorio el Himno semanal"
+                type: string
+              - name: carne-cultivada-en-laboratorio
+                label: "prohibir la carne de laboratorio"
+                type: string
+              - name: horario-oficial
+                label: "dejar fijo el horario de verano"
+                type: string
       - name: unidad
         label: "Unidad de voto en cada partido"
         type: object
