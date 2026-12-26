@@ -128,6 +128,7 @@ const POR_PALABRAS = [
   ["cuantos_partidos", /cuant[ao]s partidos/],
   ["cuantas_votaciones", /cuant[ao]s votaciones/],
   ["cuantos_legisladores", /cuant[ao]s (legisladores|parlamentarios|senadores|diputados)( \w+)? hay|cuant[ao]s (legisladores|parlamentarios|senadores|diputados)$/],
+  ["mas_proyectos", /(presento|presentaron) (mas|menos) proyectos( en total)?$/],
   ["temas_de_proyectos", /tema.*proyectos/],
   ["temas_de_leyes", /tema.*(mas|menos) (leyes|sancion)/],
   ["cuantos_proyectos", /cuant[ao]s proyectos/],
@@ -151,6 +152,8 @@ const DE_PERSONA = new Set(["viajes", "salarios", "asistencia_diputados", "palab
 const DE_FICHA = /\b(viaj\w*|sueldo|salario|dieta|gana|cobra|percibe|patrimonio|parecid[oa]s?|similar(es)?|coincide\w*|asistencia|sesiones)\b/;
 const PIDE_QUIEN = /\bquien(es)?\b|\b(que|cual|cuales) (legislador|senador|diputad|parlamentari)/;
 
+const FALTA_A_SESIONES = /\b(falt|ausent|asist)\w*\b.*\bsesion(es)?\b/;
+
 const NECESITA = {
   asunto: (d) => d.asunto,
   proyectos_de_legislador: (d) => d.persona,
@@ -169,6 +172,11 @@ function corregir(tipo, d, pregunta) {
   // Solo hay control de quórum de Diputados.
   if (/\b[qck]u?orum\b/.test(n) && tipo !== "votos_de_legislador") return d.camara === "senadores" ? "sin_datos" : "sesiones_sin_quorum";
   if (d.asunto === "declaraciones_juradas") return "asunto";
+  // Asistencia a las sesiones, que solo publica Diputados: no es lo mismo que no votar.
+  if (!d.persona && d.camara !== "senadores" && FALTA_A_SESIONES.test(n)) {
+    d.asunto = "asistencia_diputados";
+    return "asunto";
+  }
   if (d.persona && ["votos_de_legislador", "ranking_de_legisladores", "asunto", "aclarar"].includes(tipo) && DE_FICHA.test(n)) return "ficha_de_legislador";
   if (tipo === "aclarar" && d.asunto) return "asunto";
   if (tipo === "asunto" && d.asunto === "cuantos_legisladores" && d.partido) return "lista_de_legisladores";

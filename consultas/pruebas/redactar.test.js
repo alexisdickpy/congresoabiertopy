@@ -51,3 +51,9 @@ test("un sí o un no contrario a los datos se rechaza", () => {
   assert.ok(!comprobar("Sí, Hugo Joel Meza no figura como autor de ningún proyecto.", no, "¿Hugo Meza presentó algo?").bien);
   assert.ok(comprobar("No, Hugo Joel Meza no figura como autor de ninguno.", no, "¿Hugo Meza presentó algo?").bien);
 });
+
+test("no deja decir que no hay cuando el programa encontró", () => {
+  const datos = ["Se sancionaron 113 leyes en 2026.", "De la más reciente a la más antigua (113 en total):"];
+  assert.ok(!comprobar("No hay registros de leyes sancionadas en 2026.", datos, "¿Cuántas leyes salieron este año?").bien);
+  assert.ok(comprobar("En 2026 se sancionaron 113 leyes.", datos, "¿Cuántas leyes salieron este año?").bien);
+});

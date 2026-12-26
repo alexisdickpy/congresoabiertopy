@@ -47,6 +47,8 @@ const NO_CORRESPONDE = /\b(corrupt\w*|vergonz\w*|lamentabl\w*|admirabl\w*|excele
 const PERMITIDAS = new Set(normalizar("Congreso Abierto Paraguay Nacional Cámara Senadores Diputados Senado Constitución Ejecutivo Poder Estado Telegram GitHub Claude ChatGPT YouTube Cloudflare Ley Leyes MCP API IA Sí No").split(" "));
 const numeros = (t) => [...String(t).replace(/(\d)\.(?=\d{3}(?!\d))/g, "$1").matchAll(/\d+(?:,\d+)?/g)].map((m) => ({ n: m[0].replace(/,0+$/, ""), i: m.index }));
 
+const SIN_NADA = /\bno (hay|existen?|figuran?|aparecen?|constan?|muestran?|encontre|se (registr\w+|encontr\w+|sancion\w+|presentaron)) (ningun\w* |registros?|datos|leyes|ley|proyectos?|votacion\w*|informacion|viajes?|senador\w*|diputad\w*)|\bno (hay|figura|existe) ningun|\bningun\w* (ley|proyecto|registro)\b/;
+
 /** Nombre propio: seguidilla de palabras con mayúscula, con sus partículas. */
 const PROPIO = /\p{Lu}[\p{L}\d'’-]*(?:\s+(?:(?:de|del|la|las|los|vda\.?)\s+)*\p{Lu}[\p{L}\d'’-]*)*/gu;
 
@@ -63,6 +65,8 @@ export function comprobar(texto, datos, pregunta) {
   if (/https?:|www\.|[<>{}|]|\*\*|^#/m.test(texto)) return mal("formato");
   if (dijo && es && dijo !== es) return mal(`dice ${dijo} y es ${es}`);
   if (dijo === "si" && /^si\b.{0,60}\bno (figura|hay|presento|aparece|consta|tiene|se)\b/.test(normalizar(texto))) return mal("sí y no");
+  // Decir que no hay cuando el programa encontró es el peor error: los datos están debajo y dicen lo contrario.
+  if (SIN_NADA.test(normalizar(texto)) && !SIN_NADA.test(normalizar(datos.join(" ")))) return mal("dice que no hay y hay");
   if (/\bDATOS\b/.test(texto)) return mal("nombra los datos");
   const plano = normalizar(texto);
   if (NO_CORRESPONDE.test(plano)) return mal("opinión");
@@ -105,6 +109,6 @@ const CON_INTERROGATIVO = /^(¿?\s*)?(y |pero |entonces )?(que|quien|quienes|cua
 /** El texto que escribió el modelo, sin formato y sin un "Sí," que no responde a nada ("¿Cuántos hay?" "Sí, hay 45"). */
 export function textoDe(salida, pregunta = "") {
   const t = String(salida?.choices?.[0]?.message?.content ?? salida?.response ?? "").trim().replace(/^["“]|["”]$/g, "").replace(/\*\*/g, "").replace(/\s+/g, " ");
-  if (!CON_INTERROGATIVO.test(normalizar(pregunta))) return t;
+  if (!CON_INTERROGATIVO.test(normalizar(pregunta)) && !/\b(mucho|poco|bien|mal)\b/.test(normalizar(pregunta)) && /\?|^(es|son|hay|tiene|existe)\b/.test(pregunta)) return t;
   return t.replace(/^(sí|no)[,.]\s+(\p{L})/iu, (_, __, l) => l.toUpperCase());
 }

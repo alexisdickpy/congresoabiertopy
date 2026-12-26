@@ -362,7 +362,8 @@ const RESPUESTAS = {
       return de.length ? [lista(nombre, de.length, de.map((l) => ({ titulo: l._propio.nombre, detalle: l._propio.partidoActual, enlace: ctx.web(RUTAS.legislador(l._propio.slug)) })))] : [];
     });
     if (!listas.length) return { meta, ...vacio("No figura ningún legislador en ejercicio con esos datos.", ctx.web(RUTAS.legisladores)) };
-    return { meta, resumen: `${listas.map((l) => `${l.titulo}: ${num(l.total)}`).join(" · ")}.`, listas, enlace: ctx.web(RUTAS.legisladores), avisos: [...(deMujeres(pregunta) ? [AVISO_GENERO] : []), AVISO_PARTIDO, ...(d.camara === "diputados" ? [] : ["La lista de Senadores incluye a los senadores vitalicios."])] };
+    const nombrar = (l) => (l.total <= 4 ? `En ${l.titulo}: ${l.elementos.map((x) => x.titulo).join(", ")}.` : `En ${l.titulo} hay ${num(l.total)}.`);
+    return { meta, resumen: `${listas.map((l) => `${l.titulo}: ${num(l.total)}`).join(" · ")}.`, frase: listas.map(nombrar).join(" "), listas, enlace: ctx.web(RUTAS.legisladores), avisos: [...(deMujeres(pregunta) ? [AVISO_GENERO] : []), AVISO_PARTIDO, ...(d.camara === "diputados" ? [] : ["La lista de Senadores incluye a los senadores vitalicios."])] };
   },
 
   async ficha_de_ley(ctx, d) {
@@ -394,7 +395,7 @@ const RESPUESTAS = {
       if (otros) return { meta, ...otros, enlace };
     }
     if (!total) return { meta, ...vacio("No figura ninguna ley con esas palabras en el título, entre las sancionadas desde el 01/07/2023.", enlace) };
-    return { meta, resumen: d.texto ? `Encontré ${plural(total, "ley", "leyes")}${sobre(d.texto)}${periodo(d)}.` : `Estas son las más recientes${periodo(d)}.`, listas: [lista("De la más reciente a la más antigua", total, registros.map(elementoLey(ctx)))], enlace, avisos: d.texto ? ["Se busca en los títulos, no en el texto completo de las leyes."] : [] };
+    return { meta, resumen: d.texto ? `Encontré ${plural(total, "ley", "leyes")}${sobre(d.texto)}${periodo(d)}.` : d.desde || d.hasta ? `${total === 1 ? "Se sancionó 1 ley" : `Se sancionaron ${num(total)} leyes`}${periodo(d)}.` : "Estas son las leyes más recientes.", listas: [lista("De la más reciente a la más antigua", total, registros.map(elementoLey(ctx)))], enlace, avisos: d.texto ? ["Se busca en los títulos, no en el texto completo de las leyes."] : [] };
   },
 
   async buscar_proyectos(ctx, d, _, relacionadas) {
@@ -405,7 +406,7 @@ const RESPUESTAS = {
       if (otros) return { meta, ...otros, enlace };
     }
     if (!total) return { meta, ...vacio(d.expediente ? "No figura ese expediente entre los proyectos de ley del período." : "No figura ningún proyecto de ley con esas palabras en el título.", enlace) };
-    return { meta, resumen: d.texto || d.expediente ? `Encontré ${plural(total, "proyecto de ley", "proyectos de ley")}${sobre(d.texto)}${periodo(d)}.` : `Estos son los más recientes${periodo(d)}.`, listas: [lista("Del más reciente al más antiguo", total, registros.map(elementoProyecto(ctx)))], enlace, avisos: d.texto ? ["Se busca en los títulos, no en el texto completo de los proyectos."] : [] };
+    return { meta, resumen: d.texto || d.expediente ? `Encontré ${plural(total, "proyecto de ley", "proyectos de ley")}${sobre(d.texto)}${periodo(d)}.` : d.desde || d.hasta ? `${total === 1 ? "Ingresó 1 proyecto de ley" : `Ingresaron ${num(total)} proyectos de ley`}${periodo(d)}.` : "Estos son los proyectos más recientes.", listas: [lista("Del más reciente al más antiguo", total, registros.map(elementoProyecto(ctx)))], enlace, avisos: d.texto ? ["Se busca en los títulos, no en el texto completo de los proyectos."] : [] };
   },
 
   async resultado_de_votacion(ctx, d) {

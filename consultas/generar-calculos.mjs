@@ -111,7 +111,7 @@ asunto("mas_leyes", {
 // Parecidos
 const cuadros = coin.coincidencia(P).cuadros;
 asunto("partidos_parecidos", {
-  frase: cuadros.map((c, i) => { const x = portada.paresConPorcentaje(c)[0]; return `En ${comp[i].nombre}, los que más coinciden al votar son ${x.a} y ${x.b}: ${x.porcentajeTexto}.`; }).join(" "),
+  frase: cuadros.map((c, i) => { const l = portada.paresConPorcentaje(c); const x = l[0]; const z = l.at(-1); return `En ${comp[i].nombre}, los que más coinciden al votar son ${x.a} y ${x.b} (${x.porcentajeTexto}), y los que menos, ${z.a} y ${z.b} (${z.porcentajeTexto}).`; }).join(" "),
   que: "qué partidos votan más parecido o más distinto entre sí",
   datos: cuadros.map((c, i) => {
     const l = portada.paresConPorcentaje(c);

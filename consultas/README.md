@@ -1,17 +1,33 @@
 # Consultas en lenguaje natural
 
-Interpreta preguntas escritas en español para responderlas con los datos del sitio (#169). **Está en medición: no se usa en el sitio ni se despliega.**
+Interpreta preguntas escritas en español para responderlas con los datos del sitio (#169). Funciona como un chat. **Está en prueba: se usa solo en la versión de prueba del Laboratorio, no en el sitio.**
 
-El modelo solo elige el tipo de consulta y, según el modelo, propone el tema. El programa reconoce personas, leyes, partidos y fechas, comprueba lo que propone el modelo y armará la respuesta con los datos, el enlace y la fecha. Así, el modelo no puede inventar una cifra; sí puede entender mal la pregunta, y eso es lo que se mide.
+Cada pregunta pasa por cuatro pasos:
+
+1. **Entender.** El modelo elige el tipo de consulta de una lista cerrada y propone el tema. El programa reconoce personas, leyes, partidos y fechas, y corrige las contradicciones.
+2. **Buscar.** El programa busca en los datos publicados y arma las cifras, las listas, el enlace y la fecha.
+3. **Redactar.** El modelo escribe una a tres oraciones usando solo los datos hallados.
+4. **Comprobar.** El programa revisa el texto: cada cifra y cada nombre tienen que estar en los datos, y una cifra no puede quedar junto a otra persona. Si algo no coincide, el modelo falla o tarda, se muestra la frase armada por el programa.
+
+La comprobación detecta cifras y nombres ajenos a los datos, no todos los errores de sentido. Por eso la página muestra siempre los datos y el enlace debajo de la respuesta. Lo que el sitio dice de sí mismo (quién lo hace, si es oficial, privacidad) es un texto fijo que el modelo no redacta.
 
 | Archivo | Qué hace |
 |---|---|
 | [`tipos.js`](tipos.js) | Lista cerrada de tipos de consulta. Cada uno corresponde a una herramienta del [servidor MCP](../mcp/README.md). |
 | [`extraer.js`](extraer.js) | Lo que el programa reconoce sin modelo: persona, ley, partido, cámara, fechas, tema. |
 | [`interprete.js`](interprete.js) | El pedido a cada modelo, la lectura de su salida y las comprobaciones. |
+| [`respuestas.js`](respuestas.js) | Busca y arma los datos de cada respuesta. |
+| [`redactar.js`](redactar.js) | El pedido de redacción y la comprobación del texto. |
+| [`generar-calculos.mjs`](generar-calculos.mjs) | Genera `calculos.json`: rankings, cantidades, viajes, salarios, textos del sitio. **Hay que generarlo y volver a desplegar cuando cambian los datos**; todavía no es automático. |
 | [`medicion/`](medicion/) | Preguntas de prueba, calificación y resultados. |
 
-## Resultado
+## Medición del chat
+
+MEDIDA
+
+## Medición de la interpretación (24/12/2026)
+
+Anterior al chat: mide solo el primer paso.
 
 **`glm-4.7-flash` acertó 116 de 122 preguntas reservadas (95 %) y supera el mínimo acordado de 9 de cada 10.** Medición del 24/12/2026, en una sola pasada ([detalle](medicion/resultados-2.md)).
 
@@ -57,13 +73,14 @@ npm test --prefix consultas
 
 Desplegado el 24/12/2026, solo para la versión de prueba del Laboratorio. Volver a desplegarlo o abrirlo al sitio público necesita la autorización del responsable del proyecto (`.github/workflows/consultas.yml`, a mano).
 
-`worker.js` recibe el pedido, `servicio.js` lo atiende, `interprete.js` interpreta la pregunta y `respuestas.js` arma la respuesta con la API pública. El modelo no escribe ningún texto ni cifra de la respuesta.
+`worker.js` recibe el pedido, `servicio.js` lo atiende, `interprete.js` interpreta la pregunta y `respuestas.js` arma la respuesta con la API pública.
 
 ### Pedido
 
 `POST https://congresoabiertopy.com/api/consultas`, con `Content-Type: application/json`. Por ahora solo se atiende desde la versión de prueba del Laboratorio (`ORIGENES` en `wrangler.toml`), no desde el sitio público.
 
 - `pregunta`: texto, hasta 300 caracteres.
+- `anterior` (opcional): la pregunta anterior, para entender "¿y los diputados?". No se guarda.
 - `persona` (opcional): identificador de un legislador, tomado de una opción de la respuesta anterior.
 
 ### Respuesta
@@ -74,9 +91,12 @@ Siempre es JSON con los mismos campos. Los que no corresponden van en `null` o c
 |---|---|
 | `estado` | `respuesta`, `sin_resultados`, `aclarar`, `sin_datos` (el sitio no tiene esos datos), `limite`, `cuota` o `error` |
 | `entendido` | `{ texto, tipo, datos }`. Mostrar siempre `texto` si no es `null` |
-| `mensaje` | Resumen de la respuesta, o qué pasó |
+| `mensaje` | La respuesta, o qué pasó |
+| `pregunta` | La pregunta completa que se respondió: sirve como `anterior` de la siguiente |
+| `redaccion` | Quién escribió `mensaje`: `modelo`, `programa` o `fija` |
+| `seguir` | Preguntas sugeridas para continuar |
 | `cifras` | `[{ etiqueta, valor }]` |
-| `listas` | `[{ titulo, total, elementos }]`. Los elementos tienen `titulo` y, según el caso, `detalle`, `cifras`, `fecha`, `estado`, `partido` y `enlace` (puede ser `null`). `total` puede ser mayor que lo que se muestra |
+| `listas` | `[{ titulo, total, elementos }]`. Los elementos tienen `titulo` y, según el caso, `detalle`, `cifras`, `barra` (0 a 100, para dibujarla), `fecha`, `estado`, `partido` y `enlace` (puede ser `null`). `total` puede ser mayor que lo que se muestra |
 | `opciones` | `[{ texto, detalle?, persona?, pregunta? }]`. Con `pregunta`, enviar esa pregunta. Con `persona`, repetir la pregunta original con ese identificador |
 | `enlaces` | `[{ texto, enlace }]`: búsquedas del sitio, para cuando no hay respuesta |
 | `enlace` | Página con la información completa |
@@ -87,7 +107,7 @@ Estados HTTP: 200 en los cuatro primeros; 400, 403 y 405 (`error`) si el pedido 
 
 ### Privacidad y límite por visitante
 
-Las preguntas no se guardan ni se registran (`observability` desactivado). Se envían a Workers AI para interpretarlas.
+Las preguntas no se guardan ni se registran (`observability` desactivado). Se envían a Workers AI para interpretarlas y redactar la respuesta.
 
 El límite es de 5 preguntas por minuto y usa el contador de Cloudflare. La clave es la dirección IP (en IPv6, solo la red). Cloudflare la usa para contar durante ese minuto; el servicio no la guarda ni la escribe en ningún lado. El conteo es aproximado y separado en cada centro de datos de Cloudflare.
 
@@ -99,7 +119,7 @@ En Windows puede hacer falta `NODE_OPTIONS=--use-system-ca`.
 
 ### Ejemplos
 
-Son respuestas del servicio local, con las listas recortadas a un elemento y las opciones a dos.
+Son respuestas del servicio del 24/12/2026, anteriores al chat: faltan los campos nuevos y cambió el texto de `mensaje`. Van con las listas recortadas a un elemento y las opciones a dos.
 
 **Con resultados.** Pedido: `{"pregunta":"leyes de salud sancionadas en 2024"}`. Estado HTTP 200.
 
@@ -205,7 +225,7 @@ Son respuestas del servicio local, con las listas recortadas a un elemento y las
 }
 ```
 
-**Pregunta no entendida.** Pedido: `{"pregunta":"hola"}`. Estado HTTP 200.
+**Pregunta no entendida.** Pedido: `{"pregunta":"asdf qwer"}`. Estado HTTP 200.
 
 ```json
 {
