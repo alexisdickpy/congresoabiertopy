@@ -1,0 +1,267 @@
+---
+// Videos oficiales de las sesiones de cada cámara (#197, #236) y lo que se votó en ellas. Son enlaces: no se inserta el
+// reproductor ni se carga nada de YouTube. Los datos (lib/grabaciones.js) se descargan al acercarse. El título lo pone la página.
+import { crudo, md, textos } from "../lib/contenido.js";
+import { videos } from "../lib/grabaciones.js";
+import { debateVideosDatos } from "../lib/rutas.js";
+const tx = textos.debate.videos.explorador;
+const v = videos();
+const camaras = ["diputados", "senado"] as const;
+const anios = [...new Set(camaras.flatMap((c) => v[c].sesiones.map((s: any) => s.fecha.slice(0, 4))))].sort().reverse() as string[];
+---
+
+<div class="videos" data-videos data-url={debateVideosDatos()} data-textos={JSON.stringify({ ...tx, tipos: textos.debate.audios.explorador.tipos })}>
+  <noscript><p set:html={md(tx.sinJavascript, { diputados: crudo(v.diputados.datos.canal), senado: crudo(v.senado.datos.canal) })} /></noscript>
+  <form data-filtros hidden>
+    <div class="selector" role="group" aria-label={tx.camara}>
+      {camaras.map((c, i) => <button type="button" data-camara={c} aria-pressed={String(!i)}>{tx.camaras[c]}<small>{v[c].sesiones.length}</small></button>)}
+    </div>
+    <div class="campos">
+      <p><label for="buscar-video">{tx.buscar}</label><input type="search" id="buscar-video" autocomplete="off" aria-describedby="ayuda-video" data-texto /></p>
+      <p><label for="anio-video">{tx.anio}</label><select id="anio-video" data-anio><option value="">{tx.todos}</option>{anios.map((a) => <option>{a}</option>)}</select></p>
+    </div>
+    <p class="chico texto-suave" id="ayuda-video">{tx.ayuda}</p>
+  </form>
+  <p class="chico" role="status" data-estado></p>
+  <ol data-lista></ol>
+  <p><button type="button" data-mas hidden>{tx.mas}</button></p>
+</div>
+
+<script>
+  import { fill } from "../lib/rellenar.js";
+  import { buscarSesiones, nombreDeProyecto } from "../lib/filtroVideos.js";
+  import { duracion } from "../lib/tiempo.js";
+
+  const caja = document.querySelector<HTMLElement>("[data-videos]")!;
+  const tx = JSON.parse(caja.dataset.textos!);
+  const uno = <T extends HTMLElement>(s: string) => caja.querySelector<T>(s)!;
+  const filtros = uno<HTMLFormElement>("[data-filtros]");
+  const texto = uno<HTMLInputElement>("[data-texto]");
+  const anio = uno<HTMLSelectElement>("[data-anio]");
+  const estado = uno("[data-estado]");
+  const lista = uno("[data-lista]");
+  const mas = uno<HTMLButtonElement>("[data-mas]");
+  const camaras = [...caja.querySelectorAll<HTMLButtonElement>("[data-camara]")];
+  const POR_TANDA = 8;
+  /** Proyectos a la vista en cada sesión; el resto se despliega. */
+  const A_LA_VISTA = 2;
+  let datos: any;
+  let camara = camaras[0].dataset.camara!;
+  let encontradas: any[] = [];
+
+  /** Elemento con texto seguro: nada de los datos se interpreta como HTML. */
+  function el(etiqueta: string, { clase, texto: t, ...atributos }: Record<string, string> = {}, ...hijos: (Node | string)[]) {
+    const e = document.createElement(etiqueta);
+    if (clase) e.className = clase;
+    if (t !== undefined) e.textContent = t;
+    for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, v);
+    e.append(...hijos);
+    return e;
+  }
+  const conFecha = (iso: string, opciones: Intl.DateTimeFormatOptions) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("es-PY", { ...opciones, timeZone: "UTC" });
+
+  const proyecto = (p: any) => el("li", {},
+    el("p", { clase: "titulo", texto: nombreDeProyecto(p.titulo), title: p.titulo }),
+    el("p", { clase: "chico" }, ...p.votos.map((v: any) => el("a", { href: v.url, texto: v.resultado ?? tx.verVotacion }))));
+
+  function votado(s: any, hallados: any[]) {
+    const aviso = s.dudoso ? [el("p", { clase: "chico texto-suave", texto: tx.sinSeparar })] : [];
+    if (!s.votado.length && s.dudoso) return aviso;
+    if (!s.votado.length) return [el("p", { clase: "chico texto-suave", texto: tx.sinNominal })];
+    // Si la búsqueda encontró proyectos, esos van primero.
+    const orden = [...hallados, ...s.votado.filter((p: any) => !hallados.includes(p))];
+    const visibles = Math.max(A_LA_VISTA, hallados.length);
+    const resto = orden.slice(visibles);
+    return [
+      el("h5", { texto: tx.seVoto }),
+      el("ul", {}, ...orden.slice(0, visibles).map(proyecto)),
+      ...(resto.length ? [el("details", {}, el("summary", { texto: resto.length === 1 ? tx.verUno : fill(tx.verMas, { cantidad: resto.length }) }), el("ul", {}, ...resto.map(proyecto)))] : []),
+      ...aviso,
+    ];
+  }
+
+  function fila({ sesion: s, hallados }: any) {
+    const tipo = tx.tipos[s.tipo] ?? s.tipo;
+    const nombre = s.numero ? fill(tx.sesion, { tipo, numero: s.numero }) : tipo;
+    const dia = conFecha(s.fecha, { day: "numeric", month: "long", year: "numeric" });
+    const horario = s.fin ? fill(tx.horario, { inicio: s.inicio, fin: s.fin }) : s.inicio ? fill(tx.desdeHora, { inicio: s.inicio }) : "";
+    const enlaces = s.videos.map((v: any, k: number) => {
+      const a = el("a", { clase: "boton chico", href: v.url, texto: s.videos.length > 1 ? fill(tx.verParte, { n: k + 1 }) : tx.ver });
+      a.append(el("span", { clase: "solo-lectores", texto: ` (${nombre}, ${dia})` }));
+      return a;
+    });
+    if (s.audios) enlaces.push(el("a", { clase: "chico", href: s.audios, texto: tx.audios }));
+    if (s.oficial) enlaces.push(el("a", { clase: "chico", href: s.oficial, texto: tx.oficial }));
+    const desde = s.videos[0].desde;
+    return el("li", {},
+      el("p", { clase: "dia" }, el("time", { datetime: s.fecha }, el("strong", { texto: String(Number(s.fecha.slice(8))) }), conFecha(s.fecha, { month: "short" }).replace(".", ""), el("br"), s.fecha.slice(0, 4))),
+      el("div", {},
+        el("h4", { texto: nombre }),
+        ...(horario ? [el("p", { clase: "chico texto-suave", texto: horario })] : []),
+        el("p", { clase: "enlaces" }, ...enlaces),
+        ...(desde ? [el("p", { clase: "chico texto-suave", texto: fill(tx.empieza, { minuto: duracion(desde) }) })] : []),
+        ...(s.tipoDelTitulo ? [el("p", { clase: "chico texto-suave", texto: tx.tipoDelTitulo })] : []),
+        ...votado(s, hallados)));
+  }
+
+  function sumar() {
+    const nuevas = encontradas.slice(lista.children.length, lista.children.length + POR_TANDA).map(fila);
+    lista.append(...nuevas);
+    mas.hidden = lista.children.length >= encontradas.length;
+    return nuevas;
+  }
+  function aplicar() {
+    encontradas = buscarSesiones(datos[camara], { texto: texto.value, anio: anio.value });
+    estado.textContent = !encontradas.length ? tx.ninguna : encontradas.length === 1 ? tx.una : fill(tx.varias, { cantidad: encontradas.length });
+    lista.replaceChildren();
+    sumar();
+  }
+
+  for (const b of camaras) b.addEventListener("click", () => {
+    camara = b.dataset.camara!;
+    for (const x of camaras) x.setAttribute("aria-pressed", String(x === b));
+    aplicar();
+  });
+  mas.addEventListener("click", () => sumar()[0]?.querySelector("a")?.focus());
+  let espera: ReturnType<typeof setTimeout>;
+  texto.addEventListener("input", () => {
+    clearTimeout(espera);
+    espera = setTimeout(aplicar, 150);
+  });
+  anio.addEventListener("change", aplicar);
+  filtros.addEventListener("submit", (e) => e.preventDefault());
+
+  estado.textContent = tx.cargando;
+  const vista = new IntersectionObserver((entradas) => {
+    if (!entradas.some((e) => e.isIntersecting)) return;
+    vista.disconnect();
+    fetch(caja.dataset.url!)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d) => {
+        datos = d;
+        filtros.hidden = false;
+        aplicar();
+      })
+      .catch(() => (estado.textContent = tx.error));
+  }, { rootMargin: "800px" });
+  vista.observe(caja);
+</script>
+
+<style is:global>
+  .videos {
+    max-width: 52rem;
+  }
+  .videos [hidden] {
+    display: none !important;
+  }
+  .videos .selector {
+    display: inline-flex;
+    margin-bottom: var(--espacio-3);
+  }
+  .videos .selector button {
+    border-radius: 0;
+    background: none;
+    color: var(--color-texto);
+  }
+  .videos .selector button + button {
+    margin-left: calc(-1 * var(--borde-ancho));
+  }
+  .videos .selector button[aria-pressed="true"] {
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+  }
+  .videos .selector small {
+    display: block;
+    font-weight: var(--peso-normal);
+  }
+  .videos .campos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 10rem;
+    gap: 0 var(--espacio-4);
+  }
+  .videos .campos p {
+    margin: 0 0 var(--espacio-2);
+  }
+  .videos .campos input,
+  .videos .campos select {
+    width: 100%;
+    max-width: none;
+  }
+  .videos ol,
+  .videos ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .videos ol > li {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: var(--espacio-4);
+    padding: var(--espacio-4) 0;
+    border-top: var(--borde-grueso) solid var(--color-acento);
+  }
+  .videos .dia {
+    margin: 0;
+    color: var(--color-texto-suave);
+    text-align: center;
+  }
+  .videos .dia strong {
+    display: block;
+    color: var(--color-texto);
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-1);
+    line-height: 1;
+  }
+  .videos h4,
+  .videos h5,
+  .videos h4 + p {
+    margin: 0;
+  }
+  .videos h5 {
+    font-size: var(--tamano-chico);
+  }
+  .videos .enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-2) var(--espacio-4);
+    margin: var(--espacio-3) 0;
+  }
+  .videos ul li {
+    padding: var(--espacio-2) 0;
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
+  }
+  .videos ul p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--espacio-4);
+    margin: 0;
+  }
+  /* Los títulos oficiales pueden ser muy largos: tres líneas y el resto en la página de la votación. */
+  .videos ul .titulo {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-size: var(--tamano-chico);
+  }
+  .videos summary {
+    padding: var(--espacio-2) 0;
+    cursor: pointer;
+    font-size: var(--tamano-chico);
+  }
+  @media (max-width: 40rem) {
+    .videos .campos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .videos ol > li {
+      grid-template-columns: 3rem minmax(0, 1fr);
+      gap: var(--espacio-3);
+    }
+    .videos .dia strong {
+      font-size: var(--tamano-titulo-2);
+    }
+  }
+</style>

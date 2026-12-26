@@ -1,8 +1,9 @@
 {
   "titulo": "¿De qué se habla en el Congreso?",
-  "descripcion": "Las palabras que más se repiten en los debates de la Cámara de Diputados de Paraguay, por partido, por diputado y en el tiempo, y un buscador de lo que dijo cada uno.",
+  "descripcion": "Las palabras que más se repiten en los debates de la Cámara de Diputados de Paraguay, qué dijo cada uno, y los audios y videos oficiales de las sesiones del Congreso.",
   "intro": "Análisis de las palabras que se dijeron en los debates, del {desde} al {hasta}.",
   "aviso": "**Por ahora, solo Diputados.** Vamos a intentar incorporar al Senado.",
+  "avisoVideos": "Del Senado ya están los [videos de sus sesiones]({videos}).",
   "lectura": "Repetir una palabra no dice si se habló a favor o en contra.",
   "ayuda": "Más grande, más repetida. Toca cualquier palabra para ver quién la dijo, cuándo y en qué frase.",
   "secciones": "En esta página",
@@ -123,6 +124,99 @@
     "partidosNota": "De todas las intervenciones de sus diputados, en cuántas aparece.",
     "deTotal": "{cantidad} de {total}"
   },
+  "audios": {
+    "titulo": "Escuchar las sesiones de Diputados",
+    "intro": "Elige una sesión o un diputado y toca una cara para escuchar. Son {audios} audios oficiales, desde el {desde}.",
+    "explorador": {
+      "sesion": "Sesión",
+      "diputado": "Diputado",
+      "elegir": "Elegir un diputado",
+      "anterior": "← Anterior",
+      "siguiente": "Siguiente →",
+      "cargando": "Cargando…",
+      "error": "No se pudieron cargar los datos. Prueba de nuevo en un momento.",
+      "sinJavascript": "Para elegir y escuchar hace falta JavaScript. Los audios también están en la [página de la Cámara]({fuente}).",
+      "oradores": "Oradores",
+      "oradoresNota": "En el orden en que hablaron. Toca una cara para escuchar.",
+      "temas": "Temas tratados",
+      "temasNota": "El debate de cada punto, con todas las voces en un mismo audio.",
+      "tramite": "Trámite de la sesión",
+      "sinOradores": "La página de esta sesión no tiene audios por orador.",
+      "transcripcion": "Leer la transcripción (PDF)",
+      "sinTranscripcion": "Sin transcripción en el listado oficial",
+      "video": "Ver el video",
+      "videoParte": "Ver el video, parte {n}",
+      "oficial": "Página oficial de la sesión",
+      "archivo": "Audio oficial",
+      "expediente": "Expediente {numero}",
+      "deDiputado": "{cantidad} audios de {nombre}",
+      "unoDeDiputado": "1 audio de {nombre}",
+      "ficha": "Ver su ficha",
+      "escuchar": "Escuchar",
+      "suena": "Ahora suena",
+      "cerrar": "Cerrar",
+      "proximo": "Siguiente",
+      "sinUnir": "Nombre sin confirmar",
+      "dudoso": "El nombre del archivo no coincide con este orador: el audio puede ser de otra persona.",
+      "noSuena": "No se pudo reproducir. Prueba con el enlace al audio oficial.",
+      "tipos": {
+        "ORDINARIA": "Ordinaria",
+        "EXTRAORDINARIA": "Extraordinaria",
+        "ESPECIAL": "Especial",
+        "PREPARATORIA": "Preparatoria"
+      },
+      "mas": "Mostrar más"
+    }
+  },
+  "videos": {
+    "titulo": "Ver las sesiones de las dos cámaras",
+    "intro": "La grabación oficial de cada sesión, desde julio de 2023, y lo que se votó ese día. Los videos se abren en YouTube.",
+    "cobertura": {
+      "titulo": "De cada 100 sesiones, cuántas tienen grabación",
+      "videosDiputados": "Videos de Diputados",
+      "videosSenado": "Videos del Senado",
+      "audiosDiputados": "Audios de Diputados, desde 2025",
+      "cifra": "{cantidad} de {total} ({porcentaje})",
+      "nota": "De Diputados falta el video de {cantidad} sesiones: {breves} duraron 15 minutos o menos, casi siempre por falta de quórum."
+    },
+    "explorador": {
+      "camara": "Cámara",
+      "camaras": {
+        "diputados": "Diputados",
+        "senado": "Senado"
+      },
+      "sinJavascript": "Las grabaciones necesitan JavaScript para elegirse. Los videos también están en YouTube: [Diputados]({diputados}) y [Senado]({senado}).",
+      "cargando": "Cargando…",
+      "error": "No se pudieron cargar los datos. Prueba de nuevo en un momento.",
+      "buscar": "Buscar una sesión",
+      "anio": "Año",
+      "todos": "Todos",
+      "ayuda": "Por palabras del proyecto, fecha o tipo: “pensión”, “diciembre 2026”, “16/12/2026”. Busca en los proyectos con votación nominal, no en lo que se dice en el video.",
+      "ninguna": "Ninguna sesión coincide. Prueba con menos palabras o con otro año.",
+      "una": "1 sesión",
+      "varias": "{cantidad} sesiones",
+      "sesion": "{tipo} N.º {numero}",
+      "horario": "De {inicio} a {fin}",
+      "desdeHora": "Desde las {inicio}",
+      "ver": "Ver en YouTube",
+      "verParte": "Ver parte {n} en YouTube",
+      "empieza": "El video se abre donde empieza la sesión, en {minuto}.",
+      "audios": "Escuchar por orador",
+      "oficial": "Sesión en el sitio oficial",
+      "seVoto": "Qué se votó",
+      "verMas": "Ver {cantidad} más",
+      "verUno": "Ver 1 más",
+      "verVotacion": "Ver la votación",
+      "sinNominal": "No encontramos votaciones nominales de proyectos en esta sesión. Eso no quiere decir que no se haya votado.",
+      "sinSeparar": "Ese día hubo dos sesiones del mismo tipo: hay votaciones en los datos abiertos que no se sabe a cuál corresponden.",
+      "tipoDelTitulo": "Ordinaria o extraordinaria, según el título del video.",
+      "mas": "Mostrar más"
+    },
+    "sinUnir": {
+      "ver": "Otros {cantidad} videos del canal del Senado",
+      "intro": "No se pudieron unir a una sesión por su título, que se muestra tal cual."
+    }
+  },
   "metodo": {
     "titulo": "Cómo se hizo",
     "puntos": [
@@ -136,6 +230,9 @@
       "**Partido:** el actual de cada diputado, para todo el período.",
       "**Qué dijo cada uno:** los fragmentos son literales y breves. Para entender qué quiso decir alguien hay que leer la intervención completa. No hay resúmenes ni se clasifica a nadie a favor o en contra. Lo que no se pudo unir con seguridad a un diputado figura sin atribuir, con el rótulo del diario.",
       "**Cómo busca:** no distingue tildes ni mayúsculas, y busca la palabra tal como se escribe: “jubilado” no trae “jubilados”. Si algo no aparece, puede ser que se haya transcripto de otra forma: no prueba que no se haya dicho.",
+      "**Audios:** los publica la Cámara de Diputados en [Sesión Digital]({sesionDigital}), desde enero de 2025, y se escuchan desde su sitio. Tienen audio propio, casi siempre, los del espacio de oradores: quien habló en el debate de un proyecto está dentro del audio de ese tema. La cantidad de audios no mide el trabajo de nadie.",
+      "**Videos de Diputados:** el [canal TV Cámara]({canalDiputados}) no dice en el título qué sesión es. Cada video se une a la sesión que coincide con su horario, según Sesión Digital o el Diario de Sesiones.",
+      "**Videos del Senado:** el [canal del Diario de Sesiones]({canalSenado}) sí lo dice. Cada video se une solo si coinciden la fecha y el número de la sesión. El Senado no publica audios por orador que hayamos encontrado.",
       "**Última lectura:** {leido}. [Más detalles en la metodología]({metodologia})."
     ],
     "descargar": "Descargar los conteos (JSON)"

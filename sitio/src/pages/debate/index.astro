@@ -1,15 +1,19 @@
 ---
 // Debate (#194, #198): de qué se habla en la Cámara de Diputados, según los Diarios de Sesiones. Primero las nubes: lo que
 // más se repite y lo distintivo de cada partido, trimestre y diputado (lib/palabras.js); después, el buscador de lo que
-// dijo cada uno (lib/debates.js). Sin JavaScript se ven todas las nubes seguidas. El Senado todavía no está.
+// dijo cada uno (lib/debates.js) y, al final, los audios y videos oficiales de las sesiones (lib/grabaciones.js). Sin
+// JavaScript se ven todas las nubes seguidas. Del Senado solo hay videos.
 import Base from "../../layouts/Base.astro";
+import AudiosSesiones from "../../components/AudiosSesiones.astro";
 import BuscadorDebates from "../../components/BuscadorDebates.astro";
 import FotoLegislador from "../../components/FotoLegislador.astro";
 import NubePalabras from "../../components/NubePalabras.astro";
 import PalabrasMasUsadas from "../../components/PalabrasMasUsadas.astro";
 import PalabrasPartidos from "../../components/PalabrasPartidos.astro";
+import VideosSesiones from "../../components/VideosSesiones.astro";
 import { crudo, fill, md, textos } from "../../lib/contenido.js";
 import { debates } from "../../lib/debates.js";
+import { audios, SESION_BREVE, videos } from "../../lib/grabaciones.js";
 import { MINIMO_DIPUTADO, MINIMO_SESIONES, MINIMO_USOS, palabras } from "../../lib/palabras.js";
 import * as rutas from "../../lib/rutas.js";
 const tx = textos.debate;
@@ -22,12 +26,23 @@ const nombreTrimestre = (t: any) => fill(tx.tiempo.nombre, { orden: orden(t), an
 const masHablado = Math.max(...p.trimestres.map((t: any) => t.palabras));
 const anios = [...new Set(p.trimestres.map((t: any) => t.id.slice(0, 4)))] as string[];
 const primero = p.diputados.find((d: any) => d.compara).id;
+const escuchar = audios();
+const ver = videos();
+const porcentaje = (x: number) => x.toLocaleString("es-PY", { style: "percent", maximumFractionDigits: 1 });
+const cobertura = [
+  [tx.videos.cobertura.videosDiputados, ver.diputados.sesiones.length, ver.diputados.total],
+  [tx.videos.cobertura.videosSenado, ver.senado.sesiones.length, ver.senado.total],
+  [tx.videos.cobertura.audiosDiputados, escuchar.sesiones.length, escuchar.oficiales],
+] as [string, number, number][];
 const valores = {
   fuente: crudo(p.datos.fuente),
   leido: fecha(p.datos.leido),
   atribuido: `${(p.atribuido * 100).toLocaleString("es-PY", { maximumFractionDigits: 1 })}%`,
   usos: MINIMO_USOS,
   metodologia: crudo(rutas.metodologia(rutas.anclasMetodologia.debate)),
+  sesionDigital: crudo(escuchar.datos.fuente),
+  canalDiputados: crudo(ver.diputados.datos.canal),
+  canalSenado: crudo(ver.senado.datos.canal),
 };
 const cifras = [
   [p.sesiones.length, tx.cifras.sesiones],
@@ -41,6 +56,8 @@ const secciones = [
   ["por-trimestre", tx.tiempo.titulo, "M4 20h16M6 20v-6M11 20V6M16 20v-9"],
   ["por-diputado", tx.diputados.titulo, "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c.5-4 3.5-6 8-6s7.5 2 8 6"],
   [rutas.anclaBuscadorDebate, tx.buscador.titulo, "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M16 16l5 5"],
+  [rutas.anclaAudios, tx.audios.titulo, "M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z"],
+  [rutas.anclaVideos, tx.videos.titulo, "M3 5h18v14H3zM10 9l5 3-5 3z"],
 ] as const;
 ---
 
@@ -48,7 +65,7 @@ const secciones = [
   <div class="pagina-debate">
   <h1>{tx.titulo}</h1>
   <p class="lectura">{fill(tx.intro, { desde: fecha(p.sesiones[0].fecha), hasta: fecha(p.sesiones.at(-1).fecha) })}</p>
-  <p class="lectura" set:html={md(tx.aviso)} />
+  <p class="lectura" set:html={`${md(tx.aviso)} ${md(tx.avisoVideos, { videos: crudo(`#${rutas.anclaVideos}`) })}`} />
   <dl class="cifras">
     {cifras.map(([n, nombre]) => <div><dt>{nombre}</dt><dd>{numero(n)}</dd></div>)}
   </dl>
@@ -142,6 +159,36 @@ const secciones = [
     <BuscadorDebates diputados={dichos.diputados} fuente={p.datos.fuente} />
   </section>
 
+  <section id={rutas.anclaAudios} aria-labelledby="titulo-audios">
+    <h2 id="titulo-audios">{tx.audios.titulo}</h2>
+    <p class="lectura">{fill(tx.audios.intro, { audios: numero(escuchar.total), desde: fecha(escuchar.sesiones[0].fecha) })}</p>
+    <AudiosSesiones />
+  </section>
+
+  <section id={rutas.anclaVideos} aria-labelledby="titulo-videos">
+    <h2 id="titulo-videos">{tx.videos.titulo}</h2>
+    <p class="lectura">{tx.videos.intro}</p>
+    <h3 class="chico">{tx.videos.cobertura.titulo}</h3>
+    <ul class="cobertura">
+      {cobertura.map(([nombre, cantidad, total]) => (
+        <li>
+          <span>{nombre}</span>
+          <strong>{fill(tx.videos.cobertura.cifra, { cantidad, total, porcentaje: porcentaje(cantidad / total) })}</strong>
+          <span class="pista" aria-hidden="true"><span style={`width:${((cantidad / total) * 100).toFixed(1)}%`}></span></span>
+        </li>
+      ))}
+    </ul>
+    <p class="lectura chico texto-suave">{fill(tx.videos.cobertura.nota, { cantidad: ver.diputados.sinVideo.length, breves: ver.diputados.sinVideo.filter((s: any) => s.minutos !== null && s.minutos <= SESION_BREVE).length })}</p>
+    <VideosSesiones />
+    {ver.senado.datos.sinUnir.length > 0 && (
+      <details class="lectura chico">
+        <summary>{fill(tx.videos.sinUnir.ver, { cantidad: ver.senado.datos.sinUnir.length })}</summary>
+        <p>{tx.videos.sinUnir.intro}</p>
+        <ul>{ver.senado.datos.sinUnir.map((v: any) => <li><a href={rutas.youtube(v.id)}>{v.titulo}</a></li>)}</ul>
+      </details>
+    )}
+  </section>
+
   <section aria-labelledby="como-se-hizo">
     <h2 id="como-se-hizo">{tx.metodo.titulo}</h2>
     <ul class="lectura chico metodo">
@@ -221,7 +268,7 @@ const secciones = [
   }
   .secciones ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     gap: var(--espacio-3);
     margin: var(--espacio-5) 0 var(--espacio-6);
     padding: 0;
@@ -346,6 +393,29 @@ const secciones = [
   .caras button[aria-pressed="true"] {
     outline: var(--foco-ancho) solid var(--color-acento);
     outline-offset: 2px;
+  }
+  .cobertura {
+    max-width: 52rem;
+    margin: var(--espacio-3) 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cobertura li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--espacio-4);
+    margin-bottom: var(--espacio-3);
+  }
+  .cobertura .pista {
+    flex-basis: 100%;
+    height: 0.9rem;
+    background: var(--color-superficie);
+  }
+  .cobertura .pista span {
+    display: block;
+    height: 100%;
+    background: var(--color-acento);
   }
   .metodo li {
     margin-bottom: var(--espacio-2);

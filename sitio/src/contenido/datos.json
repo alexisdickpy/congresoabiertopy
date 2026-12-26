@@ -43,6 +43,7 @@
     "salariosDeLegisladores": "Montos que figuran cada mes a nombre de cada legislador en la nómina de su cámara: dieta, gastos de representación y otros conceptos. No es el sueldo neto.",
     "masVotacionesDeDiputados": "Votaciones de la Cámara de Diputados leídas de las planillas que publica en Sesión Digital, desde enero de 2025, con el voto de cada diputado. Es una lectura propia.",
     "palabrasDeDebates": "Cuántas veces dijo cada palabra cada diputado en los debates de la cámara, según el Diario de Sesiones. Son conteos, sin el texto.",
+    "audiosDeDiputados": "Audios oficiales de las sesiones de la Cámara de Diputados, por orador y por tema, desde enero de 2025: enlace, duración y diputado. No incluye los audios.",
     "viajesOficiales": "Viajes oficiales de los legisladores según las listas que publica cada cámara: fechas, destino, motivo e informe, y el viático en el Senado."
   }
 }

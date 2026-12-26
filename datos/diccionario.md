@@ -619,3 +619,81 @@ Se publica en `propios/debates/*.json`.
 | `intervenciones.encabezado` | propio | texto | Quién habla, como figura en el diario. |
 | `intervenciones.idLegislador` | propio | entero | Diputado al que se unió; `null` si no se pudo unir con seguridad. |
 | `intervenciones.paginas` | propio | lista | Página del PDF y texto dicho en ella. `[…]` reemplaza una decisión que anota el diario, como “-APROBADO-”. |
+
+## audios-diputados
+
+Audios oficiales de las sesiones de la Cámara de Diputados que publica Sesión Digital, desde enero de 2025. Son enlaces: los audios no se copian.
+
+Se publica en `propios/audios-diputados.json`.
+
+| Campo | Origen | Tipo | Descripción |
+|---|---|---|---|
+| `fuente` | propio | texto | Página donde la cámara publica las sesiones. |
+| `leido` | propio | fecha | Última lectura (`aaaa-mm-dd`). |
+| `sesiones` | propio | lista | Una por sesión, de la más antigua a la más reciente. |
+| `sesiones.id` | propio | texto | Código de la sesión en Sesión Digital. |
+| `sesiones.fecha` | propio | fecha | Fecha de la sesión (`aaaa-mm-dd`). |
+| `sesiones.tipo` | propio | texto | Tipo de sesión. |
+| `sesiones.titulo` | propio | texto | Título de la página de la sesión. |
+| `sesiones.url` | propio | texto | Página oficial de la sesión. |
+| `sesiones.diario` | propio | texto | Diario de Sesiones en PDF; `null` si no figura en el listado oficial. |
+| `sesiones.audios` | propio | lista | Audios, en el orden de la página. |
+| `sesiones.audios.url` | propio | texto | Audio oficial (MP3). |
+| `sesiones.audios.hora` | propio | texto | Hora que figura en la página; `null` si no figura. |
+| `sesiones.audios.segundos` | propio | entero | Duración calculada; `null` si no se pudo. |
+| `sesiones.audios.bytes` | propio | entero | Tamaño del archivo; `null` si el enlace no respondió. |
+| `sesiones.audios.orador` | propio | texto | Orador, como lo escribe la cámara. Solo en los audios de un orador. |
+| `sesiones.audios.idLegislador` | propio | entero | Diputado al que se unió; `null` si no se pudo unir con seguridad. |
+| `sesiones.audios.dudoso` | propio | booleano | Si el nombre del archivo contradice al orador anunciado. |
+| `sesiones.audios.asunto` | propio | texto | Tema tratado, como lo escribe la cámara. Solo en los audios de un tema. |
+| `sesiones.audios.expediente` | propio | texto | Expediente del tema; `null` si no figura. |
+| `sesiones.audios.proyecto` | propio | entero | Identificador del proyecto en los datos oficiales; `null` si no se pudo unir. |
+| `sesiones.audios.resultado` | propio | texto | Resultado que declara la página; `null` si no figura. |
+
+## videos-diputados
+
+Sesiones de la Cámara de Diputados y sus grabaciones en el canal oficial de YouTube, unidas por horario. Está solo en el repositorio del proyecto; en el sitio se consulta en la página Debate. Se renueva cada semana, como piden las condiciones de YouTube.
+
+Se publica en `propios/videos-diputados.json`.
+
+| Campo | Origen | Tipo | Descripción |
+|---|---|---|---|
+| `canal` | propio | texto | Canal oficial. |
+| `leido` | propio | fecha | Última lectura (`aaaa-mm-dd`). |
+| `sesiones` | propio | lista | Todas las sesiones, de la más antigua a la más reciente. |
+| `sesiones.id` | propio | texto | Código en Sesión Digital; `null` antes de 2025. |
+| `sesiones.fecha` | propio | fecha | Fecha (`aaaa-mm-dd`). |
+| `sesiones.tipo` | propio | texto | Tipo de sesión. |
+| `sesiones.inicio` | propio | texto | Hora de apertura, de Sesión Digital o del Diario de Sesiones; `null` si no figura. |
+| `sesiones.fin` | propio | texto | Hora de cierre; `null` si no se conoce. |
+| `sesiones.url` | propio | texto | Página oficial de la sesión; `null` si no se encontró. |
+| `sesiones.videos` | propio | lista | Videos de la sesión, en orden; vacía si no se encontró ninguno. |
+| `sesiones.videos.id` | propio | texto | Identificador del video en YouTube. |
+| `sesiones.videos.desde` | propio | entero | Segundo del video en que se abre la sesión; `null` si es desde el comienzo o no se sabe. |
+
+## videos-senado
+
+Grabaciones de las sesiones de la Cámara de Senadores en su canal oficial de YouTube. Está solo en el repositorio del proyecto; en el sitio se consulta en la página Debate. Se renueva cada semana, como piden las condiciones de YouTube.
+
+Se publica en `propios/videos-senado.json`.
+
+| Campo | Origen | Tipo | Descripción |
+|---|---|---|---|
+| `canal` | propio | texto | Canal oficial. |
+| `actas` | propio | texto | Página de actas que confirma las sesiones recientes. |
+| `leido` | propio | fecha | Última lectura (`aaaa-mm-dd`). |
+| `ultima` | propio | entero | Número de la última sesión conocida. |
+| `sesiones` | propio | lista | Sesiones con video, de la más antigua a la más reciente. |
+| `sesiones.numero` | propio | entero | Número de sesión en el período. |
+| `sesiones.fecha` | propio | fecha | Fecha (`aaaa-mm-dd`). |
+| `sesiones.tipo` | propio | texto | Tipo de sesión. |
+| `sesiones.inicio` | propio | texto | Hora de inicio en la página de actas; `null` si no figura. |
+| `sesiones.fin` | propio | texto | Hora de cierre; `null` si no figura. |
+| `sesiones.url` | propio | texto | Sesión en SILpy; `null` si no se encontró. |
+| `sesiones.videos` | propio | lista | Identificadores de los videos en YouTube, en orden. |
+| `sesiones.tipoDelTitulo` | propio | booleano | Si el tipo de sesión sale solo del título del video. |
+| `sinUnir` | propio | lista | Videos que no se pudieron unir a una sesión. |
+| `sinUnir.id` | propio | texto | Identificador del video en YouTube. |
+| `sinUnir.titulo` | propio | texto | Título original. |
+| `sinUnir.fecha` | propio | fecha | Fecha del título; `null` si no la tiene. |
+| `sinUnir.motivo` | propio | texto | Por qué no se unió. |
