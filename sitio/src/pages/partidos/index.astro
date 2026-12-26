@@ -82,7 +82,7 @@ const temas = votosPorTema(periodo);
   <section class="palabras" id={rutas.anclaPalabrasPartidos} aria-labelledby="titulo-palabras">
     <h2 id="titulo-palabras">{txd.partidos.titulo}</h2>
     <p class="lectura" set:html={md(txd.aviso)} />
-    <p class="lectura">{txd.partidos.enPortada}</p>
+    <p class="lectura">{txd.partidos.enPartidos}</p>
     <PalabrasPartidos />
     <p class="chico" set:html={md(txd.partidos.verMas, { url: crudo(rutas.debate()) })} />
   </section>

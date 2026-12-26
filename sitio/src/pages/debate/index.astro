@@ -6,6 +6,7 @@ import Base from "../../layouts/Base.astro";
 import BuscadorDebates from "../../components/BuscadorDebates.astro";
 import FotoLegislador from "../../components/FotoLegislador.astro";
 import NubePalabras from "../../components/NubePalabras.astro";
+import PalabrasMasUsadas from "../../components/PalabrasMasUsadas.astro";
 import PalabrasPartidos from "../../components/PalabrasPartidos.astro";
 import { crudo, fill, md, textos } from "../../lib/contenido.js";
 import { debates } from "../../lib/debates.js";
@@ -16,11 +17,6 @@ const p = palabras();
 const dichos = debates();
 const numero = (n: number) => n.toLocaleString("es-PY");
 const fecha = (iso: string) => iso.split("-").reverse().join("/");
-const parte = (n: number) => (n / p.totalTodos).toLocaleString("es-PY", { style: "percent", maximumFractionDigits: 2 });
-const listas = [
-  { id: "palabras", titulo: tx.masUsadas.palabras, filas: p.masUsadas },
-  { id: "frases", titulo: tx.masUsadas.frases, filas: p.frases },
-];
 const orden = (t: any) => tx.tiempo.ordenes[Number(t.id.at(-1)) - 1];
 const nombreTrimestre = (t: any) => fill(tx.tiempo.nombre, { orden: orden(t), anio: t.id.slice(0, 4) });
 const masHablado = Math.max(...p.trimestres.map((t: any) => t.palabras));
@@ -65,23 +61,10 @@ const secciones = [
     </ul>
   </nav>
 
-  <section aria-labelledby="mas-usadas" data-elector data-inicial="palabras">
+  <section aria-labelledby="mas-usadas">
     <h2 id="mas-usadas">{tx.masUsadas.titulo}</h2>
     <p class="lectura">{tx.ayuda}</p>
-    <div class="selector" role="group" aria-label={tx.masUsadas.ver} data-botones hidden>
-      {listas.map((l) => <button type="button" data-elige={l.id}>{l.titulo}</button>)}
-    </div>
-    {listas.map((l) => (
-      <div data-panel={l.id}>
-        <NubePalabras lista={l.filas} nombre={l.titulo} medidas={{ ancho: 1100, alto: 500, minimo: 15, maximo: l.id === "frases" ? 60 : 92 }} chica={{ ancho: 380, alto: 520, minimo: 14, maximo: l.id === "frases" ? 32 : 54, cuantas: l.id === "frases" ? 24 : 48 }} />
-        <details class="chico">
-          <summary>{tx.masUsadas.numeros}</summary>
-          <p class="texto-suave">{tx.masUsadas.numerosNota}</p>
-          <ol class="numeros">{l.filas.map((t: any) => <li>{t.texto} <span class="texto-suave">{fill(tx.masUsadas.numero, { usos: numero(t.usos), porcentaje: parte(t.usos) })}</span></li>)}</ol>
-        </details>
-      </div>
-    ))}
-    <p class="lectura chico texto-suave">{tx.masUsadas.intro}</p>
+    <PalabrasMasUsadas />
   </section>
 
   <section id={rutas.anclaPalabrasPartidos} aria-labelledby="por-partido">
@@ -170,22 +153,11 @@ const secciones = [
 </Base>
 
 <script>
+  import { elector } from "../../lib/elector.js";
   import { normalizar } from "../../lib/texto.js";
 
-  // Elector: los botones con data-elige muestran un solo panel de su sección.
   const electores = new Map<HTMLElement, (id: string) => void>();
-  for (const seccion of document.querySelectorAll<HTMLElement>("[data-elector]")) {
-    const botones = [...seccion.querySelectorAll<HTMLElement>("[data-elige]")];
-    const paneles = [...seccion.querySelectorAll<HTMLElement>("[data-panel]")];
-    const elegir = (id: string) => {
-      for (const b of botones) b.setAttribute("aria-pressed", String(b.dataset.elige === id));
-      for (const x of paneles) x.hidden = x.dataset.panel !== id;
-    };
-    electores.set(seccion, elegir);
-    for (const b of botones) b.addEventListener("click", () => elegir(b.dataset.elige!));
-    for (const x of seccion.querySelectorAll<HTMLElement>("[data-botones]")) x.hidden = false;
-    elegir(seccion.dataset.inicial!);
-  }
+  for (const seccion of document.querySelectorAll<HTMLElement>(".pagina-debate > [data-elector]")) electores.set(seccion, elector(seccion));
 
   // Recorrido por los trimestres: solo si se lo pide, y se detiene al elegir uno a mano.
   const boton = document.querySelector<HTMLElement>("[data-reproducir]")!;
@@ -305,31 +277,6 @@ const secciones = [
   }
   [hidden] {
     display: none !important;
-  }
-  .selector {
-    display: flex;
-    margin-bottom: var(--espacio-4);
-  }
-  .selector button {
-    border-color: var(--color-borde-fuerte);
-    border-radius: 0;
-    color: var(--color-texto);
-  }
-  .selector button + button {
-    border-left: 0;
-  }
-  .selector button[aria-pressed="true"] {
-    border-color: var(--color-acento);
-    background: var(--color-acento);
-    color: var(--color-sobre-acento);
-    font-weight: var(--peso-fuerte);
-  }
-  details {
-    margin: var(--espacio-3) 0;
-  }
-  .numeros {
-    columns: 11rem;
-    margin-top: var(--espacio-3);
   }
   .linea-tiempo {
     display: flex;

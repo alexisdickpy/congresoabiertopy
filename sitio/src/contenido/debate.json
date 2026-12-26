@@ -29,7 +29,7 @@
     "variosDiputados": "{cantidad} diputados hablaron",
     "sinMinimo": "Habló menos de {minimo} palabras: no alcanza para comparar.",
     "nota": "Se usa el partido actual de cada diputado para todo el período. En los partidos con un solo diputado, son las palabras de esa persona.",
-    "enPortada": "Cada nube reúne las palabras que ese partido usa bastante más que los demás. Más grande, más repetida. Toca una para leer qué se dijo.",
+    "enPartidos": "Cada nube reúne las palabras que ese partido usa bastante más que los demás. Más grande, más repetida. Toca una para leer qué se dijo.",
     "verMas": "[Ver el análisis completo y buscar cualquier palabra]({url})"
   },
   "tiempo": {

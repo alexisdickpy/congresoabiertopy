@@ -591,7 +591,7 @@ test("mapa de diputados: una zona por departamento, la lista con cada diputado, 
   assert.ok(portada.includes(`href="${rutas.mapaDiputados()}#${m.zonas[0].ancla}"`));
   assert.ok(portada.includes('class="mapa-lista" hidden') && portada.includes('id="mapa-detalle"'), "En la portada, la lista oculta alimenta el detalle");
   // Orden de la portada (#92): más "rebeldes", coincidencia, votan parecido, palabras (#194), test, MCP y API (#218), leyes por tema, mapa y votaciones.
-  const orden = ['data-analisis="rankings"', 'data-analisis="coincidencia"', 'data-analisis="parecidos"', `id="${rutas.anclaPalabrasPartidos}"`, 'id="test-portada"', 'class="usar-datos"', 'id="titulo-cuadro-temas"', 'id="mapa-portada"', 'data-analisis="votaciones"'].map((m) => portada.indexOf(m));
+  const orden = ['data-analisis="rankings"', 'data-analisis="coincidencia"', 'data-analisis="parecidos"', `id="${rutas.anclaPalabras}"`, 'id="test-portada"', 'class="usar-datos"', 'id="titulo-cuadro-temas"', 'id="mapa-portada"', 'data-analisis="votaciones"'].map((m) => portada.indexOf(m));
   assert.ok(orden.every((n, i) => n >= 0 && (i === 0 || n > orden[i - 1])), `Orden de la portada ${orden}`);
   assert.ok(texto(rutas.mapaDiputados()).includes(fijo(textos.legisladores.mapa.diputadosEnEjercicioEnEl)));
   assert.ok(html.includes("Natural Earth"));
@@ -1560,11 +1560,12 @@ test("Debate: primero las nubes y después el buscador, con todos los archivos q
   assert.ok(!existsSync(join(dist, "datos", "propios", "debates")), "El texto de los debates está dos veces");
 });
 
-test("las nubes de cada partido están en Debate, en Partidos antes de sus temas y en la portada, y aclaran que son de Diputados (#194)", () => {
+test("las nubes de cada partido están en Debate y en Partidos, lo que más se repite en Debate y en la portada, y aclaran que son de Diputados (#194)", () => {
   const { partidos } = palabras();
   for (const url of [rutas.debate(), rutas.partidos(), rutas.inicio()]) {
     const html = leer(url);
-    assert.equal([...html.matchAll(/data-nube-partido="/g)].length, partidos.length, url);
+    assert.equal([...html.matchAll(/data-nube-partido="/g)].length, url === rutas.inicio() ? 0 : partidos.length, url);
+    assert.equal(html.includes('data-panel="frases"'), url !== rutas.partidos(), url);
     assert.ok(html.includes(textos.debate.aviso.split("**")[1]), `${url} no aclara que es solo Diputados`);
     for (const [, destino] of html.matchAll(/href="(\/debate\/[^"]*)" data-sugerida/g)) assert.ok(destino.endsWith(`#${rutas.anclaBuscadorDebate}`), destino);
   }

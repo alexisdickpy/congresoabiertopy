@@ -1,0 +1,68 @@
+---
+// Lo que más se repite en los debates de Diputados (#194): una nube de palabras y otra de frases, con un botón para pasar de
+// una a la otra (lib/palabras.js). Va en /debate/ y en la portada. El título lo pone la página.
+import NubePalabras from "./NubePalabras.astro";
+import { fill, textos } from "../lib/contenido.js";
+import { palabras } from "../lib/palabras.js";
+const tx = textos.debate;
+const p = palabras();
+const numero = (n: number) => n.toLocaleString("es-PY");
+const parte = (n: number) => (n / p.totalTodos).toLocaleString("es-PY", { style: "percent", maximumFractionDigits: 2 });
+const listas = [
+  { id: "palabras", titulo: tx.masUsadas.palabras, filas: p.masUsadas },
+  { id: "frases", titulo: tx.masUsadas.frases, filas: p.frases },
+];
+---
+
+<div class="mas-usadas" data-elector data-inicial="palabras">
+  <div class="selector" role="group" aria-label={tx.masUsadas.ver} data-botones hidden>
+    {listas.map((l) => <button type="button" data-elige={l.id}>{l.titulo}</button>)}
+  </div>
+  {listas.map((l) => (
+    <div data-panel={l.id}>
+      <NubePalabras lista={l.filas} nombre={l.titulo} medidas={{ ancho: 1100, alto: 500, minimo: 15, maximo: l.id === "frases" ? 60 : 92 }} chica={{ ancho: 380, alto: 520, minimo: 14, maximo: l.id === "frases" ? 32 : 54, cuantas: l.id === "frases" ? 24 : 48 }} />
+      <details class="chico">
+        <summary>{tx.masUsadas.numeros}</summary>
+        <p class="texto-suave">{tx.masUsadas.numerosNota}</p>
+        <ol class="numeros">{l.filas.map((t: any) => <li>{t.texto} <span class="texto-suave">{fill(tx.masUsadas.numero, { usos: numero(t.usos), porcentaje: parte(t.usos) })}</span></li>)}</ol>
+      </details>
+    </div>
+  ))}
+  <p class="lectura chico texto-suave">{tx.masUsadas.intro}</p>
+</div>
+
+<script>
+  import { elector } from "../lib/elector.js";
+  for (const caja of document.querySelectorAll<HTMLElement>(".mas-usadas")) elector(caja);
+</script>
+
+<style>
+  [hidden] {
+    display: none !important;
+  }
+  .selector {
+    display: flex;
+    margin-bottom: var(--espacio-4);
+  }
+  .selector button {
+    border-color: var(--color-borde-fuerte);
+    border-radius: 0;
+    color: var(--color-texto);
+  }
+  .selector button + button {
+    border-left: 0;
+  }
+  .selector button[aria-pressed="true"] {
+    border-color: var(--color-acento);
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  details {
+    margin: var(--espacio-3) 0;
+  }
+  .numeros {
+    columns: 11rem;
+    margin-top: var(--espacio-3);
+  }
+</style>

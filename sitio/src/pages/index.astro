@@ -5,7 +5,7 @@ import ColaborarPortada from "../components/ColaborarPortada.astro";
 import ComposicionCongreso from "../components/ComposicionCongreso.astro";
 import CuadroTemas from "../components/CuadroTemas.astro";
 import MapaDepartamentos from "../components/MapaDepartamentos.astro";
-import PalabrasPartidos from "../components/PalabrasPartidos.astro";
+import PalabrasMasUsadas from "../components/PalabrasMasUsadas.astro";
 import UsarDatosPortada from "../components/UsarDatosPortada.astro";
 import UltimaVotacion from "../components/UltimaVotacion.astro";
 import { leyes } from "../lib/catalogo.js";
@@ -47,11 +47,11 @@ const mapa = mapaDeDiputados(vigente.id);
     </ul>
   </nav>
   <AnalisisPortada periodo={vigente.id} parte="tarjetas" />
-  <section class="palabras" id={rutas.anclaPalabrasPartidos} aria-labelledby="palabras-portada">
+  <section class="palabras" id={rutas.anclaPalabras} aria-labelledby="palabras-portada">
     <h2 id="palabras-portada"><a href={rutas.debate()}>{txd.titulo}</a></h2>
     <p class="lectura" set:html={md(txd.aviso)} />
-    <p class="lectura chico">{txd.partidos.enPortada}</p>
-    <PalabrasPartidos />
+    <p class="lectura chico">{txd.ayuda}</p>
+    <PalabrasMasUsadas />
     <p class="chico" set:html={md(txd.partidos.verMas, { url: crudo(rutas.debate()) })} />
   </section>
   <div class="dos-acciones">

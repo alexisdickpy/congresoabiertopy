@@ -2796,7 +2796,7 @@ content:
           - name: nota
             label: "Se usa el partido actual de cada diputado para todo el período.…"
             type: text
-          - name: enPortada
+          - name: enPartidos
             label: "Cada nube reúne las palabras que ese partido usa bastante más q…"
             type: text
           - name: verMas

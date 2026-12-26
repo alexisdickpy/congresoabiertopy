@@ -95,7 +95,9 @@ export const anclaBuscadorDebate = "buscador";
 /** Lo que se dijo con una palabra; con `quien`, solo un diputado (idLegislador). */
 export const dichoEnDebate = (texto, quien) =>
   `${debate()}?${new URLSearchParams({ [parametrosDebate.buscar]: texto, ...(quien ? { [parametrosDebate.quien]: quien } : {}) })}#${anclaBuscadorDebate}`;
-/** Sección de /partidos/ y de la portada con las palabras de cada partido. */
+/** Sección de la portada con lo que más se repite en los debates. */
+export const anclaPalabras = "palabras";
+/** Sección de /partidos/ y de /debate/ con las palabras de cada partido. */
 export const anclaPalabrasPartidos = "palabras-de-cada-partido";
 /** Bloque del salario en la ficha de un legislador. */
 export const anclaSalario = "salario";
