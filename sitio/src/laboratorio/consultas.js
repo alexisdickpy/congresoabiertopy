@@ -25,12 +25,20 @@ export function fechaDeActualizacion(iso) {
  * Pregunta al servicio. Devuelve la respuesta del contrato, también la de límite, cuota o error, o null si el servicio no
  * contesta o contesta otra cosa. `anterior` es la pregunta anterior de la charla, para entender "¿y en Diputados?". La pregunta va en el cuerpo del pedido, nunca en la dirección.
  */
-export async function preguntar(url, { pregunta, persona, anterior }, { pedir = fetch, espera = ESPERA } = {}) {
+export const preguntar = (url, { pregunta, persona, anterior }, opciones) => pedirAlServicio(url, { pregunta, ...(persona && { persona }), ...(anterior && { anterior }) }, opciones);
+
+/** Envía una pregunta mal respondida para mejorar el chat (#214): solo cuando la persona lo elige. Devuelve si se guardó. */
+export async function enviarPregunta(url, pregunta, { pregunta: completa, entendido, estado }, opciones) {
+  const d = await pedirAlServicio(url, { enviar: true, pregunta, completa, entendido: entendido?.texto, tipo: entendido?.tipo, estado }, opciones);
+  return d?.estado === "guardada";
+}
+
+async function pedirAlServicio(url, cuerpo, { pedir = fetch, espera = ESPERA } = {}) {
   try {
     const r = await pedir(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ pregunta, ...(persona && { persona }), ...(anterior && { anterior }) }),
+      body: JSON.stringify(cuerpo),
       credentials: "omit",
       referrerPolicy: "no-referrer",
       signal: AbortSignal.timeout(espera),

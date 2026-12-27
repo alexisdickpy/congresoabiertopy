@@ -291,6 +291,31 @@ const puntos = [[0, -100, 22], [-50, -86.6, 17], [-86.6, -50, 15], [-100, 0, 14]
   .chat :global(.pie p + p) {
     margin-top: var(--espacio-1);
   }
+  .chat :global(.opinion) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-2);
+    color: var(--color-texto-suave);
+    font-size: var(--tamano-chico);
+  }
+  .chat :global(.opinion p) {
+    outline: 0;
+  }
+  .chat :global(.opinion button) {
+    min-height: 2rem;
+    padding: var(--espacio-1) var(--espacio-3);
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-radius: 99rem;
+    background: transparent;
+    color: var(--color-texto);
+    font: inherit;
+    cursor: pointer;
+  }
+  .chat :global(.opinion button:hover) {
+    border-color: var(--color-acento);
+    background: var(--color-superficie);
+  }
   .chat :global(.cifras) {
     display: grid;
     gap: var(--espacio-2);

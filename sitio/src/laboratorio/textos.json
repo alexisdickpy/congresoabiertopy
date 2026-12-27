@@ -704,7 +704,7 @@
   "consultas": {
     "titulo": "Pregúntale a los datos",
     "descripcion": "Un chat para preguntar en español sobre leyes, proyectos, votaciones, legisladores y partidos de Paraguay.",
-    "intro": "Pregunta como en un chat. Una inteligencia artificial busca en los datos del sitio y te contesta; debajo de cada respuesta están las cifras y la fuente. No guardamos las preguntas: se envían a un servicio de Cloudflare solo para responderlas.",
+    "intro": "Pregunta como en un chat. Una inteligencia artificial busca en los datos del sitio y te contesta; debajo de cada respuesta están las cifras y la fuente. Las preguntas se envían a un servicio de Cloudflare para responderlas. No las guardamos, salvo las que elijas enviarnos cuando una respuesta no te sirva.",
     "etiqueta": "Escribe tu pregunta",
     "boton": "Enviar",
     "nueva": "Nueva charla",
@@ -733,7 +733,20 @@
     "deTotal": "Se muestran {cantidad} de {total}.",
     "completa": "Ver la información completa",
     "fuente": "{cita}. Actualizado el {fecha}.",
-    "nuevaPestana": "(se abre en una pestaña nueva)"
+    "nuevaPestana": "(se abre en una pestaña nueva)",
+    "opinion": {
+      "pregunta": "¿Era esto lo que preguntabas?",
+      "si": "Sí",
+      "no": "No",
+      "gracias": "¡Qué bueno!",
+      "aviso": "¿Nos envías esta pregunta para mejorar el chat? Guardamos por un año la pregunta, lo que entendí y el día, sin ningún dato tuyo. Si escribiste algo personal, mejor no la envíes.",
+      "enviar": "Enviar la pregunta",
+      "noEnviar": "No enviar",
+      "enviando": "Enviando…",
+      "enviada": "Gracias. Guardamos tu pregunta para mejorar el chat.",
+      "noEnviada": "No enviamos nada. Prueba a preguntarlo con otras palabras.",
+      "falla": "No se pudo enviar. Gracias igual."
+    }
   },
   "burbuja": {
     "titulo": "Chat con los datos del Congreso",

@@ -1,6 +1,6 @@
 // Chat de "Pregúntale a los datos" (#169): dibuja la charla y habla con el servicio. Se usa en el navegador.
 // Todo lo que llega del servicio se escribe como texto, nunca como HTML. La charla vive solo en la página abierta.
-import { enlaceSeguro, fechaDeActualizacion, preguntar } from "./consultas.js";
+import { enlaceSeguro, enviarPregunta, fechaDeActualizacion, preguntar } from "./consultas.js";
 import { sugerenciasDe } from "./burbuja.js";
 import { fill } from "../lib/rellenar.js";
 
@@ -15,6 +15,9 @@ function el(etiqueta, clase, ...hijos) {
   e.append(...hijos.filter(Boolean));
   return e;
 }
+
+/** Respuestas sobre las que se puede opinar; un límite o una falla no dicen nada del chat. */
+const OPINABLES = ["respuesta", "sin_resultados", "aclarar", "sin_datos"];
 
 /** `raiz`: el contenedor .chat de Chat.astro. */
 export function iniciarChat(raiz) {
@@ -96,6 +99,36 @@ export function iniciarChat(raiz) {
     return partes;
   }
 
+  /** "¿Era esto lo que preguntabas?" (#214). Solo se envía algo si la persona dice que no y después acepta. */
+  function opinion(d, pregunta) {
+    const t = tx.opinion;
+    const caja = el("div", "opinion");
+    // El foco sigue a lo que cambia: el botón tocado desaparece.
+    const mostrar = (texto, ...botones) => {
+      const p = el("p", "", texto);
+      p.tabIndex = -1;
+      caja.replaceChildren(p, ...botones);
+      return p;
+    };
+    const boton = (texto, alTocar) => {
+      const b = el("button", "", texto);
+      b.type = "button";
+      b.addEventListener("click", alTocar);
+      return b;
+    };
+    const enviarla = async () => {
+      mostrar(t.enviando).focus();
+      const bien = await enviarPregunta(servicio, pregunta, d);
+      mostrar(bien ? t.enviada : t.falla).focus();
+    };
+    const pedirla = () => {
+      mostrar(t.aviso, boton(t.enviar, enviarla), boton(t.noEnviar, () => mostrar(t.noEnviada).focus())).focus();
+      caja.scrollIntoView({ block: "nearest" });
+    };
+    mostrar(t.pregunta, boton(t.si, () => mostrar(t.gracias).focus()), boton(t.no, pedirla));
+    return caja;
+  }
+
   function responder(d, pregunta) {
     const { entendido, mensaje, cifras = [], listas = [], opciones = [], enlaces = [], enlace, fuente, avisos = [], seguir = [] } = d;
     const boton = (texto, detalle, alTocar) => {
@@ -111,6 +144,7 @@ export function iniciarChat(raiz) {
       enlace && enlaceSeguro(enlace) && el("p", "", vinculo(tx.completa, enlace, "completa")),
       enlaces.length && el("p", "enlaces", ...enlaces.map((x) => vinculo(x.texto, x.enlace))),
       pie.length && el("div", "pie", ...pie.map((a) => el("p", "", a))),
+      OPINABLES.includes(d.estado) && opinion(d, pregunta),
     );
     // Con `persona` se repite la pregunta con ese legislador; con `pregunta`, se envía esa.
     const botones = [...opciones.map((o) => boton(o.texto, o.detalle, () => enviar(o.pregunta ?? pregunta, o.persona, o.texto))), ...seguir.slice(0, 3).map((s) => boton(s, null, () => enviar(s)))];

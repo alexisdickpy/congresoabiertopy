@@ -1,7 +1,7 @@
 // Página de consultas en lenguaje natural (#169).
 import assert from "node:assert/strict";
 import test from "node:test";
-import { enlaceSeguro, fechaDeActualizacion, preguntar } from "../../src/laboratorio/consultas.js";
+import { enlaceSeguro, enviarPregunta, fechaDeActualizacion, preguntar } from "../../src/laboratorio/consultas.js";
 
 test("solo se enlazan direcciones del sitio", () => {
   assert.equal(enlaceSeguro("https://congresoabiertopy.com/leyes/7448/"), "https://congresoabiertopy.com/leyes/7448/");
@@ -28,4 +28,13 @@ test("la pregunta va en el cuerpo, y persona solo si se eligió una", async () =
 test("un servicio caído o una respuesta ajena no rompen la página", async () => {
   const casos = [async () => { throw new TypeError("sin conexión"); }, async () => new Response("<html>"), async () => new Response("{}"), async () => new Response("null")];
   for (const pedir of casos) assert.equal(await preguntar("https://e.py/api", { pregunta: "hola" }, { pedir }), null);
+});
+
+test("enviar una pregunta manda solo lo que se guarda (#214)", async () => {
+  const pedidos = [];
+  const pedir = async (_, o) => (pedidos.push(JSON.parse(o.body)), new Response('{"estado":"guardada"}'));
+  const d = { pregunta: "completa", entendido: { texto: "Leyes", tipo: "buscar_leyes", datos: { persona: "x" } }, estado: "respuesta", mensaje: "3 leyes" };
+  assert.equal(await enviarPregunta("https://e.py/api", "hola", d, { pedir }), true);
+  assert.deepEqual(pedidos, [{ enviar: true, pregunta: "hola", completa: "completa", entendido: "Leyes", tipo: "buscar_leyes", estado: "respuesta" }]);
+  assert.equal(await enviarPregunta("https://e.py/api", "hola", { entendido: null }, { pedir: async () => new Response('{"estado":"limite"}', { status: 429 }) }), false);
 });
