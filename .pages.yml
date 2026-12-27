@@ -3191,7 +3191,7 @@ content:
             label: "Ver a todos"
             type: string
           - name: cuando
-            label: "Cuándo viajaron"
+            label: "Cuándo"
             type: string
           - name: cuandoNota
             label: "Intervenciones por trimestre. Toca una barra para ver solo ese …"
