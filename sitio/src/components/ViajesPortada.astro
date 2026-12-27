@@ -1,0 +1,66 @@
+---
+// A dónde viajan los legisladores (#246): el gráfico de destinos de la página de viajes, una cámara por vez.
+// Las cámaras no se suman ni se comparan. Sin JavaScript se ven las dos.
+import DestinosViajes from "./DestinosViajes.astro";
+import LeyendaViajes from "./LeyendaViajes.astro";
+import { crudo, md, textos } from "../lib/contenido.js";
+import * as rutas from "../lib/rutas.js";
+import { viajes } from "../lib/viajes.js";
+import { graficos } from "../lib/viajesGraficos.js";
+const tx = textos.viajes;
+const camaras = viajes().camaras.map((c) => ({ id: c.id, nombre: tx.camaras[c.id as keyof typeof tx.camaras], g: graficos(c) }));
+---
+
+<section class="viajes-portada" id={rutas.anclaViajes} aria-labelledby="viajes-portada" data-elector data-inicial={camaras[0].id}>
+  <h2 id="viajes-portada"><a href={rutas.viajesOficiales()}>{tx.graficos.donde.titulo}</a></h2>
+  <p class="lectura chico">{tx.graficos.donde.nota}</p>
+  <div class="selector" role="group" aria-label={tx.elegirCamara} data-botones hidden>
+    {camaras.map((c) => <button type="button" data-elige={c.id}>{c.nombre}</button>)}
+  </div>
+  {camaras.map((c) => (
+    <div data-panel={c.id}>
+      <h3 class="solo-lectores">{c.nombre}</h3>
+      <LeyendaViajes g={c.g} />
+      <DestinosViajes g={c.g} camara={c.id} conEnlaces />
+    </div>
+  ))}
+  <p class="lectura chico texto-suave" set:html={md(tx.separadas)} />
+  <p class="chico" set:html={md(tx.graficos.donde.verMas, { url: crudo(rutas.viajesOficiales()) })} />
+</section>
+
+<script>
+  import { elector } from "../lib/elector.js";
+  for (const caja of document.querySelectorAll<HTMLElement>(".viajes-portada")) elector(caja);
+</script>
+
+<style>
+  [hidden] {
+    display: none !important;
+  }
+  .viajes-portada {
+    margin-top: var(--espacio-6);
+    border-top: var(--borde-ancho) solid var(--color-borde-fuerte);
+    padding-top: var(--espacio-3);
+  }
+  h2 {
+    margin-top: 0;
+  }
+  .selector {
+    display: flex;
+    margin-bottom: var(--espacio-4);
+  }
+  .selector button {
+    border-color: var(--color-borde-fuerte);
+    border-radius: 0;
+    color: var(--color-texto);
+  }
+  .selector button + button {
+    border-left: 0;
+  }
+  .selector button[aria-pressed="true"] {
+    border-color: var(--color-acento);
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+</style>
