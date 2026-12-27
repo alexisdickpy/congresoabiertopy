@@ -1,0 +1,77 @@
+---
+// Invitación al chat con IA en la portada (#245): qué es, que está a prueba y algunas preguntas para empezar.
+// Cada pregunta abre la página del chat y la hace. Textos en contenido/chat.json (portada y ventana.sugerencias).
+import * as rutas from "../lib/rutas.js";
+import { textos } from "../lib/contenido.js";
+const tx = textos.chat.portada;
+---
+
+<section class="chat-portada" aria-labelledby="titulo-chat">
+  <div>
+    <h2 id="titulo-chat">{tx.titulo} <span class="prueba">{textos.chat.pagina.prueba}</span></h2>
+    <p>{tx.texto}</p>
+    <p class="suave">{tx.aviso}</p>
+    <a class="boton" href={rutas.chat()}>{tx.boton}</a>
+  </div>
+  <div class="ejemplos">
+    <p id="ejemplos-chat" class="suave">{tx.ejemplos}</p>
+    <ul aria-labelledby="ejemplos-chat">
+      {textos.chat.ventana.sugerencias.map((s: string, i: number) => <li><a href={rutas.chatConEjemplo(i)}>{s}</a></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .chat-portada {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--espacio-4) var(--espacio-6);
+    margin-top: var(--espacio-6);
+    padding: var(--espacio-5);
+    border: var(--borde-ancho) solid var(--color-borde);
+    border-top: 0.25rem solid var(--color-acento);
+    border-radius: var(--radio);
+    background: var(--color-superficie);
+  }
+  h2 {
+    margin-top: 0;
+  }
+  .prueba {
+    display: inline-block;
+    padding: 0 var(--espacio-2);
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-radius: 1rem;
+    color: var(--color-texto-suave);
+    font-family: var(--fuente-texto, inherit);
+    font-size: var(--tamano-chico);
+    font-weight: 400;
+    vertical-align: middle;
+  }
+  .suave {
+    color: var(--color-texto-suave);
+  }
+  .ejemplos p {
+    margin-top: 0;
+  }
+  ul {
+    display: grid;
+    gap: var(--espacio-2);
+    justify-items: start;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li a {
+    display: block;
+    padding: var(--espacio-2) var(--espacio-4);
+    border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    border-radius: 1.125rem 1.125rem 1.125rem 0.25rem;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    text-decoration: none;
+  }
+  li a:hover {
+    border-color: var(--color-acento);
+    color: var(--color-acento);
+  }
+</style>

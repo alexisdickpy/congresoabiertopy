@@ -96,6 +96,7 @@ export const menuPrincipal = () => [
   { url: rutas.botTelegram(), texto: tx.botDeTelegram, externo: true },
   { url: rutas.documentacionApi(), texto: tx.api, soloEscritorio: true },
   { url: rutas.documentacionMcp(), texto: tx.mcp, soloEscritorio: true },
+  { url: rutas.chat(), texto: tx.chat },
   { url: rutas.contacto(), texto: tx.contacto },
   { url: rutas.buscar(), texto: tx.buscarLeyes },
 ];

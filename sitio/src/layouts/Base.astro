@@ -5,6 +5,7 @@ import "@fontsource-variable/newsreader/opsz.css";
 import "@fontsource-variable/public-sans/wght.css";
 import "../estilos/tokens.css";
 import "../estilos/base.css";
+import BurbujaChat from "../components/BurbujaChat.astro";
 import Encabezado from "../components/Encabezado.astro";
 import Paginador from "../components/Paginador.astro";
 import PiePagina from "../components/PiePagina.astro";
@@ -67,5 +68,6 @@ const json = datos && JSON.stringify(datos).replace(/</g, "\\u003c");
     </main>
     <PiePagina />
     <Paginador />
+    <BurbujaChat />
   </body>
 </html>

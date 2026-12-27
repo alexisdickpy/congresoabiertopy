@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import AnalisisPortada from "../components/AnalisisPortada.astro";
+import ChatPortada from "../components/ChatPortada.astro";
 import ColaborarPortada from "../components/ColaborarPortada.astro";
 import ComposicionCongreso from "../components/ComposicionCongreso.astro";
 import PestanaNueva from "../components/PestanaNueva.astro";
@@ -81,6 +82,7 @@ const mapa = mapaDeDiputados(vigente.id);
     <MapaDepartamentos mapa={mapa} sinLista />
   </section>
   <AnalisisPortada periodo={vigente.id} parte="votaciones" />
+  <ChatPortada />
   <ColaborarPortada />
 </Base>
 

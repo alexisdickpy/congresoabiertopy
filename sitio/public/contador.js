@@ -44,6 +44,8 @@
   document.addEventListener("click", alHacerClic);
   document.addEventListener("auxclick", alHacerClic);
 
+  // El chat abierto en la burbuja (data-ventana) cuenta sus eventos, pero no es otra visita.
+  if ("ventana" in document.documentElement.dataset) return;
   enviar({
     p: location.pathname,
     t: document.title,

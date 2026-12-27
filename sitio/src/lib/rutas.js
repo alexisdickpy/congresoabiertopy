@@ -82,6 +82,15 @@ export const sitemap = () => "/sitemap.xml";
 export const archivosBuscador = () => "/pagefind/";
 /** Imagen general de la vista previa al compartir (scripts/imagen-compartir.js). */
 export const imagenCompartir = () => "/compartir.png";
+/** Chat con IA (#245): página, servicio que responde (consultas/) y servicio local para probarla. */
+export const chat = () => "/chat/";
+/** Con este parámetro la página muestra solo el chat: es lo que abre la burbuja. */
+export const parametroVentana = "ventana";
+/** Página del chat con una de las preguntas sugeridas ya hecha. Lo que sigue a # no sale del navegador. */
+export const parametroEjemplo = "ejemplo";
+export const chatConEjemplo = (n) => `${chat()}#${parametroEjemplo}=${n}`;
+export const apiConsultas = () => "https://congresoabiertopy.com/api/consultas";
+export const apiConsultasLocal = () => "http://localhost:8790/api/consultas";
 /** Metodología; con sección, el ancla de esa parte (anclasMetodologia). */
 export const metodologia = (seccion) => (seccion ? `/metodologia/#${seccion}` : "/metodologia/");
 /** Secciones de la metodología a las que enlazan las fichas. */
@@ -142,6 +151,7 @@ export const anclasMetodologia = {
   votosPorTema: "votos-de-partidos-y-bancadas-por-tema",
   perfilPartidos: "perfil-de-cada-partido",
   testAfinidad: "test-de-afinidad",
+  chat: "chat-con-ia",
   mapa: "mapa-de-diputados-por-departamento",
   expedientes: "expedientes-presentados",
   proyectosPorLegislador: "proyectos-por-legislador",

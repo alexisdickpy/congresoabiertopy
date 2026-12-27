@@ -1,0 +1,126 @@
+{
+  "pagina": {
+    "titulo": "Chat con IA",
+    "descripcion": "Un chat para preguntar en español sobre leyes, proyectos, votaciones, legisladores y partidos de Paraguay.",
+    "intro": "Pregunta con tus palabras sobre leyes, proyectos, votaciones, legisladores o partidos. Una inteligencia artificial busca en los datos del sitio y te contesta, con las cifras y la fuente debajo.",
+    "prueba": "En prueba",
+    "aviso": "Este chat está a prueba y puede tener errores. Si una respuesta está mal, toca \"No\" debajo de ella o [avísanos]({urlContacto}): nos ayuda a mejorarlo. [Cómo funciona]({urlMetodologia}).",
+    "sinJavascript": "Para preguntar hace falta activar JavaScript. Los mismos datos están en [Leyes]({leyes}), [Proyectos]({proyectos}) y [Legisladores]({legisladores})."
+  },
+  "ventana": {
+    "etiqueta": "Escribe tu pregunta",
+    "boton": "Enviar",
+    "nueva": "Nueva charla",
+    "cerrar": "Cerrar el chat",
+    "asistente": "Congreso Abierto",
+    "tu": "Tú",
+    "saludo": "¡Hola! Soy el asistente de Congreso Abierto. Puedo contarte sobre leyes, proyectos, votaciones, legisladores, partidos, viajes y salarios del Congreso de Paraguay desde 2023. Estoy a prueba y puedo equivocarme. ¿Qué quieres saber?",
+    "sugerencias": [
+      "¿Qué legislador presentó más proyectos sobre salud?",
+      "¿Quién viajó más?",
+      "¿Qué partidos votan más parecido?",
+      "¿Cuántas leyes se sancionaron?"
+    ],
+    "privacidad": "Está a prueba y puede equivocarse: comprueba en los enlaces y avísanos de los errores. No escribas datos personales.",
+    "buscar": {
+      "leyes": "Buscar leyes",
+      "proyectos": "Buscar proyectos",
+      "legisladores": "Ver legisladores"
+    },
+    "buscando": "Buscando en los datos…",
+    "sinServicio": "No pude conectarme en este momento. Prueba de nuevo en un rato; mientras tanto, los mismos datos se pueden buscar en el sitio.",
+    "entendido": "Lo que busqué: {texto}.",
+    "verDatos": "Ver los datos ({cantidad})",
+    "deTotal": "Se muestran {cantidad} de {total}.",
+    "completa": "Ver la información completa",
+    "fuente": "{cita}. Actualizado el {fecha}.",
+    "nuevaPestana": "(se abre en una pestaña nueva)",
+    "prueba": "En prueba"
+  },
+  "opinion": {
+    "pregunta": "¿Era esto lo que preguntabas?",
+    "si": "Sí",
+    "no": "No",
+    "gracias": "¡Qué bueno!",
+    "aviso": "¿Nos la envías para mejorar el chat? Si escribiste algún dato personal, mejor no la envíes.",
+    "enviar": "Enviar la pregunta",
+    "noEnviar": "No enviar",
+    "enviando": "Enviando…",
+    "enviada": "Gracias. La guardamos para mejorar el chat.",
+    "noEnviada": "No enviamos nada. Prueba a preguntarlo con otras palabras.",
+    "falla": "No se pudo enviar. Gracias igual."
+  },
+  "burbuja": {
+    "titulo": "Chat con los datos del Congreso",
+    "saludo": "¡Hola! ¿Qué quieres saber del Congreso?",
+    "quitarSaludo": "Quitar el saludo",
+    "abrir": "Abrir el chat",
+    "cerrar": "Cerrar el chat"
+  },
+  "sugerencias": {
+    "general": [
+      "¿Qué legislador presentó más proyectos sobre salud?",
+      "¿Quién viajó más?",
+      "¿Qué partidos votan más parecido?",
+      "¿Cuántas leyes se sancionaron?"
+    ],
+    "leyes": [
+      "¿Cuáles son las últimas leyes?",
+      "¿Qué tema tiene más leyes?",
+      "¿Quién es autor de más leyes?"
+    ],
+    "ley": [
+      "¿De qué trata la ley {nombre}?",
+      "¿Cómo se votó la ley {nombre}?"
+    ],
+    "legisladores": [
+      "¿Quién presentó más proyectos?",
+      "¿Cuántos legisladores hay?",
+      "¿Qué senadores votan parecido?"
+    ],
+    "legislador": [
+      "¿Qué proyectos presentó {nombre}?",
+      "¿Cuánto gana {nombre}?",
+      "¿Quién vota parecido a {nombre}?"
+    ],
+    "partidos": [
+      "¿Qué partidos votan más parecido?",
+      "¿Qué partido tiene más senadores?",
+      "¿Cuántas bancadas hay?"
+    ],
+    "partido": [
+      "¿De qué temas se ocupa {nombre}?",
+      "¿Qué partidos votan más parecido?"
+    ],
+    "viajes": [
+      "¿Quién viajó más?",
+      "¿A qué país viajan más los senadores?"
+    ],
+    "debate": [
+      "¿Qué palabra se mencionó más en Diputados?",
+      "¿Dónde veo los videos de las sesiones?"
+    ],
+    "votaciones": [
+      "¿Cuál fue la última votación?",
+      "¿Quién falta más a votar en el Senado?",
+      "¿Cuántas votaciones hay?"
+    ],
+    "rankings": [
+      "¿Quién presentó más proyectos?",
+      "¿Qué senador vota más distinto a su partido?",
+      "¿Qué diputados faltan más a las sesiones?"
+    ],
+    "estadisticas": [
+      "¿Cuántas leyes se sancionaron?",
+      "¿Qué tema tiene menos leyes?",
+      "¿Cuántos proyectos están en trámite?"
+    ]
+  },
+  "portada": {
+    "titulo": "Pregúntale a la IA",
+    "texto": "Pregunta con tus palabras y te contesta con los datos del sitio, sus cifras y la fuente.",
+    "aviso": "Está a prueba y puede tener errores. Si ves alguno, avísanos: así lo vamos mejorando.",
+    "boton": "Abrir el chat",
+    "ejemplos": "Prueba con una de estas:"
+  }
+}

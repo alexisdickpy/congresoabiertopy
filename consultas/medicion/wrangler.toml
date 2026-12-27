@@ -1,0 +1,11 @@
+# Copia temporal para medir los modelos (#169). La publica y la borra .github/workflows/consultas-medicion.yml.
+name = "congreso-abierto-consultas-medicion"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[observability]
+enabled = false

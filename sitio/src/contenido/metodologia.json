@@ -287,6 +287,12 @@
       "texto": "El bot de Telegram del proyecto avisa de tres cosas. Al empezar, todas están activadas, y cada persona desactiva las que no quiera. Las leyes nuevas sancionadas, con el resultado de sus votaciones nominales si están publicadas. Las votaciones de proyectos de ley, en un mensaje por día: las nominales, con el voto de cada partido, y, en un mensaje aparte, las [decisiones del plenario sin votación nominal](#decisiones-sin-votacion-nominal) con su resultado oficial. Y los proyectos de ley presentados, de cualquier iniciativa y con sus autores, en un mensaje por día. Si no hay novedades, no se envía nada.\n\n\"Nuevo\" significa que apareció en los datos desde la actualización anterior, no que ocurrió ese día, porque la fuente publica con demora. Por eso cada votación, decisión y ley del aviso muestra su fecha oficial, por ejemplo \"Votada el 13/10/2026\". Si esa fecha es anterior al aviso por más de 3 días, se agrega \"apareció en los datos abiertos el\" con la fecha del aviso, que es cuando el dato llegó a la API y no necesariamente cuando el Congreso lo publicó por otros medios. Cuando la fuente no publica autores, como en los proyectos del Poder Ejecutivo, se indica la iniciativa oficial y los ministerios. El bot guarda solo el número de chat y los avisos elegidos, y al enviar el comando /baja o bloquear el bot los borra."
     },
     {
+      "ancla": "chat-con-ia",
+      "nivel": 2,
+      "titulo": "Chat con IA",
+      "texto": "El [chat](/chat/) está a prueba. Un modelo de inteligencia artificial de uso general (GLM-4.7-Flash, de Z.ai, en Cloudflare Workers AI) interpreta la pregunta y elige qué buscar en una lista cerrada de consultas. Un programa busca en los datos de este sitio y arma las cifras, las listas y los enlaces. En la mayoría de las respuestas, el modelo redacta después una a tres oraciones con esos datos. El programa revisa que cada cifra y cada nombre estén en ellos y, si algo no coincide, muestra una frase armada por él.\n\nEsa revisión no detecta todos los errores. El chat puede entender mal una pregunta o mostrar algo distinto de lo que se buscaba, así que conviene comprobar cada respuesta en los enlaces que la acompañan.\n\nEl modelo no aprende solo de las preguntas. Las que alguien elige enviar se revisan para corregir el programa. Los rankings y totales que usa el chat se vuelven a calcular después de cada actualización de los datos."
+    },
+    {
       "ancla": "proyectos-de-ley",
       "nivel": 2,
       "titulo": "Listado de proyectos de ley",

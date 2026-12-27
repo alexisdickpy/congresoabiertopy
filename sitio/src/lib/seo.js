@@ -180,6 +180,7 @@ export function direccionesDelSitemap() {
     rutas.asistenciaDiputados(),
     rutas.viajesOficiales(),
     rutas.debate(),
+    rutas.chat(),
     rutas.proyectos(),
     rutas.decisionesSinNominal(),
     rutas.votaciones(),

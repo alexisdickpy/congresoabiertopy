@@ -10,6 +10,7 @@ import apoyo from "../contenido/apoyo.json" with { type: "json" };
 import asistencia from "../contenido/asistencia.json" with { type: "json" };
 import asistentes from "../contenido/asistentes.json" with { type: "json" };
 import buscar from "../contenido/buscar.json" with { type: "json" };
+import chat from "../contenido/chat.json" with { type: "json" };
 import coincidencia from "../contenido/coincidencia.json" with { type: "json" };
 import colabora from "../contenido/colabora.json" with { type: "json" };
 import contacto from "../contenido/contacto.json" with { type: "json" };
@@ -38,7 +39,7 @@ import { fill } from "./rellenar.js";
 
 export { fill };
 
-export const textos = { api, apoyo, asistencia, asistentes, buscar, coincidencia, colabora, contacto, datos, debate, error404, estadisticas, general, interaccion, legisladores, leyes, metodologia, parecidos, partidos, portada, privacidad, proyectos, rankings, sesiones, sobre, temas, test, viajes, votaciones };
+export const textos = { api, apoyo, asistencia, asistentes, buscar, chat, coincidencia, colabora, contacto, datos, debate, error404, estadisticas, general, interaccion, legisladores, leyes, metodologia, parecidos, partidos, portada, privacidad, proyectos, rankings, sesiones, sobre, temas, test, viajes, votaciones };
 
 const escapar = (valor) => String(valor).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
