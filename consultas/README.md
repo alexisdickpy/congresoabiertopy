@@ -18,6 +18,7 @@ La comprobación detecta cifras y nombres ajenos a los datos, no todos los error
 | [`interprete.js`](interprete.js) | El pedido a cada modelo, la lectura de su salida y las comprobaciones. |
 | [`respuestas.js`](respuestas.js) | Busca y arma los datos de cada respuesta. |
 | [`redactar.js`](redactar.js) | El pedido de redacción y la comprobación del texto. |
+| [`envios.js`](envios.js) | Guarda las preguntas que la persona elige enviar. |
 | [`generar-calculos.mjs`](generar-calculos.mjs) | Genera `calculos.json`: rankings, cantidades, viajes, salarios, textos del sitio. **Hay que generarlo y volver a desplegar cuando cambian los datos**; todavía no es automático. |
 | [`medicion/`](medicion/) | Preguntas de prueba, calificación y resultados. |
 
@@ -97,7 +98,7 @@ Siempre es JSON con los mismos campos. Los que no corresponden van en `null` o c
 
 | Campo | Contenido |
 |---|---|
-| `estado` | `respuesta`, `sin_resultados`, `aclarar`, `sin_datos` (el sitio no tiene esos datos), `limite`, `cuota` o `error` |
+| `estado` | `respuesta`, `sin_resultados`, `aclarar`, `sin_datos` (el sitio no tiene esos datos), `limite`, `cuota`, `guardada` o `error` |
 | `entendido` | `{ texto, tipo, datos }`. Mostrar siempre `texto` si no es `null` |
 | `mensaje` | La respuesta, o qué pasó |
 | `pregunta` | La pregunta completa que se respondió: sirve como `anterior` de la siguiente |
@@ -115,9 +116,19 @@ Estados HTTP: 200 en los cuatro primeros; 400, 403 y 405 (`error`) si el pedido 
 
 ### Privacidad y límite por visitante
 
-Las preguntas no se guardan ni se registran (`observability` desactivado). Se envían a Workers AI para interpretarlas y redactar la respuesta.
+Las preguntas no se registran (`observability` desactivado). Se envían a Workers AI para interpretarlas y redactar la respuesta. No se guardan, con una excepción: las que la persona elige enviar.
 
 El límite es de 5 preguntas por minuto y usa el contador de Cloudflare. La clave es la dirección IP (en IPv6, solo la red). Cloudflare la usa para contar durante ese minuto; el servicio no la guarda ni la escribe en ningún lado. El conteo es aproximado y separado en cada centro de datos de Cloudflare.
+
+### Preguntas enviadas para mejorar (#214)
+
+Debajo de cada respuesta, la página pregunta si era lo que se buscaba. Si la persona dice que no y acepta, se hace el mismo `POST` con `enviar: true`, `pregunta` y, si están, `completa`, `entendido`, `tipo` y `estado`. Responde `guardada` (200) o `error`.
+
+- **Qué se guarda:** esos campos y el día. Sin dirección IP, identificador ni hora. Los correos, teléfonos y números de cédula se tapan antes de guardar (`envios.js`); el filtro no reconoce nombres ni otros datos escritos en la pregunta.
+- **Dónde:** en un espacio privado de Cloudflare KV, `consultas-preguntas-enviadas`, que crea el despliegue. No se publican en este repositorio ni en los registros de Actions.
+- **Cuánto tiempo:** un año; después Cloudflare las borra.
+- **Límites:** el mismo de 5 pedidos por minuto y hasta unas 200 por día, para no gastar las 1.000 escrituras gratuitas de la cuenta, que usa también el bot.
+- **Para qué:** una persona las lee y corrige el intérprete. Nada lo cambia en forma automática.
 
 ### Probar en local
 

@@ -11,10 +11,15 @@ SITIO = "https://congresoabiertopy.com"
 # el sitio público se agrega recién si se decide incorporar la sección.
 ORIGENES = "https://laboratorio.observatorio-legislativo-py.pages.dev"
 
+# Preguntas que las personas eligen enviar (#214, envios.js). El identificador se completa al desplegar.
+[[kv_namespaces]]
+binding = "PREGUNTAS"
+id = "KV_PREGUNTAS_ID"
+
 [ai]
 binding = "AI"
 
-# Límite por visitante: 5 preguntas por minuto. Cloudflare lleva la cuenta en memoria; este Worker no guarda nada.
+# Límite por visitante: 5 preguntas por minuto. Cloudflare lleva la cuenta en memoria; este Worker no la guarda.
 [[ratelimits]]
 name = "LIMITE"
 namespace_id = "1690"

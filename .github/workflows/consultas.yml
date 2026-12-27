@@ -32,6 +32,18 @@ jobs:
         run: npm test
       - name: Instalar las herramientas
         run: npm install --no-save --no-package-lock wrangler@4
+      # El espacio donde se guardan las preguntas enviadas (#214): se crea la primera vez y después se reutiliza.
+      - name: Preparar el espacio de las preguntas enviadas
+        run: |
+          buscar() { npx wrangler kv namespace list | jq -r '.[] | select(.title == "consultas-preguntas-enviadas") | .id'; }
+          id=$(buscar)
+          if [ -z "$id" ]; then
+            npx wrangler kv namespace create consultas-preguntas-enviadas > /dev/null < /dev/null
+            id=$(buscar)
+          fi
+          [[ "$id" =~ ^[0-9a-f]{32}$ ]] || { echo "::error::No se encontró el espacio"; exit 1; }
+          echo "::add-mask::$id"
+          sed -i "s/KV_PREGUNTAS_ID/$id/" wrangler.toml
       - name: Desplegar
         run: npx wrangler deploy
       - name: Probar el servicio publicado

@@ -42,6 +42,9 @@ for (const [pregunta, esperado] of PRUEBAS) {
   anotar(status === 200 && (j.entendido?.tipo ?? j.estado) === esperado, `${status} ${j.estado} | ${ms} ms | ${pregunta} | ${j.entendido?.texto ?? ""} | ${(j.mensaje ?? "").slice(0, 90)}`);
   await esperar(13000);
 }
+const envio = await fetch(URL_SERVICIO, { method: "POST", headers: { "Content-Type": "application/json", Origin: ORIGEN }, body: JSON.stringify({ enviar: true, pregunta: "Prueba automática del despliegue" }) });
+anotar(envio.status === 200 && (await envio.json()).estado === "guardada", `guardar una pregunta enviada: ${envio.status}`);
+await esperar(13000);
 const seguidas = [];
 for (let i = 0; i < 8; i++) seguidas.push((await preguntar("hola")).status);
 anotar(seguidas.includes(429), `ocho seguidas: ${seguidas.join(" ")}`);

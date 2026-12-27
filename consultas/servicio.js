@@ -1,9 +1,10 @@
 // Servicio de consultas en lenguaje natural (#169): recibe una pregunta y devuelve una respuesta armada con los datos.
-// El contrato está en README.md. No guarda ni registra las preguntas.
+// El contrato está en README.md. No registra las preguntas: solo guarda las que la persona elige enviar (envios.js).
 import { leer } from "../mcp/datos.js";
 import { describir, responder } from "./respuestas.js";
 import { extraer } from "./extraer.js";
 import { asuntoPorPalabras, interpretar, leerSalida, pedidoTexto } from "./interprete.js";
+import { guardar, registro } from "./envios.js";
 import { comprobar, hechos, pedidoRedaccion, textoDe } from "./redactar.js";
 
 export const MODELO = "@cf/zai-org/glm-4.7-flash";
@@ -21,6 +22,8 @@ const MENSAJES = {
   sin_datos: "Eso no lo puedo responder con los datos de este sitio. Sí puedo contarte sobre leyes, proyectos, votaciones, legisladores, partidos, viajes y salarios del Congreso desde 2023.",
   limite: "Vamos muy rápido. Espera un minuto y vuelve a preguntarme.",
   cuota: "Por hoy se alcanzó el máximo de preguntas. Vuelvo a estar disponible a las 21:00 de Paraguay. Mientras tanto, los datos se pueden buscar en el sitio.",
+  guardada: "Gracias. Guardamos tu pregunta para mejorar el chat.",
+  no_guardada: "No pudimos guardar la pregunta. Gracias igual.",
   error: "Tuve un problema para responder. ¿Puedes preguntarme otra vez?",
 };
 const EJEMPLOS = ["¿Qué leyes hay sobre protección animal?", "¿Cómo se votó la ley 7513?", "¿Quién viajó más?"];
@@ -150,7 +153,7 @@ export function claveDeVisitante(ip) {
   return [...izq, ...Array(Math.max(0, 8 - izq.length - der.length)).fill("0"), ...der].slice(0, 4).join(":");
 }
 
-/** Atiende un pedido HTTP. `env`: { SITIO, ORIGENES, AI, LIMITE }. */
+/** Atiende un pedido HTTP. `env`: { SITIO, ORIGENES, AI, LIMITE, PREGUNTAS }. Con `enviar: true` no responde: guarda la pregunta (#214). */
 export async function atender(pedido, env, { pedir, vocabulario: palabras, hoy = hoyEnParaguay() }) {
   const origen = pedido.headers.get("Origin");
   const permitidos = (env.ORIGENES ?? "").split(" ").filter(Boolean);
@@ -166,10 +169,13 @@ export async function atender(pedido, env, { pedir, vocabulario: palabras, hoy =
   let pregunta;
   let persona;
   let anterior;
+  let envio;
   try {
     const crudo = await pedido.text();
     if (crudo.length > 4000) throw new Error("largo");
-    ({ pregunta, persona, anterior } = JSON.parse(crudo));
+    const datos = JSON.parse(crudo);
+    ({ pregunta, persona, anterior } = datos);
+    if (datos.enviar === true) envio = datos;
     pregunta = String(typeof pregunta === "string" ? pregunta : "").replace(/\s+/g, " ").trim();
     if (!pregunta || pregunta.length > MAXIMO_PREGUNTA || (persona !== undefined && !/^[a-z0-9-]{1,100}$/.test(persona))) throw new Error("forma");
     if (anterior !== undefined && (typeof anterior !== "string" || anterior.length > MAXIMO_PREGUNTA)) throw new Error("forma");
@@ -179,6 +185,15 @@ export async function atender(pedido, env, { pedir, vocabulario: palabras, hoy =
 
   const { success } = await env.LIMITE.limit({ key: claveDeVisitante(pedido.headers.get("CF-Connecting-IP")) });
   if (!success) return falla(429, "limite", MENSAJES.limite, { "Retry-After": "60" });
+
+  if (envio) {
+    try {
+      const bien = await guardar(env.PREGUNTAS, registro({ ...envio, pregunta }, hoy), hoy);
+      return bien ? responderCon(200, cuerpo("guardada", { mensaje: MENSAJES.guardada })) : responderCon(503, cuerpo("error", { mensaje: MENSAJES.no_guardada }));
+    } catch {
+      return responderCon(502, cuerpo("error", { mensaje: MENSAJES.no_guardada }));
+    }
+  }
 
   const modelo = (entrada, { espera: maximo = ESPERA_MODELO } = {}) => {
     let reloj;

@@ -14,6 +14,8 @@ const guardadas = leerJson("./medicion/salidas-guardadas.json");
 const vocabulario = vocabularioListo(leerJson("./vocabulario.json"));
 const copias = new Map();
 const PUERTO = 8790;
+/** Las preguntas enviadas quedan en memoria y se borran al cerrar. */
+export const enviadas = new Map();
 
 /** Sin modelo: una elección simple por palabras, para poder escribir otras preguntas. No sirve para medir. */
 function sinModelo(pregunta) {
@@ -27,6 +29,13 @@ export function entorno({ simular, sitio = "https://congresoabiertopy.com", pedi
     SITIO: sitio,
     ORIGENES: "https://laboratorio.observatorio-legislativo-py.pages.dev http://localhost:4321 http://localhost:4322 http://127.0.0.1:4321",
     LIMITE: { limit: async () => ({ success: simular !== "limite" }) },
+    PREGUNTAS: {
+      get: async (k) => enviadas.get(k) ?? null,
+      put: async (k, v) => {
+        if (simular === "error") throw new Error("falla simulada");
+        enviadas.set(k, v);
+      },
+    },
     AI: {
       run: async (_, entrada) => {
         if (simular === "cuota") throw new Error("3036: You have used up your daily free allocation of 10,000 neurons");
