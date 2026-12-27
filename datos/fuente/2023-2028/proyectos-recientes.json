@@ -280,91 +280,16 @@
   },
   {
     "_propio": {
-      "autores": "Juan Eudes Afara Maciel, Hermelinda Alvarenga de Ortega, Lider Santiago Amarilla Ríos, Celeste Josefina Amarilla Vda. de Boccia, Guadalupe Aveiro Solis, Lourdes Noelia Cabrera Petters, Rafael Augusto Filizzola Serra, José Gregorio Ledesma Narváez, Esperanza Martínez de Portillo, Gladys Lucía Mendoza de Esparza, Eduardo Hirohito Nakayama Rojas, Blanca Margarita Ovelar de Duarte, José Daniel Oviedo Antúnez, Ramona Yolanda Paredes, Lilian Graciela Samaniego González, Arnaldo Samaniego González, Regina Lizarella Valiente de Rodríguez, Antonio Rubén Velázquez Chamorro, Ever Federico Villalba Benítez",
+      "autores": "Ramona Yolanda Paredes, Regina Lizarella Valiente de Rodríguez, Celeste Josefina Amarilla Vda. de Boccia, Lilian Graciela Samaniego González, Ever Federico Villalba Benítez, Arnaldo Samaniego González, Eduardo Hirohito Nakayama Rojas, José Daniel Oviedo Antúnez, Rafael Augusto Filizzola Serra, Hermelinda Alvarenga de Ortega, José Gregorio Ledesma Narváez, Lider Santiago Amarilla Ríos, Juan Eudes Afara Maciel, Esperanza Martínez de Portillo, Blanca Margarita Ovelar de Duarte, Lourdes Noelia Cabrera Petters, Antonio Rubén Velázquez Chamorro, Gladys Lucía Mendoza de Esparza, Guadalupe Aveiro Solis",
       "fechaIngreso": "2026-10-14"
     },
     "acapite": "Proyecto de Ley “QUE CREA JUZGADOS Y TRIBUNALES ESPECIALIZADOS EN MATERIA DE VIOLENCIA CONTRA LAS MUJERES”, presentado por los senadores Lilian Graciela Samaniego González, Juan Eudes Afara Maciel, Hermelinda Alvarenga de Ortega, Esperanza Martínez de Portillo, Ramona Yolanda Paredes, Blanca Margarita Ovelar de Duarte, Arnaldo Samaniego González, Rafael Augusto Filizzola Serra, Ever Federico Villalba Benítez, Lider Santiago Amarilla Ríos, Celeste Josefina Amarilla Vda. de Boccia, Lourdes Noelia Cabrera Petters, José Daniel Oviedo Antúnez, Antonio Rubén Velázquez Chamorro, José Gregorio Ledesma Narváez, Regina Lizarella Valiente de Rodríguez, Guadalupe Aveiro Solis, Lucía Mendoza de Esparza y Eduardo Hirohito Nakayama Rojas, de fecha 12 de octubre de 2026.",
     "appURL": "https://silpy.congreso.gov.py/expediente/159655",
     "autores": [
       {
-        "apellidos": "Afara Maciel",
-        "idLegislador": 101378,
-        "nombres": "Juan Eudes"
-      },
-      {
-        "apellidos": "Alvarenga de Ortega",
-        "idLegislador": 101365,
-        "nombres": "Hermelinda"
-      },
-      {
-        "apellidos": "Amarilla Ríos",
-        "idLegislador": 101377,
-        "nombres": "Lider Santiago"
-      },
-      {
-        "apellidos": "Amarilla Vda. de Boccia",
-        "idLegislador": 101350,
-        "nombres": "Celeste Josefina"
-      },
-      {
-        "apellidos": "Aveiro Solis",
-        "idLegislador": 101604,
-        "nombres": "Guadalupe"
-      },
-      {
-        "apellidos": "Cabrera Petters",
-        "idLegislador": 101381,
-        "nombres": "Lourdes Noelia"
-      },
-      {
-        "apellidos": "Filizzola Serra",
-        "idLegislador": 101362,
-        "nombres": "Rafael Augusto"
-      },
-      {
-        "apellidos": "Ledesma Narváez",
-        "idLegislador": 101368,
-        "nombres": "José Gregorio"
-      },
-      {
-        "apellidos": "Martínez de Portillo",
-        "idLegislador": 101379,
-        "nombres": "Esperanza"
-      },
-      {
-        "apellidos": "Mendoza de Esparza",
-        "idLegislador": 101595,
-        "nombres": "Gladys Lucía"
-      },
-      {
-        "apellidos": "Nakayama Rojas",
-        "idLegislador": 101358,
-        "nombres": "Eduardo Hirohito"
-      },
-      {
-        "apellidos": "Ovelar de Duarte",
-        "idLegislador": 101380,
-        "nombres": "Blanca Margarita"
-      },
-      {
-        "apellidos": "Oviedo Antúnez",
-        "idLegislador": 101359,
-        "nombres": "José Daniel"
-      },
-      {
         "apellidos": "Paredes",
         "idLegislador": 101344,
         "nombres": "Ramona Yolanda"
-      },
-      {
-        "apellidos": "Samaniego González",
-        "idLegislador": 101352,
-        "nombres": "Lilian Graciela"
-      },
-      {
-        "apellidos": "Samaniego González",
-        "idLegislador": 101357,
-        "nombres": "Arnaldo"
       },
       {
         "apellidos": "Valiente de Rodríguez",
@@ -372,14 +297,89 @@
         "nombres": "Regina Lizarella"
       },
       {
-        "apellidos": "Velázquez Chamorro",
-        "idLegislador": 101383,
-        "nombres": "Antonio Rubén"
+        "apellidos": "Amarilla Vda. de Boccia",
+        "idLegislador": 101350,
+        "nombres": "Celeste Josefina"
+      },
+      {
+        "apellidos": "Samaniego González",
+        "idLegislador": 101352,
+        "nombres": "Lilian Graciela"
       },
       {
         "apellidos": "Villalba Benítez",
         "idLegislador": 101355,
         "nombres": "Ever Federico"
+      },
+      {
+        "apellidos": "Samaniego González",
+        "idLegislador": 101357,
+        "nombres": "Arnaldo"
+      },
+      {
+        "apellidos": "Nakayama Rojas",
+        "idLegislador": 101358,
+        "nombres": "Eduardo Hirohito"
+      },
+      {
+        "apellidos": "Oviedo Antúnez",
+        "idLegislador": 101359,
+        "nombres": "José Daniel"
+      },
+      {
+        "apellidos": "Filizzola Serra",
+        "idLegislador": 101362,
+        "nombres": "Rafael Augusto"
+      },
+      {
+        "apellidos": "Alvarenga de Ortega",
+        "idLegislador": 101365,
+        "nombres": "Hermelinda"
+      },
+      {
+        "apellidos": "Ledesma Narváez",
+        "idLegislador": 101368,
+        "nombres": "José Gregorio"
+      },
+      {
+        "apellidos": "Amarilla Ríos",
+        "idLegislador": 101377,
+        "nombres": "Lider Santiago"
+      },
+      {
+        "apellidos": "Afara Maciel",
+        "idLegislador": 101378,
+        "nombres": "Juan Eudes"
+      },
+      {
+        "apellidos": "Martínez de Portillo",
+        "idLegislador": 101379,
+        "nombres": "Esperanza"
+      },
+      {
+        "apellidos": "Ovelar de Duarte",
+        "idLegislador": 101380,
+        "nombres": "Blanca Margarita"
+      },
+      {
+        "apellidos": "Cabrera Petters",
+        "idLegislador": 101381,
+        "nombres": "Lourdes Noelia"
+      },
+      {
+        "apellidos": "Velázquez Chamorro",
+        "idLegislador": 101383,
+        "nombres": "Antonio Rubén"
+      },
+      {
+        "apellidos": "Mendoza de Esparza",
+        "idLegislador": 101595,
+        "nombres": "Gladys Lucía"
+      },
+      {
+        "apellidos": "Aveiro Solis",
+        "idLegislador": 101604,
+        "nombres": "Guadalupe"
       }
     ],
     "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
@@ -1906,66 +1906,16 @@
   },
   {
     "_propio": {
-      "autores": "Lilian Graciela Samaniego González, Guadalupe Aveiro Solis, Ever Federico Villalba Benítez, Derlis Ariel Alejandro Osorio Nunes, Colym Gregorio Soroka Benítez, Ramón Catalino Retamozo Delgado, Juan Eudes Afara Maciel, Regina Lizarella Valiente de Rodríguez, Walter Janusz Ricardo Kobylanski Brandhuber, José Daniel Oviedo Antúnez, Esperanza Martínez de Portillo, Oscar Rubén Salomón Fernández, Arnaldo Samaniego González, Hermelinda Alvarenga de Ortega, Dionisio Oswaldo Amarilla Guirland, Ignacio Iramain Chilavert, Rafael Augusto Filizzola Serra, Lourdes Noelia Cabrera Petters",
+      "autores": "Derlis Ariel Alejandro Osorio Nunes, Oscar Rubén Salomón Fernández, Regina Lizarella Valiente de Rodríguez, Lilian Graciela Samaniego González, Ever Federico Villalba Benítez, Arnaldo Samaniego González, José Daniel Oviedo Antúnez, Rafael Augusto Filizzola Serra, Colym Gregorio Soroka Benítez, Hermelinda Alvarenga de Ortega, Dionisio Oswaldo Amarilla Guirland, Juan Eudes Afara Maciel, Esperanza Martínez de Portillo, Lourdes Noelia Cabrera Petters, Ramón Catalino Retamozo Delgado, Ignacio Iramain Chilavert, Walter Janusz Ricardo Kobylanski Brandhuber, Guadalupe Aveiro Solis",
       "fechaIngreso": "2026-11-11"
     },
     "acapite": "Proyecto de Ley “QUE ESTABLECE MECANISMOS DE TRANSPARENCIA DOCUMENTAL Y COMERCIAL EN EL COBRO DE REGALÍAS BIOTECNOLÓGICAS Y OTRAS RETENCIONES AGRÍCOLAS”, presentado por los senadores Lilian Graciela Samaniego González, Guadalupe Aveiro Solis, Ever Federico Villalba Benítez, Derlis Ariel Alejandro Osorio Nunes, Colym Gregorio Soroka Benítez, Ramón Catalino Retamozo Delgado, Juan Eudes Afara Maciel, Regina Lizarella Valiente de Rodríguez, Walter Janusz Ricardo Kobylanski Brandhuber, José Daniel Oviedo Antúnez, Esperanza Martínez de Portillo, Oscar Rubén Salomón Fernández, Arnaldo Samaniego González, Hermelinda Alvarenga de Ortega, Dionisio Oswaldo Amarilla Guirland, Ignacio Iramain Chilavert, Rafael Augusto Filizzola Serra y Lourdes Noelia Cabrera Petters, de fecha 11 de noviembre de 2026.",
     "appURL": "https://silpy.congreso.gov.py/expediente/160686",
     "autores": [
       {
-        "apellidos": "Samaniego González",
-        "idLegislador": 101352,
-        "nombres": "Lilian Graciela"
-      },
-      {
-        "apellidos": "Aveiro Solis",
-        "idLegislador": 101604,
-        "nombres": "Guadalupe"
-      },
-      {
-        "apellidos": "Villalba Benítez",
-        "idLegislador": 101355,
-        "nombres": "Ever Federico"
-      },
-      {
         "apellidos": "Osorio Nunes",
         "idLegislador": 101346,
         "nombres": "Derlis Ariel Alejandro"
-      },
-      {
-        "apellidos": "Soroka Benítez",
-        "idLegislador": 101364,
-        "nombres": "Colym Gregorio"
-      },
-      {
-        "apellidos": "Retamozo Delgado",
-        "idLegislador": 101477,
-        "nombres": "Ramón Catalino"
-      },
-      {
-        "apellidos": "Afara Maciel",
-        "idLegislador": 101378,
-        "nombres": "Juan Eudes"
-      },
-      {
-        "apellidos": "Valiente de Rodríguez",
-        "idLegislador": 101349,
-        "nombres": "Regina Lizarella"
-      },
-      {
-        "apellidos": "Kobylanski Brandhuber",
-        "idLegislador": 101594,
-        "nombres": "Walter Janusz Ricardo"
-      },
-      {
-        "apellidos": "Oviedo Antúnez",
-        "idLegislador": 101359,
-        "nombres": "José Daniel"
-      },
-      {
-        "apellidos": "Martínez de Portillo",
-        "idLegislador": 101379,
-        "nombres": "Esperanza"
       },
       {
         "apellidos": "Salomón Fernández",
@@ -1973,9 +1923,39 @@
         "nombres": "Oscar Rubén"
       },
       {
+        "apellidos": "Valiente de Rodríguez",
+        "idLegislador": 101349,
+        "nombres": "Regina Lizarella"
+      },
+      {
+        "apellidos": "Samaniego González",
+        "idLegislador": 101352,
+        "nombres": "Lilian Graciela"
+      },
+      {
+        "apellidos": "Villalba Benítez",
+        "idLegislador": 101355,
+        "nombres": "Ever Federico"
+      },
+      {
         "apellidos": "Samaniego González",
         "idLegislador": 101357,
         "nombres": "Arnaldo"
+      },
+      {
+        "apellidos": "Oviedo Antúnez",
+        "idLegislador": 101359,
+        "nombres": "José Daniel"
+      },
+      {
+        "apellidos": "Filizzola Serra",
+        "idLegislador": 101362,
+        "nombres": "Rafael Augusto"
+      },
+      {
+        "apellidos": "Soroka Benítez",
+        "idLegislador": 101364,
+        "nombres": "Colym Gregorio"
       },
       {
         "apellidos": "Alvarenga de Ortega",
@@ -1988,19 +1968,39 @@
         "nombres": "Dionisio Oswaldo"
       },
       {
-        "apellidos": "Iramain Chilavert",
-        "idLegislador": 101514,
-        "nombres": "Ignacio"
+        "apellidos": "Afara Maciel",
+        "idLegislador": 101378,
+        "nombres": "Juan Eudes"
       },
       {
-        "apellidos": "Filizzola Serra",
-        "idLegislador": 101362,
-        "nombres": "Rafael Augusto"
+        "apellidos": "Martínez de Portillo",
+        "idLegislador": 101379,
+        "nombres": "Esperanza"
       },
       {
         "apellidos": "Cabrera Petters",
         "idLegislador": 101381,
         "nombres": "Lourdes Noelia"
+      },
+      {
+        "apellidos": "Retamozo Delgado",
+        "idLegislador": 101477,
+        "nombres": "Ramón Catalino"
+      },
+      {
+        "apellidos": "Iramain Chilavert",
+        "idLegislador": 101514,
+        "nombres": "Ignacio"
+      },
+      {
+        "apellidos": "Kobylanski Brandhuber",
+        "idLegislador": 101594,
+        "nombres": "Walter Janusz Ricardo"
+      },
+      {
+        "apellidos": "Aveiro Solis",
+        "idLegislador": 101604,
+        "nombres": "Guadalupe"
       }
     ],
     "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
