@@ -49,6 +49,7 @@ const puntos = [[0, -100, 22], [-50, -86.6, 17], [-86.6, -50, 15], [-100, 0, 14]
     color: var(--color-texto-suave);
     font-size: var(--tamano-chico);
     font-weight: 400;
+    white-space: nowrap;
   }
   .chat {
     --radio-chat: 1.125rem;
@@ -75,12 +76,15 @@ const puntos = [[0, -100, 22], [-50, -86.6, 17], [-86.6, -50, 15], [-100, 0, 14]
     border-bottom: var(--borde-ancho) solid var(--color-borde);
     background: var(--color-superficie);
   }
+  /* En la burbuja, si no entra todo en un renglón, "En prueba" baja debajo del nombre. */
   .barra-chat p {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--espacio-2);
+    gap: 0 var(--espacio-2);
     margin: 0;
     font-weight: var(--peso-fuerte);
+    line-height: 1.4;
   }
   .en-linea {
     width: 0.5rem;
@@ -89,6 +93,7 @@ const puntos = [[0, -100, 22], [-50, -86.6, 17], [-86.6, -50, 15], [-100, 0, 14]
     background: var(--color-logo-abajo);
   }
   .nueva {
+    white-space: nowrap;
     padding: var(--espacio-1) var(--espacio-3);
     border: var(--borde-ancho) solid var(--color-borde-fuerte);
     border-radius: 99rem;

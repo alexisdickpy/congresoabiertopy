@@ -196,7 +196,7 @@ asunto("apoyo_ejecutivo", {
     personas: { mas: `Los legisladores que más lo apoyaron. ${apoyoPorPersona.map((l, i) => enLaPunta(l, i, 1)).join(" ")}`, menos: `Los legisladores que menos lo apoyaron. ${apoyoPorPersona.map((l, i) => enLaPunta(l, i, -1)).join(" ")}` },
     listas: { mas: filasDePersonas(1), menos: filasDePersonas(-1) },
   },
-  enlace: rutas.apoyo(), avisos: ["Cuenta solo las votaciones en que hubo desacuerdo sobre lo que pidió el Ejecutivo. El partido es el actual."], seguir: ["¿Qué senadores votan parecido?"],
+  enlace: rutas.apoyo(), avisos: ["Cuenta solo las votaciones en que hubo desacuerdo sobre lo que pidió el Ejecutivo. Incluye a quienes votaron en el período aunque ya no ejerzan. El partido es el actual."], seguir: ["¿Qué senadores votan parecido?"],
 });
 const pp = porPartido.proyectosPorPartido(P);
 asunto("temas_de_partidos", {
