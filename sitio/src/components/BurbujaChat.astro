@@ -21,8 +21,8 @@ const direccion = `${rutas.chat()}?${rutas.parametroVentana}`;
 
 <script>
   import { iniciarBurbuja } from "../lib/burbujaChat.js";
-  // Donde ya está el chat, y dentro de su propia ventana, no va la burbuja.
-  for (const b of document.querySelectorAll<HTMLElement>(".burbuja")) if (!document.querySelector(".chat")) iniciarBurbuja(b);
+  // En la página del chat, y dentro de su propia ventana, no va la burbuja. En la portada sí: el chat está al final.
+  for (const b of document.querySelectorAll<HTMLElement>(".burbuja")) if (!document.querySelector("main > .chat")) iniciarBurbuja(b);
 </script>
 
 <style>

@@ -120,7 +120,6 @@
     "titulo": "Pregúntale a la IA",
     "texto": "Pregunta con tus palabras y te contesta con los datos del sitio, sus cifras y la fuente.",
     "aviso": "Está a prueba y puede tener errores. Si ves alguno, avísanos: así lo vamos mejorando.",
-    "boton": "Abrir el chat",
-    "ejemplos": "Prueba con una de estas:"
+    "boton": "Abrir en su propia página"
   }
 }

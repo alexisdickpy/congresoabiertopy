@@ -839,10 +839,7 @@ content:
             label: "Está a prueba y puede tener errores. Si ves alguno, avísano…"
             type: text
           - name: boton
-            label: "Abrir el chat"
-            type: string
-          - name: ejemplos
-            label: "Prueba con una de estas:"
+            label: "Abrir en su propia página"
             type: string
   - name: leyes
     label: "Leyes"

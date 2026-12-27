@@ -10,7 +10,7 @@ const enlaces = [[tx.buscar.leyes, rutas.leyes()], [tx.buscar.proyectos, rutas.p
 const puntos = [[0, -100, 22], [-50, -86.6, 17], [-86.6, -50, 15], [-100, 0, 14], [-86.6, 50, 15], [-50, 86.6, 17], [0, 100, 22]];
 ---
 
-<section class="chat" hidden aria-label={tx.titulo} data-servicio={rutas.apiConsultas()} data-local={rutas.apiConsultasLocal()} data-textos={JSON.stringify(tx)} data-sugerencias={JSON.stringify(textos.chat.sugerencias)} data-ventana={rutas.parametroVentana} data-ejemplo={rutas.parametroEjemplo} data-enlaces={JSON.stringify(enlaces)}>
+<section class="chat" hidden aria-label={tx.titulo} data-servicio={rutas.apiConsultas()} data-local={rutas.apiConsultasLocal()} data-textos={JSON.stringify(tx)} data-sugerencias={JSON.stringify(textos.chat.sugerencias)} data-ventana={rutas.parametroVentana} data-enlaces={JSON.stringify(enlaces)}>
   <template><span class="simbolo" aria-hidden="true"><svg viewBox="-118 -125 214 250">{puntos.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}<circle class="arriba" cx="61.06" cy="-72.77" r="31" /><circle class="abajo" cx="61.06" cy="72.77" r="31" /></svg></span></template>
   <div class="barra-chat">
     <p><span class="en-linea" aria-hidden="true"></span>{tx.asistente}<span class="prueba">{tx.prueba}</span></p>
@@ -19,7 +19,7 @@ const puntos = [[0, -100, 22], [-50, -86.6, 17], [-86.6, -50, 15], [-100, 0, 14]
       <button type="button" class="cerrar" hidden aria-label={tx.cerrar}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
     </div>
   </div>
-  <div class="zona" tabindex="0" role="log" aria-live="polite" aria-label={tx.titulo}>
+  <div class="hilo" tabindex="0" role="log" aria-live="polite" aria-label={tx.titulo}>
     <div class="charla">
       <div class="mensaje asistente">
         <span class="simbolo" aria-hidden="true"><svg viewBox="-118 -125 214 250">{puntos.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}<circle class="arriba" cx="61.06" cy="-72.77" r="31" /><circle class="abajo" cx="61.06" cy="72.77" r="31" /></svg></span>
@@ -124,7 +124,7 @@ const puntos = [[0, -100, 22], [-50, -86.6, 17], [-86.6, -50, 15], [-100, 0, 14]
   .nueva[hidden] {
     display: none;
   }
-  .zona {
+  .hilo {
     flex: 1 1 auto;
     min-height: 0;
     padding: var(--espacio-5) var(--espacio-4);
@@ -404,7 +404,7 @@ const puntos = [[0, -100, 22], [-50, -86.6, 17], [-86.6, -50, 15], [-100, 0, 14]
     .chat {
       max-height: max(26rem, calc(100dvh - 6rem));
     }
-    .zona {
+    .hilo {
       padding: var(--espacio-4) var(--espacio-3);
     }
     form {

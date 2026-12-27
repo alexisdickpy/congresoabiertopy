@@ -86,9 +86,6 @@ export const imagenCompartir = () => "/compartir.png";
 export const chat = () => "/chat/";
 /** Con este parámetro la página muestra solo el chat: es lo que abre la burbuja. */
 export const parametroVentana = "ventana";
-/** Página del chat con una de las preguntas sugeridas ya hecha. Lo que sigue a # no sale del navegador. */
-export const parametroEjemplo = "ejemplo";
-export const chatConEjemplo = (n) => `${chat()}#${parametroEjemplo}=${n}`;
 export const apiConsultas = () => "https://congresoabiertopy.com/api/consultas";
 export const apiConsultasLocal = () => "http://localhost:8790/api/consultas";
 /** Metodología; con sección, el ancla de esa parte (anclasMetodologia). */

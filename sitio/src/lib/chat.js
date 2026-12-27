@@ -25,7 +25,7 @@ export function iniciarChat(raiz) {
   const tx = JSON.parse(raiz.dataset.textos);
   const enlacesDeAyuda = JSON.parse(raiz.dataset.enlaces);
   const servicio = location.hostname === "localhost" ? raiz.dataset.local : raiz.dataset.servicio;
-  const [zona, charla, form, campo, boton, nueva] = [".zona", ".charla", "form", "textarea", "[type=submit]", ".nueva"].map((s) => raiz.querySelector(s));
+  const [hilo, charla, form, campo, boton, nueva] = [".hilo", ".charla", "form", "textarea", "[type=submit]", ".nueva"].map((s) => raiz.querySelector(s));
   const simbolo = raiz.querySelector("template").content;
   // Dentro de la burbuja: sugerencias de la página donde se abrió y un botón para cerrar.
   if (new URLSearchParams(location.search).has(raiz.dataset.ventana)) {
@@ -44,7 +44,7 @@ export function iniciarChat(raiz) {
     cerrar.addEventListener("click", avisar);
     addEventListener("keydown", (e) => e.key === "Escape" && avisar());
   }
-  const enBurbuja = new URLSearchParams(location.search).has(raiz.dataset.ventana);
+  const eventoPregunta = new URLSearchParams(location.search).has(raiz.dataset.ventana) ? EVENTOS_CHAT.preguntaEnBurbuja : raiz.closest(".chat-portada") ? EVENTOS_CHAT.preguntaEnPortada : EVENTOS_CHAT.preguntaEnPagina;
   const inicial = [...charla.children].map((x) => x.cloneNode(true));
   let anterior;
   let turno = 0;
@@ -63,7 +63,7 @@ export function iniciarChat(raiz) {
   /** Desplaza la charla hasta `top`. Como la caja crece con ella, primero la deja entera a la vista. */
   function desplazar(top) {
     raiz.scrollIntoView({ block: "nearest" });
-    zona.scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    hilo.scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
 
   /** Mensaje del asistente, con el símbolo del sitio al lado. */
@@ -161,7 +161,7 @@ export function iniciarChat(raiz) {
   async function enviar(texto, persona, visible) {
     const pregunta = texto.trim();
     if (ocupado || !pregunta) return campo.focus();
-    contarEvento(enBurbuja ? EVENTOS_CHAT.preguntaEnBurbuja : EVENTOS_CHAT.preguntaEnPagina);
+    contarEvento(eventoPregunta);
     const este = turno;
     ocupado = true;
     boton.disabled = true;
@@ -172,7 +172,7 @@ export function iniciarChat(raiz) {
     charla.append(espera);
     campo.value = "";
     ajustar();
-    desplazar(zona.scrollHeight);
+    desplazar(hilo.scrollHeight);
     const d = await preguntar(servicio, { pregunta, persona, anterior });
     // Si mientras tanto se empezó otra charla, esta respuesta ya no va.
     if (este !== turno) return;
@@ -183,7 +183,7 @@ export function iniciarChat(raiz) {
     boton.disabled = false;
     const suya = [...charla.querySelectorAll(".persona")].at(-1);
     // Se ve desde la pregunta: una respuesta larga no obliga a subir.
-    desplazar(suya.offsetTop - zona.offsetTop - 12);
+    desplazar(suya.offsetTop - hilo.offsetTop - 12);
   }
 
   function sugerida(texto) {
@@ -224,10 +224,4 @@ export function iniciarChat(raiz) {
   });
   nueva.addEventListener("click", reiniciar);
   raiz.hidden = false;
-  // Desde la portada se llega con una de las sugerencias elegida (#ejemplo=2); ningún otro texto se envía solo.
-  const ejemplo = Number(new URLSearchParams(location.hash.slice(1)).get(raiz.dataset.ejemplo) ?? NaN);
-  if (tx.sugerencias[ejemplo]) {
-    history.replaceState(null, "", location.pathname + location.search);
-    sugerida(tx.sugerencias[ejemplo]);
-  }
 }

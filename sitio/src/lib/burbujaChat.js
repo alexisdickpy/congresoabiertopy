@@ -78,5 +78,8 @@ export function iniciarBurbuja(raiz) {
   }).observe(document.documentElement, { attributeFilter: ["data-modo"] });
 
   raiz.hidden = false;
+  // Mientras se ve el chat de la portada, la burbuja sobra, y en el celular taparía su botón de enviar.
+  const otroChat = document.querySelector(".chat-portada");
+  if (otroChat) new IntersectionObserver(([e]) => (raiz.hidden = e.isIntersecting && ventana.hidden), { rootMargin: "0px 0px -20% 0px" }).observe(otroChat);
   if (!recordar.ver()) setTimeout(() => (saludo.hidden = !ventana.hidden || Boolean(recordar.ver())), DEMORA_SALUDO * 1000);
 }

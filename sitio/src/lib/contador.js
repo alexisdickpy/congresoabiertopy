@@ -17,12 +17,13 @@ export const EVENTO_BOT_CLIC = "bot-de-telegram-clic";
 
 /**
  * Eventos del chat con IA (#245). Solo dicen que algo pasó: nunca llevan la pregunta, ni la página donde se abrió.
- * Las preguntas se cuentan aparte en la burbuja y en la página del chat.
+ * Las preguntas se cuentan aparte en la burbuja, en la portada y en la página del chat.
  */
 export const EVENTOS_CHAT = {
   burbujaAbierta: "chat-burbuja-abierta",
   saludoAbierto: "chat-saludo-abierto",
   preguntaEnBurbuja: "chat-pregunta-en-burbuja",
+  preguntaEnPortada: "chat-pregunta-en-portada",
   preguntaEnPagina: "chat-pregunta-en-pagina",
   sugerencia: "chat-sugerencia-elegida",
   enlace: "chat-enlace-abierto",

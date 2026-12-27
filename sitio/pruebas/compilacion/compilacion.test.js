@@ -1663,7 +1663,9 @@ test("el chat está en la portada, justo antes del cuadro para colaborar (#245)"
   const html = leer(rutas.inicio());
   const [ultimas, chat, colaborar] = ["ultimas-votaciones", "titulo-chat", "titulo-colaborar"].map((id) => html.indexOf(`id="${id}"`));
   assert.ok(chat > 0 && colaborar > chat && ultimas < chat);
-  textos.chat.ventana.sugerencias.forEach((_, i) => assert.ok(html.includes(`href="${rutas.chatConEjemplo(i)}"`)));
+  // La misma ventana del chat, para escribir en la portada, con sus sugerencias.
+  assert.ok(html.indexOf(`data-servicio="${rutas.apiConsultas()}"`) > chat);
+  for (const s of textos.chat.ventana.sugerencias) assert.ok(html.includes(`data-pregunta="${s}"`), s);
 });
 
 test("la burbuja de chat está en todas las páginas, oculta hasta que haya JavaScript (#245)", () => {
