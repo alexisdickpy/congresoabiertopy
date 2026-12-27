@@ -1,0 +1,10 @@
+[
+  {"pregunta": "¿Qué senador es más efectivo con sus proyectos?", "tipo": ["asunto:mas_leyes"]},
+  {"pregunta": "¿A qué senadora le sancionaron más proyectos?", "tipo": ["asunto:mas_leyes"]},
+  {"pregunta": "¿Qué legislador va menos a votar?", "tipo": ["ranking_de_legisladores"]},
+  {"pregunta": "¿Quién tiene más proyectos aprobados sobre medio ambiente en Diputados?", "tipo": ["autores_por_tema"]},
+  {"pregunta": "¿Quién presentó más proyectos aprobados en el Senado?", "tipo": ["asunto:mas_leyes"]},
+  {"pregunta": "¿Qué diputado vota más?", "tipo": ["ranking_de_legisladores"]},
+  {"pregunta": "¿Cuántos proyectos tiene aprobados Kattya González?", "tipo": ["proyectos_de_legislador", "ficha_de_legislador"]},
+  {"pregunta": "¿quién hizo aprobar más leyes de seguridad?", "tipo": ["autores_por_tema"]}
+]

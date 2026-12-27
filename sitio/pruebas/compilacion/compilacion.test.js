@@ -1647,3 +1647,27 @@ test("el editor de textos se sirve desde el propio sitio y queda fuera de los bu
   assert.equal(config.collections.length, 2);
   assert.ok(!readFileSync(join(dist, "sitemap.xml"), "utf-8").includes(rutas.editor()));
 });
+
+test("el chat con IA tiene su página, está en el menú y avisa que está a prueba (#245)", () => {
+  const html = leer(rutas.chat());
+  assert.ok(html.includes(`data-servicio="${rutas.apiConsultas()}"`));
+  assert.doesNotMatch(html, /<meta name="robots"/);
+  assert.ok(readFileSync(join(dist, "sitemap.xml"), "utf-8").includes(rutas.absoluta(rutas.chat())));
+  assert.ok(html.includes(textos.chat.ventana.privacidad) && html.includes(textos.chat.ventana.prueba));
+  assert.ok(html.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.chat)}"`));
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.chat}"`));
+  assert.ok(leer(rutas.leyes()).includes(`href="${rutas.chat()}"`));
+});
+
+test("el chat está en la portada, justo antes del cuadro para colaborar (#245)", () => {
+  const html = leer(rutas.inicio());
+  const [ultimas, chat, colaborar] = ["ultimas-votaciones", "titulo-chat", "titulo-colaborar"].map((id) => html.indexOf(`id="${id}"`));
+  assert.ok(chat > 0 && colaborar > chat && ultimas < chat);
+  // La misma ventana del chat, para escribir en la portada, con sus sugerencias.
+  assert.ok(html.indexOf(`data-servicio="${rutas.apiConsultas()}"`) > chat);
+  for (const s of textos.chat.ventana.sugerencias) assert.ok(html.includes(`data-pregunta="${s}"`), s);
+});
+
+test("la burbuja de chat está en todas las páginas, oculta hasta que haya JavaScript (#245)", () => {
+  for (const url of todasLasPaginas()) assert.match(leer(url), /<div class="burbuja" hidden data-direccion="\/chat\/\?ventana"/, url);
+});

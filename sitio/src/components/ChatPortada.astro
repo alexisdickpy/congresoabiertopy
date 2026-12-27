@@ -1,0 +1,49 @@
+---
+// Chat con IA en la portada (#245): qué es, que está a prueba y la misma ventana de la página del chat, para escribir
+// ahí. Sin JavaScript queda solo el enlace. Textos en contenido/chat.json (portada y ventana).
+import Chat from "./Chat.astro";
+import * as rutas from "../lib/rutas.js";
+import { textos } from "../lib/contenido.js";
+const tx = textos.chat.portada;
+---
+
+<section class="chat-portada" aria-labelledby="titulo-chat">
+  <div>
+    <h2 id="titulo-chat">{tx.titulo}</h2>
+    <p>{tx.texto}</p>
+    <p class="suave">{tx.aviso}</p>
+    <p><a href={rutas.chat()}>{tx.boton}</a></p>
+  </div>
+  <Chat />
+</section>
+
+<style>
+  .chat-portada {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+    gap: var(--espacio-4) var(--espacio-6);
+    margin-top: var(--espacio-6);
+    padding: var(--espacio-5);
+    border: var(--borde-ancho) solid var(--color-borde);
+    border-top: 0.25rem solid var(--color-acento);
+    border-radius: var(--radio);
+    background: var(--color-superficie);
+  }
+  h2 {
+    margin-top: 0;
+  }
+  .suave {
+    color: var(--color-texto-suave);
+  }
+  .chat-portada :global(.chat) {
+    max-width: none;
+    max-height: min(36rem, calc(100dvh - 6rem));
+  }
+  @media (max-width: 60rem) {
+    .chat-portada {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--espacio-4) var(--espacio-3);
+    }
+  }
+</style>

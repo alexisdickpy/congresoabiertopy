@@ -1,0 +1,50 @@
+---
+// Chat con los datos (#245): la página envía la pregunta al servicio y muestra lo que responde, siempre como texto.
+// No pone las preguntas en la dirección y solo se guardan las que la persona elige enviar (#214).
+import Base from "../../layouts/Base.astro";
+import Chat from "../../components/Chat.astro";
+import { crudo, md, textos } from "../../lib/contenido.js";
+import * as rutas from "../../lib/rutas.js";
+const tx = textos.chat.pagina;
+---
+
+<Base titulo={tx.titulo} descripcion={tx.descripcion}>
+  <script is:inline define:vars={{ parametro: rutas.parametroVentana }}>
+    if (new URLSearchParams(location.search).has(parametro)) document.documentElement.dataset.ventana = "";
+  </script>
+  <h1>{tx.titulo}</h1>
+  <p class="lectura">{tx.intro}</p>
+  <p class="lectura aviso-prueba"><b>{tx.prueba}.</b> <Fragment set:html={md(tx.aviso, { urlContacto: crudo(rutas.contacto()), urlMetodologia: crudo(rutas.metodologia(rutas.anclasMetodologia.chat)) })} /></p>
+  <noscript><p class="lectura" set:html={md(tx.sinJavascript, { leyes: crudo(rutas.leyes()), proyectos: crudo(rutas.proyectos()), legisladores: crudo(rutas.legisladores()) })} /></noscript>
+  <Chat />
+</Base>
+
+<style>
+  .aviso-prueba {
+    border-left: 0.25rem solid var(--color-acento);
+    padding-left: var(--espacio-3);
+  }
+</style>
+
+<style is:global>
+  /* Dentro de la burbuja se ve solo el chat. */
+  html[data-ventana] {
+    overflow: hidden;
+  }
+  html[data-ventana] body > :not(main),
+  html[data-ventana] main > :not(.chat) {
+    display: none;
+  }
+  html[data-ventana] main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  html[data-ventana] main > .chat {
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+</style>
