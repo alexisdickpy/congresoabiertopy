@@ -3191,7 +3191,7 @@ content:
             label: "Ver a todos"
             type: string
           - name: cuando
-            label: "Cuándo"
+            label: "Cuándo viajaron"
             type: string
           - name: cuandoNota
             label: "Intervenciones por trimestre. Toca una barra para ver solo ese …"
@@ -3805,7 +3805,7 @@ content:
             type: object
             fields:
               - name: titulo
-                label: "A dónde"
+                label: "¿A dónde viajan los legisladores?"
                 type: string
               - name: nota
                 label: "En el centro está Asunción. La distancia de cada país es la rea…"
@@ -3826,12 +3826,16 @@ content:
                 label: "Además hubo {n} viajes dentro del país."
                 type: string
                 description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+              - name: verMas
+                label: "[Ver quiénes viajaron, para qué y cuándo]({url})"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {url}."
           - name: cuando
             label: "cuando"
             type: object
             fields:
               - name: titulo
-                label: "Cuándo"
+                label: "Cuándo viajaron"
                 type: string
               - name: nota
                 label: "nota"

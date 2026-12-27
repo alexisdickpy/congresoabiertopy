@@ -3,8 +3,8 @@
 // viaje, nunca el partido. Cada fila enlaza a la lista filtrada.
 import { fill, textos } from "../lib/contenido.js";
 import * as rutas from "../lib/rutas.js";
-import MapaViajes from "./MapaViajes.astro";
-import { proporcion } from "../lib/ficha.js";
+import DestinosViajes from "./DestinosViajes.astro";
+import LeyendaViajes from "./LeyendaViajes.astro";
 import { graficos, MOTIVOS } from "../lib/viajesGraficos.js";
 const { camara } = Astro.props;
 const tx = textos.viajes.graficos;
@@ -16,10 +16,8 @@ const usados = MOTIVOS.filter((m) => g.motivos[m] > 0);
 const viajesDe = (n: number) => (n === 1 ? tx.unViaje : fill(tx.nViajes, { n: String(n) }));
 const desglose = (motivos: Record<string, number>) => MOTIVOS.filter((m) => motivos[m]).map((m) => `${nombreMotivo(m)}: ${motivos[m]}`).join(" · ");
 const enlace = (texto: string) => rutas.viajesDeCamara(de, texto);
-const parte = (n: number) => proporcion(n, g.total).porcentajeTexto;
 const mesLargo = (id: string) => new Date(`${id}-15T12:00:00Z`).toLocaleDateString("es-PY", { month: "long", year: "numeric", timeZone: "UTC" });
 
-const mayorPais = g.paises[0].total;
 const mayorMes = Math.max(...g.meses.map((m: any) => m.total));
 const PRIMEROS = 10;
 const grupos = (lista: any[]) => [lista.slice(0, PRIMEROS), lista.slice(PRIMEROS)];
@@ -35,7 +33,7 @@ const grupos = (lista: any[]) => [lista.slice(0, PRIMEROS), lista.slice(PRIMEROS
 
   <h3>{tx.para.titulo}</h3>
   <div class="franja" aria-hidden="true">{usados.map((m) => <span class={`m-${m}`} style={`flex-grow:${g.motivos[m]}`} data-globo={`${nombreMotivo(m)}\n${viajesDe(g.motivos[m])}`}></span>)}</div>
-  <ul class="leyenda">{usados.map((m) => <li><i class={`m-${m}`}></i><span>{nombreMotivo(m)}</span> <strong>{parte(g.motivos[m])}</strong> <span class="chico texto-suave">({g.motivos[m]})</span></li>)}</ul>
+  <LeyendaViajes g={g} />
 
   <h3>{tx.quienes.titulo}</h3>
   <p class="chico texto-suave lectura">{tx.quienes.nota}</p>
@@ -63,22 +61,7 @@ const grupos = (lista: any[]) => [lista.slice(0, PRIMEROS), lista.slice(PRIMEROS
 
   <h3>{tx.donde.titulo}</h3>
   <p class="chico texto-suave lectura">{tx.donde.nota}</p>
-  <div class="destinos">
-    <MapaViajes paises={g.paises} etiqueta={fill(tx.donde.etiqueta, { paises: g.paises.slice(0, 5).map((p: any) => `${p.nombre} ${p.total}`).join(", ") })} conGlobo />
-    <div>
-      {grupos(g.paises).map((lista, n) => {
-        const filas = (
-          <ol class="paises">
-            {lista.map((p: any) => (
-              <li><a href={enlace(p.nombre)} data-filtrar={p.nombre} data-globo={`${p.nombre} · ${viajesDe(p.total)}\n${desglose(p.motivos)}`}><span>{p.nombre}</span><span class="pista"><span class="barra" style={`width:${((p.total / mayorPais) * 100).toFixed(1)}%`}>{MOTIVOS.filter((m) => p.motivos[m]).map((m) => <i class={`m-${m}`} style={`flex-grow:${p.motivos[m]}`}></i>)}</span></span><span class="cuanto"><strong>{p.total}</strong> <span class="chico texto-suave">{parte(p.total)}</span></span></a></li>
-            ))}
-          </ol>
-        );
-        return n === 0 ? filas : lista.length > 0 && <details><summary>{fill(tx.donde.mas, { n: String(lista.length) })}</summary>{filas}</details>;
-      })}
-      {g.motivos.interior > 0 && <p class="chico texto-suave">{fill(tx.donde.interior, { n: String(g.motivos.interior) })}</p>}
-    </div>
-  </div>
+  <DestinosViajes g={g} camara={camara.id} />
 
   <h3>{tx.cuando.titulo}</h3>
   <p class="chico texto-suave lectura">{fill(tx.cuando.nota[de], { mes: mesLargo(g.meses.find((m: any) => m.total === mayorMes).id), n: String(mayorMes) })}</p>
@@ -107,6 +90,7 @@ const grupos = (lista: any[]) => [lista.slice(0, PRIMEROS), lista.slice(PRIMEROS
   }
   h3 {
     margin: var(--espacio-6) 0 var(--espacio-2);
+    font-size: var(--tamano-titulo-2);
   }
   ol,
   ul {
@@ -138,19 +122,6 @@ const grupos = (lista: any[]) => [lista.slice(0, PRIMEROS), lista.slice(PRIMEROS
   .franja span {
     min-width: 2px;
     border-radius: var(--radio);
-  }
-  .leyenda {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacio-2) var(--espacio-5);
-    margin-top: var(--espacio-3);
-  }
-  .leyenda i {
-    display: inline-block;
-    width: var(--tamano-pip);
-    height: var(--tamano-pip);
-    margin-right: var(--espacio-2);
-    border-radius: 50%;
   }
   /* Igual que las listas de la página de rankings (ListaRanking.astro), en dos columnas. */
   .personas {
@@ -201,38 +172,6 @@ const grupos = (lista: any[]) => [lista.slice(0, PRIMEROS), lista.slice(PRIMEROS
     display: block;
     white-space: nowrap;
   }
-  .destinos {
-    max-width: 60rem;
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: var(--espacio-5);
-    align-items: center;
-    margin-top: var(--espacio-3);
-  }
-  .paises a {
-    display: grid;
-    grid-template-columns: 8.5rem minmax(0, 1fr) 5.5rem;
-    gap: var(--espacio-2);
-    align-items: center;
-    padding: var(--espacio-1) 0;
-    color: inherit;
-    font-size: var(--tamano-chico);
-    text-decoration: none;
-  }
-  .paises a:hover > span:first-child {
-    text-decoration: underline;
-  }
-  .cuanto {
-    white-space: nowrap;
-  }
-  /* Sin separación entre colores: en las barras cortas cambiaría las proporciones. */
-  .barra {
-    display: flex;
-    min-width: 4px;
-    height: 0.875rem;
-    overflow: hidden;
-    border-radius: var(--radio);
-  }
   details {
     margin-top: var(--espacio-3);
   }
@@ -269,9 +208,6 @@ const grupos = (lista: any[]) => [lista.slice(0, PRIMEROS), lista.slice(PRIMEROS
     font-size: var(--tamano-minimo);
   }
   @media (max-width: 48rem) {
-    .destinos {
-      grid-template-columns: minmax(0, 1fr);
-    }
     .personas {
       display: block;
     }

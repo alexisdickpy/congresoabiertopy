@@ -21,6 +21,7 @@ import { parecidos } from "../../src/lib/parecidos.js";
 import { asistencia, asistenciaDe } from "../../src/lib/asistencia.js";
 import { guaranies, salarioDe } from "../../src/lib/salarios.js";
 import { viajes, viajesDe } from "../../src/lib/viajes.js";
+import { graficos } from "../../src/lib/viajesGraficos.js";
 import { masVotaciones } from "../../src/lib/masVotaciones.js";
 import { videos } from "../../src/lib/grabaciones.js";
 import { palabras } from "../../src/lib/palabras.js";
@@ -1559,6 +1560,18 @@ test("los viajes oficiales están en su página, en el menú y en cada ficha (#1
     const v = viajesDe(bloque.id);
     assert.equal([...pagina.matchAll(/<i class="m-[a-z]+" title=/g)].length, v.paises.reduce((n, x) => n + x.total, 0), p.url);
     for (const c of v.listas) assert.ok(pagina.includes(rutas.viajesDeCamara(c, bloque.nombre)), `${p.url} ${c}`);
+  }
+});
+
+test("la portada muestra los destinos de los viajes de cada cámara, por separado (#246)", () => {
+  const html = leer("/");
+  const [antes, resto] = html.split(`id="${rutas.anclaViajes}"`);
+  assert.ok(antes.includes(`id="${rutas.anclaPalabras}"`), "Va después de las palabras de los debates");
+  const seccion = resto.split("</section>")[0];
+  for (const c of viajes().camaras) {
+    assert.ok(seccion.includes(`data-elige="${c.id}"`) && seccion.includes(`data-panel="${c.id}"`));
+    // Cada país enlaza a sus viajes dos veces: en el mapa y en la lista.
+    for (const p of graficos(c).paises) assert.equal(seccion.replaceAll("&amp;", "&").split(`href="${rutas.viajesDeCamara(c.id, p.nombre)}"`).length, 3, `${c.id}: ${p.nombre}`);
   }
 });
 
