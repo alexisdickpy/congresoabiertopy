@@ -9,6 +9,9 @@ laboratorio/datos/debates/, con las reglas de laboratorio/palabras.py. El texto 
 Con --recientes se leen los diarios nuevos y los de las últimas semanas (laboratorio/renovacion.py). Necesita el
 pdftotext de Xpdf, no el de Poppler. Después hay que correr laboratorio.palabras.
 
+Un diario que la Cámara quita de su lista se conserva mientras su PDF siga publicado (#251), con `retirado`: el día en que
+se notó. Deja de usarse si el PDF ya no existe o si la lista trae otra versión del mismo diario.
+
 laboratorio/datos/debates-lectura.json guarda el día de la última lectura y los diarios que no se usan, con el motivo.
 """
 
@@ -24,7 +27,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from laboratorio import palabras
-from laboratorio.renovacion import DIAS_ATRAS, MINIMO, ejecutar, exigir_completo, hoy
+from laboratorio.renovacion import DIAS_ATRAS, MINIMO, ejecutar, exigir_completo, hoy, no_existe
 
 DESDE = "2023-07-01"
 SIN_FECHA = "sin fecha legible"
@@ -141,6 +144,13 @@ def armar(url, carpeta, personas):
     return {"url": url, "fecha": d["fecha"], "tipo": d["tipo"], "intervenciones": dichas}, None
 
 
+def reemplaza(nuevo, viejo):
+    """Si `nuevo` es otra versión de `viejo`: el mismo día y más de la mitad de sus intervenciones, con el mismo texto."""
+    dichos = lambda d: {json.dumps(i["paginas"]) for i in d["intervenciones"]}
+    suyos = dichos(viejo)
+    return nuevo["fecha"] == viejo["fecha"] and len(suyos & dichos(nuevo)) * 2 > len(suyos)
+
+
 def renovar(carpeta, previo, recientes):
     """Actualiza debates/ y devuelve el contenido nuevo de LECTURA."""
     exigir_xpdf()
@@ -162,6 +172,7 @@ def renovar(carpeta, previo, recientes):
             continue
         d, motivo = leidos[u] if u in leidos else (antes[u], None)
         if d:
+            d.pop("retirado", None)  # volvió a la lista
             for i in d["intervenciones"]:
                 i["idLegislador"] = personas.buscar(i["encabezado"])
             huella = json.dumps([d["fecha"], d["intervenciones"]])
@@ -171,12 +182,26 @@ def renovar(carpeta, previo, recientes):
             descartados[u] = motivo
         else:
             ahora[u] = d
-    retirados = [u for u in antes if u not in listado]
-    de = lambda diarios: [u for u, d in diarios.items() if u not in retirados for _ in d["intervenciones"]]
-    exigir_completo(list(antes), list({**dict.fromkeys(retirados), **ahora}), "diarios")
-    exigir_completo(de(antes), de(ahora), "intervenciones")
-    if len(ahora) < len(antes) * MINIMO:
+    if len(ahora) < sum("retirado" not in d for d in antes.values()) * MINIMO:
         raise ValueError(f"trae {len(ahora)} diarios y había {len(antes)}")
+    retirados, quitados, avisos = {}, [], []
+    for u in (u for u in antes if u not in listado):
+        if any(reemplaza(d, antes[u]) for d in ahora.values()):
+            quitados.append(u)
+            avisos.append(f"REVISAR, diario que ya no está en el listado, reemplazado por otra versión: {u}")
+        elif no_existe(u.replace(" ", "%20")):
+            quitados.append(u)
+            avisos.append(f"REVISAR, diario que ya no está publicado, se quitó: {u}")
+        else:
+            retirados[u] = {**antes[u], "retirado": antes[u].get("retirado") or hoy()}
+            for i in retirados[u]["intervenciones"]:
+                i["idLegislador"] = personas.buscar(i["encabezado"])
+            if "retirado" not in antes[u]:
+                avisos.append(f"REVISAR, diario que ya no está en el listado, se conserva: {u}")
+    ahora |= retirados
+    de = lambda diarios: [u for u, d in diarios.items() if u not in quitados for _ in d["intervenciones"]]
+    exigir_completo(list(antes), list({**dict.fromkeys(quitados), **ahora}), "diarios")
+    exigir_completo(de(antes), de(ahora), "intervenciones")
     archivos = {nombre_de(u): d for u, d in ahora.items()}
     if len(archivos) < len(ahora):
         raise ValueError("dos diarios con el mismo nombre de archivo")
@@ -196,8 +221,8 @@ def renovar(carpeta, previo, recientes):
             largo["unidas" if i["idLegislador"] else "sin unir"] += sum(len(t.split()) for _, t in i["paginas"])
     print(f"Debates: {len(listado)} diarios publicados, {len(por_leer)} leídos ahora; {len(ahora)} en uso, hasta el "
           f"{max(d['fecha'] for d in ahora.values())}; palabras {dict(largo)}")
-    for u in retirados:
-        print("REVISAR, diario que ya no está en el listado:", u)
+    for aviso in avisos:
+        print(aviso)
     for u, motivo in descartados.items():
         if motivo == SIN_FECHA and u not in previo.get("descartados", {}):
             print("REVISAR, diario sin fecha legible, no se usa:", u)

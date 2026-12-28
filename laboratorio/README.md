@@ -49,6 +49,8 @@ La tarea de los datos oficiales une `main` a `laboratorio` y sube la unión solo
 
 Debates, votaciones, audios y asistencia comparten `laboratorio/renovacion.py`. Con `--recientes` se lee lo nuevo y las sesiones de los 60 días anteriores a la última lectura; un cambio en una más vieja no se ve hasta la próxima lectura completa (a mano en GitHub, con la opción "completa"). Si la Cámara no contesta, si una sesión que tenía material aparece vacía o si falta más del 5 %, el programa termina con error y queda la última copia. Las líneas `REVISAR` señalan una sola vez cada nombre sin unir, planilla que dejó de servir, audio que no contesta o diario ilegible o retirado.
 
+Un diario que la Cámara quita de su lista se conserva, con `retirado`, mientras su PDF siga publicado y la lista no traiga otra versión (#251).
+
 ## Más votaciones de Diputados (#195)
 
 ```bash

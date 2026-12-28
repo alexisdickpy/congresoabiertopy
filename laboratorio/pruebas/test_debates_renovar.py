@@ -26,12 +26,12 @@ class Actualizar(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)
-        self.raiz, self.caidos, self.pedidos = Path(t.name), set(), []
+        self.raiz, self.caidos, self.borrados, self.pedidos = Path(t.name), set(), set(), []
         self.web = {f"https://x/SO-{i}.pdf": diario("13 DE MAYO DEL 2025", f"Agua {i}") for i in range(30)}
         self.web |= {NUEVO: diario("10 DE DICIEMBRE DEL 2026", "Hola"), "https://x/antes.pdf": diario("13 DE MAYO DEL 2022", "Hola")}
         for destino, valor in {
             "debates.SALIDA": self.raiz / "debates", "debates.direcciones": lambda: list(self.web), "debates.leer": self.leer,
-            "debates.exigir_xpdf": lambda: None, "debates.hoy": lambda: "2026-12-24", "palabras.diputados": lambda: GENTE,
+            "debates.exigir_xpdf": lambda: None, "debates.no_existe": lambda u: u in self.borrados, "debates.hoy": lambda: "2026-12-24", "palabras.diputados": lambda: GENTE,
         }.items():
             parche = mock.patch(f"laboratorio.{destino}", valor)
             parche.start()
@@ -78,6 +78,35 @@ class Actualizar(unittest.TestCase):
         self.web = {NUEVO: completo}
         self.assertEqual(self.correr("--recientes")[::2], (1, antes))
 
+    def test_diario_fuera_de_la_lista_se_conserva_mientras_exista(self):
+        _, _, antes = self.correr()
+        texto = self.web.pop(VIEJO)
+        codigo, salida, archivos = self.correr("--recientes")
+        retirado = json.loads(archivos["so-3.json"])
+        self.assertEqual((codigo, retirado.pop("retirado"), retirado), (0, "2026-12-24", json.loads(antes["so-3.json"])))
+        self.assertIn("se conserva: " + VIEJO, salida)
+        # Sin novedades queda igual y no vuelve a avisar, también en una lectura completa.
+        for opciones in (["--recientes"], []):
+            codigo, salida, otra = self.correr(*opciones)
+            self.assertEqual((codigo, otra, "REVISAR" in salida), (0, archivos, False))
+        # Si vuelve a la lista, deja de estar señalado.
+        self.web[VIEJO] = texto
+        self.assertEqual(self.correr("--recientes")[2], antes)
+        # Si el PDF ya no existe, se quita y se avisa.
+        del self.web[VIEJO]
+        self.borrados = {VIEJO}
+        codigo, salida, archivos = self.correr("--recientes")
+        self.assertEqual((codigo, "so-3.json" in archivos, "se quitó: " + VIEJO in salida), (0, False, True))
+
+    def test_otra_version_en_la_lista_reemplaza_al_retirado(self):
+        self.web[VIEJO] = diario("13 DE MAYO DEL 2025", "Uno", "Dos", "Tres")
+        self.correr()
+        del self.web[VIEJO]
+        self.web["https://x/corregido.pdf"] = diario("13 DE MAYO DEL 2025", "Uno", "Dos", "Tres corregido")
+        codigo, salida, archivos = self.correr("--recientes")
+        self.assertEqual((codigo, "so-3.json" in archivos, "corregido.json" in archivos), (0, False, True))
+        self.assertIn("reemplazado por otra versión: " + VIEJO, salida)
+
     def test_solo_con_el_pdftotext_de_xpdf(self):
         for version, sirve in (("pdftotext version 4.06 [www.xpdfreader.com]", True), ("pdftotext version 26.01.0\nThe Poppler Developers", False)):
             with mock.patch("laboratorio.debates.subprocess.run", return_value=mock.Mock(stdout="", stderr=version)):
@@ -91,7 +120,7 @@ class Actualizar(unittest.TestCase):
         self.web["https://x/otro.pdf"] = diario("11 DE DICIEMBRE DEL 2026") + "\nSEÑOR DIPUTADO OTRA PERSONA: Hola.\nSEÑOR INVITADO: Hola."
         codigo, texto, archivos = self.correr("--recientes")
         avisos = [x for x in texto.splitlines() if x.startswith("REVISAR")]
-        self.assertEqual((codigo, len(avisos), "so-3.json" in archivos), (0, 3, False), texto)
+        self.assertEqual((codigo, len(avisos), "so-3.json" in archivos), (0, 3, True), texto)
         for esperado in ("SO-3", "raro", "OTRA PERSONA"):
             self.assertTrue(any(esperado in a for a in avisos), esperado)
         self.assertNotIn("REVISAR", self.correr("--recientes")[1])
