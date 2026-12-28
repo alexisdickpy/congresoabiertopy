@@ -16,6 +16,8 @@ export const ley = (numeroLey) => `/leyes/${encodeURIComponent(numeroLey)}/`;
 export const anclaVotacion = (idVotacion) => `votacion-${idVotacion}`;
 export const votacionEnLey = (numeroLey, idVotacion) => `${ley(numeroLey)}#${anclaVotacion(idVotacion)}`;
 export const legisladores = () => "/legisladores/";
+/** Ancla de la lista en la página de legisladores, debajo de las vistas previas (#249). */
+export const anclaListaLegisladores = "lista-de-legisladores";
 /** Mapa de diputados por departamento (#65). */
 export const mapaDiputados = () => "/legisladores/mapa/";
 /** Ficha de una persona, con el slug de datos/propios/personas.json. */
@@ -280,7 +282,7 @@ export const anclaProyectosPorPartido = "proyectos-por-tema";
 /** Partidos (#93): índice con la composición actual; con identificador (partido unificado, #42), el perfil temático de ese partido. */
 export const partidos = (id) => (id ? `/partidos/${encodeURIComponent(id)}/` : "/partidos/");
 /** Listado de legisladores filtrado por un partido unificado. */
-export const legisladoresDePartido = (id) => `${legisladores()}?${parametrosLegisladores.partido}=${encodeURIComponent(id)}`;
+export const legisladoresDePartido = (id) => `${legisladores()}?${parametrosLegisladores.partido}=${encodeURIComponent(id)}#${anclaListaLegisladores}`;
 
 /** Test de afinidad (#63): preguntas basadas en votaciones nominales y coincidencia con partidos, bancadas y legisladores. */
 export const testAfinidad = () => "/test-de-afinidad/";

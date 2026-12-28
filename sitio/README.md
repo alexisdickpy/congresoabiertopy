@@ -39,7 +39,7 @@ Para el rediseño (Fase 4) hay tres reglas. Ningún color, tipografía ni medida
 | `/` | Inicio. |
 | `/leyes/` | Catálogo con filtros por texto, año de sanción y cámara de origen, y orden por fecha o número. Los filtros quedan en la dirección (`?q=…&anio=…&camara=…&orden=…`). |
 | `/leyes/{número}/` | Ficha de la ley (`_propio.numeroLey`). Los registros con el mismo número se muestran juntos; cada uno con su iniciativa, autores y votaciones nominales. |
-| `/legisladores/` | Legisladores del período vigente, primero los que están en ejercicio (Senadores y luego Diputados, por apellido) y, aparte, los que ya no ejercen. Filtros por nombre, cámara, partido, bancada y departamento, que quedan en la dirección (`?q=…&camara=…&partido=…&bancada=…&departamento=…`). |
+| `/legisladores/` | Vistas previas de quiénes votan parecido y de quiénes apoyaron al Ejecutivo (#249) y, debajo, legisladores del período vigente, primero los que están en ejercicio (Senadores y luego Diputados, por apellido) y, aparte, los que ya no ejercen. Filtros por nombre, cámara, partido, bancada y departamento, que quedan en la dirección (`?q=…&camara=…&partido=…&bancada=…&departamento=…`). |
 | `/legisladores/{slug}/` | Ficha de cada persona (slug de `datos/propios/personas.json`), con un bloque por período. |
 | `/buscar/` | Búsqueda con Pagefind en las fichas de leyes y legisladores y en los proyectos de ley del período, con filtro por tipo (`?q=…&tipo=ley|proyecto`). |
 | `/datos/` | Descarga de los datos abiertos. |

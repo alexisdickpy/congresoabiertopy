@@ -1237,6 +1237,15 @@ content:
           - name: vistaApoyoDescripcion
             label: "Tarjeta de quiénes apoyaron al Ejecutivo: descripción"
             type: text
+          - name: irALaLista
+            label: "Botón que baja a la lista de legisladores"
+            type: string
+          - name: verParecidos
+            label: "Vista previa de quiénes votan parecido: enlace a la página"
+            type: string
+          - name: verApoyo
+            label: "Vista previa de quiénes apoyaron al Ejecutivo: enlace a la página"
+            type: string
           - name: vistaCoincidenciaTitulo
             label: "Tarjeta de coincidencia de votos: título"
             type: string
