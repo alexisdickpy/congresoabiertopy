@@ -1,0 +1,74 @@
+# Despliega el servicio de consultas (consultas/, #169) en congresoabiertopy.com/api/consultas, lo prueba
+# con preguntas reales y mide el tiempo de procesador (el plan gratuito da 10 ms por consulta).
+# Se ejecuta al cambiar consultas/ en main, a mano y después de cada actualización de datos, para que los rankings
+# y totales del chat estén al día (#245): calculos.json se genera acá con los datos de main y no se confirma en el
+# repositorio. Si algo falla antes de desplegar, sigue en línea la versión anterior.
+
+name: Despliegue de las consultas en lenguaje natural
+
+on:
+  push:
+    branches: [main]
+    paths: ["consultas/**", ".github/workflows/consultas.yml"]
+  workflow_run:
+    workflows: ["Sincronización de datos", "Viajes oficiales"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: consultas
+
+jobs:
+  desplegar:
+    # Después de una actualización de datos que falló no hay nada nuevo.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: consultas
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      # Lo último de main (con los datos recién confirmados), salvo que se lance a mano desde otra rama.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: sitio/.node-version
+          cache: npm
+          cache-dependency-path: sitio/package-lock.json
+      - name: Pruebas
+        run: npm test
+      - name: Calcular rankings y totales con los datos actuales
+        run: |
+          npm ci --prefix ../sitio
+          node generar-calculos.mjs | head -1
+      - name: Instalar las herramientas
+        run: npm install --no-save --no-package-lock wrangler@4
+      # El espacio donde se guardan las preguntas enviadas (#214): se crea la primera vez y después se reutiliza.
+      - name: Preparar el espacio de las preguntas enviadas
+        run: |
+          buscar() { npx wrangler kv namespace list | jq -r '.[] | select(.title == "consultas-preguntas-enviadas") | .id'; }
+          id=$(buscar)
+          if [ -z "$id" ]; then
+            npx wrangler kv namespace create consultas-preguntas-enviadas > /dev/null < /dev/null
+            id=$(buscar)
+          fi
+          [[ "$id" =~ ^[0-9a-f]{32}$ ]] || { echo "::error::No se encontró el espacio"; exit 1; }
+          echo "::add-mask::$id"
+          sed -i "s/KV_PREGUNTAS_ID/$id/" wrangler.toml
+      - name: Desplegar
+        run: npx wrangler deploy
+      - name: Probar el servicio publicado
+        run: |
+          npx wrangler tail congreso-abierto-consultas --format json > "$RUNNER_TEMP/registro.txt" 2> /dev/null &
+          sleep 20
+          node probar.mjs "$RUNNER_TEMP/registro.txt" ${{ github.event_name == 'workflow_run' && '--corta' || '' }} | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"

@@ -1,7 +1,7 @@
 // Página de consultas en lenguaje natural (#169).
 import assert from "node:assert/strict";
 import test from "node:test";
-import { enlaceSeguro, enviarPregunta, fechaDeActualizacion, preguntar } from "../../src/laboratorio/consultas.js";
+import { enlaceSeguro, enviarPregunta, fechaDeActualizacion, preguntar } from "../../src/lib/consultas.js";
 
 test("solo se enlazan direcciones del sitio", () => {
   assert.equal(enlaceSeguro("https://congresoabiertopy.com/leyes/7448/"), "https://congresoabiertopy.com/leyes/7448/");

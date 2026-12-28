@@ -1,0 +1,12 @@
+[
+  {"pregunta": "¿quién hizo aprobar más leyes de seguridad?", "tipo": ["autores_por_tema"]},
+  {"pregunta": "¿A qué senadora le sancionaron más proyectos?", "tipo": ["asunto:mas_leyes"]},
+  {"pregunta": "¿Qué diputado vota más?", "tipo": ["ranking_de_legisladores"]},
+  {"pregunta": "¿Quién tiene más leyes sobre cultura?", "tipo": ["autores_por_tema"]},
+  {"pregunta": "¿Quién es autor de más leyes?", "tipo": ["asunto:mas_leyes"]},
+  {"pregunta": "¿Quién presentó más proyectos de deporte?", "tipo": ["autores_por_tema"]},
+  {"pregunta": "¿Qué diputado consiguió más aprobaciones de sus proyectos?", "tipo": ["asunto:mas_leyes"]},
+  {"pregunta": "¿Cuántas leyes de salud hay?", "tipo": ["buscar_leyes"]},
+  {"pregunta": "¿Quién falta menos a votar en el Senado?", "tipo": ["ranking_de_legisladores"]},
+  {"pregunta": "¿Quién presentó más proyectos en Diputados?", "tipo": ["asunto:mas_proyectos"]}
+]

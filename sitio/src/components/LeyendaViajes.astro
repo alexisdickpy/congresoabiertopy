@@ -1,0 +1,34 @@
+---
+// Para qué fueron los viajes de una cámara, con su color y su parte del total (#199). `g`: graficos() de viajesGraficos.js.
+import { textos } from "../lib/contenido.js";
+import { proporcion } from "../lib/ficha.js";
+import { MOTIVOS } from "../lib/viajesGraficos.js";
+const { g } = Astro.props;
+const tx = textos.viajes.graficos;
+const usados = MOTIVOS.filter((m) => g.motivos[m] > 0);
+---
+
+<ul class="leyenda">{usados.map((m) => <li><i class={`m-${m}`}></i><span>{tx.motivos[m as keyof typeof tx.motivos]}</span> <strong>{proporcion(g.motivos[m], g.total).porcentajeTexto}</strong> <span class="chico texto-suave">({g.motivos[m]})</span></li>)}</ul>
+
+<style>
+  .m-parlasur { --motivo: var(--color-viaje-parlasur); }
+  .m-parlamentos { --motivo: var(--color-viaje-parlamentos); }
+  .m-exterior { --motivo: var(--color-viaje-exterior); }
+  .m-interior { --motivo: var(--color-viaje-interior); }
+  .leyenda {
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2) var(--espacio-5);
+    margin: var(--espacio-3) 0 0;
+  }
+  .leyenda i {
+    display: inline-block;
+    width: var(--tamano-pip);
+    height: var(--tamano-pip);
+    margin-right: var(--espacio-2);
+    border-radius: 50%;
+    background: var(--motivo);
+  }
+</style>

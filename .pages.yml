@@ -251,6 +251,9 @@ content:
           - name: botDeTelegram
             label: "Bot de Telegram"
             type: string
+          - name: chat
+            label: "Chat con IA"
+            type: string
           - name: contacto
             label: "Contacto"
             type: string
@@ -603,6 +606,240 @@ content:
             type: string
           - name: diputados
             label: "Diputados"
+            type: string
+  - name: chat
+    label: "Chat con IA"
+    type: file
+    path: sitio/src/contenido/chat.json
+    format: json
+    operations: { create: false, delete: false }
+    fields:
+      - name: pagina
+        label: "Página"
+        type: object
+        fields:
+          - name: titulo
+            label: "Chat con IA"
+            type: string
+          - name: descripcion
+            label: "Un chat para preguntar en español sobre leyes, proyectos, v…"
+            type: text
+          - name: intro
+            label: "Pregunta con tus palabras sobre leyes, proyectos, votacione…"
+            type: text
+          - name: prueba
+            label: "En prueba"
+            type: string
+          - name: aviso
+            label: "Este chat está a prueba y puede tener errores. Si una respu…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {urlContacto}, {urlMetodologia}. Los enlaces van como [texto](dirección)."
+          - name: sinJavascript
+            label: "Para preguntar hace falta activar JavaScript. Los mismos da…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {leyes}, {proyectos}, {legisladores}. Los enlaces van como [texto](dirección)."
+      - name: ventana
+        label: "Ventana del chat"
+        type: object
+        fields:
+          - name: etiqueta
+            label: "Escribe tu pregunta"
+            type: string
+          - name: boton
+            label: "Enviar"
+            type: string
+          - name: nueva
+            label: "Nueva charla"
+            type: string
+          - name: cerrar
+            label: "Cerrar el chat"
+            type: string
+          - name: asistente
+            label: "Congreso Abierto"
+            type: string
+          - name: tu
+            label: "Tú"
+            type: string
+          - name: saludo
+            label: "¡Hola! Soy el asistente de Congreso Abierto. Puedo contarte…"
+            type: text
+          - name: sugerencias
+            label: "Sugerencias"
+            type: string
+            list: true
+          - name: privacidad
+            label: "Está a prueba y puede equivocarse: comprueba en los enlaces…"
+            type: text
+          - name: buscar
+            label: "Buscar"
+            type: object
+            fields:
+              - name: leyes
+                label: "Buscar leyes"
+                type: string
+              - name: proyectos
+                label: "Buscar proyectos"
+                type: string
+              - name: legisladores
+                label: "Ver legisladores"
+                type: string
+          - name: buscando
+            label: "Buscando en los datos…"
+            type: string
+          - name: sinServicio
+            label: "No pude conectarme en este momento. Prueba de nuevo en un r…"
+            type: text
+          - name: entendido
+            label: "Lo que busqué: {texto}."
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {texto}."
+          - name: verDatos
+            label: "Ver los datos ({cantidad})"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+          - name: deTotal
+            label: "Se muestran {cantidad} de {total}."
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}, {total}."
+          - name: completa
+            label: "Ver la información completa"
+            type: string
+          - name: fuente
+            label: "{cita}. Actualizado el {fecha}."
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cita}, {fecha}."
+          - name: nuevaPestana
+            label: "(se abre en una pestaña nueva)"
+            type: string
+          - name: prueba
+            label: "En prueba"
+            type: string
+      - name: opinion
+        label: "¿Era esto lo que preguntabas?"
+        type: object
+        fields:
+          - name: pregunta
+            label: "¿Era esto lo que preguntabas?"
+            type: string
+          - name: si
+            label: "Sí"
+            type: string
+          - name: no
+            label: "No"
+            type: string
+          - name: gracias
+            label: "¡Qué bueno!"
+            type: string
+          - name: aviso
+            label: "¿Nos la envías para mejorar el chat? Si escribiste algún da…"
+            type: text
+          - name: enviar
+            label: "Enviar la pregunta"
+            type: string
+          - name: noEnviar
+            label: "No enviar"
+            type: string
+          - name: enviando
+            label: "Enviando…"
+            type: string
+          - name: enviada
+            label: "Gracias. La guardamos para mejorar el chat."
+            type: string
+          - name: noEnviada
+            label: "No enviamos nada. Prueba a preguntarlo con otras palabras."
+            type: string
+          - name: falla
+            label: "No se pudo enviar. Gracias igual."
+            type: string
+      - name: burbuja
+        label: "Burbuja"
+        type: object
+        fields:
+          - name: titulo
+            label: "Chat con los datos del Congreso"
+            type: string
+          - name: saludo
+            label: "¡Hola! ¿Qué quieres saber del Congreso?"
+            type: string
+          - name: quitarSaludo
+            label: "Quitar el saludo"
+            type: string
+          - name: abrir
+            label: "Abrir el chat"
+            type: string
+          - name: cerrar
+            label: "Cerrar el chat"
+            type: string
+      - name: sugerencias
+        label: "Preguntas sugeridas, según la página"
+        type: object
+        fields:
+          - name: general
+            label: "General"
+            type: string
+            list: true
+          - name: leyes
+            label: "Leyes"
+            type: string
+            list: true
+          - name: ley
+            label: "Ley"
+            type: string
+            list: true
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {nombre}."
+          - name: legisladores
+            label: "Legisladores"
+            type: string
+            list: true
+          - name: legislador
+            label: "Legislador"
+            type: string
+            list: true
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {nombre}."
+          - name: partidos
+            label: "Partidos"
+            type: string
+            list: true
+          - name: partido
+            label: "Partido"
+            type: string
+            list: true
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {nombre}."
+          - name: viajes
+            label: "Viajes"
+            type: string
+            list: true
+          - name: debate
+            label: "Debate"
+            type: string
+            list: true
+          - name: votaciones
+            label: "Votaciones"
+            type: string
+            list: true
+          - name: rankings
+            label: "Rankings"
+            type: string
+            list: true
+          - name: estadisticas
+            label: "Estadisticas"
+            type: string
+            list: true
+      - name: portada
+        label: "Cuadro de la portada"
+        type: object
+        fields:
+          - name: titulo
+            label: "Pregúntale a la IA"
+            type: string
+          - name: texto
+            label: "Pregunta con tus palabras y te contesta con los datos del s…"
+            type: text
+          - name: aviso
+            label: "Está a prueba y puede tener errores. Si ves alguno, avísano…"
+            type: text
+          - name: boton
+            label: "Abrir en su propia página"
             type: string
   - name: leyes
     label: "Leyes"
@@ -3805,7 +4042,7 @@ content:
             type: object
             fields:
               - name: titulo
-                label: "A dónde"
+                label: "¿A dónde viajan los legisladores?"
                 type: string
               - name: nota
                 label: "En el centro está Asunción. La distancia de cada país es la rea…"
@@ -3826,12 +4063,16 @@ content:
                 label: "Además hubo {n} viajes dentro del país."
                 type: string
                 description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+              - name: verMas
+                label: "[Ver quiénes viajaron, para qué y cuándo]({url})"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {url}."
           - name: cuando
             label: "cuando"
             type: object
             fields:
               - name: titulo
-                label: "Cuándo"
+                label: "Cuándo viajaron"
                 type: string
               - name: nota
                 label: "nota"
@@ -5774,8 +6015,8 @@ content:
         label: Secciones
         type: object
         list:
-          min: 45
-          max: 45
+          min: 46
+          max: 46
           collapsible:
             collapsed: true
             summary: "{titulo}"

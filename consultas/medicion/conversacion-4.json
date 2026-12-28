@@ -1,0 +1,22 @@
+[
+  {"pregunta": "¿Cuántas leyes hubo en 2025?", "tipo": ["buscar_leyes", "asunto:cuantas_leyes"]},
+  {"pregunta": "leyes de este mes", "tipo": ["buscar_leyes"]},
+  {"pregunta": "proyectos presentados en 2026", "tipo": ["buscar_proyectos", "asunto:cuantos_proyectos"]},
+  {"pregunta": "¿Se sancionó alguna ley sobre vivienda este año?", "tipo": ["buscar_leyes"]},
+  {"pregunta": "¿Hay proyectos sobre inteligencia artificial?", "tipo": ["buscar_proyectos"]},
+  {"pregunta": "quien falta mas a las sesiones de diputados", "tipo": ["asunto:asistencia_diputados"]},
+  {"pregunta": "¿Los senadores faltan mucho a las sesiones?", "tipo": ["sin_datos", "asunto:asistencia_diputados", "ranking_de_legisladores"]},
+  {"pregunta": "¿Qué diputado presentó menos proyectos?", "tipo": ["asunto:mas_proyectos"]},
+  {"pregunta": "¿Quién es el senador que menos leyes tiene?", "tipo": ["asunto:mas_leyes"]},
+  {"pregunta": "¿Qué partidos están más enfrentados en Diputados?", "tipo": ["asunto:partidos_parecidos"]},
+  {"pregunta": "¿Quiénes son los diputados de Encarnación?", "tipo": ["lista_de_legisladores", "aclarar"]},
+  {"pregunta": "senadores del partido encuentro nacional", "tipo": ["lista_de_legisladores"]},
+  {"pregunta": "¿Qué diputados son de Central?", "tipo": ["lista_de_legisladores"]},
+  {"pregunta": "¿Lilian Samaniego votó en contra de la ley 7513?", "tipo": ["votos_de_legislador"]},
+  {"pregunta": "¿Natalicio Chase viajó este período?", "tipo": ["ficha_de_legislador"]},
+  {"pregunta": "¿y los senadores?", "tipo": ["asunto:viajes"], "anterior": "¿Qué diputado viajó más?"},
+  {"pregunta": "¿Reciben plata de algún partido?", "tipo": ["asunto:quien_lo_hace", "asunto:que_es"]},
+  {"pregunta": "¿Hay leyes contra la corrupción?", "tipo": ["buscar_leyes"]},
+  {"pregunta": "¿Qué ley se aprobó último?", "tipo": ["buscar_leyes"]},
+  {"pregunta": "¿Quién presentó proyectos sobre discapacidad?", "tipo": ["autores_por_tema"]}
+]

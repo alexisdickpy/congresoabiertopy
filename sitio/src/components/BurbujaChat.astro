@@ -1,10 +1,10 @@
 ---
-// Burbuja de chat (#169), abajo a la derecha en todas las páginas de la versión de prueba. Abre la página del chat
+// Burbuja de chat (#245), abajo a la derecha en todas las páginas del sitio. Abre la página del chat
 // en una ventana. No se abre sola y no pide nada al servicio hasta que la persona pregunta: el saludo es un texto fijo.
-import textos from "./textos.json";
+import { textos } from "../lib/contenido.js";
 import * as rutas from "../lib/rutas.js";
-const tx = textos.burbuja;
-const direccion = `${rutas.consultas()}?${rutas.parametroVentana}`;
+const tx = textos.chat.burbuja;
+const direccion = `${rutas.chat()}?${rutas.parametroVentana}`;
 ---
 
 <div class="burbuja" hidden data-direccion={direccion}>
@@ -20,9 +20,9 @@ const direccion = `${rutas.consultas()}?${rutas.parametroVentana}`;
 </div>
 
 <script>
-  import { iniciarBurbuja } from "./burbuja.js";
-  // Donde ya está el chat, y dentro de su propia ventana, no va la burbuja.
-  for (const b of document.querySelectorAll<HTMLElement>(".burbuja")) if (!document.querySelector(".chat")) iniciarBurbuja(b);
+  import { iniciarBurbuja } from "../lib/burbujaChat.js";
+  // En la página del chat, y dentro de su propia ventana, no va la burbuja. En la portada sí: el chat está al final.
+  for (const b of document.querySelectorAll<HTMLElement>(".burbuja")) if (!document.querySelector("main > .chat")) iniciarBurbuja(b);
 </script>
 
 <style>

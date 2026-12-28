@@ -1,0 +1,17 @@
+[
+  {"pregunta": "¿Quién tiene más proyectos aprobados sobre salud?", "tipo": ["autores_por_tema"]},
+  {"pregunta": "¿Quién tiene más proyectos rechazados?", "tipo": ["sin_datos", "aclarar"]},
+  {"pregunta": "proyectos aprobados sobre educación", "tipo": ["buscar_leyes"]},
+  {"pregunta": "¿Quién logró convertir en ley más proyectos?", "tipo": ["asunto:mas_leyes"]},
+  {"pregunta": "¿Cuántos proyectos se aprobaron en 2025?", "tipo": ["buscar_leyes"]},
+  {"pregunta": "¿Qué partido apoya más al Ejecutivo?", "tipo": ["asunto:apoyo_ejecutivo"]},
+  {"pregunta": "leyes de la semana pasada", "tipo": ["buscar_leyes"]},
+  {"pregunta": "¿qué diputada logró que le aprueben más leyes?", "tipo": ["asunto:mas_leyes"]},
+  {"pregunta": "¿y sobre seguridad?", "tipo": ["autores_por_tema"], "anterior": "¿Quién tiene más proyectos aprobados?"},
+  {"pregunta": "¿Quién presentó más proyectos sobre educación?", "tipo": ["autores_por_tema"]},
+  {"pregunta": "¿Cuántos proyectos le aprobaron a Raúl Latorre?", "tipo": ["proyectos_de_legislador", "ficha_de_legislador"]},
+  {"pregunta": "¿Qué senador es más efectivo con sus proyectos?", "tipo": ["asunto:mas_leyes", "asunto:mas_proyectos", "aclarar", "sin_datos"]},
+  {"pregunta": "¿Cuántos proyectos fueron archivados?", "tipo": ["asunto:cuantos_proyectos"]},
+  {"pregunta": "¿Qué leyes se aprobaron sobre transporte?", "tipo": ["buscar_leyes"]},
+  {"pregunta": "¿Cuántas leyes se aprobaron?", "tipo": ["asunto:cuantas_leyes"]}
+]

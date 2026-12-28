@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import AnalisisPortada from "../components/AnalisisPortada.astro";
+import ChatPortada from "../components/ChatPortada.astro";
 import ColaborarPortada from "../components/ColaborarPortada.astro";
 import ComposicionCongreso from "../components/ComposicionCongreso.astro";
 import PestanaNueva from "../components/PestanaNueva.astro";
@@ -9,6 +10,7 @@ import MapaDepartamentos from "../components/MapaDepartamentos.astro";
 import PalabrasMasUsadas from "../components/PalabrasMasUsadas.astro";
 import UsarDatosPortada from "../components/UsarDatosPortada.astro";
 import UltimaVotacion from "../components/UltimaVotacion.astro";
+import ViajesPortada from "../components/ViajesPortada.astro";
 import { leyes } from "../lib/catalogo.js";
 import { periodos } from "../lib/datos.js";
 import { mapaDeDiputados } from "../lib/mapa.js";
@@ -55,6 +57,7 @@ const mapa = mapaDeDiputados(vigente.id);
     <PalabrasMasUsadas />
     <p class="chico" set:html={md(txd.partidos.verMas, { url: crudo(rutas.debate()) })} />
   </section>
+  <ViajesPortada />
   <div class="dos-acciones">
     <section aria-labelledby="test-portada">
       <h2 id="test-portada">{txc.testDeAfinidad}</h2>
@@ -79,6 +82,7 @@ const mapa = mapaDeDiputados(vigente.id);
     <MapaDepartamentos mapa={mapa} sinLista />
   </section>
   <AnalisisPortada periodo={vigente.id} parte="votaciones" />
+  <ChatPortada />
   <ColaborarPortada />
 </Base>
 

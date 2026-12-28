@@ -15436,21 +15436,21 @@
     "_propio": {
       "delPeriodo": true,
       "orden": 1,
-      "slug": "juan-manuel-acevedo-ayala"
+      "slug": "jose-ramon-rodriguez-maciel"
     },
     "idProyecto": 128922,
     "legislador": {
       "activo": true,
-      "apellidos": "ACEVEDO AYALA",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101414",
-      "bancada": "BANCADA DEL PARTIDO LIBERAL RADICAL AUTÉNTICO PLRA - A",
+      "apellidos": "RODRÍGUEZ MACIEL",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101390",
+      "bancada": "BANCADA DE LA ASOCIACIÓN NACIONAL REPUBLICANA ANR - A \"HONOR COLORADO\"",
       "camaraParlamentario": "CAMARA DE DIPUTADOS",
       "cargoBancada": "MIEMBRO",
-      "departamento": "AMAMBAY",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101414.jpg",
-      "idLegislador": 101414,
-      "nombres": "JUAN MANUEL",
-      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
+      "departamento": "CAPITAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101390.jpg",
+      "idLegislador": 101390,
+      "nombres": "JOSÉ RAMÓN",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
       "periodoLegislativo": "2023-2028",
       "tipoParlamentario": "TITULAR"
     }
@@ -15459,20 +15459,20 @@
     "_propio": {
       "delPeriodo": true,
       "orden": 2,
-      "slug": "eulalio-gomes"
+      "slug": "virina-mauricia-villanueva-vda-de-pena"
     },
     "idProyecto": 128922,
     "legislador": {
-      "activo": false,
-      "apellidos": "GOMES",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101415",
-      "bancada": "",
+      "activo": true,
+      "apellidos": "VILLANUEVA VDA DE PEÑA",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101393",
+      "bancada": "BANCADA DE LA ASOCIACIÓN NACIONAL REPUBLICANA ANR - A \"HONOR COLORADO\"",
       "camaraParlamentario": "CAMARA DE DIPUTADOS",
-      "cargoBancada": "",
-      "departamento": "AMAMBAY",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101415.jpg",
-      "idLegislador": 101415,
-      "nombres": "EULALIO",
+      "cargoBancada": "MIEMBRO",
+      "departamento": "CONCEPCION",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101393.jpg",
+      "idLegislador": 101393,
+      "nombres": "VIRINA MAURICIA",
       "partidoPolitico": "Asociación Nacional Republicana ANR",
       "periodoLegislativo": "2023-2028",
       "tipoParlamentario": "TITULAR"
@@ -15505,20 +15505,20 @@
     "_propio": {
       "delPeriodo": true,
       "orden": 4,
-      "slug": "jose-ramon-rodriguez-maciel"
+      "slug": "arturo-rene-urbieta-cuevas"
     },
     "idProyecto": 128922,
     "legislador": {
       "activo": true,
-      "apellidos": "RODRÍGUEZ MACIEL",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101390",
+      "apellidos": "URBIETA CUEVAS",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101396",
       "bancada": "BANCADA DE LA ASOCIACIÓN NACIONAL REPUBLICANA ANR - A \"HONOR COLORADO\"",
       "camaraParlamentario": "CAMARA DE DIPUTADOS",
       "cargoBancada": "MIEMBRO",
-      "departamento": "CAPITAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101390.jpg",
-      "idLegislador": 101390,
-      "nombres": "JOSÉ RAMÓN",
+      "departamento": "CONCEPCION",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101396.jpg",
+      "idLegislador": 101396,
+      "nombres": "ARTURO RENE",
       "partidoPolitico": "Asociación Nacional Republicana ANR",
       "periodoLegislativo": "2023-2028",
       "tipoParlamentario": "TITULAR"
@@ -15551,21 +15551,21 @@
     "_propio": {
       "delPeriodo": true,
       "orden": 6,
-      "slug": "arturo-rene-urbieta-cuevas"
+      "slug": "juan-manuel-acevedo-ayala"
     },
     "idProyecto": 128922,
     "legislador": {
       "activo": true,
-      "apellidos": "URBIETA CUEVAS",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101396",
-      "bancada": "BANCADA DE LA ASOCIACIÓN NACIONAL REPUBLICANA ANR - A \"HONOR COLORADO\"",
+      "apellidos": "ACEVEDO AYALA",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101414",
+      "bancada": "BANCADA DEL PARTIDO LIBERAL RADICAL AUTÉNTICO PLRA - A",
       "camaraParlamentario": "CAMARA DE DIPUTADOS",
       "cargoBancada": "MIEMBRO",
-      "departamento": "CONCEPCION",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101396.jpg",
-      "idLegislador": 101396,
-      "nombres": "ARTURO RENE",
-      "partidoPolitico": "Asociación Nacional Republicana ANR",
+      "departamento": "AMAMBAY",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101414.jpg",
+      "idLegislador": 101414,
+      "nombres": "JUAN MANUEL",
+      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
       "periodoLegislativo": "2023-2028",
       "tipoParlamentario": "TITULAR"
     }
@@ -15574,20 +15574,20 @@
     "_propio": {
       "delPeriodo": true,
       "orden": 7,
-      "slug": "virina-mauricia-villanueva-vda-de-pena"
+      "slug": "eulalio-gomes"
     },
     "idProyecto": 128922,
     "legislador": {
-      "activo": true,
-      "apellidos": "VILLANUEVA VDA DE PEÑA",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101393",
-      "bancada": "BANCADA DE LA ASOCIACIÓN NACIONAL REPUBLICANA ANR - A \"HONOR COLORADO\"",
+      "activo": false,
+      "apellidos": "GOMES",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101415",
+      "bancada": "",
       "camaraParlamentario": "CAMARA DE DIPUTADOS",
-      "cargoBancada": "MIEMBRO",
-      "departamento": "CONCEPCION",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101393.jpg",
-      "idLegislador": 101393,
-      "nombres": "VIRINA MAURICIA",
+      "cargoBancada": "",
+      "departamento": "AMAMBAY",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101415.jpg",
+      "idLegislador": 101415,
+      "nombres": "EULALIO",
       "partidoPolitico": "Asociación Nacional Republicana ANR",
       "periodoLegislativo": "2023-2028",
       "tipoParlamentario": "TITULAR"
@@ -51684,305 +51684,6 @@
     "_propio": {
       "delPeriodo": true,
       "orden": 1,
-      "slug": "juan-eudes-afara-maciel"
-    },
-    "idProyecto": 159655,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Afara Maciel",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101378",
-      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - INDEPENDIENTE \"A\"",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "LIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101378.jpg",
-      "idLegislador": 101378,
-      "nombres": "Juan Eudes",
-      "partidoPolitico": "Asociación Nacional Republicana ANR",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 2,
-      "slug": "hermelinda-alvarenga-de-ortega"
-    },
-    "idProyecto": 159655,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Alvarenga de Ortega",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101365",
-      "bancada": "PARTIDO LIBERAL RADICAL AUTENTICO (PLRA) \"B\"",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "LIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101365.jpg",
-      "idLegislador": 101365,
-      "nombres": "Hermelinda",
-      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 3,
-      "slug": "lider-santiago-amarilla-rios"
-    },
-    "idProyecto": 159655,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Amarilla Ríos",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101377",
-      "bancada": "PARTIDO LIBERAL RADICAL AUTÉNTICO (PLRA) - 18 DE OCTUBRE",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "LIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101377.jpg",
-      "idLegislador": 101377,
-      "nombres": "Lider Santiago",
-      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 4,
-      "slug": "celeste-josefina-amarilla-vda-de-boccia"
-    },
-    "idProyecto": 159655,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Amarilla Vda. de Boccia",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101350",
-      "bancada": "PARTIDO LIBERAL RADICAL AUTENTICO (PLRA) \"A\"",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "MIEMBRO",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101350.jpg",
-      "idLegislador": 101350,
-      "nombres": "Celeste Josefina",
-      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 5,
-      "slug": "guadalupe-aveiro-solis"
-    },
-    "idProyecto": 159655,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Aveiro Solis",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101604",
-      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - \"A\"",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "MIEMBRO",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101604.jpg",
-      "idLegislador": 101604,
-      "nombres": "Guadalupe",
-      "partidoPolitico": "Asociación Nacional Republicana ANR",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "SUPLENTE"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 6,
-      "slug": "lourdes-noelia-cabrera-petters"
-    },
-    "idProyecto": 159655,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Cabrera Petters",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101381",
-      "bancada": "PARTIDO LIBERAL RADICAL AUTENTICO (PLRA) \"B\"",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "MIEMBRO",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101381.jpg",
-      "idLegislador": 101381,
-      "nombres": "Lourdes Noelia",
-      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 7,
-      "slug": "rafael-augusto-filizzola-serra"
-    },
-    "idProyecto": 159655,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Filizzola Serra",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101362",
-      "bancada": "PARTIDO DEMOCRÁTICO PROGRESISTA (PDP)",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "LIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101362.jpg",
-      "idLegislador": 101362,
-      "nombres": "Rafael Augusto",
-      "partidoPolitico": "Partido Democrático Progresista PDP",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 8,
-      "slug": "jose-gregorio-ledesma-narvaez"
-    },
-    "idProyecto": 159655,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Ledesma Narváez",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101368",
-      "bancada": "PARTIDO LIBERAL RADICAL AUTENTICO (PLRA) \"A\"",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "LIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101368.jpg",
-      "idLegislador": 101368,
-      "nombres": "José Gregorio",
-      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 9,
-      "slug": "esperanza-martinez-de-portillo"
-    },
-    "idProyecto": 159655,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Martínez de Portillo",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101379",
-      "bancada": "PARTIDO PARTICIPACIÓN CIUDADANA (PPC)",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "LIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101379.jpg",
-      "idLegislador": 101379,
-      "nombres": "Esperanza",
-      "partidoPolitico": "Partido Participación Ciudadana",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 10,
-      "slug": "gladys-lucia-mendoza-de-esparza"
-    },
-    "idProyecto": 159655,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Mendoza de Esparza",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101595",
-      "bancada": "CRUZADA NACIONAL",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "MIEMBRO",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101595.jpg",
-      "idLegislador": 101595,
-      "nombres": "Gladys Lucía",
-      "partidoPolitico": "Partido Cruzada Nacional",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "SUPLENTE"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 11,
-      "slug": "eduardo-hirohito-nakayama-rojas"
-    },
-    "idProyecto": 159655,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Nakayama Rojas",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101358",
-      "bancada": "LIBERAL INDEPENDIENTE",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "LIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101358.jpg",
-      "idLegislador": 101358,
-      "nombres": "Eduardo Hirohito",
-      "partidoPolitico": "Independiente A",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 12,
-      "slug": "blanca-margarita-ovelar-de-duarte"
-    },
-    "idProyecto": 159655,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Ovelar de Duarte",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101380",
-      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - INDEPENDIENTE \"B\"",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "LIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101380.jpg",
-      "idLegislador": 101380,
-      "nombres": "Blanca Margarita",
-      "partidoPolitico": "Asociación Nacional Republicana ANR",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 13,
-      "slug": "jose-daniel-oviedo-antunez"
-    },
-    "idProyecto": 159655,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Oviedo Antúnez",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101359",
-      "bancada": "CONCIENCIA DEMOCRÁTICA NACIONAL - \"YO CREO\"",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "VICELIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101359.jpg",
-      "idLegislador": 101359,
-      "nombres": "José Daniel",
-      "partidoPolitico": "Movimiento Conciencia Democrática Nacional",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 14,
       "slug": "ramona-yolanda-paredes"
     },
     "idProyecto": 159655,
@@ -52005,53 +51706,7 @@
   {
     "_propio": {
       "delPeriodo": true,
-      "orden": 15,
-      "slug": "lilian-graciela-samaniego-gonzalez"
-    },
-    "idProyecto": 159655,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Samaniego González",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101352",
-      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - INDEPENDIENTE \"A\"",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "MIEMBRO",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101352.jpg",
-      "idLegislador": 101352,
-      "nombres": "Lilian Graciela",
-      "partidoPolitico": "Asociación Nacional Republicana ANR",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 16,
-      "slug": "arnaldo-samaniego-gonzalez"
-    },
-    "idProyecto": 159655,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Samaniego González",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101357",
-      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - INDEPENDIENTE \"A\"",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "VICELIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101357.jpg",
-      "idLegislador": 101357,
-      "nombres": "Arnaldo",
-      "partidoPolitico": "Asociación Nacional Republicana ANR",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 17,
+      "orden": 2,
       "slug": "regina-lizarella-valiente-de-rodriguez"
     },
     "idProyecto": 159655,
@@ -52074,7 +51729,329 @@
   {
     "_propio": {
       "delPeriodo": true,
-      "orden": 18,
+      "orden": 3,
+      "slug": "celeste-josefina-amarilla-vda-de-boccia"
+    },
+    "idProyecto": 159655,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Amarilla Vda. de Boccia",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101350",
+      "bancada": "PARTIDO LIBERAL RADICAL AUTENTICO (PLRA) \"A\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "MIEMBRO",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101350.jpg",
+      "idLegislador": 101350,
+      "nombres": "Celeste Josefina",
+      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 4,
+      "slug": "lilian-graciela-samaniego-gonzalez"
+    },
+    "idProyecto": 159655,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Samaniego González",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101352",
+      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - INDEPENDIENTE \"A\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "MIEMBRO",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101352.jpg",
+      "idLegislador": 101352,
+      "nombres": "Lilian Graciela",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 5,
+      "slug": "ever-federico-villalba-benitez"
+    },
+    "idProyecto": 159655,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Villalba Benítez",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101355",
+      "bancada": "PARTIDO LIBERAL RADICAL AUTENTICO (PLRA) \"A\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "VICELIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101355.jpg",
+      "idLegislador": 101355,
+      "nombres": "Ever Federico",
+      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 6,
+      "slug": "arnaldo-samaniego-gonzalez"
+    },
+    "idProyecto": 159655,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Samaniego González",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101357",
+      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - INDEPENDIENTE \"A\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "VICELIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101357.jpg",
+      "idLegislador": 101357,
+      "nombres": "Arnaldo",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 7,
+      "slug": "eduardo-hirohito-nakayama-rojas"
+    },
+    "idProyecto": 159655,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Nakayama Rojas",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101358",
+      "bancada": "LIBERAL INDEPENDIENTE",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "LIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101358.jpg",
+      "idLegislador": 101358,
+      "nombres": "Eduardo Hirohito",
+      "partidoPolitico": "Independiente A",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 8,
+      "slug": "jose-daniel-oviedo-antunez"
+    },
+    "idProyecto": 159655,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Oviedo Antúnez",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101359",
+      "bancada": "CONCIENCIA DEMOCRÁTICA NACIONAL - \"YO CREO\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "VICELIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101359.jpg",
+      "idLegislador": 101359,
+      "nombres": "José Daniel",
+      "partidoPolitico": "Movimiento Conciencia Democrática Nacional",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 9,
+      "slug": "rafael-augusto-filizzola-serra"
+    },
+    "idProyecto": 159655,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Filizzola Serra",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101362",
+      "bancada": "PARTIDO DEMOCRÁTICO PROGRESISTA (PDP)",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "LIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101362.jpg",
+      "idLegislador": 101362,
+      "nombres": "Rafael Augusto",
+      "partidoPolitico": "Partido Democrático Progresista PDP",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 10,
+      "slug": "hermelinda-alvarenga-de-ortega"
+    },
+    "idProyecto": 159655,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Alvarenga de Ortega",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101365",
+      "bancada": "PARTIDO LIBERAL RADICAL AUTENTICO (PLRA) \"B\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "LIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101365.jpg",
+      "idLegislador": 101365,
+      "nombres": "Hermelinda",
+      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 11,
+      "slug": "jose-gregorio-ledesma-narvaez"
+    },
+    "idProyecto": 159655,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Ledesma Narváez",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101368",
+      "bancada": "PARTIDO LIBERAL RADICAL AUTENTICO (PLRA) \"A\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "LIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101368.jpg",
+      "idLegislador": 101368,
+      "nombres": "José Gregorio",
+      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 12,
+      "slug": "lider-santiago-amarilla-rios"
+    },
+    "idProyecto": 159655,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Amarilla Ríos",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101377",
+      "bancada": "PARTIDO LIBERAL RADICAL AUTÉNTICO (PLRA) - 18 DE OCTUBRE",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "LIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101377.jpg",
+      "idLegislador": 101377,
+      "nombres": "Lider Santiago",
+      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 13,
+      "slug": "juan-eudes-afara-maciel"
+    },
+    "idProyecto": 159655,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Afara Maciel",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101378",
+      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - INDEPENDIENTE \"A\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "LIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101378.jpg",
+      "idLegislador": 101378,
+      "nombres": "Juan Eudes",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 14,
+      "slug": "esperanza-martinez-de-portillo"
+    },
+    "idProyecto": 159655,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Martínez de Portillo",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101379",
+      "bancada": "PARTIDO PARTICIPACIÓN CIUDADANA (PPC)",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "LIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101379.jpg",
+      "idLegislador": 101379,
+      "nombres": "Esperanza",
+      "partidoPolitico": "Partido Participación Ciudadana",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 15,
+      "slug": "blanca-margarita-ovelar-de-duarte"
+    },
+    "idProyecto": 159655,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Ovelar de Duarte",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101380",
+      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - INDEPENDIENTE \"B\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "LIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101380.jpg",
+      "idLegislador": 101380,
+      "nombres": "Blanca Margarita",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 16,
+      "slug": "lourdes-noelia-cabrera-petters"
+    },
+    "idProyecto": 159655,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Cabrera Petters",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101381",
+      "bancada": "PARTIDO LIBERAL RADICAL AUTENTICO (PLRA) \"B\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "MIEMBRO",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101381.jpg",
+      "idLegislador": 101381,
+      "nombres": "Lourdes Noelia",
+      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 17,
       "slug": "antonio-ruben-velazquez-chamorro"
     },
     "idProyecto": 159655,
@@ -52097,24 +52074,47 @@
   {
     "_propio": {
       "delPeriodo": true,
-      "orden": 19,
-      "slug": "ever-federico-villalba-benitez"
+      "orden": 18,
+      "slug": "gladys-lucia-mendoza-de-esparza"
     },
     "idProyecto": 159655,
     "legislador": {
       "activo": true,
-      "apellidos": "Villalba Benítez",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101355",
-      "bancada": "PARTIDO LIBERAL RADICAL AUTENTICO (PLRA) \"A\"",
+      "apellidos": "Mendoza de Esparza",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101595",
+      "bancada": "CRUZADA NACIONAL",
       "camaraParlamentario": "CAMARA DE SENADORES",
       "cargoBancada": "VICELIDER",
       "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101355.jpg",
-      "idLegislador": 101355,
-      "nombres": "Ever Federico",
-      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101595.jpg",
+      "idLegislador": 101595,
+      "nombres": "Gladys Lucía",
+      "partidoPolitico": "Partido Cruzada Nacional",
       "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
+      "tipoParlamentario": "SUPLENTE"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 19,
+      "slug": "guadalupe-aveiro-solis"
+    },
+    "idProyecto": 159655,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Aveiro Solis",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101604",
+      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - \"A\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "MIEMBRO",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101604.jpg",
+      "idLegislador": 101604,
+      "nombres": "Guadalupe",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "SUPLENTE"
     }
   },
   {
@@ -52535,75 +52535,6 @@
     "_propio": {
       "delPeriodo": true,
       "orden": 1,
-      "slug": "lilian-graciela-samaniego-gonzalez"
-    },
-    "idProyecto": 160686,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Samaniego González",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101352",
-      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - INDEPENDIENTE \"A\"",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "MIEMBRO",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101352.jpg",
-      "idLegislador": 101352,
-      "nombres": "Lilian Graciela",
-      "partidoPolitico": "Asociación Nacional Republicana ANR",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 2,
-      "slug": "guadalupe-aveiro-solis"
-    },
-    "idProyecto": 160686,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Aveiro Solis",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101604",
-      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - \"A\"",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "MIEMBRO",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101604.jpg",
-      "idLegislador": 101604,
-      "nombres": "Guadalupe",
-      "partidoPolitico": "Asociación Nacional Republicana ANR",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "SUPLENTE"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 3,
-      "slug": "ever-federico-villalba-benitez"
-    },
-    "idProyecto": 160686,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Villalba Benítez",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101355",
-      "bancada": "PARTIDO LIBERAL RADICAL AUTENTICO (PLRA) \"A\"",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "VICELIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101355.jpg",
-      "idLegislador": 101355,
-      "nombres": "Ever Federico",
-      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 4,
       "slug": "derlis-ariel-alejandro-osorio-nunes"
     },
     "idProyecto": 160686,
@@ -52626,168 +52557,7 @@
   {
     "_propio": {
       "delPeriodo": true,
-      "orden": 5,
-      "slug": "colym-gregorio-soroka-benitez"
-    },
-    "idProyecto": 160686,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Soroka Benítez",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101364",
-      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - BERNARDINO CABALLERO",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "LIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101364.jpg",
-      "idLegislador": 101364,
-      "nombres": "Colym Gregorio",
-      "partidoPolitico": "Asociación Nacional Republicana ANR",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 6,
-      "slug": "ramon-catalino-retamozo-delgado"
-    },
-    "idProyecto": 160686,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Retamozo Delgado",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101477",
-      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA - INDEPENDIENTE \"RR\" (RENOVACIÓN REPUBLICANA)",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "MIEMBRO",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101477.jpg",
-      "idLegislador": 101477,
-      "nombres": "Ramón Catalino",
-      "partidoPolitico": "Asociación Nacional Republicana ANR",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "SUPLENTE"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 7,
-      "slug": "juan-eudes-afara-maciel"
-    },
-    "idProyecto": 160686,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Afara Maciel",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101378",
-      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - INDEPENDIENTE \"A\"",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "LIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101378.jpg",
-      "idLegislador": 101378,
-      "nombres": "Juan Eudes",
-      "partidoPolitico": "Asociación Nacional Republicana ANR",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 8,
-      "slug": "regina-lizarella-valiente-de-rodriguez"
-    },
-    "idProyecto": 160686,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Valiente de Rodríguez",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101349",
-      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA ANR - BANCADA INDEPENDIENTE - HONOR COLORADO",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "VICELIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101349.jpg",
-      "idLegislador": 101349,
-      "nombres": "Regina Lizarella",
-      "partidoPolitico": "Asociación Nacional Republicana ANR",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 9,
-      "slug": "walter-janusz-ricardo-kobylanski-brandhuber"
-    },
-    "idProyecto": 160686,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Kobylanski Brandhuber",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101594",
-      "bancada": "BANCADA INDEPENDIENTE",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "LIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101594.jpg",
-      "idLegislador": 101594,
-      "nombres": "Walter Janusz Ricardo",
-      "partidoPolitico": "Partido Cruzada Nacional",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "SUPLENTE"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 10,
-      "slug": "jose-daniel-oviedo-antunez"
-    },
-    "idProyecto": 160686,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Oviedo Antúnez",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101359",
-      "bancada": "CONCIENCIA DEMOCRÁTICA NACIONAL - \"YO CREO\"",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "VICELIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101359.jpg",
-      "idLegislador": 101359,
-      "nombres": "José Daniel",
-      "partidoPolitico": "Movimiento Conciencia Democrática Nacional",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 11,
-      "slug": "esperanza-martinez-de-portillo"
-    },
-    "idProyecto": 160686,
-    "legislador": {
-      "activo": true,
-      "apellidos": "Martínez de Portillo",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101379",
-      "bancada": "PARTIDO PARTICIPACIÓN CIUDADANA (PPC)",
-      "camaraParlamentario": "CAMARA DE SENADORES",
-      "cargoBancada": "LIDER",
-      "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101379.jpg",
-      "idLegislador": 101379,
-      "nombres": "Esperanza",
-      "partidoPolitico": "Partido Participación Ciudadana",
-      "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
-    }
-  },
-  {
-    "_propio": {
-      "delPeriodo": true,
-      "orden": 12,
+      "orden": 2,
       "slug": "oscar-ruben-salomon-fernandez"
     },
     "idProyecto": 160686,
@@ -52810,7 +52580,76 @@
   {
     "_propio": {
       "delPeriodo": true,
-      "orden": 13,
+      "orden": 3,
+      "slug": "regina-lizarella-valiente-de-rodriguez"
+    },
+    "idProyecto": 160686,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Valiente de Rodríguez",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101349",
+      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA ANR - BANCADA INDEPENDIENTE - HONOR COLORADO",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "VICELIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101349.jpg",
+      "idLegislador": 101349,
+      "nombres": "Regina Lizarella",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 4,
+      "slug": "lilian-graciela-samaniego-gonzalez"
+    },
+    "idProyecto": 160686,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Samaniego González",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101352",
+      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - INDEPENDIENTE \"A\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "MIEMBRO",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101352.jpg",
+      "idLegislador": 101352,
+      "nombres": "Lilian Graciela",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 5,
+      "slug": "ever-federico-villalba-benitez"
+    },
+    "idProyecto": 160686,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Villalba Benítez",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101355",
+      "bancada": "PARTIDO LIBERAL RADICAL AUTENTICO (PLRA) \"A\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "VICELIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101355.jpg",
+      "idLegislador": 101355,
+      "nombres": "Ever Federico",
+      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 6,
       "slug": "arnaldo-samaniego-gonzalez"
     },
     "idProyecto": 160686,
@@ -52833,7 +52672,76 @@
   {
     "_propio": {
       "delPeriodo": true,
-      "orden": 14,
+      "orden": 7,
+      "slug": "jose-daniel-oviedo-antunez"
+    },
+    "idProyecto": 160686,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Oviedo Antúnez",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101359",
+      "bancada": "CONCIENCIA DEMOCRÁTICA NACIONAL - \"YO CREO\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "VICELIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101359.jpg",
+      "idLegislador": 101359,
+      "nombres": "José Daniel",
+      "partidoPolitico": "Movimiento Conciencia Democrática Nacional",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 8,
+      "slug": "rafael-augusto-filizzola-serra"
+    },
+    "idProyecto": 160686,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Filizzola Serra",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101362",
+      "bancada": "PARTIDO DEMOCRÁTICO PROGRESISTA (PDP)",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "LIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101362.jpg",
+      "idLegislador": 101362,
+      "nombres": "Rafael Augusto",
+      "partidoPolitico": "Partido Democrático Progresista PDP",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 9,
+      "slug": "colym-gregorio-soroka-benitez"
+    },
+    "idProyecto": 160686,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Soroka Benítez",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101364",
+      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - BERNARDINO CABALLERO",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "LIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101364.jpg",
+      "idLegislador": 101364,
+      "nombres": "Colym Gregorio",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 10,
       "slug": "hermelinda-alvarenga-de-ortega"
     },
     "idProyecto": 160686,
@@ -52856,7 +52764,7 @@
   {
     "_propio": {
       "delPeriodo": true,
-      "orden": 15,
+      "orden": 11,
       "slug": "dionisio-oswaldo-amarilla-guirland"
     },
     "idProyecto": 160686,
@@ -52874,6 +52782,98 @@
       "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
       "periodoLegislativo": "2023-2028",
       "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 12,
+      "slug": "juan-eudes-afara-maciel"
+    },
+    "idProyecto": 160686,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Afara Maciel",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101378",
+      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - INDEPENDIENTE \"A\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "LIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101378.jpg",
+      "idLegislador": 101378,
+      "nombres": "Juan Eudes",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 13,
+      "slug": "esperanza-martinez-de-portillo"
+    },
+    "idProyecto": 160686,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Martínez de Portillo",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101379",
+      "bancada": "PARTIDO PARTICIPACIÓN CIUDADANA (PPC)",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "LIDER",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101379.jpg",
+      "idLegislador": 101379,
+      "nombres": "Esperanza",
+      "partidoPolitico": "Partido Participación Ciudadana",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 14,
+      "slug": "lourdes-noelia-cabrera-petters"
+    },
+    "idProyecto": 160686,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Cabrera Petters",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101381",
+      "bancada": "PARTIDO LIBERAL RADICAL AUTENTICO (PLRA) \"B\"",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "MIEMBRO",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101381.jpg",
+      "idLegislador": 101381,
+      "nombres": "Lourdes Noelia",
+      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "TITULAR"
+    }
+  },
+  {
+    "_propio": {
+      "delPeriodo": true,
+      "orden": 15,
+      "slug": "ramon-catalino-retamozo-delgado"
+    },
+    "idProyecto": 160686,
+    "legislador": {
+      "activo": true,
+      "apellidos": "Retamozo Delgado",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101477",
+      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA - INDEPENDIENTE \"RR\" (RENOVACIÓN REPUBLICANA)",
+      "camaraParlamentario": "CAMARA DE SENADORES",
+      "cargoBancada": "MIEMBRO",
+      "departamento": "NACIONAL",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101477.jpg",
+      "idLegislador": 101477,
+      "nombres": "Ramón Catalino",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
+      "periodoLegislativo": "2023-2028",
+      "tipoParlamentario": "SUPLENTE"
     }
   },
   {
@@ -52903,46 +52903,46 @@
     "_propio": {
       "delPeriodo": true,
       "orden": 17,
-      "slug": "rafael-augusto-filizzola-serra"
+      "slug": "walter-janusz-ricardo-kobylanski-brandhuber"
     },
     "idProyecto": 160686,
     "legislador": {
       "activo": true,
-      "apellidos": "Filizzola Serra",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101362",
-      "bancada": "PARTIDO DEMOCRÁTICO PROGRESISTA (PDP)",
+      "apellidos": "Kobylanski Brandhuber",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101594",
+      "bancada": "BANCADA INDEPENDIENTE",
       "camaraParlamentario": "CAMARA DE SENADORES",
       "cargoBancada": "LIDER",
       "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101362.jpg",
-      "idLegislador": 101362,
-      "nombres": "Rafael Augusto",
-      "partidoPolitico": "Partido Democrático Progresista PDP",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101594.jpg",
+      "idLegislador": 101594,
+      "nombres": "Walter Janusz Ricardo",
+      "partidoPolitico": "Partido Cruzada Nacional",
       "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
+      "tipoParlamentario": "SUPLENTE"
     }
   },
   {
     "_propio": {
       "delPeriodo": true,
       "orden": 18,
-      "slug": "lourdes-noelia-cabrera-petters"
+      "slug": "guadalupe-aveiro-solis"
     },
     "idProyecto": 160686,
     "legislador": {
       "activo": true,
-      "apellidos": "Cabrera Petters",
-      "appURL": "https://silpy.congreso.gov.py/legislador/101381",
-      "bancada": "PARTIDO LIBERAL RADICAL AUTENTICO (PLRA) \"B\"",
+      "apellidos": "Aveiro Solis",
+      "appURL": "https://silpy.congreso.gov.py/legislador/101604",
+      "bancada": "ASOCIACIÓN NACIONAL REPUBLICANA PARTIDO COLORADO (ANR) - \"A\"",
       "camaraParlamentario": "CAMARA DE SENADORES",
       "cargoBancada": "MIEMBRO",
       "departamento": "NACIONAL",
-      "fotoURL": "https://silpy.congreso.gov.py/images/101381.jpg",
-      "idLegislador": 101381,
-      "nombres": "Lourdes Noelia",
-      "partidoPolitico": "Partido Liberal Radical Auténtico PLRA",
+      "fotoURL": "https://silpy.congreso.gov.py/images/101604.jpg",
+      "idLegislador": 101604,
+      "nombres": "Guadalupe",
+      "partidoPolitico": "Asociación Nacional Republicana ANR",
       "periodoLegislativo": "2023-2028",
-      "tipoParlamentario": "TITULAR"
+      "tipoParlamentario": "SUPLENTE"
     }
   },
   {

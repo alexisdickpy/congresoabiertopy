@@ -1,0 +1,15 @@
+[
+  {"pregunta": "¿Quién tiene más proyectos aprobados sobre salud?", "tipo": ["autores_por_tema"]},
+  {"pregunta": "¿Qué senador es más efectivo con sus proyectos?", "tipo": ["asunto:mas_leyes"]},
+  {"pregunta": "quien presento mas proyectos en total", "tipo": ["asunto:mas_proyectos"]},
+  {"pregunta": "¿Quién presentó menos proyectos?", "tipo": ["asunto:mas_proyectos"]},
+  {"pregunta": "¿Qué senadores apoyan menos al Poder Ejecutivo?", "tipo": ["asunto:apoyo_ejecutivo"]},
+  {"pregunta": "¿Quién es el más rebelde de su bancada?", "tipo": ["ranking_de_legisladores"]},
+  {"pregunta": "¿Qué diputados se abstienen más?", "tipo": ["ranking_de_legisladores"]},
+  {"pregunta": "¿quién trabajó más en proyectos de niñez?", "tipo": ["autores_por_tema"]},
+  {"pregunta": "¿A qué senadora le sancionaron más proyectos?", "tipo": ["asunto:mas_leyes"]},
+  {"pregunta": "¿Quién tiene más proyectos aprobados sobre medio ambiente en Diputados?", "tipo": ["autores_por_tema"]},
+  {"pregunta": "¿Qué legislador va menos a votar?", "tipo": ["ranking_de_legisladores"]},
+  {"pregunta": "proyectos sobre adultos mayores", "tipo": ["buscar_proyectos"]},
+  {"pregunta": "¿y cuáles le aprobaron?", "tipo": ["proyectos_de_legislador", "ficha_de_legislador"], "anterior": "¿Qué proyectos presentó Rafael Filizzola?"}
+]

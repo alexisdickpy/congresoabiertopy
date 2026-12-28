@@ -21,6 +21,7 @@ import { parecidos } from "../../src/lib/parecidos.js";
 import { asistencia, asistenciaDe } from "../../src/lib/asistencia.js";
 import { guaranies, salarioDe } from "../../src/lib/salarios.js";
 import { viajes, viajesDe } from "../../src/lib/viajes.js";
+import { graficos } from "../../src/lib/viajesGraficos.js";
 import { masVotaciones } from "../../src/lib/masVotaciones.js";
 import { videos } from "../../src/lib/grabaciones.js";
 import { palabras } from "../../src/lib/palabras.js";
@@ -1592,10 +1593,6 @@ test("la página de consultas apunta al servicio y no se indexa (#169)", () => {
   assert.match(html, /<meta name="robots" content="[^"]*noindex/);
 });
 
-test("la burbuja de chat está en todas las páginas, oculta hasta que haya JavaScript (#169)", () => {
-  for (const url of todasLasPaginas()) assert.match(leer(url), /<div class="burbuja" hidden data-direccion="\/laboratorio\/consultas\/\?ventana"/, url);
-});
-
 test("Pregúntale a un partido va debajo de las bancadas, se lee sin JavaScript y enlaza páginas que existen (#100)", () => {
   const html = leer(rutas.partidos());
   const [antes, resto] = html.split(`id="${rutas.anclaPreguntaPartido}"`);
@@ -1639,6 +1636,18 @@ test("los viajes oficiales están en su página, en el menú y en cada ficha (#1
     const v = viajesDe(bloque.id);
     assert.equal([...pagina.matchAll(/<i class="m-[a-z]+" title=/g)].length, v.paises.reduce((n, x) => n + x.total, 0), p.url);
     for (const c of v.listas) assert.ok(pagina.includes(rutas.viajesDeCamara(c, bloque.nombre)), `${p.url} ${c}`);
+  }
+});
+
+test("la portada muestra los destinos de los viajes de cada cámara, por separado (#246)", () => {
+  const html = leer("/");
+  const [antes, resto] = html.split(`id="${rutas.anclaViajes}"`);
+  assert.ok(antes.includes(`id="${rutas.anclaPalabras}"`), "Va después de las palabras de los debates");
+  const seccion = resto.split("</section>")[0];
+  for (const c of viajes().camaras) {
+    assert.ok(seccion.includes(`data-elige="${c.id}"`) && seccion.includes(`data-panel="${c.id}"`));
+    // Cada país enlaza a sus viajes dos veces: en el mapa y en la lista.
+    for (const p of graficos(c).paises) assert.equal(seccion.replaceAll("&amp;", "&").split(`href="${rutas.viajesDeCamara(c.id, p.nombre)}"`).length, 3, `${c.id}: ${p.nombre}`);
   }
 });
 
@@ -1713,4 +1722,28 @@ test("el editor de textos se sirve desde el propio sitio y queda fuera de los bu
   const config = JSON.parse(readFileSync(join(dist, rutas.editorConfiguracion()), "utf-8"));
   assert.equal(config.collections.length, 2);
   assert.ok(!readFileSync(join(dist, "sitemap.xml"), "utf-8").includes(rutas.editor()));
+});
+
+test("el chat con IA tiene su página, está en el menú y avisa que está a prueba (#245)", () => {
+  const html = leer(rutas.chat());
+  assert.ok(html.includes(`data-servicio="${rutas.apiConsultas()}"`));
+  assert.doesNotMatch(html, /<meta name="robots"/);
+  assert.ok(readFileSync(join(dist, "sitemap.xml"), "utf-8").includes(rutas.absoluta(rutas.chat())));
+  assert.ok(html.includes(textos.chat.ventana.privacidad) && html.includes(textos.chat.ventana.prueba));
+  assert.ok(html.includes(`href="${rutas.metodologia(rutas.anclasMetodologia.chat)}"`));
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.chat}"`));
+  assert.ok(leer(rutas.leyes()).includes(`href="${rutas.chat()}"`));
+});
+
+test("el chat está en la portada, justo antes del cuadro para colaborar (#245)", () => {
+  const html = leer(rutas.inicio());
+  const [ultimas, chat, colaborar] = ["ultimas-votaciones", "titulo-chat", "titulo-colaborar"].map((id) => html.indexOf(`id="${id}"`));
+  assert.ok(chat > 0 && colaborar > chat && ultimas < chat);
+  // La misma ventana del chat, para escribir en la portada, con sus sugerencias.
+  assert.ok(html.indexOf(`data-servicio="${rutas.apiConsultas()}"`) > chat);
+  for (const s of textos.chat.ventana.sugerencias) assert.ok(html.includes(`data-pregunta="${s}"`), s);
+});
+
+test("la burbuja de chat está en todas las páginas, oculta hasta que haya JavaScript (#245)", () => {
+  for (const url of todasLasPaginas()) assert.match(leer(url), /<div class="burbuja" hidden data-direccion="\/chat\/\?ventana"/, url);
 });

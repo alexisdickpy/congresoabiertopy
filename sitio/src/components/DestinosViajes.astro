@@ -1,0 +1,93 @@
+---
+// A dónde viajaron los legisladores de una cámara (#199): el mapa de distancias y la lista de países. `g`: graficos() de
+// viajesGraficos.js. En la página de viajes, cada país filtra la lista de abajo; con `conEnlaces`, lleva a esa página (portada, #246).
+import { fill, textos } from "../lib/contenido.js";
+import { proporcion } from "../lib/ficha.js";
+import * as rutas from "../lib/rutas.js";
+import { MOTIVOS } from "../lib/viajesGraficos.js";
+import MapaViajes from "./MapaViajes.astro";
+interface Props { g: any; camara: string; conEnlaces?: boolean }
+const { g, camara, conEnlaces = false } = Astro.props;
+const tx = textos.viajes.graficos;
+const viajesDe = (n: number) => (n === 1 ? tx.unViaje : fill(tx.nViajes, { n: String(n) }));
+const desglose = (motivos: Record<string, number>) => MOTIVOS.filter((m) => motivos[m]).map((m) => `${tx.motivos[m as keyof typeof tx.motivos]}: ${motivos[m]}`).join(" · ");
+const enlace = (texto: string) => rutas.viajesDeCamara(camara, texto);
+const parte = (n: number) => proporcion(n, g.total).porcentajeTexto;
+const mayorPais = g.paises[0].total;
+const PRIMEROS = 10;
+const grupos = (lista: any[]) => [lista.slice(0, PRIMEROS), lista.slice(PRIMEROS)];
+---
+
+<div class="destinos">
+  <MapaViajes paises={g.paises} etiqueta={fill(tx.donde.etiqueta, { paises: g.paises.slice(0, 5).map((p: any) => `${p.nombre} ${p.total}`).join(", ") })} conGlobo={!conEnlaces} enlace={conEnlaces ? enlace : undefined} />
+  <div>
+    {grupos(g.paises).map((lista, n) => {
+      const filas = (
+        <ol class="paises">
+          {lista.map((p: any) => (
+            <li><a href={enlace(p.nombre)} data-filtrar={conEnlaces ? undefined : p.nombre} title={conEnlaces ? desglose(p.motivos) : undefined} data-globo={conEnlaces ? undefined : `${p.nombre} · ${viajesDe(p.total)}\n${desglose(p.motivos)}`}><span>{p.nombre}</span><span class="pista"><span class="barra" style={`width:${((p.total / mayorPais) * 100).toFixed(1)}%`}>{MOTIVOS.filter((m) => p.motivos[m]).map((m) => <i class={`m-${m}`} style={`flex-grow:${p.motivos[m]}`}></i>)}</span></span><span class="cuanto"><strong>{p.total}</strong> <span class="chico texto-suave">{parte(p.total)}</span></span></a></li>
+          ))}
+        </ol>
+      );
+      return n === 0 ? filas : lista.length > 0 && <details><summary>{fill(tx.donde.mas, { n: String(lista.length) })}</summary>{filas}</details>;
+    })}
+    {g.motivos.interior > 0 && <p class="chico texto-suave">{fill(tx.donde.interior, { n: String(g.motivos.interior) })}</p>}
+  </div>
+</div>
+
+<style>
+  .m-parlasur { --motivo: var(--color-viaje-parlasur); }
+  .m-parlamentos { --motivo: var(--color-viaje-parlamentos); }
+  .m-exterior { --motivo: var(--color-viaje-exterior); }
+  i {
+    background: var(--motivo);
+  }
+  p {
+    margin: 0;
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .destinos {
+    max-width: 60rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--espacio-5);
+    align-items: center;
+    margin-top: var(--espacio-3);
+  }
+  .paises a {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr) 5.5rem;
+    gap: var(--espacio-2);
+    align-items: center;
+    padding: var(--espacio-1) 0;
+    color: inherit;
+    font-size: var(--tamano-chico);
+    text-decoration: none;
+  }
+  .paises a:hover > span:first-child {
+    text-decoration: underline;
+  }
+  .cuanto {
+    white-space: nowrap;
+  }
+  /* Sin separación entre colores: en las barras cortas cambiaría las proporciones. */
+  .barra {
+    display: flex;
+    min-width: 4px;
+    height: 0.875rem;
+    overflow: hidden;
+    border-radius: var(--radio);
+  }
+  details {
+    margin-top: var(--espacio-3);
+  }
+  @media (max-width: 48rem) {
+    .destinos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -85,15 +85,16 @@
       "diputados": "Senado"
     },
     "donde": {
-      "titulo": "A dónde",
+      "titulo": "¿A dónde viajan los legisladores?",
       "nota": "En el centro está Asunción. La distancia de cada país es la real; la dirección, aproximada. Toca un país para ver sus viajes.",
       "etiqueta": "Destinos según su distancia a Asunción. Los más frecuentes: {paises}.",
       "km": "{km} km",
       "mas": "Ver los otros {n} países",
-      "interior": "Además hubo {n} viajes dentro del país."
+      "interior": "Además hubo {n} viajes dentro del país.",
+      "verMas": "[Ver quiénes viajaron, para qué y cuándo]({url})"
     },
     "cuando": {
-      "titulo": "Cuándo",
+      "titulo": "Cuándo viajaron",
       "nota": {
         "senado": "El mes con más viajes fue {mes}: {n}.",
         "diputados": "El mes con más viajes fue {mes}: {n}. Es la fecha que figura en la lista: a veces es la del viaje y a veces la de entrega del informe."

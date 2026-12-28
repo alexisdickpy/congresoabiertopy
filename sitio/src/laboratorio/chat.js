@@ -1,6 +1,6 @@
 // Chat de "Pregúntale a los datos" (#169): dibuja la charla y habla con el servicio. Se usa en el navegador.
 // Todo lo que llega del servicio se escribe como texto, nunca como HTML. La charla vive solo en la página abierta.
-import { enlaceSeguro, enviarPregunta, fechaDeActualizacion, preguntar } from "./consultas.js";
+import { enlaceSeguro, enviarPregunta, fechaDeActualizacion, preguntar } from "../lib/consultas.js";
 import { sugerenciasDe } from "./burbuja.js";
 import { fill } from "../lib/rellenar.js";
 

@@ -585,6 +585,15 @@ El bot de Telegram del proyecto avisa de la actividad del Congreso. Al empezar, 
 
 **Privacidad.** El bot guarda en Cloudflare solo el número de chat de Telegram y los avisos elegidos, sin nombre, usuario ni teléfono. Ese dato no está en el repositorio ni en los datos abiertos. El comando `/baja`, o bloquear el bot, lo borra. El registro público `datos/propios/avisos-telegram.json` solo dice qué leyes, votaciones y proyectos ya se procesaron.
 
+## Chat con IA
+
+La página `/chat/` y la burbuja de todas las páginas (#245) usan el servicio de [`consultas/`](../consultas/README.md). Está a prueba, y así se indica en cada lugar donde aparece.
+
+- El modelo `glm-4.7-flash`, en Cloudflare Workers AI, elige el tipo de consulta de una lista cerrada. El programa reconoce personas, leyes, partidos y fechas, busca en los datos publicados y arma las cifras.
+- El modelo redacta con esos datos y el programa comprueba que cada cifra y cada nombre estén en ellos. No detecta todos los errores de sentido.
+- `calculos.json` (rankings, totales y textos) se vuelve a generar y desplegar después de cada sincronización de datos, con las mismas funciones que usa el sitio.
+- Una pregunta se guarda solo si la persona elige enviarla. Se conserva la pregunta, lo que se entendió y el día, sin plazo fijo, mientras sirva para mejorar el chat. El modelo no se entrena con ellas.
+
 ## Presentación de nombres, composición y estadísticas
 
 - **Nombres.** Los partidos, bancadas y legisladores que la API publica todo en mayúsculas se muestran con mayúscula inicial (`legible` en `lib/texto.js`), sin cambiar letras ni agregar acentos. Las descargas conservan el texto oficial.
