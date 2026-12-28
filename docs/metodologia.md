@@ -253,6 +253,7 @@ Decisión de alcance (#194, #198). `/debate/`, la portada y `/partidos/` usan el
 - **Palabras distintivas** (`lib/palabras.js`). Razón de probabilidades logarítmica con prior de Dirichlet informativo (Monroe, Colaresi y Quinn, 2008): z mayor que 1,96, al menos 10 usos y 1,5 veces más que el resto. En un partido, usadas por dos diputados o más; en un diputado, en tres sesiones o más. Mínimos para comparar: 20.000 palabras por partido y 5.000 por diputado.
 - **Nubes** (`lib/nube.js`). Se dibujan al compilar. El área de cada palabra crece con sus usos. Los nombres de pila sueltos no se muestran, porque a veces son de personas privadas.
 - **Buscador** (`lib/debates.js`, `lib/buscadorDebates.js`). El índice y el texto se reparten al compilar en archivos chicos, sin servidor; el navegador descarga solo los que necesita. Van con `noindex`: los buscadores no los muestran.
+- **Diarios retirados** (#251). Si la Cámara quita un diario de su lista, se conserva mientras su PDF siga publicado, con `retirado` (el día en que se notó), y el buscador lo avisa en cada resultado. Se quita si el PDF deja de existir o si la lista trae otra versión del mismo diario.
 - **Por partido.** Porcentaje de intervenciones de sus diputados en que aparece lo buscado, para que no pese cuántos diputados tiene.
 - **Sin interpretación.** No se clasifica a nadie a favor o en contra ni se resume lo que dijo.
 - **Senado.** No está (#204).

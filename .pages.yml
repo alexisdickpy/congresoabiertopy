@@ -3489,6 +3489,9 @@ content:
             label: "Página {pagina} del diario oficial (PDF)"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {pagina}."
+          - name: retirado
+            label: "La Cámara ya no tiene este diario en su lista, pero el documento sigue publicado."
+            type: string
           - name: otraVez
             label: "Aparece 1 vez más en esta intervención."
             type: string

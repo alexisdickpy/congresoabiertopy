@@ -106,6 +106,12 @@ test("los archivos son chicos y cuadran con las sesiones", () => {
   assert.ok(comunes.size < 60 && MUY_COMUN > 0);
 });
 
+test("los diarios que la Cámara quitó de su lista van señalados", () => {
+  const retirados = guia.sesiones.filter((s) => "retirado" in s);
+  assert.ok(retirados.every((s) => /^\d{4}-\d{2}-\d{2}$/.test(s.retirado) && s.retirado >= s.fecha));
+  assert.ok(retirados.length < guia.sesiones.length / 10);
+});
+
 test("propone otras formas de la palabra, con sus tildes", () => {
   const de = (p) => parecidas(p, d.indice[archivoDe(guia.primeras, p)]).map(([forma]) => forma);
   assert.ok(de("jubilado").includes("jubilación") && de("jubilado").includes("jubilados"));
