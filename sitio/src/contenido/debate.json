@@ -115,6 +115,7 @@
     },
     "sesionSola": "Sesión",
     "pagina": "Página {pagina} del diario oficial (PDF)",
+    "retirado": "La Cámara ya no tiene este diario en su lista, pero el documento sigue publicado.",
     "otraVez": "Aparece 1 vez más en esta intervención.",
     "otrasVeces": "Aparece {cantidad} veces más en esta intervención.",
     "mas": "Mostrar más",
