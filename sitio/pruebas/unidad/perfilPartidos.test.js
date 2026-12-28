@@ -80,7 +80,7 @@ test("dirección del perfil a partir del texto oficial", () => {
   assert.equal(urlDePerfil(PERIODO, ""), null);
   assert.equal(urlDePerfil(PERIODO, "Partido que no existe"), null);
   assert.equal(rutas.partidos(), "/partidos/");
-  assert.equal(rutas.legisladoresDePartido("x"), "/legisladores/?partido=x");
+  assert.equal(rutas.legisladoresDePartido("x"), "/legisladores/?partido=x#lista-de-legisladores");
 });
 
 test("tabla compacta (#99): una por cámara con votos, una fila por tema y las mismas cifras", () => {

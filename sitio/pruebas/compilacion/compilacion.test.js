@@ -1472,11 +1472,29 @@ test("diseño: composición en la portada, estadísticas en el menú y listas la
   assert.ok(!leer(rutas.votosPorTema("salud")).includes("Por bancada"), "Votos por tema no lleva bancadas");
 });
 
+test("legisladores: vistas previas con las cifras de la página completa, antes de la lista (#249)", () => {
+  const html = leer(rutas.legisladores());
+  const marcas = [`href="#${rutas.anclaListaLegisladores}"`, 'data-vista-previa="parecidos"', 'data-vista-previa="apoyo"', 'class="tarjetas-enlace"', `id="${rutas.anclaListaLegisladores}"`, 'id="filtro-legisladores"'].map((m) => html.indexOf(m));
+  assert.ok(marcas.every((x, i) => x > 0 && (i === 0 || x > marcas[i - 1])), marcas.join());
+  const datos = (url, id) => JSON.parse(leer(url).match(new RegExp(`id="${id}">([^]*?)</script>`))[1]);
+  assert.deepEqual(datos(rutas.legisladores(), "datos-parecidos"), datos(rutas.inicio(), "datos-parecidos"));
+  const [previa, completa] = [rutas.legisladores(), rutas.parecidos()].map((url) => datos(url, "datos-apoyo").camaras);
+  for (const clave of ["senado", "diputados"]) {
+    assert.deepEqual(Object.keys(previa[clave].vistas), ["consolidado"]);
+    assert.deepEqual(previa[clave].vistas.consolidado, completa[clave].vistas.consolidado);
+    assert.deepEqual(previa[clave].personas, completa[clave].personas);
+  }
+  const apoyoPrevio = texto(rutas.legisladores()).split('data-vista-previa="apoyo"')[1].split('class="tarjetas-enlace"')[0];
+  assert.ok(apoyoPrevio.includes(`href="${rutas.apoyo()}"`) && apoyoPrevio.includes("data-grupo-apoyo") && !apoyoPrevio.includes(`<summary>${fijo(textos.apoyo.pagina.verVotaciones)}`));
+  const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(ids).size, ids.length, "Hay identificadores repetidos");
+});
+
 test("ajustes de páginas (#98): tarjetas de enlace, 5 votaciones ajustadas por cámara y textos nuevos", () => {
   const periodo = periodos().find((p) => p.vigente).id;
   const tarjetas = (html) => [...html.matchAll(/<a class="tarjeta-enlace" href="([^"]+)"/g)].map((m) => m[1]);
   const legis = texto(rutas.legisladores());
-  assert.deepEqual(tarjetas(legis), [rutas.parecidos(), rutas.apoyo(), rutas.coincidencia(), rutas.proyectosPresentados(), rutas.votacionesNominales(), rutas.mapaDiputados()]);
+  assert.deepEqual(tarjetas(legis), [rutas.coincidencia(), rutas.proyectosPresentados(), rutas.votacionesNominales(), rutas.mapaDiputados()]);
   assert.ok(legis.includes(fijo(textos.legisladores.listado.vistaCoincidenciaDescripcion)));
 
   const vot = texto(rutas.votaciones());

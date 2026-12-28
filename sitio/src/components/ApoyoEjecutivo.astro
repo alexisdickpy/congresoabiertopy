@@ -12,13 +12,15 @@ const txc = textos.general.comunes;
 
 interface Props {
   periodo: string;
+  /** En la página de legisladores (#249): solo el consolidado, sin las votaciones, que están en la página completa. */
+  resumido?: boolean;
 }
-const { periodo } = Astro.props;
+const { periodo, resumido = false } = Astro.props;
 const NOMBRES_GRUPOS = [tx.casiSiempre, tx.aVeces, tx.casiNunca];
 const TIPOS = [["ley", tx.leyes], ["acuerdo", tx.acuerdos], ["intervencion", tx.intervenciones], ["otro", tx.otros]];
 /** Código de cada sentido de voto en los datos de la página. */
 const CODIGOS: Record<string, string> = { SI: "s", NO: "n", "ABSTENCIÓN/BLANCO": "b", AUSENTE: "a", "NO VOTA": "v" };
-const gobiernos = [CONSOLIDADO, ...GOBIERNOS.map((g) => g.clave)].map((clave) => ({ clave, nombre: tx[clave] }));
+const gobiernos = [CONSOLIDADO, ...(resumido ? [] : GOBIERNOS.map((g) => g.clave))].map((clave) => ({ clave, nombre: tx[clave] }));
 const camaras = apoyo(periodo).camaras.map((c: any) => {
   const senado = /SENADORES/i.test(c.camara);
   const cuantos = (n: number) => (senado ? (n === 1 ? tx.unSenador : fill(tx.senadores, { n })) : n === 1 ? tx.unDiputado : fill(tx.losDiputados, { n }));
@@ -36,7 +38,7 @@ const camaras = apoyo(periodo).camaras.map((c: any) => {
         resumen: v.suficiente ? fill(tx.resumen, { n: lista.length, desde: lista[0].fecha, hasta: lista.at(-1).fecha }) + faltan : fill(tx.sinDatos, { camara: senado ? tx.senado : tx.diputados, gobierno: tx[v.gobierno] }),
         cantidades: v.grupos.map((g: number[]) => cuantos(g.length)),
       };
-    }),
+    }).filter((v: any) => gobiernos.some((g) => g.clave === v.gobierno)),
   };
 });
 const claseDe = new Map(camaras.flatMap((c: any) => c.personas.map((p: any) => [p.sigla, p.clase])));
@@ -48,7 +50,7 @@ const paraElNavegador = {
     camaras.map((c: any) => [
       c.clave,
       {
-        votaciones: c.votaciones.map((v: any) => [v.fecha, v.titulo, v.url]),
+        votaciones: resumido ? [] : c.votaciones.map((v: any) => [v.fecha, v.titulo, v.url]),
         personas: c.personas.map((p: any) => [p.nombre, p.sigla ?? txc.sinPartidoRegistrado, p.url, p.votos.map((s: string | null) => (s ? CODIGOS[s] : "-")).join("")]),
         vistas: Object.fromEntries(c.vistas.map((v: any) => [v.gobierno, { votaciones: v.votaciones, grupos: v.grupos, cantidades: v.cantidades }])),
       },
@@ -59,12 +61,12 @@ const paraElNavegador = {
 const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
 ---
 
-<div class="apoyo" id="apoyo">
+<div class="apoyo" id="apoyo" data-gobierno-inicial={CONSOLIDADO}>
   <script is:inline type="application/json" id="datos-apoyo" set:html={json} />
   <div class="controles" hidden>
-    <div class="selector" role="group" aria-label={tx.ejecutivo}>
+    {!resumido && <div class="selector" role="group" aria-label={tx.ejecutivo}>
       {gobiernos.map((g, i) => <button type="button" data-gobierno={g.clave} aria-pressed={i === 0 ? "true" : "false"}>{g.nombre}</button>)}
-    </div>
+    </div>}
     <div class="selector" role="group" aria-label={tx.camara}>
       {camaras.map((c: any, i: number) => <button type="button" data-camara={c.clave} aria-pressed={i === 0 ? "true" : "false"}>{c.nombre}</button>)}
     </div>
@@ -122,7 +124,7 @@ const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
                   ))}
                 </div>
               </details>
-              <details open>
+              {!resumido && <details open>
                 <summary>{tx.verVotaciones}</summary>
                 {TIPOS.map(([tipo, nombre]) => [nombre, v.lista.filter((x: any) => x.tipo === tipo)] as [string, any[]]).filter(([, l]) => l.length).map(([nombre, l]) => (
                   <Fragment>
@@ -132,7 +134,7 @@ const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
                     </ul>
                   </Fragment>
                 ))}
-              </details>
+              </details>}
             </Fragment>
           )}
         </section>
@@ -158,7 +160,7 @@ const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
   const fotos = [...dibujo.querySelectorAll<HTMLButtonElement>(".persona")];
   const vistas = [...raiz.querySelectorAll<HTMLElement>("[data-vista]")];
   const botones = [...raiz.querySelectorAll<HTMLButtonElement>(".selector button")];
-  const elegido = { gobierno: botones.find((b) => b.dataset.gobierno)!.dataset.gobierno!, camara: botones.find((b) => b.dataset.camara)!.dataset.camara! };
+  const elegido = { gobierno: raiz.dataset.gobiernoInicial!, camara: botones.find((b) => b.dataset.camara)!.dataset.camara! };
   let persona: HTMLButtonElement | null = null;
   /** Fotos a la vista, en el orden de lectura, para moverse con las flechas. */
   let enOrden: HTMLButtonElement[] = [];
@@ -193,12 +195,13 @@ const json = JSON.stringify(paraElNavegador).replace(/</g, "\\u003c");
     const datos = crear("div", "", crear("strong", "", nombre), crear("span", "texto-suave", `${sigla}. ${fill(tx.aFavorEn, { favor: suyos.filter((s) => s === "s").length, emitidos })}.`), ficha);
     datos.setAttribute("role", "status");
     const lista = crear("ul", "chico votos");
-    cuales.forEach((n, k) => {
+    // En la vista resumida no van las votaciones: se leen en la página completa.
+    if (c.votaciones.length) cuales.forEach((n, k) => {
       const [texto, clase] = VOTOS[suyos[k]];
       const [fecha, titulo] = c.votaciones[n];
       lista.append(crear("li", "", crear("span", `voto ${clase}`, crear("i"), texto), crear("span", "", titulo, crear("time", "texto-suave", fecha))));
     });
-    detalle.append(crear("div", "quien", foto, datos), lista);
+    detalle.append(crear("div", "quien", foto, datos), ...(c.votaciones.length ? [lista] : []));
   }
 
   function dibujar() {

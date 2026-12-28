@@ -50,7 +50,7 @@ const selectores = [
 
 <script>
   import { CAMPOS, escribirFiltros, filtrar, leerFiltros } from "../lib/filtroLegisladores.js";
-  import { parametrosLegisladores as nombres } from "../lib/rutas.js";
+  import { anclaListaLegisladores, parametrosLegisladores as nombres } from "../lib/rutas.js";
   import interaccion from "../contenido/interaccion.json";
   import { fill } from "../lib/rellenar.js";
   const ti = interaccion.filtroLegisladores;
@@ -91,6 +91,11 @@ const selectores = [
   }
   form.hidden = false;
   aplicar(desdeFormulario(), false);
+
+  // Un enlace con filtros o a la lista baja hasta ella, cuando las vistas previas de arriba ya tienen su alto (#249).
+  if (CAMPOS.some((c) => inicial[c]) || location.hash === `#${anclaListaLegisladores}`) {
+    window.addEventListener("load", () => document.getElementById(anclaListaLegisladores)?.scrollIntoView());
+  }
 
   let espera: ReturnType<typeof setTimeout>;
   form.addEventListener("input", () => {
