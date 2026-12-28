@@ -703,7 +703,7 @@
   },
   "consultas": {
     "titulo": "Pregúntale a los datos",
-    "descripcion": "Un chat para preguntar en español sobre leyes, proyectos, votaciones, legisladores y partidos de Paraguay.",
+    "descripcion": "Versión de prueba. Un chat para preguntar en español sobre leyes, proyectos, votaciones, legisladores y partidos de Paraguay.",
     "intro": "Pregunta como en un chat. Una inteligencia artificial busca en los datos del sitio y te contesta; debajo de cada respuesta están las cifras y la fuente. Las preguntas se envían a un servicio de Cloudflare para responderlas. No las guardamos, salvo las que elijas enviarnos cuando una respuesta no te sirva.",
     "etiqueta": "Escribe tu pregunta",
     "boton": "Enviar",
