@@ -1,32 +1,6 @@
 [
   {
     "_propio": {
-      "autores": "Orlando Penner Dürksen",
-      "fechaIngreso": "2026-09-30"
-    },
-    "acapite": "Proyecto de Ley “QUE DECLARA EL 12 DE NOVIEMBRE DE CADA AÑO COMO EL DÍA DE LA INTEGRIDAD NACIONAL”, presentado por el senador Orlando Penner Dürksen, de fecha 29 de setiembre de 2026.",
-    "appURL": "https://silpy.congreso.gov.py/expediente/159321",
-    "autores": [
-      {
-        "apellidos": "Penner Dürksen",
-        "idLegislador": 101372,
-        "nombres": "Orlando"
-      }
-    ],
-    "descripcionEtapa": "PRIMER TRÁMITE CONSTITUCIONAL",
-    "descripcionSubEtapa": "DICTAMEN DE COMISIÓN",
-    "estadoProyecto": "EN TRAMITE",
-    "expedienteCamara": "S-2604089",
-    "fechaIngresoExpediente": "30/09/2026",
-    "idProyecto": 159321,
-    "iniciativa": "PARLAMENTARIA",
-    "ministerios": [],
-    "origenProyecto": "CAMARA DE SENADORES",
-    "tipoProyecto": "PROYECTO DE LEY",
-    "urgencia": "ORDINARIO"
-  },
-  {
-    "_propio": {
       "autores": "MAURICIO FABIAN ESPÍNOLA NÚÑEZ",
       "fechaIngreso": "2026-10-05"
     },
