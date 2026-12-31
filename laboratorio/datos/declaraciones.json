@@ -1,0 +1,1993 @@
+{
+ "leido": "2026-12-31",
+ "legisladores": {
+  "101339": [
+   {
+    "id": 3648799,
+    "fecha": "2023-07-12",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 3648803,
+    "fecha": "2024-07-01",
+    "motivo": "baja",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 2557938,
+    "fecha": "2025-08-27",
+    "motivo": "otro",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101341": [
+   {
+    "id": 3650698,
+    "fecha": "2023-07-18",
+    "motivo": "baja",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3650673,
+    "fecha": "2023-07-20",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4195135,
+    "fecha": "2026-05-13",
+    "motivo": "otro",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101342": [
+   {
+    "id": 3648692,
+    "fecha": "2023-07-13",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3651548,
+    "fecha": "2023-07-21",
+    "motivo": "otro",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3679412,
+    "fecha": "2023-08-30",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4012186,
+    "fecha": "2025-03-07",
+    "motivo": "otro",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4255462,
+    "fecha": "2026-11-26",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101343": [
+   {
+    "id": 3648516,
+    "fecha": "2023-07-11",
+    "motivo": "baja",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3649285,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3883459,
+    "fecha": "2024-08-06",
+    "motivo": "otro",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101344": [
+   {
+    "id": 3649794,
+    "fecha": "2023-07-20",
+    "motivo": "asuncion",
+    "cargo": "SENADORA DE LA NACIÓN",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101345": [
+   {
+    "id": 3648545,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "SENADOR",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101346": [
+   {
+    "id": 3649725,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101347": [
+   {
+    "id": 3649330,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "SENADOR DE LA REPUBLICA DEL PARAGUAY",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101348": [
+   {
+    "id": 3649638,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101349": [
+   {
+    "id": 3650943,
+    "fecha": "2023-07-19",
+    "motivo": "asuncion",
+    "cargo": "SENADORA NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 3870204,
+    "fecha": "2024-07-12",
+    "motivo": "otro",
+    "cargo": "SENADORA NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 3871020,
+    "fecha": "2024-07-12",
+    "motivo": "otro",
+    "cargo": "SENADORA NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101350": [
+   {
+    "id": 3647393,
+    "fecha": "2023-07-18",
+    "motivo": "asuncion",
+    "cargo": "SENADORA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3649392,
+    "fecha": "2023-07-18",
+    "motivo": "asuncion",
+    "cargo": "SENADORA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3650796,
+    "fecha": "2023-07-18",
+    "motivo": "asuncion",
+    "cargo": "SENADORA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101352": [
+   {
+    "id": 3648949,
+    "fecha": "2023-07-13",
+    "motivo": "asuncion",
+    "cargo": "SENADORA",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101353": [
+   {
+    "id": 3648103,
+    "fecha": "2023-07-12",
+    "motivo": "asuncion",
+    "cargo": "SENADORA DE LA NACIÓN",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3788440,
+    "fecha": "2024-02-27",
+    "motivo": "baja",
+    "cargo": "SENADORA DE LA NACIÓN",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101354": [
+   {
+    "id": 3651033,
+    "fecha": "2023-07-20",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101355": [
+   {
+    "id": 4221394,
+    "fecha": "2026-08-17",
+    "motivo": "baja",
+    "cargo": "SENADOR",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101356": [
+   {
+    "id": 3649779,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "SENADOR DE LA NACION",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 3649824,
+    "fecha": "2023-07-14",
+    "motivo": "baja",
+    "cargo": "DIPUTADO",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101357": [
+   {
+    "id": 3651421,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101358": [
+   {
+    "id": 3649370,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "SENADOR",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101359": [
+   {
+    "id": 3646020,
+    "fecha": "2023-07-11",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101360": [
+   {
+    "id": 3646046,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3679332,
+    "fecha": "2023-08-29",
+    "motivo": "baja",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101361": [
+   {
+    "id": 3651296,
+    "fecha": "2023-07-20",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 3876223,
+    "fecha": "2024-07-19",
+    "motivo": "asuncion",
+    "cargo": "PRESIDENTE DEL CONGRESO NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101362": [
+   {
+    "id": 3649773,
+    "fecha": "2023-07-18",
+    "motivo": "asuncion",
+    "cargo": "SENADOR DE LA NACIÓN",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4202078,
+    "fecha": "2026-06-03",
+    "motivo": "asuncion",
+    "cargo": "SENADOR DE LA NACIÓN",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4218613,
+    "fecha": "2026-08-10",
+    "motivo": "baja",
+    "cargo": "SENADOR DE LA NACIÓN",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101363": [
+   {
+    "id": 3647626,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "SENADOR",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101364": [
+   {
+    "id": 3649626,
+    "fecha": "2023-07-16",
+    "motivo": "baja",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 3649874,
+    "fecha": "2023-07-16",
+    "motivo": "asuncion",
+    "cargo": "SENADOR",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101365": [
+   {
+    "id": 3648878,
+    "fecha": "2023-07-12",
+    "motivo": "asuncion",
+    "cargo": "SENADORA NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 3946479,
+    "fecha": "2024-12-12",
+    "motivo": "otro",
+    "cargo": "SENADORA NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101366": [
+   {
+    "id": 3687738,
+    "fecha": "2023-07-18",
+    "motivo": "asuncion",
+    "cargo": "SENADORA NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 4262309,
+    "fecha": "2026-12-23",
+    "motivo": "baja",
+    "cargo": "SENADORA NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101367": [
+   {
+    "id": 3641730,
+    "fecha": "2023-07-15",
+    "motivo": "otro",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3649875,
+    "fecha": "2023-07-15",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101368": [
+   {
+    "id": 3646621,
+    "fecha": "2023-07-05",
+    "motivo": "otro",
+    "cargo": "SENADOR DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3646644,
+    "fecha": "2023-07-05",
+    "motivo": "asuncion",
+    "cargo": "SENADOR DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101369": [
+   {
+    "id": 3651104,
+    "fecha": "2023-07-20",
+    "motivo": "otro",
+    "cargo": "DIPUTADO",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 3651382,
+    "fecha": "2023-07-20",
+    "motivo": "asuncion",
+    "cargo": "SENADOR",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101370": [
+   {
+    "id": 3646253,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101371": [
+   {
+    "id": 3646848,
+    "fecha": "2023-07-05",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3676933,
+    "fecha": "2023-09-04",
+    "motivo": "otro",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4255875,
+    "fecha": "2026-11-27",
+    "motivo": "asuncion",
+    "cargo": "SENADOR DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4256798,
+    "fecha": "2026-12-01",
+    "motivo": "asuncion",
+    "cargo": "SENADOR DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4260013,
+    "fecha": "2026-12-14",
+    "motivo": "otro",
+    "cargo": "SENADOR DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101372": [
+   {
+    "id": 3650933,
+    "fecha": "2023-07-20",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101373": [
+   {
+    "id": 3650291,
+    "fecha": "2023-07-20",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3872963,
+    "fecha": "2024-07-15",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101374": [
+   {
+    "id": 3650896,
+    "fecha": "2023-07-19",
+    "motivo": "asuncion",
+    "cargo": "SENADOR",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3652711,
+    "fecha": "2023-07-25",
+    "motivo": "asuncion",
+    "cargo": "SENADOR",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3652858,
+    "fecha": "2023-07-25",
+    "motivo": "otro",
+    "cargo": "SENADOR",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3652883,
+    "fecha": "2023-07-25",
+    "motivo": "otro",
+    "cargo": "SENADOR",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101375": [
+   {
+    "id": 3651693,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "SENADORA",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101376": [
+   {
+    "id": 3639026,
+    "fecha": "2023-07-10",
+    "motivo": "baja",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 3647982,
+    "fecha": "2023-07-10",
+    "motivo": "asuncion",
+    "cargo": "SENADOR DE LA REPUBLICA",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101377": [
+   {
+    "id": 3648735,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "SENADOR DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3650144,
+    "fecha": "2023-07-17",
+    "motivo": "otro",
+    "cargo": "SENADOR DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4173779,
+    "fecha": "2026-03-26",
+    "motivo": "otro",
+    "cargo": "SENADOR DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101378": [
+   {
+    "id": 3648220,
+    "fecha": "2023-07-14",
+    "motivo": "baja",
+    "cargo": "SENADOR DE LA NACIÓN",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3649643,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "SENADOR DE LA NACIÓN",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3883481,
+    "fecha": "2024-08-06",
+    "motivo": "baja",
+    "cargo": "SENADOR DE LA NACIÓN",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101379": [
+   {
+    "id": 3649867,
+    "fecha": "2023-07-15",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101380": [
+   {
+    "id": 3651414,
+    "fecha": "2023-07-20",
+    "motivo": "otro",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101381": [
+   {
+    "id": 3648804,
+    "fecha": "2023-07-12",
+    "motivo": "asuncion",
+    "cargo": "SENADORA NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 2549735,
+    "fecha": "2025-07-30",
+    "motivo": "asuncion",
+    "cargo": "SENADORA NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101382": [
+   {
+    "id": 3649596,
+    "fecha": "2023-07-18",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 2551784,
+    "fecha": "2025-08-06",
+    "motivo": "otro",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4216781,
+    "fecha": "2026-08-03",
+    "motivo": "otro",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101383": [
+   {
+    "id": 3649089,
+    "fecha": "2023-07-13",
+    "motivo": "asuncion",
+    "cargo": "SENADOR DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3934841,
+    "fecha": "2024-11-20",
+    "motivo": "otro",
+    "cargo": "SENADOR DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 3960706,
+    "fecha": "2025-01-22",
+    "motivo": "otro",
+    "cargo": "SENADOR DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101385": [
+   {
+    "id": 3651083,
+    "fecha": "2023-07-20",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO - PRESIDENTE HCD",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3875765,
+    "fecha": "2024-07-18",
+    "motivo": "otro",
+    "cargo": "DIPUTADO - PRESIDENTE HCD",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 2536486,
+    "fecha": "2025-07-16",
+    "motivo": "otro",
+    "cargo": "DIPUTADO - PRESIDENTE HCD",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 4211047,
+    "fecha": "2026-07-13",
+    "motivo": "otro",
+    "cargo": "DIPUTADO - PRESIDENTE HCD",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101386": [
+   {
+    "id": 3651673,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101387": [
+   {
+    "id": 3651659,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO POR CAPITAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101389": [
+   {
+    "id": 3650823,
+    "fecha": "2023-07-19",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101390": [
+   {
+    "id": 3651575,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 3711041,
+    "fecha": "2023-12-04",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101391": [
+   {
+    "id": 3651330,
+    "fecha": "2023-07-22",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 4210704,
+    "fecha": "2026-07-13",
+    "motivo": "otro",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101392": [
+   {
+    "id": 3651553,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101393": [
+   {
+    "id": 3647407,
+    "fecha": "2023-07-07",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADA",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101394": [
+   {
+    "id": 3651075,
+    "fecha": "2023-07-19",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3805486,
+    "fecha": "2024-03-29",
+    "motivo": "otro",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3829600,
+    "fecha": "2024-07-18",
+    "motivo": "otro",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101395": [
+   {
+    "id": 3647847,
+    "fecha": "2023-07-12",
+    "motivo": "otro",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101396": [
+   {
+    "id": 3648144,
+    "fecha": "2023-07-11",
+    "motivo": "baja",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3686720,
+    "fecha": "2023-09-19",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101397": [
+   {
+    "id": 3651180,
+    "fecha": "2023-07-20",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101399": [
+   {
+    "id": 3651525,
+    "fecha": "2023-07-24",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101402": [
+   {
+    "id": 3650932,
+    "fecha": "2023-07-19",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101403": [
+   {
+    "id": 3648292,
+    "fecha": "2023-07-12",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADA",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101404": [
+   {
+    "id": 3649372,
+    "fecha": "2023-07-13",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101405": [
+   {
+    "id": 3646540,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101406": [
+   {
+    "id": 3651665,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101407": [
+   {
+    "id": 3648133,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 2538384,
+    "fecha": "2025-07-16",
+    "motivo": "baja",
+    "cargo": "DIPUTADA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 2538387,
+    "fecha": "2025-07-16",
+    "motivo": "baja",
+    "cargo": "DIPUTADA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101408": [
+   {
+    "id": 3648976,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 3651518,
+    "fecha": "2023-07-21",
+    "motivo": "otro",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101409": [
+   {
+    "id": 3647425,
+    "fecha": "2023-07-07",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101410": [
+   {
+    "id": 3650818,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3675015,
+    "fecha": "2023-08-10",
+    "motivo": "otro",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101411": [
+   {
+    "id": 3646120,
+    "fecha": "2023-07-04",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101412": [
+   {
+    "id": 3651039,
+    "fecha": "2023-07-24",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 4020646,
+    "fecha": "2025-03-19",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101413": [
+   {
+    "id": 3651420,
+    "fecha": "2023-07-20",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101414": [
+   {
+    "id": 3648849,
+    "fecha": "2023-07-12",
+    "motivo": "baja",
+    "cargo": "DIPUTADO DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3648904,
+    "fecha": "2023-07-12",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101415": [
+   {
+    "id": 3649806,
+    "fecha": "2023-07-19",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101416": [
+   {
+    "id": 3649175,
+    "fecha": "2023-07-13",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3672111,
+    "fecha": "2023-08-04",
+    "motivo": "otro",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101417": [
+   {
+    "id": 3647338,
+    "fecha": "2023-07-20",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3651229,
+    "fecha": "2023-07-20",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101418": [
+   {
+    "id": 3651645,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101420": [
+   {
+    "id": 3648902,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101421": [
+   {
+    "id": 3649059,
+    "fecha": "2023-07-13",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101423": [
+   {
+    "id": 3648730,
+    "fecha": "2023-07-12",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101424": [
+   {
+    "id": 3646907,
+    "fecha": "2023-07-11",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 4198217,
+    "fecha": "2026-05-20",
+    "motivo": "otro",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 4198433,
+    "fecha": "2026-05-20",
+    "motivo": "otro",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101425": [
+   {
+    "id": 3640416,
+    "fecha": "2023-07-12",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101426": [
+   {
+    "id": 3651166,
+    "fecha": "2023-07-20",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101427": [
+   {
+    "id": 3651366,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101428": [
+   {
+    "id": 3650706,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADA",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101429": [
+   {
+    "id": 3651653,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101430": [
+   {
+    "id": 3649060,
+    "fecha": "2023-07-20",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3673340,
+    "fecha": "2025-02-18",
+    "motivo": "otro",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 4003806,
+    "fecha": "2025-02-24",
+    "motivo": "baja",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 4157935,
+    "fecha": "2026-03-03",
+    "motivo": "otro",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 4157986,
+    "fecha": "2026-03-03",
+    "motivo": "otro",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 4157988,
+    "fecha": "2026-03-03",
+    "motivo": "otro",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101431": [
+   {
+    "id": 3648970,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101434": [
+   {
+    "id": 3649905,
+    "fecha": "2023-07-16",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101435": [
+   {
+    "id": 3651019,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101436": [
+   {
+    "id": 3651388,
+    "fecha": "2023-07-21",
+    "motivo": "otro",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101437": [
+   {
+    "id": 3651614,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 4100329,
+    "fecha": "2025-11-27",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101438": [
+   {
+    "id": 3650539,
+    "fecha": "2023-07-18",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADA",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101439": [
+   {
+    "id": 3648982,
+    "fecha": "2023-07-12",
+    "motivo": "otro",
+    "cargo": "DIPUTADO",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101440": [
+   {
+    "id": 3648627,
+    "fecha": "2023-07-12",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO TITULAR",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3648699,
+    "fecha": "2023-07-12",
+    "motivo": "baja",
+    "cargo": "DIPUTADO TITULAR",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3648889,
+    "fecha": "2023-07-12",
+    "motivo": "otro",
+    "cargo": "DIPUTADA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3690720,
+    "fecha": "2023-10-02",
+    "motivo": "otro",
+    "cargo": "DIPUTADA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101441": [
+   {
+    "id": 3651221,
+    "fecha": "2023-07-20",
+    "motivo": "baja",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3651276,
+    "fecha": "2023-07-20",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101442": [
+   {
+    "id": 3649772,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101443": [
+   {
+    "id": 3649755,
+    "fecha": "2023-07-19",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101444": [
+   {
+    "id": 3650315,
+    "fecha": "2023-07-17",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3651252,
+    "fecha": "2023-07-21",
+    "motivo": "otro",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101445": [
+   {
+    "id": 3651599,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3927003,
+    "fecha": "2024-11-07",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3927956,
+    "fecha": "2024-11-08",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101446": [
+   {
+    "id": 3646853,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101447": [
+   {
+    "id": 3651394,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101448": [
+   {
+    "id": 3648874,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101449": [
+   {
+    "id": 3648728,
+    "fecha": "2023-07-12",
+    "motivo": "asuncion",
+    "cargo": "PARLAMENTARIO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101450": [
+   {
+    "id": 3647743,
+    "fecha": "2023-07-11",
+    "motivo": "otro",
+    "cargo": "DIPUTADA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101451": [
+   {
+    "id": 3648844,
+    "fecha": "2023-07-12",
+    "motivo": "baja",
+    "cargo": "PRESIDENTE DE LA HCD",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3648894,
+    "fecha": "2023-07-12",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101452": [
+   {
+    "id": 3649814,
+    "fecha": "2023-07-14",
+    "motivo": "otro",
+    "cargo": "DIPUTADA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3706022,
+    "fecha": "2023-11-17",
+    "motivo": "otro",
+    "cargo": "DIPUTADA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 2554462,
+    "fecha": "2025-08-19",
+    "motivo": "otro",
+    "cargo": "DIPUTADA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101454": [
+   {
+    "id": 3649198,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101455": [
+   {
+    "id": 3649715,
+    "fecha": "2023-07-17",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 4248408,
+    "fecha": "2026-11-10",
+    "motivo": "baja",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101456": [
+   {
+    "id": 3651385,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101457": [
+   {
+    "id": 3651543,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101458": [
+   {
+    "id": 3650730,
+    "fecha": "2023-07-18",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101460": [
+   {
+    "id": 3648401,
+    "fecha": "2023-07-11",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101461": [
+   {
+    "id": 3837831,
+    "fecha": "2024-04-30",
+    "motivo": "otro",
+    "cargo": "DIPUTADO",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101463": [
+   {
+    "id": 3647317,
+    "fecha": "2023-07-11",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3677887,
+    "fecha": "2023-08-23",
+    "motivo": "otro",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3695898,
+    "fecha": "2024-01-09",
+    "motivo": "otro",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101464": [
+   {
+    "id": 3647853,
+    "fecha": "2023-07-10",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3653330,
+    "fecha": "2023-07-26",
+    "motivo": "otro",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101465": [
+   {
+    "id": 3970300,
+    "fecha": "2025-01-31",
+    "motivo": "otro",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101466": [
+   {
+    "id": 3647866,
+    "fecha": "2023-07-11",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADA",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3736470,
+    "fecha": "2024-10-11",
+    "motivo": "baja",
+    "cargo": "DIPUTADA",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101467": [
+   {
+    "id": 3647321,
+    "fecha": "2023-07-11",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101468": [
+   {
+    "id": 3649639,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101469": [
+   {
+    "id": 3649819,
+    "fecha": "2023-07-14",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101470": [
+   {
+    "id": 3651426,
+    "fecha": "2023-07-21",
+    "motivo": "baja",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3651535,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101471": [
+   {
+    "id": 3647008,
+    "fecha": "2023-07-13",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3894153,
+    "fecha": "2024-09-19",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 4196603,
+    "fecha": "2026-05-18",
+    "motivo": "baja",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101474": [
+   {
+    "id": 3651253,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101475": [
+   {
+    "id": 3650820,
+    "fecha": "2023-07-18",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101476": [
+   {
+    "id": 3669130,
+    "fecha": "2023-08-03",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101477": [
+   {
+    "id": 3648433,
+    "fecha": "2023-07-11",
+    "motivo": "baja",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 3677761,
+    "fecha": "2023-08-22",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 3875774,
+    "fecha": "2024-07-18",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101480": [
+   {
+    "id": 3677714,
+    "fecha": "2023-08-29",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADA NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101484": [
+   {
+    "id": 3648782,
+    "fecha": "2023-07-22",
+    "motivo": "baja",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 3681593,
+    "fecha": "2023-09-05",
+    "motivo": "asuncion",
+    "cargo": "SENADOR DE LA NACION",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101494": [
+   {
+    "id": 3698650,
+    "fecha": "2023-10-25",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 3711703,
+    "fecha": "2023-12-04",
+    "motivo": "baja",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101504": [
+   {
+    "id": 3738504,
+    "fecha": "2023-12-30",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 4250398,
+    "fecha": "2026-11-16",
+    "motivo": "baja",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101514": [
+   {
+    "id": 3791124,
+    "fecha": "2024-03-04",
+    "motivo": "asuncion",
+    "cargo": "SENADOR DE LA NACION",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101534": [
+   {
+    "id": 3676332,
+    "fecha": "2023-08-23",
+    "motivo": "baja",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101554": [
+   {
+    "id": 3895310,
+    "fecha": "2024-09-12",
+    "motivo": "baja",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
+   {
+    "id": 3895494,
+    "fecha": "2024-09-12",
+    "motivo": "baja",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101564": [
+   {
+    "id": 4022166,
+    "fecha": "2025-03-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101574": [
+   {
+    "id": 2554235,
+    "fecha": "2025-08-13",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101584": [
+   {
+    "id": 2559623,
+    "fecha": "2025-09-03",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101594": [
+   {
+    "id": 4074410,
+    "fecha": "2025-10-08",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4105907,
+    "fecha": "2025-12-23",
+    "motivo": "otro",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4175782,
+    "fecha": "2026-03-31",
+    "motivo": "otro",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4175878,
+    "fecha": "2026-03-31",
+    "motivo": "otro",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4229134,
+    "fecha": "2026-09-14",
+    "motivo": "otro",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4242595,
+    "fecha": "2026-10-21",
+    "motivo": "otro",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101595": [
+   {
+    "id": 4070864,
+    "fecha": "2025-10-02",
+    "motivo": "asuncion",
+    "cargo": "SENADORA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4098692,
+    "fecha": "2025-11-25",
+    "motivo": "baja",
+    "cargo": "SENADORA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4188097,
+    "fecha": "2026-04-28",
+    "motivo": "asuncion",
+    "cargo": "SENADORA DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4238575,
+    "fecha": "2026-10-08",
+    "motivo": "otro",
+    "cargo": "SENADORA DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101604": [
+   {
+    "id": 3648457,
+    "fecha": "2023-07-11",
+    "motivo": "baja",
+    "cargo": "DIPUTADA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 4176978,
+    "fecha": "2026-04-06",
+    "motivo": "asuncion",
+    "cargo": "SENADORA NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101614": [
+   {
+    "id": 4189293,
+    "fecha": "2026-05-04",
+    "motivo": "asuncion",
+    "cargo": "SENADOR DE LA NACIÓN",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4216720,
+    "fecha": "2026-08-03",
+    "motivo": "baja",
+    "cargo": "SENADOR DE LA NACIÓN",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
+    "id": 4262596,
+    "fecha": "2026-12-28",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101624": [
+   {
+    "id": 4261530,
+    "fecha": "2026-12-18",
+    "motivo": "asuncion",
+    "cargo": "SENADOR DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   }
+  ],
+  "101634": [
+   {
+    "id": 4256788,
+    "fecha": "2026-12-01",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO NACIONAL",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ],
+  "101644": [
+   {
+    "id": 4260642,
+    "fecha": "2026-12-16",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
+   {
+    "id": 4260753,
+    "fecha": "2026-12-16",
+    "motivo": "otro",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   }
+  ]
+ }
+}

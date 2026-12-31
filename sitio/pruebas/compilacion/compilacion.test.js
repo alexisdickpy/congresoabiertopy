@@ -1576,6 +1576,16 @@ test("los salarios van por cámara, enlazan a fichas que existen y no traen céd
   for (const c of Object.values(datos)) for (const p of Object.values(c.personas)) assert.deepEqual(Object.keys(p).sort(), ["filas", "foto", "nombre", "sigla", "url"]);
 });
 
+test("las declaraciones juradas enlazan al documento oficial y no traen cédulas ni montos (#46)", () => {
+  const html = leer(rutas.declaraciones());
+  assert.match(html, /<meta name="robots" content="[^"]*noindex/);
+  for (const camara of ["senado", "diputados"]) assert.ok(html.includes(`data-seccion="${camara}"`), camara);
+  for (const [, url] of html.matchAll(/href="(\/legisladores\/[^"]+\/)"/g)) assert.ok(existsSync(pagina(url)), url);
+  assert.ok(html.includes("djb-descargarpdf/"));
+  assert.doesNotMatch(html, /cedula=|G\. \d/);
+  assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.declaraciones()}"`));
+});
+
 test("la asistencia separa las sesiones sin quórum y enlaza a fichas que existen (#200)", () => {
   const html = leer(rutas.asistencia());
   assert.match(html, /<meta name="robots" content="[^"]*noindex/);

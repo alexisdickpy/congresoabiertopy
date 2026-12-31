@@ -57,6 +57,12 @@
         "clave": "salarios"
       },
       {
+        "titulo": "Declaraciones juradas de bienes",
+        "texto": "El documento oficial que cada senador y diputado presentó a la Contraloría, con su fecha y su enlace.",
+        "issue": 46,
+        "clave": "declaraciones"
+      },
+      {
         "titulo": "Asistencia a las sesiones de Diputados",
         "texto": "Quiénes figuran presentes o ausentes en la planilla oficial de cada sesión. Es otra cifra, aparte de las ausencias al votar.",
         "issue": 200,
@@ -896,6 +902,61 @@
       "himno-nacional-semanal": "hacer obligatorio el Himno semanal",
       "carne-cultivada-en-laboratorio": "prohibir la carne de laboratorio",
       "horario-oficial": "dejar fijo el horario de verano"
+    }
+  },
+  "declaraciones": {
+    "titulo": "Declaraciones juradas de bienes",
+    "descripcion": "Las declaraciones juradas de bienes y rentas de los legisladores que publica la Contraloría General de la República, con el enlace a cada documento oficial.",
+    "intro": "Los legisladores declaran sus bienes, deudas e ingresos ante la Contraloría General de la República, que publica los documentos en su portal. Acá está el enlace a los de cada senador y diputado de este período.",
+    "elegirCamara": "Cámara",
+    "camaras": {
+      "senado": "Senado",
+      "diputados": "Diputados"
+    },
+    "quienes": {
+      "senado": "senadores",
+      "diputados": "diputados"
+    },
+    "encontradas": {
+      "cuantos": "{n} de {total} {quienes} en ejercicio",
+      "texto": "tienen en el portal al menos una declaración presentada en el cargo durante este período."
+    },
+    "anios": {
+      "titulo": "¿De qué año es la última de esos {n}?"
+    },
+    "lista": {
+      "titulo": "Ver los documentos",
+      "nota": "El botón descarga el PDF desde el portal de la Contraloría.",
+      "buscar": "Buscar por nombre o partido",
+      "nadie": "No hay nadie con ese nombre en esta lista.",
+      "aparte": {
+        "yaNoEjerce": "ya no ejerce",
+        "vitalicio": "senador vitalicio, sin banca"
+      },
+      "ultima": "Última: {fecha} · {motivo}",
+      "abrir": "PDF oficial",
+      "abrirDe": "PDF oficial de la declaración de {nombre} del {fecha}",
+      "otra": "Otra declaración",
+      "otras": "Otras {n} declaraciones"
+    },
+    "motivos": {
+      "asuncion": "al asumir el cargo",
+      "baja": "al dejar el cargo",
+      "otro": "actualización u otro motivo"
+    },
+    "sin": {
+      "titulo": "Sin documento encontrado: {n}",
+      "nota": "**No significa que no la hayan presentado.** Puede figurar con otro nombre, no estar cargada todavía o ser un documento escaneado, que acá no se enlaza. Se puede buscar en el [portal de la Contraloría]({portal})."
+    },
+    "metodo": {
+      "titulo": "Cómo se hizo",
+      "puntos": [
+        "Fuente: [Portal de Declaraciones Juradas]({portal}) de la Contraloría General de la República, leído el {fecha}. El contenido se rige por la [licencia de uso de la información pública]({licencia}) del Estado paraguayo. Esta página no es oficial ni tiene su respaldo.",
+        "Cada persona se reconoce por su nombre y porque el propio documento dice que ocupa un cargo electivo en el Congreso. Así no se confunde con otra que se llame igual.",
+        "Se muestran solo la fecha, el motivo y el enlace. No copiamos bienes, montos, familiares ni números de cédula, y no comparamos patrimonios.",
+        "La fecha es la del día en que el portal registró la presentación. El motivo es el que eligió quien declara: \"al dejar el cargo\" puede ser un cargo dentro de la cámara, como la presidencia.",
+        "Solo están los documentos cargados en el sistema del portal desde el 30/06/2023. Los escaneados, que son de años anteriores, no se enlazan porque muestran más datos personales."
+      ]
     }
   }
 }

@@ -1,0 +1,81 @@
+# Actualización semanal de las declaraciones juradas de bienes de los legisladores (#46), para la versión de prueba.
+#
+# - Corre desde main, porque GitHub solo ejecuta las tareas programadas de la rama principal, pero lee y confirma en la rama
+#   laboratorio. No toca el sitio publicado.
+# - Los documentos traen datos personales: se leen en memoria, y al registro, que es público, solo va un resumen.
+# - Si el portal no responde o la lectura viene incompleta, queda la última copia y la ejecución termina con error (GitHub
+#   avisa por correo). También avisa si hay algo para revisar a mano.
+name: Declaraciones juradas
+
+on:
+  schedule:
+    - cron: "37 10 * * 1" # lunes, 07:37 en Paraguay (UTC-3)
+  push: # al cambiar esta tarea en laboratorio, para probarla antes de pasarla a main
+    branches: [laboratorio]
+    paths: [.github/workflows/declaraciones.yml]
+  workflow_dispatch:
+    inputs:
+      completa:
+        description: "Volver a abrir todas las declaraciones"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: declaraciones
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: laboratorio
+
+      - name: Leer el portal de la Contraloría
+        env:
+          COMPLETA: ${{ inputs.completa && '--completa' || '' }}
+        run: |
+          set -o pipefail
+          python3 -m laboratorio.declaraciones $COMPLETA 2>&1 | tee "$RUNNER_TEMP/resumen.txt"
+          cat "$RUNNER_TEMP/resumen.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: sitio/.node-version
+          cache: npm
+          cache-dependency-path: sitio/package-lock.json
+
+      - name: Comprobar los datos
+        run: |
+          python3 -m unittest laboratorio.pruebas.test_declaraciones
+          cd sitio
+          npm ci --silent
+          node pruebas/unidad/laboratorio-declaraciones.test.js
+
+      - name: Confirmar en la rama laboratorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add laboratorio/datos/declaraciones.json
+          if git diff --cached --quiet; then
+            echo "Nada que confirmar."
+            exit 0
+          fi
+          git commit -q -m "Declaraciones juradas actualizadas"
+          for intento in 1 2 3; do
+            git push origin HEAD:laboratorio && exit 0
+            git pull --rebase origin laboratorio
+          done
+          exit 1
+
+      - name: Avisar si hay algo para revisar a mano
+        run: |
+          if grep '^REVISAR' "$RUNNER_TEMP/resumen.txt"; then
+            echo "::error::Hay legisladores para revisar a mano. El detalle está en el resumen."
+            exit 1
+          fi

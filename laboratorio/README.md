@@ -43,6 +43,7 @@ Necesita `curl` y el `pdftotext` de [Xpdf](https://www.xpdfreader.com/download.h
 | Debates, palabras, votaciones, audios, asistencia y salarios de Diputados | `.github/workflows/laboratorio-diputados.yml` | Lunes |
 | Datos oficiales y resto de la rama principal (#222) | `.github/workflows/laboratorio-datos.yml` | Lunes, antes que las demás |
 | Viajes de Diputados | `.github/workflows/viajes.yml` | Lunes |
+| Declaraciones juradas de bienes, de las dos cámaras | `.github/workflows/declaraciones.yml` | Lunes |
 | Viajes, videos y salarios del Senado; videos de Diputados | `laboratorio.tarea_senado`, desde una computadora | Domingos |
 
 La tarea de los datos oficiales une `main` a `laboratorio` y sube la unión solo si pasan todas las pruebas. Ante un conflicto o una prueba que falla no cambia nada y GitHub avisa por correo: la unión se hace a mano. También avisa si en `main` cambió alguna tarea de `.github/workflows`, porque GitHub no deja que otra tarea suba esos archivos: conviene unir `main` a mano al integrar un PR así.
@@ -170,3 +171,18 @@ En preparación: `laboratorio/debates_senado.py` interpreta los documentos, pero
 - **El Diario de Sesiones trae lo que dijo cada senador**, con su nombre antes de cada intervención. Se publica con demora.
 - **Falta de quórum:** solo se cuenta si el acta o el diario dice en la misma frase que la sesión se levantó por eso.
 - **Lectura:** de a una página, con pausa y guardando copia. Si el sitio bloquea los pedidos, no se intenta evitarlo.
+
+## Declaraciones juradas de bienes (#46)
+
+```bash
+python -m laboratorio.declaraciones            # abre solo las declaraciones nuevas
+python -m laboratorio.declaraciones --completa # vuelve a abrir todas
+```
+
+No necesita nada instalado. Escribe `datos/declaraciones.json`: de cada declaración, su número en el portal, el día, el motivo, el cargo y la institución.
+
+- **Fuente:** el [Portal de Declaraciones Juradas](https://portaldjbr.contraloria.gov.py/portaldjbr/) de la Contraloría General de la República, sin cuenta ni captcha.
+- **Reutilización:** el portal aplica la licencia de uso de la información pública (Ley 5282/2014, Decreto 4064): hay que citar la fuente y la fecha, y no sugerir respaldo oficial. Su aviso legal prohíbe además el uso comercial (Ley 5189/2014, artículo 5).
+- **Datos personales:** los documentos traen la cédula de quien declara y datos de su familia. Se leen en memoria y no se guardan. No hay montos ni comparaciones de patrimonio.
+- **Escaneados:** no se enlazan. Son de años anteriores y se vio uno con la fecha de nacimiento y la firma a la vista.
+- **Los números de los documentos** ya cambiaron una vez en el portal. Cada lectura los vuelve a tomar de la lista, así que los enlaces se corrigen solos.
