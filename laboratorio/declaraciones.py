@@ -2,6 +2,8 @@
 
     python -m laboratorio.declaraciones [--completa]
 
+La corre los domingos laboratorio.tarea_senado, desde una computadora: el portal no contesta a los servidores de GitHub.
+
 Busca a cada legislador del período por su nombre y guarda, de cada declaración presentada en el cargo: su número en el
 portal (con él se arma el enlace al PDF oficial), el día, el motivo, el cargo y la institución. Escribe
 laboratorio/datos/declaraciones.json. Las declaraciones ya guardadas no se vuelven a abrir, salvo con --completa.
@@ -150,6 +152,7 @@ def leer(personas, anterior, completa=False):
 
 def principal():
     a = argparse.ArgumentParser()
+    a.add_argument("carpeta", nargs="?", help="no se usa: la tarea semanal se la pasa a todos los lectores")
     a.add_argument("--completa", action="store_true")
     completa = a.parse_args().completa
     personas = json.loads((DATOS / "legisladores.json").read_text(encoding="utf-8"))

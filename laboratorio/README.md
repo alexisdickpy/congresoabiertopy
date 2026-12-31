@@ -43,8 +43,7 @@ Necesita `curl` y el `pdftotext` de [Xpdf](https://www.xpdfreader.com/download.h
 | Debates, palabras, votaciones, audios, asistencia y salarios de Diputados | `.github/workflows/laboratorio-diputados.yml` | Lunes |
 | Datos oficiales y resto de la rama principal (#222) | `.github/workflows/laboratorio-datos.yml` | Lunes, antes que las demás |
 | Viajes de Diputados | `.github/workflows/viajes.yml` | Lunes |
-| Declaraciones juradas de bienes, de las dos cámaras | `.github/workflows/declaraciones.yml` | Lunes |
-| Viajes, videos y salarios del Senado; videos de Diputados | `laboratorio.tarea_senado`, desde una computadora | Domingos |
+| Viajes, videos y salarios del Senado; videos de Diputados; declaraciones juradas de las dos cámaras (#46) | `laboratorio.tarea_senado`, desde una computadora | Domingos |
 
 La tarea de los datos oficiales une `main` a `laboratorio` y sube la unión solo si pasan todas las pruebas. Ante un conflicto o una prueba que falla no cambia nada y GitHub avisa por correo: la unión se hace a mano. También avisa si en `main` cambió alguna tarea de `.github/workflows`, porque GitHub no deja que otra tarea suba esos archivos: conviene unir `main` a mano al integrar un PR así.
 
@@ -179,7 +178,7 @@ python -m laboratorio.declaraciones            # abre solo las declaraciones nue
 python -m laboratorio.declaraciones --completa # vuelve a abrir todas
 ```
 
-No necesita nada instalado. Escribe `datos/declaraciones.json`: de cada declaración, su número en el portal, el día, el motivo, el cargo y la institución.
+No necesita nada instalado. La primera lectura tarda unos 15 minutos. El portal no contesta a los servidores de GitHub (comprobado el 31/12/2026), así que la corre `laboratorio.tarea_senado`. Escribe `datos/declaraciones.json`: de cada declaración, su número en el portal, el día, el motivo, el cargo y la institución.
 
 - **Fuente:** el [Portal de Declaraciones Juradas](https://portaldjbr.contraloria.gov.py/portaldjbr/) de la Contraloría General de la República, sin cuenta ni captcha.
 - **Reutilización:** el portal aplica la licencia de uso de la información pública (Ley 5282/2014, Decreto 4064): hay que citar la fuente y la fecha, y no sugerir respaldo oficial. Su aviso legal prohíbe además el uso comercial (Ley 5189/2014, artículo 5).

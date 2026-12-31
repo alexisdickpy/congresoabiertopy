@@ -1,9 +1,10 @@
-"""Actualización semanal de los viajes (#215), los videos (#217) y los salarios (#225) del Senado, y de los videos de
-Diputados (#236), desde una computadora.
+"""Actualización semanal de los viajes (#215), los videos (#217) y los salarios (#225) del Senado, de los videos de
+Diputados (#236) y de las declaraciones juradas de las dos cámaras (#46), desde una computadora.
 
     python -m laboratorio.tarea_senado
 
-La corre el Programador de tareas de Windows, porque el sitio del Senado rechaza los pedidos de GitHub y la clave de
+La corre el Programador de tareas de Windows, porque el sitio del Senado rechaza los pedidos de GitHub, el portal de la
+Contraloría no los contesta y la clave de
 YouTube está solo ahí. Usa una copia del
 repositorio solo para esto, nunca una donde se trabaja. Trae la última versión de la rama, lee lo nuevo,
 comprueba los datos y los sube. Si una de las lecturas falla, queda su última copia y las demás se suben igual. Los videos
@@ -27,6 +28,7 @@ LECTURAS = [
     ("laboratorio/datos/videos-senado.json", ("videos",), "test_videos", "Videos del Senado actualizados"),
     ("laboratorio/datos/videos-diputados.json", ("videos_diputados",), "test_videos_diputados", "Videos de Diputados actualizados"),
     ("laboratorio/datos/salarios.json", ("salarios", "--camara", "senado", "--recientes"), "test_salarios", "Salarios: datos del Senado actualizados"),
+    ("laboratorio/datos/declaraciones.json", ("declaraciones",), "test_declaraciones", "Declaraciones juradas actualizadas"),
 ]
 RAMA = "laboratorio"
 MARCA = "tarea.senado"  # configuración de git que identifica la copia propia de esta tarea
