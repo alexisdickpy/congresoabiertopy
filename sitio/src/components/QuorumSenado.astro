@@ -17,6 +17,8 @@ const tipo = (t: string) => (textos.asistencia.pagina.tipos as any)[t];
   <h2 id={rutas.anclaQuorumSenado}>{tx.titulo}</h2>
   <ul class="anillos">
     <AnilloCifra etiqueta={tx.total} cifra={proporcion(levantadas.length, a.sesiones.length)} />
+  </ul>
+  <ul class="anillos">
     {graficosDe(a.sesiones).map((g: any) => <AnilloCifra etiqueta={g.anio} cifra={proporcion(g.levantadas, g.sesiones.length)} />)}
   </ul>
   <p class="chico texto-suave lectura">{tx.nota}</p>
