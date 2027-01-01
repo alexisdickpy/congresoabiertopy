@@ -19,7 +19,7 @@ const tipo = (t: string) => (textos.asistencia.pagina.tipos as any)[t];
     <AnilloCifra etiqueta={tx.total} cifra={proporcion(levantadas.length, a.sesiones.length)} />
   </ul>
   <ul class="anillos">
-    {graficosDe(a.sesiones).map((g: any) => <AnilloCifra etiqueta={g.anio} cifra={proporcion(g.levantadas, g.sesiones.length)} />)}
+    {graficosDe(a.sesiones).map((g: any) => <AnilloCifra etiqueta={g.anio} cifra={proporcion(g.estados.levantada, g.sesiones.length)} />)}
   </ul>
   <p class="chico texto-suave lectura">{tx.nota}</p>
   <details>
@@ -43,6 +43,7 @@ const tipo = (t: string) => (textos.asistencia.pagina.tipos as any)[t];
 
 <style>
   section > .anillos {
+    --color-anillo-voto: var(--color-sesion-levantada);
     margin: var(--espacio-4) 0;
   }
   .citas {

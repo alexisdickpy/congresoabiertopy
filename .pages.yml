@@ -4470,7 +4470,7 @@ content:
                 label: "Cuántos diputados estuvieron"
                 type: string
               - name: nota
-                label: "Cada columna es una sesión. Para sesionar hacen falta {quorum} …"
+                label: "Cada columna es una sesión y muestra cuántos figuran presentes…"
                 type: text
                 description: "Partes automáticas, no las borres ni les cambies el nombre: {quorum}, {bancas}."
               - name: quorum
@@ -4483,10 +4483,6 @@ content:
               - name: sinQuorum
                 label: "No comenzaron por falta de quórum"
                 type: string
-              - name: promedio
-                label: "{n} presentes en promedio, en {sesiones} sesiones"
-                type: string
-                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {sesiones}."
               - name: globo
                 label: "{presentes} presentes y {ausentes} ausentes"
                 type: string
@@ -4498,16 +4494,42 @@ content:
               - name: planilla
                 label: "planilla"
                 type: string
-              - name: ninguna
-                label: "Aclaración si ninguna sesión tuvo menos que el quórum"
-                type: text
               - name: elegirAnio
                 label: "Elegir un año"
                 type: string
               - name: delAnio
-                label: "{n} de {bancas} presentes en promedio ({porcentaje}), en {sesi…"
+                label: "{n} de {bancas} presentes en promedio ({porcentaje}) en las {s…"
                 type: text
                 description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {bancas}, {porcentaje}, {sesiones}."
+              - name: estados
+                label: "estados"
+                type: object
+                fields:
+                  - name: normal
+                    label: "Comenzó y no se levantó por falta de quórum"
+                    type: string
+                  - name: levantada
+                    label: "Comenzó y después se levantó por falta de quórum"
+                    type: string
+                  - name: sinQuorum
+                    label: "No comenzó por falta de quórum"
+                    type: string
+              - name: cuantas
+                label: "{n} de {total} sesiones ({porcentaje})"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {total}, {porcentaje}."
+              - name: delAnioLevantadas
+                label: "Por falta de quórum, {n} de {total} se levantaron después de c…"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {total}, {porcentaje}."
+              - name: delAnioSinQuorum
+                label: "Otras {n} no comenzaron ({porcentaje})."
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {porcentaje}."
+              - name: levantadaHora
+                label: "Comenzó y se levantó por falta de quórum a las {hora}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {hora}."
           - name: tipos
             label: "tipos"
             type: object
@@ -4735,7 +4757,7 @@ content:
                 label: "Cuántos senadores estuvieron"
                 type: string
               - name: nota
-                label: "Cada columna es una sesión. Para sesionar hacen falta {quorum}…"
+                label: "Cada columna es una sesión y muestra cuántos estaban al comenz…"
                 type: text
                 description: "Partes automáticas, no las borres ni les cambies el nombre: {quorum}, {bancas}."
               - name: comenzaron
@@ -4748,24 +4770,10 @@ content:
               - name: planilla
                 label: "acta"
                 type: string
-              - name: ninguna
-                label: "Ninguna de estas sesiones comenzó con menos. Las que no llegar…"
+              - name: sinColumnas
+                label: "No tiene columnas: el Senado no publica quiénes estaban. [Ver …"
                 type: text
-              - name: levantadas
-                label: "Se levantó por falta de quórum"
-                type: string
-              - name: cuantasLevantadas
-                label: "{n} de esas sesiones ({porcentaje})"
-                type: string
-                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {porcentaje}."
-              - name: delAnioLevantadas
-                label: "{n} se levantaron por falta de quórum ({porcentaje})"
-                type: string
-                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {porcentaje}."
-              - name: levantadaHora
-                label: "Se levantó por falta de quórum a las {hora}"
-                type: string
-                description: "Partes automáticas, no las borres ni les cambies el nombre: {hora}."
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {url}."
           - name: listas
             label: "listas"
             type: object

@@ -11,17 +11,24 @@
     "aviso": "**La planilla no dice por qué alguien no estuvo:** puede haber un permiso, una enfermedad o un viaje oficial. Tampoco es lo mismo que las [ausencias en votaciones nominales]({rankings}), que se cuentan voto por voto.",
     "grafico": {
       "titulo": "Cuántos diputados estuvieron",
-      "nota": "Cada columna es una sesión. Para sesionar hacen falta {quorum} de los {bancas} diputados.",
+      "nota": "Cada columna es una sesión y muestra cuántos figuran presentes. La línea marca el quórum: para sesionar hacen falta {quorum} de los {bancas} diputados.",
       "quorum": "Quórum: {quorum}",
       "comenzaron": "Sesiones que comenzaron",
       "sinQuorum": "No comenzaron por falta de quórum",
-      "promedio": "{n} presentes en promedio, en {sesiones} sesiones",
       "globo": "{presentes} presentes y {ausentes} ausentes",
       "ver": "Ver las {n} sesiones y sus planillas",
       "planilla": "planilla",
-      "ninguna": "",
       "elegirAnio": "Elegir un año",
-      "delAnio": "{n} de {bancas} presentes en promedio ({porcentaje}), en {sesiones} sesiones"
+      "delAnio": "{n} de {bancas} presentes en promedio ({porcentaje}) en las {sesiones} sesiones que comenzaron.",
+      "estados": {
+        "normal": "Comenzó y no se levantó por falta de quórum",
+        "levantada": "Comenzó y después se levantó por falta de quórum",
+        "sinQuorum": "No comenzó por falta de quórum"
+      },
+      "cuantas": "{n} de {total} sesiones ({porcentaje})",
+      "delAnioLevantadas": "Por falta de quórum, {n} de {total} se levantaron después de comenzar ({porcentaje}).",
+      "delAnioSinQuorum": "Otras {n} no comenzaron ({porcentaje}).",
+      "levantadaHora": "Comenzó y se levantó por falta de quórum a las {hora}"
     },
     "tipos": {
       "ORDINARIA": "ordinaria",
@@ -109,15 +116,11 @@
     "aviso": "**El acta no dice por qué alguien no estuvo:** puede haber un permiso, una enfermedad o un viaje oficial. Tampoco es lo mismo que las [ausencias en votaciones nominales]({rankings}), que se cuentan voto por voto.",
     "grafico": {
       "titulo": "Cuántos senadores estuvieron",
-      "nota": "Cada columna es una sesión. La línea marca el quórum: con menos de {quorum} de los {bancas} senadores no se puede sesionar.",
+      "nota": "Cada columna es una sesión y muestra cuántos estaban al comenzar. La línea marca el quórum: para sesionar hacen falta {quorum} de los {bancas} senadores.",
       "comenzaron": "Presentes según el acta",
       "ver": "Ver las {n} sesiones y sus actas",
       "planilla": "acta",
-      "ninguna": "Ninguna de estas sesiones comenzó con menos. Las que no llegaron a comenzar van aparte, más abajo.",
-      "levantadas": "Se levantó por falta de quórum",
-      "cuantasLevantadas": "{n} de esas sesiones ({porcentaje})",
-      "delAnioLevantadas": "{n} se levantaron por falta de quórum ({porcentaje})",
-      "levantadaHora": "Se levantó por falta de quórum a las {hora}"
+      "sinColumnas": "No tiene columnas: el Senado no publica quiénes estaban. [Ver las que encontramos]({url})"
     },
     "listas": {
       "titulo": "Senador por senador",
