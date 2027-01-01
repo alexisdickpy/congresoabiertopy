@@ -97,9 +97,20 @@ def fecha_de(texto):
     return (palabras.MESES.index(mes) + 1, dia + bool(m[2])) if dia and mes in palabras.MESES else None
 
 
+def unir_cortadas(lineas):
+    """Une una lista de nombres que sigue en el renglón de abajo: la que termina en coma (acta del 09/07/2025)."""
+    salida = []
+    for x in lineas:
+        if salida and salida[-1].endswith(",") and not RE_AUSENTES.search(x):
+            salida[-1] += " " + x
+        else:
+            salida.append(x)
+    return salida
+
+
 def leer(lineas, sesion, personas):
     """(datos de la sesión, None) o (None, motivo)."""
-    lineas = [" ".join(x.split()) for x in lineas if x.strip()]
+    lineas = unir_cortadas([" ".join(x.split()) for x in lineas if x.strip()])
     k = next((i for i, x in enumerate(lineas[:12]) if RE_PRESENTES.search(x)), None)
     if k is None:
         return None, SIN_LISTA

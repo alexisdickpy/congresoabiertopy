@@ -27,6 +27,10 @@ class Acta(unittest.TestCase):
             d, _ = a.leer(acta("Colym Soroka y Dionisio Amarilla.", linea), SESION, PERSONAS)
             self.assertEqual(d[clave], [1], linea)
 
+    def test_lista_cortada_en_dos_renglones(self):
+        d, _ = a.leer(acta("Dionisio Amarilla y Celeste Amarilla,", "Se encuentran ausentes con aviso, los señores senadores: Juan Afara,", "Lilian Samaniego, Colym Soroka."), SESION, PERSONAS)
+        self.assertEqual((d["presentes"], d["conAviso"]), ([5, 6, 7], [1, 2, 4]))
+
     def test_en_las_dos_listas_no_cuenta(self):
         d, _ = a.leer(acta("Juan Afara, Colym Soroka y Arnaldo Samaniego.", "Ausentes con Aviso los señores senadores; Arnaldo Samaniego."), SESION, PERSONAS)
         self.assertEqual((d["contradichos"], d["conAviso"]), ([3], []))
