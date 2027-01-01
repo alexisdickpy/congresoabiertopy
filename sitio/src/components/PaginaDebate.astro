@@ -282,15 +282,18 @@ const secciones = [
     scroll-margin-top: var(--espacio-4);
   }
   .camaras {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: var(--ancho-selector-doble);
     margin: 0 0 var(--espacio-4);
     padding: 0;
     list-style: none;
   }
   .camaras a {
     display: block;
-    padding: var(--espacio-2) var(--espacio-5);
+    padding: var(--espacio-2) var(--espacio-3);
     border: var(--borde-ancho) solid var(--color-borde-fuerte);
+    text-align: center;
     color: var(--color-texto);
     text-decoration: none;
   }

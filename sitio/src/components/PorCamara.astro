@@ -23,7 +23,9 @@ const tx = textos.debate.camaras;
     display: none !important;
   }
   .selector {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: var(--ancho-selector-doble);
     margin-bottom: var(--espacio-4);
   }
   .selector button {

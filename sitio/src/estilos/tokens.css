@@ -161,6 +161,7 @@
   --lineas-titulo-catalogo: 4;
   --columna-numero: 5.5rem;
   --columna-fecha: 7rem;
+  --ancho-selector-doble: 16rem; /* dos botones del mismo tamaño, como Senado | Diputados */
   --ancho-campo-filtro: 11rem;
   --alto-barra-votos: 0.875rem;
   --alto-barra-fina: 0.5rem;
