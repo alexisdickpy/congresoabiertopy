@@ -106,6 +106,12 @@ def direcciones():
     return list(dict.fromkeys(u for lista in [primera, *resto] for u in lista))
 
 
+def tipo_de(titulo):
+    """El primer tipo que aparece: después del título, el diario puede hablar de otra sesión o usar la palabra "especial"."""
+    m = re.search(r"EXTRAORDINARIA|ESPECIAL|PREPARATORIA|ORDINARIA", titulo)
+    return m and m[0]
+
+
 def leer(url, carpeta):
     pdf = carpeta / urllib.parse.unquote(url.rsplit("/", 1)[1])
     if not pdf.exists():
@@ -121,7 +127,7 @@ def leer(url, carpeta):
         parcial.replace(txt)
     texto = palabras.limpiar(txt.read_text("utf-8", "replace"))
     titulo = texto[:300].upper()
-    tipo = next((t for t in ("EXTRAORDINARIA", "ESPECIAL", "PREPARATORIA", "ORDINARIA") if t in titulo), None)
+    tipo = tipo_de(titulo)
     return {"url": url, "fecha": palabras.fecha_de(texto), "tipo": tipo, "texto": texto, "txt": str(txt)}
 
 

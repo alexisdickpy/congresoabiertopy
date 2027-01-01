@@ -30,6 +30,11 @@ class Debates(unittest.TestCase):
     def test_nombre_de_archivo(self):
         self.assertEqual(d.nombre_de("https://x/diarios/SO 13-05-2025%20(1).pdf"), "so-13-05-2025-1")
 
+    def test_tipo_es_el_del_titulo(self):
+        self.assertEqual(d.tipo_de("-SESIÓN ORDINARIA- 17 DE MARZO DEL 2026 PARA DAR INICIO A LA SESIÓN EXTRAORDINARIA"), "ORDINARIA")
+        self.assertEqual(d.tipo_de("SESIÓN EXTRAORDINARIA"), "EXTRAORDINARIA")
+        self.assertIsNone(d.tipo_de("DIARIO"))
+
 
 class Archivos(unittest.TestCase):
     def test_cuadran_con_los_conteos(self):
