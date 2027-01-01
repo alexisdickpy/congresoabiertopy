@@ -1,7 +1,7 @@
 ---
 // Ficha de un legislador: datos oficiales del cargo, comisiones, resumen de sus votos en las votaciones
 // nominales sobre proyectos de ley, ausencias, leyes de su autoría, asistencia a las sesiones, NO VOTA y
-// abstenciones, votos distintos a la mayoría de su bancada y de su partido, salario, viajes
+// abstenciones, votos distintos a la mayoría de su bancada y de su partido, perfil temático, salario, declaraciones juradas, viajes
 // oficiales, expedientes presentados e historial de votos (preparado por lib/legisladores.js).
 import { TIPOS_BUSQUEDA } from "../../lib/busqueda.js";
 import Base from "../../layouts/Base.astro";
@@ -11,10 +11,13 @@ import { urlDePerfil } from "../../lib/perfilPartidos.js";
 import AsistenciaSesiones from "../../components/AsistenciaSesiones.astro";
 import AusenciasVotaciones from "../../components/AusenciasVotaciones.astro";
 import ComisionesLegislador from "../../components/ComisionesLegislador.astro";
+import DeclaracionResumen from "../../components/DeclaracionResumen.astro";
+import DeclaracionesLegislador from "../../components/DeclaracionesLegislador.astro";
 import ExpedientesPresentados from "../../components/ExpedientesPresentados.astro";
 import FiltroVotos from "../../components/FiltroVotos.astro";
 import HistorialVotos from "../../components/HistorialVotos.astro";
 import NoVotaAbstencion from "../../components/NoVotaAbstencion.astro";
+import PerfilTematico from "../../components/PerfilTematico.astro";
 import ResumenVotos from "../../components/ResumenVotos.astro";
 import SalarioLegislador from "../../components/SalarioLegislador.astro";
 import SalarioResumen from "../../components/SalarioResumen.astro";
@@ -75,6 +78,7 @@ const descripcion = descripcionDeLegislador(f, sinDato);
               <div><dt>{tx.telefono}</dt><dd class={b.telefono ? undefined : "texto-suave"}>{b.telefono ?? sinDato}</dd></div>
               {b.periodoVigente && <div><dt>{tx.situacion}</dt><dd>{b.vigente ? tx.enEjercicio : tx.yaNoEjerce}</dd></div>}
               {b.periodoVigente && <SalarioResumen id={b.id} />}
+              {b.periodoVigente && <DeclaracionResumen id={b.id} nombre={b.nombre} />}
             </dl>
           </div>
           <ComisionesLegislador comisiones={b.comisiones} periodo={b.periodo} />
@@ -139,6 +143,8 @@ const descripcion = descripcionDeLegislador(f, sinDato);
               )
             }
 
+            <PerfilTematico id={b.id} slug={persona.slug} periodo={b.periodo} camara={b.camara} Titulo={Titulo} />
+
             {b.periodoVigente && <AsistenciaSesiones id={b.id} Titulo={Titulo} />}
 
             {
@@ -160,6 +166,8 @@ const descripcion = descripcionDeLegislador(f, sinDato);
             }
 
             {b.periodoVigente && <SalarioLegislador id={b.id} Titulo={Titulo} />}
+
+            {b.periodoVigente && <DeclaracionesLegislador id={b.id} nombre={b.nombre} camara={b.camara} Titulo={Titulo} />}
 
             {b.periodoVigente && <ViajesLegislador id={b.id} nombre={b.nombre} Titulo={Titulo} />}
 

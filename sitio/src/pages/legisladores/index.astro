@@ -1,14 +1,16 @@
 ---
 // Listado de legisladores del período vigente: en ejercicio y, aparte, los que ya no ejercen. Antes, las
-// vistas previas de quiénes votan parecido (#159) y de quiénes apoyaron al Ejecutivo (#163), con sus fotos (#249).
+// vistas previas de quiénes votan parecido (#159), de quiénes apoyaron al Ejecutivo (#163), con sus fotos (#249), y de las
+// declaraciones juradas (#46). Arriba, un botón por sección (↓) y por página relacionada (→).
 import Base from "../../layouts/Base.astro";
 import ApoyoEjecutivo from "../../components/ApoyoEjecutivo.astro";
+import GraficosDeclaraciones from "../../components/GraficosDeclaraciones.astro";
 import FiltroLegisladores from "../../components/FiltroLegisladores.astro";
 import ParecidosPortada from "../../components/ParecidosPortada.astro";
 import ProyectosPorLegislador from "../../components/ProyectosPorLegislador.astro";
 import TablaLegisladores from "../../components/TablaLegisladores.astro";
-import TarjetasEnlace from "../../components/TarjetasEnlace.astro";
 import { periodos } from "../../lib/datos.js";
+import { declaraciones } from "../../lib/declaraciones.js";
 import { listado, opcionesDelListado } from "../../lib/legisladores.js";
 import * as rutas from "../../lib/rutas.js";
 import { textos, fill, md } from "../../lib/contenido.js";
@@ -17,6 +19,15 @@ const tx = textos.legisladores.listado;
 const periodo = periodos().find((p) => p.vigente).id;
 const { enEjercicio, noEjercen } = listado(periodo);
 const todos = [...enEjercicio, ...noEjercen];
+const secciones = [
+  [`#${rutas.anclaListaLegisladores}`, tx.irALaLista],
+  ["#titulo-parecidos", tx.vistaParecidosTitulo],
+  ["#titulo-apoyo", tx.vistaApoyoTitulo],
+  ["#titulo-declaraciones", textos.declaraciones.titulo],
+  [`#${rutas.anclaProyectosPresentados}`, tx.vistaProyectosTitulo],
+  [rutas.votacionesNominales(), tx.vistaVotacionesTitulo],
+  [rutas.mapaDiputados(), tx.vistaMapaTitulo],
+];
 const conNombreConocido = todos.some((l) => l.partidoConocido);
 ---
 
@@ -34,7 +45,9 @@ const conNombreConocido = todos.some((l) => l.partidoConocido);
       {conNombreConocido && tx.elNombreEntreParentesisEs}
     </p>
   </div>
-  <p><a class="boton" href={`#${rutas.anclaListaLegisladores}`}>{tx.irALaLista} ↓</a></p>
+  <nav aria-label={tx.otrasVistas} data-secciones>
+    <ul class="secciones">{secciones.map(([url, titulo]) => <li><a class="boton" href={url}>{titulo} {url.startsWith("#") ? "↓" : "→"}</a></li>)}</ul>
+  </nav>
   <section class="vista-previa" data-vista-previa="parecidos" aria-labelledby="titulo-parecidos">
     <h2 id="titulo-parecidos"><a href={rutas.parecidos()}>{tx.vistaParecidosTitulo}</a></h2>
     <p class="lectura">{textos.parecidos.pagina.bajada}</p>
@@ -48,17 +61,17 @@ const conNombreConocido = todos.some((l) => l.partidoConocido);
     <ApoyoEjecutivo periodo={periodo} resumido />
     <p><a href={rutas.apoyo()}>{tx.verApoyo} →</a></p>
   </section>
-  <div class="cuatro-tarjetas">
-  <TarjetasEnlace
-    etiqueta={tx.otrasVistas}
-    tarjetas={[
-      { url: rutas.coincidencia(), titulo: tx.vistaCoincidenciaTitulo, descripcion: tx.vistaCoincidenciaDescripcion },
-      { url: rutas.proyectosPresentados(), titulo: tx.vistaProyectosTitulo, descripcion: tx.vistaProyectosDescripcion },
-      { url: rutas.votacionesNominales(), titulo: tx.vistaVotacionesTitulo, descripcion: tx.vistaVotacionesDescripcion },
-      { url: rutas.mapaDiputados(), titulo: tx.vistaMapaTitulo, descripcion: tx.vistaMapaDescripcion },
-    ]}
-  />
-  </div>
+  <section class="vista-previa" data-vista-previa="declaraciones" aria-labelledby="titulo-declaraciones">
+    <h2 id="titulo-declaraciones"><a href={rutas.declaracionesJuradas()}>{textos.declaraciones.titulo}</a></h2>
+    <p class="lectura">{textos.declaraciones.intro}</p>
+    {declaraciones().camaras.map((c) => (
+      <div class="camara-declaraciones">
+        <h3>{textos.declaraciones.camaras[c.id as "senado" | "diputados"]}</h3>
+        <GraficosDeclaraciones camara={c} Titulo="h4" />
+      </div>
+    ))}
+    <p><a href={rutas.declaracionesJuradas()}>{tx.verDeclaraciones} →</a></p>
+  </section>
   <div id={rutas.anclaListaLegisladores} class="lista"></div>
   <FiltroLegisladores entradas={todos.map((l) => l.filtro)} opciones={opcionesDelListado(periodo)} />
   <section data-filtro-legisladores>
@@ -88,13 +101,15 @@ const conNombreConocido = todos.some((l) => l.partidoConocido);
   .vista-previa h2 {
     margin-top: 0;
   }
-  .cuatro-tarjetas {
-    margin-top: var(--espacio-6);
+  .camara-declaraciones + .camara-declaraciones {
+    margin-top: var(--espacio-5);
   }
-  /* Cuatro tarjetas sin huecos: de a dos, y una debajo de la otra en el celular. */
-  @media (min-width: 40rem) {
-    .cuatro-tarjetas :global(.tarjetas-enlace) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .secciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2);
+    margin: var(--espacio-4) 0;
+    padding: 0;
+    list-style: none;
   }
 </style>

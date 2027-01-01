@@ -1205,26 +1205,17 @@ content:
             label: "El nombre entre paréntesis es el nombre por el que se conoce a un…"
             type: text
           - name: otrasVistas
-            label: "Otras vistas (nombre de las tarjetas para lectores de pantalla)"
+            label: "Botones de arriba: nombre del grupo para lectores de pantalla"
             type: string
           - name: vistaVotacionesTitulo
-            label: "Tarjeta de votaciones nominales por legislador: título"
+            label: "Botón de votaciones nominales por legislador"
             type: string
-          - name: vistaVotacionesDescripcion
-            label: "Tarjeta de votaciones nominales por legislador: descripción"
-            type: text
           - name: vistaProyectosTitulo
-            label: "Tarjeta de proyectos de cada legislador: título"
+            label: "Botón de proyectos de cada legislador"
             type: string
-          - name: vistaProyectosDescripcion
-            label: "Tarjeta de proyectos de cada legislador: descripción"
-            type: text
           - name: vistaMapaTitulo
-            label: "Tarjeta del mapa de diputados: título"
+            label: "Botón del mapa de diputados"
             type: string
-          - name: vistaMapaDescripcion
-            label: "Tarjeta del mapa de diputados: descripción"
-            type: text
           - name: vistaParecidosTitulo
             label: "Tarjeta de quiénes votan parecido: título"
             type: string
@@ -1237,6 +1228,9 @@ content:
           - name: vistaApoyoDescripcion
             label: "Tarjeta de quiénes apoyaron al Ejecutivo: descripción"
             type: text
+          - name: verDeclaraciones
+            label: "Vista previa de declaraciones juradas: enlace a la página"
+            type: string
           - name: irALaLista
             label: "Botón que baja a la lista de legisladores"
             type: string
@@ -1246,12 +1240,6 @@ content:
           - name: verApoyo
             label: "Vista previa de quiénes apoyaron al Ejecutivo: enlace a la página"
             type: string
-          - name: vistaCoincidenciaTitulo
-            label: "Tarjeta de coincidencia de votos: título"
-            type: string
-          - name: vistaCoincidenciaDescripcion
-            label: "Tarjeta de coincidencia de votos: descripción"
-            type: text
           - name: enEjercicio
             label: "En ejercicio"
             type: string
@@ -1871,6 +1859,67 @@ content:
             label: "{desde} o más"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}."
+      - name: perfilTematico
+        label: "perfilTematico"
+        type: object
+        fields:
+          - name: titulo
+            label: "Perfil temático"
+            type: string
+          - name: proyectos
+            label: "proyectos"
+            type: object
+            fields:
+              - name: titulo
+                label: "En qué temas presenta proyectos"
+                type: string
+              - name: base
+                label: "Qué porcentaje de sus {total} proyectos de ley trata de cada…"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {total}."
+              - name: baseUno
+                label: "Presentó un solo proyecto de ley."
+                type: string
+              - name: propios
+                label: "Sus proyectos"
+                type: string
+              - name: referencia
+                label: "Promedio de su cámara"
+                type: string
+              - name: ninguno
+                label: "No figura entre los autores de ningún proyecto de ley del per…"
+                type: string
+              - name: verLista
+                label: "Ver la lista de sus proyectos"
+                type: string
+          - name: votos
+            label: "votos"
+            type: object
+            fields:
+              - name: titulo
+                label: "Cómo votó en cada tema"
+                type: string
+              - name: votaciones
+                label: "{n} votaciones"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+              - name: unaVotacion
+                label: "1 votación"
+                type: string
+              - name: ninguno
+                label: "No figura en ninguna votación nominal sobre proyectos de ley …"
+                type: text
+          - name: otrosTemas
+            label: "Ver los otros {n} temas"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: otroTema
+            label: "Ver el otro tema"
+            type: string
+          - name: nota
+            label: "Los temas son una clasificación propia, no oficial. Un proyec…"
+            type: text
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
       - name: salario
         label: "Salario, en la ficha"
         type: object
@@ -1980,16 +2029,6 @@ content:
               - name: devengado
                 label: "Devengado"
                 type: string
-          - name: declaracion
-            label: "declaracion"
-            type: object
-            fields:
-              - name: titulo
-                label: "Declaración jurada de bienes: en preparación."
-                type: string
-              - name: texto
-                label: "Se va a sumar a esta ficha cuando se pueda leer de la fuente of…"
-                type: text
           - name: arriba
             label: "Montos entre los datos de arriba"
             type: object
@@ -3814,6 +3853,187 @@ content:
           - name: descargar
             label: "Descargar los conteos (JSON)"
             type: string
+  - name: paginaDeclaraciones
+    label: "Declaraciones juradas"
+    type: file
+    path: sitio/src/contenido/declaraciones.json
+    format: json
+    operations: { create: false, delete: false }
+    fields:
+      - name: titulo
+        label: "Declaraciones juradas de bienes"
+        type: string
+      - name: descripcion
+        label: "Las declaraciones juradas de bienes y rentas de los legislado…"
+        type: text
+      - name: volver
+        label: "Legisladores"
+        type: string
+      - name: intro
+        label: "Los legisladores declaran sus bienes, deudas e ingresos ante …"
+        type: text
+      - name: elegirCamara
+        label: "Cámara"
+        type: string
+      - name: camaras
+        label: "camaras"
+        type: object
+        fields:
+          - name: senado
+            label: "Senado"
+            type: string
+          - name: diputados
+            label: "Diputados"
+            type: string
+      - name: quienes
+        label: "quienes"
+        type: object
+        fields:
+          - name: senado
+            label: "senadores"
+            type: string
+          - name: diputados
+            label: "diputados"
+            type: string
+      - name: encontradas
+        label: "encontradas"
+        type: object
+        fields:
+          - name: cuantos
+            label: "{n} de {total} {quienes} en ejercicio"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {quienes}, {total}."
+          - name: texto
+            label: "tienen en el portal al menos una declaración presentada en el…"
+            type: text
+      - name: anios
+        label: "anios"
+        type: object
+        fields:
+          - name: titulo
+            label: "¿De qué año es la última de esos {n}?"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+      - name: lista
+        label: "lista"
+        type: object
+        fields:
+          - name: titulo
+            label: "Ver los documentos"
+            type: string
+          - name: nota
+            label: "El botón descarga el PDF desde el portal de la Contraloría."
+            type: string
+          - name: buscar
+            label: "Buscar por nombre o partido"
+            type: string
+          - name: nadie
+            label: "No hay nadie con ese nombre en esta lista."
+            type: string
+          - name: aparte
+            label: "aparte"
+            type: object
+            fields:
+              - name: yaNoEjerce
+                label: "ya no ejerce"
+                type: string
+              - name: vitalicio
+                label: "senador vitalicio, sin banca"
+                type: string
+          - name: ultima
+            label: "Última: {fecha} · {motivo}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {fecha}, {motivo}."
+          - name: abrir
+            label: "PDF oficial"
+            type: string
+          - name: abrirDe
+            label: "PDF oficial de la declaración de {nombre} del {fecha}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {fecha}, {nombre}."
+          - name: otra
+            label: "Otra declaración"
+            type: string
+          - name: otras
+            label: "Otras {n} declaraciones"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: aMano
+            label: "identificada a mano"
+            type: string
+      - name: motivos
+        label: "motivos"
+        type: object
+        fields:
+          - name: asuncion
+            label: "al asumir el cargo"
+            type: string
+          - name: baja
+            label: "al dejar el cargo"
+            type: string
+          - name: otro
+            label: "actualización u otro motivo"
+            type: string
+      - name: sin
+        label: "sin"
+        type: object
+        fields:
+          - name: titulo
+            label: "Sin documento encontrado: {n}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: nota
+            label: "**No significa que no la hayan presentado.** Puede figurar co…"
+            type: text
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+      - name: metodo
+        label: "metodo"
+        type: object
+        fields:
+          - name: titulo
+            label: "Cómo se hizo"
+            type: string
+          - name: puntos
+            label: "puntos"
+            type: text
+            list: true
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {aMano}, {fecha}. Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+      - name: ficha
+        label: "ficha"
+        type: object
+        fields:
+          - name: titulo
+            label: "Declaraciones juradas de bienes"
+            type: string
+          - name: arriba
+            label: "Entre los datos de arriba de la ficha"
+            type: object
+            fields:
+              - name: titulo
+                label: "Última declaración jurada de bienes"
+                type: string
+              - name: ultima
+                label: "{fecha} (PDF)"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {fecha}."
+              - name: verTodas
+                label: "ver las {n}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+              - name: verDetalle
+                label: "ver el detalle"
+                type: string
+          - name: ninguna
+            label: "No encontramos una en el [portal de la Contraloría]({portal})…"
+            type: text
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+          - name: aMano
+            label: "El documento no menciona su cargo en el Congreso. Se identifi…"
+            type: text
+          - name: nota
+            label: "Documentos oficiales de la Contraloría General de la Repúblic…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {fecha}. Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
   - name: paginaViajes
     label: "Viajes oficiales"
     type: file
@@ -5539,6 +5759,9 @@ content:
           - name: audiosDeDiputados
             label: "Audios oficiales de las sesiones de la Cámara de Diputados, por…"
             type: text
+          - name: declaracionesJuradas
+            label: "Declaraciones juradas de bienes de los legisladores desde juli…"
+            type: text
           - name: viajesOficiales
             label: "Viajes oficiales de los legisladores según las listas que publi…"
             type: text
@@ -6027,8 +6250,8 @@ content:
         label: Secciones
         type: object
         list:
-          min: 46
-          max: 46
+          min: 48
+          max: 48
           collapsible:
             collapsed: true
             summary: "{titulo}"

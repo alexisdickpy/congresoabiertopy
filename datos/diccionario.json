@@ -2780,6 +2780,62 @@
           "descripcion": "Por qué no se unió."
         }
       ]
+    },
+    "declaraciones": {
+      "descripcion": "Declaraciones juradas de bienes de los legisladores del período 2023-2028. Es una lectura propia del portal de la Contraloría General de la República. No lleva bienes, montos, familiares ni números de cédula. Que falte una persona no prueba que no haya declarado.",
+      "archivos": [
+        "propios/declaraciones.json"
+      ],
+      "campos": [
+        {
+          "campo": "leido",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Última lectura (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "legisladores",
+          "origen": "propio",
+          "tipo": "objeto",
+          "descripcion": "Por `idLegislador`, sus declaraciones presentadas desde el 30/06/2023, de la más antigua a la más reciente."
+        },
+        {
+          "campo": "legisladores.id",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "Número de la declaración en el portal. Con él se arma el enlace al PDF oficial."
+        },
+        {
+          "campo": "legisladores.fecha",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Día en que el portal registró la presentación."
+        },
+        {
+          "campo": "legisladores.motivo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "`asuncion`, `baja` u `otro`, según lo que eligió quien declara."
+        },
+        {
+          "campo": "legisladores.cargo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Cargo en el Congreso, como figura en el documento."
+        },
+        {
+          "campo": "legisladores.institucion",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Institución de ese cargo, como figura en el documento."
+        },
+        {
+          "campo": "legisladores.aMano",
+          "origen": "propio",
+          "tipo": "booleano",
+          "descripcion": "`true` si el documento no dice que la persona es legisladora y se la identificó a mano. En ese caso no lleva cargo ni institución."
+        }
+      ]
     }
   }
 }
