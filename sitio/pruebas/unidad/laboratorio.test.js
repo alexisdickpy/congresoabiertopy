@@ -32,14 +32,14 @@ test("las listas dejan afuera el trámite y las muletillas", () => {
   assert.deepEqual(sinRepetir(["caja fiscal", "caja", "salud"], (x) => x, 5), ["caja fiscal", "salud"]);
 });
 
-test("los conteos cuadran entre sí", () => {
-  const p = palabras();
+for (const camara of ["diputados", "senadores"]) test(`los conteos cuadran entre sí: ${camara}`, () => {
+  const p = palabras(camara);
   const suma = (l) => l.reduce((s, x) => s + x.palabras, 0);
   assert.equal(suma(p.diputados), p.totalTodos);
   assert.equal(suma(p.partidos), p.totalTodos);
   assert.equal(suma(p.trimestres), p.totalTodos);
   assert.equal(suma(p.sesiones), p.totalTodos);
-  assert.equal(p.datos.reparto.diputados, p.totalTodos);
+  assert.equal(p.datos.reparto[camara], p.totalTodos);
   assert.ok(p.atribuido > 0.98);
   const b = p.paraBuscador();
   for (const [clave, , usos, porPartido, porTrimestre] of b.terminos) {

@@ -180,6 +180,8 @@ export const laboratorio = () => "/laboratorio/";
 /** Palabras de los debates de Diputados (#194), y los conteos que descarga su buscador. */
 export const palabras = () => `${laboratorio()}palabras/`;
 export const palabrasDatos = () => `${palabras()}datos.json`;
+export const palabrasSenado = () => `${laboratorio()}palabras-senado/`;
+export const palabrasSenadoDatos = () => `${palabrasSenado()}datos.json`;
 /** Palabra elegida en el buscador (?palabra=…). */
 export const parametroPalabra = "palabra";
 /** Más votaciones de Diputados (#195), los datos de su explorador y la votación abierta (?votacion=…). */

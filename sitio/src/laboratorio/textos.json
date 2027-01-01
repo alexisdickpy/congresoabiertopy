@@ -23,8 +23,9 @@
       },
       {
         "titulo": "Palabras del Senado",
-        "texto": "El mismo análisis para los senadores, si sus actas recogen lo que dijo cada uno.",
-        "issue": 204
+        "texto": "Qué palabras se repiten en los debates del Senado, en general, por partido, por senador y a lo largo del tiempo.",
+        "issue": 204,
+        "clave": "palabrasSenado"
       },
       {
         "titulo": "Más votaciones de Diputados",
@@ -138,7 +139,7 @@
     "partidos": {
       "titulo": "Las palabras de cada partido",
       "intro": "En cada nube están las palabras que ese partido usa bastante más que los demás. El tamaño muestra cuántas veces las dijo.",
-      "tamano": "{diputados} · {palabras} palabras",
+      "tamano": "{diputados} · {palabras} palabras ({porcentaje})",
       "unDiputado": "1 diputado habló",
       "variosDiputados": "{cantidad} diputados hablaron",
       "sinMinimo": "Habló menos de {minimo} palabras: no alcanza para comparar.",
@@ -188,6 +189,35 @@
       "casiSolo": ", casi nadie más la usa"
     },
     "ayuda": "Más grande, más repetida. Tocá cualquier palabra para ver quién la usa y cuándo."
+  },
+  "palabrasSenado": {
+    "titulo": "Palabras de los debates del Senado",
+    "descripcion": "Qué palabras se repiten en los debates de la Cámara de Senadores de Paraguay.",
+    "intro": "Contamos las palabras que dijeron los senadores en {sesiones} sesiones, del {desde} al {hasta}: {palabras} palabras en total.",
+    "lectura": "Repetir una palabra no dice si se habló a favor o en contra. Las cifras no se comparan con las de Diputados: cada cámara transcribe a su manera.",
+    "buscador": {
+      "porDiputado": "Quiénes la usan más"
+    },
+    "partidos": {
+      "unDiputado": "1 senador habló",
+      "variosDiputados": "{cantidad} senadores hablaron",
+      "nota": "Se usa el partido actual de cada senador para todo el período. En los partidos con un solo senador, son las palabras de esa persona."
+    },
+    "diputados": {
+      "titulo": "Las palabras de cada senador"
+    },
+    "metodo": {
+      "puntos": [
+        "**Fuente:** el Diario de Sesiones que el Senado publica en cada [sesión de SILpy]({fuente}), el sistema de información legislativa del Congreso. Prevalece siempre el documento oficial.",
+        "**Qué se cuenta:** solo lo que dijeron los senadores. No entran la conducción de la sesión, la lectura de Secretaría ni los invitados, tampoco los diputados que hablan en el Senado. Si un senador lee un texto, cuenta como dicho por él.",
+        "**Quién habla:** se toma del encabezado de cada intervención. Se pudo unir a un senador el {atribuido} del texto que no es de la conducción ni de Secretaría.",
+        "**Sesiones cubiertas:** {cubiertas}, las que ya tienen diario publicado. Suele salir unos dos meses después y no todas lo tienen: del segundo y el tercer trimestre de 2026 faltan varias.",
+        "**Palabras distintivas:** se comparan los usos de cada grupo con los del resto y se descartan las diferencias que pueden ser casualidad. Un término necesita al menos {usos} usos.",
+        "**Listas:** de las variantes de una palabra, como “público” y “pública”, se muestra solo una, con sus propios usos. Tampoco aparecen los nombres de pila sueltos. Todo eso se puede buscar.",
+        "**Guaraní:** se cuenta igual, pero se escribe de varias formas en la transcripción, así que sus palabras pueden aparecer repartidas. Las que llevan puso no entran en las listas, pero se pueden buscar.",
+        "**Última lectura:** {leido}."
+      ]
+    }
   },
   "votaciones": {
     "titulo": "Más votaciones de Diputados",

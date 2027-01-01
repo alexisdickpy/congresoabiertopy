@@ -1,16 +1,17 @@
 ---
 // Buscador de una palabra (#194): usos por partido, por trimestre y diputados que más la usan, siempre cada
 // 10.000 palabras dichas. Los conteos se descargan recién con la primera búsqueda.
-import { palabrasDatos, parametroPalabra } from "../lib/rutas.js";
-import textos from "./textos.json";
+import { parametroPalabra } from "../lib/rutas.js";
+import type textosPropios from "./textos.json";
 interface Props {
   minimo: number;
+  url: string;
+  textos: typeof textosPropios.palabras.buscador;
 }
-const { minimo } = Astro.props;
-const tx = textos.palabras.buscador;
+const { minimo, url, textos: tx } = Astro.props;
 ---
 
-<section class="buscador" aria-labelledby="buscar-palabra" data-buscador data-url={palabrasDatos()} data-parametro={parametroPalabra} data-minimo={minimo} data-textos={JSON.stringify(tx)}>
+<section class="buscador" aria-labelledby="buscar-palabra" data-buscador data-url={url} data-parametro={parametroPalabra} data-minimo={minimo} data-textos={JSON.stringify(tx)}>
   <h2 id="buscar-palabra">{tx.titulo}</h2>
   <noscript><p>{tx.sinJavascript}</p></noscript>
   <form data-formulario hidden>

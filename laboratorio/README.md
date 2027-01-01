@@ -163,11 +163,20 @@ Escribe `datos/salarios.json`. Necesita el `pdftotext` de Xpdf, que en Windows v
 
 ## Diario de Sesiones y actas del Senado (#204 y #201)
 
-En preparación: `laboratorio/debates_senado.py` interpreta los documentos, pero todavía no los descarga ni hay página.
+```bash
+python -m laboratorio.debates_senado CARPETA   # CARPETA fuera del repositorio: guarda ahí los Word
+python -m laboratorio.debates_senado CARPETA --recientes   # solo las sesiones sin diario de los últimos 180 días
+```
+
+Escribe un archivo por sesión en `datos/debates-senado/`, las sesiones sin diario en `datos/debates-senado-lectura.json` y los conteos en `datos/palabras-senado.json`, con el formato de los de Diputados. No necesita nada instalado. La página es `/laboratorio/palabras-senado/`. La primera lectura tarda unos 40 minutos por la pausa entre pedidos.
 
 - **Fuente:** la página de cada sesión en SILPY (`https://silpy.congreso.gov.py/web/sesion/ID`), que enlaza el acta y el Diario de Sesiones en Word.
 - **El acta es un resumen:** nombra a los presentes, a los "ausentes con aviso" y a quienes opinaron, sin lo que dijeron. No sirve para contar palabras.
 - **El Diario de Sesiones trae lo que dijo cada senador**, con su nombre antes de cada intervención. Se publica con demora.
+- **Formatos:** casi todos son .docx; unos pocos son del Word viejo (.doc), que lee `word_viejo.py`.
+- **Dos documentos en una sesión:** si son partes distintas se suman; si es el mismo cargado dos veces, cuenta una.
+- **Sin unir:** los diputados e invitados que hablan en el Senado, y quien habla como presidente de una comisión, porque el diario no da su nombre.
+- **Actualización (pendiente):** SILPY contesta a GitHub, que ya lee de ahí votaciones y leyes, así que va en `.github/workflows/laboratorio-diputados.yml`. Se suma al pasar la prueba al sitio, porque esa tarea corre desde `main`.
 - **Falta de quórum:** solo se cuenta si el acta o el diario dice en la misma frase que la sesión se levantó por eso.
 - **Lectura:** de a una página, con pausa y guardando copia. Si el sitio bloquea los pedidos, no se intenta evitarlo.
 

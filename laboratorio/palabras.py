@@ -173,7 +173,7 @@ def partes_de_otra(general, candidatos):
     return sobran
 
 
-def contar(documentos, personas):
+def contar(documentos, personas, camara="CAMARA DE DIPUTADOS", fuente=LISTADO, quienes="diputados"):
     """Resume los documentos [{fecha, tipo, url, intervenciones}] en el archivo que usa el sitio."""
     formas = collections.defaultdict(collections.Counter)
     general = collections.Counter()
@@ -190,7 +190,7 @@ def contar(documentos, personas):
                 reparto["otros"] += total
                 sin_unir[encabezado] += total
                 continue
-            reparto["diputados"] += total
+            reparto[quienes] += total
             propias += total
             p = por_persona[id_]
             p["palabras"] += total
@@ -215,8 +215,8 @@ def contar(documentos, personas):
     lugar = {t: i for i, t in enumerate(elegidos)}
     datos = {
         "periodo": PERIODO,
-        "camara": "CAMARA DE DIPUTADOS",
-        "fuente": LISTADO,
+        "camara": camara,
+        "fuente": fuente,
         "minimos": {"palabra": MINIMO_PALABRA, "frase": MINIMO_FRASE},
         "reparto": dict(reparto),
         "sesiones": sorted(sesiones, key=lambda s: (s["fecha"], s["url"])),
@@ -227,7 +227,7 @@ def contar(documentos, personas):
             m: {"palabras": v["palabras"], "c": [x for t, n in _en_orden(v["c"], lugar) for x in (lugar[t], n)]}
             for m, v in sorted(por_mes.items())
         },
-        "diputados": {
+        quienes: {
             str(i): {
                 "palabras": v["palabras"],
                 "intervenciones": v["intervenciones"],
@@ -268,15 +268,20 @@ def leer_debate(archivo):
     return {"fecha": d["fecha"], "tipo": d["tipo"], "url": d["url"], "intervenciones": [(i["encabezado"], *terminos(dicho(i))) for i in d["intervenciones"]]}
 
 
-def principal():
-    archivos = sorted(map(str, DEBATES.glob("*.json")))
+def resumir(debates, lectura, salida, personas, **camara):
+    """Cuenta todos los archivos de la carpeta `debates` y escribe `salida`."""
+    archivos = sorted(map(str, debates.glob("*.json")))
     with ProcessPoolExecutor(4) as e:
         documentos = list(e.map(leer_debate, archivos, chunksize=8))
-    datos, sin_unir = contar(documentos, diputados())
-    datos = {"leido": json.loads(LECTURA.read_text("utf-8"))["leido"], **datos}
-    SALIDA.write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8", newline="\n")
+    datos, sin_unir = contar(documentos, personas, **camara)
+    datos = {"leido": json.loads(lectura.read_text("utf-8"))["leido"], **datos}
+    salida.write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8", newline="\n")
     print(f"Palabras: {len(documentos)} diarios; {len(datos['terminos'])} términos; reparto {datos['reparto']}")
-    print("Más texto sin unir a un diputado:", sin_unir.most_common(10))
+    print("Más texto sin unir a un legislador:", sin_unir.most_common(10))
+
+
+def principal():
+    resumir(DEBATES, LECTURA, SALIDA, diputados())
 
 
 if __name__ == "__main__":

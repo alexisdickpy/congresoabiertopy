@@ -26,6 +26,30 @@ class Documentos(unittest.TestCase):
             self.assertEqual(d.lineas_de_word(a), ["SEÑOR SENADOR X Y: a & b", "otra línea", ""])
 
 
+class Lista(unittest.TestCase):
+    INICIO = '<input name="jakarta.faces.ViewState" id="x" value="1:2" /><option value="9">2026-2027 (Actual)<option value="8">2022-2023'
+    FILA = '<a href="https://silpy.congreso.gov.py/web/sesion/{}" class="x" title="Ir a la Sesión"> 1. SESIÓN {} {}, MIÉRCOLES, 06 DE SEPTIEMBRE DE 2026</a>'
+
+    def pedir(self, trae=1):
+        botones = "".join(f'<a id="formMain:j_idt7:{i}:j_idt9">[{n}]</a> {t}' for i, (n, t) in enumerate([(1, "ORDINARIA"), (trae, "EXTRAORDINARIA"), (0, "PREPARATORIA"), (4, "COMISION PERMANENTE")]))
+        estado = '<input name="jakarta.faces.ViewState" id="x" value="3:4" />'
+        def pedir(ruta, datos=None):
+            if not datos:
+                return self.INICIO
+            self.assertEqual(datos["formMain:idPeriodoParlamentario_input"], "9")
+            extra = "formMain:j_idt7:1:j_idt9" in datos
+            return estado + botones + self.FILA.format(*((12, "EXTRAORDINARIA", 2) if extra else (11, "ORDINARIA", 1)))
+        return pedir
+
+    def test_los_dos_tipos_y_solo_el_periodo(self):
+        r = d.listar(2023, self.pedir())
+        self.assertEqual([(x["id"], x["numero"], x["tipo"], x["fecha"]) for x in r], [(11, 1, "ORDINARIA", "2026-09-06"), (12, 2, "EXTRAORDINARIA", "2026-09-06")])
+
+    def test_falla_si_trae_menos_de_las_que_anuncia(self):
+        with self.assertRaises(ValueError):
+            d.listar(2023, self.pedir(trae=2))
+
+
 class Intervenciones(unittest.TestCase):
     def test_separa_y_deja_afuera_lo_que_no_dice_un_senador(self):
         r = d.intervenciones([
@@ -35,12 +59,23 @@ class Intervenciones(unittest.TestCase):
         ])
         self.assertEqual(r, [("SEÑORA SENADORA YOLANDA PAREDES", "Primero. Segundo. […] Tercero."), ("SEÑOR SENADOR EDGAR LÓPEZ", "Sí, el SEÑOR PRESIDENTE lo dijo.")])
 
+    def test_encabezados_irregulares(self):
+        r = d.intervenciones([
+            "SEÑOR SENADOR EDGAR LÓPEZ: Uno.", "SEÑOR VICEPRESIDENTE PRIMERO Gracias, señor senador.", "SEÑOR SENADOR EDGAR LÓPEZ. ¿Dos?", "SECRETAROI GENERAL: Lee.",
+            "SEÑOR SENADOR EDGAR LÓPEZ: Tres.", "SEÑOR PRESIDENTE DE LA COMISIÓN DE LEGISLACIÓN, CODIFICACIÓN, JUSTICIA Y TRABAJO: Cuatro.", "SEÑOR PRESIDENTE A consideración.", "SEÑORA SENADORA CELESTE AMARILLA VDA. DE BOCCIA. Y sí.",
+        ])
+        self.assertEqual(r, [("SEÑOR SENADOR EDGAR LÓPEZ", "Uno."), ("SEÑOR SENADOR EDGAR LÓPEZ", "¿Dos?"), ("SEÑOR SENADOR EDGAR LÓPEZ", "Tres."),
+                             ("SEÑOR PRESIDENTE DE LA COMISIÓN DE LEGISLACIÓN, CODIFICACIÓN, JUSTICIA Y TRABAJO", "Cuatro."), ("SEÑORA SENADORA CELESTE AMARILLA VDA. DE BOCCIA", "Y sí.")])
+
     def test_senadores_con_homonimos_de_apellido(self):
         p = d.senadores()
-        ids = [d.buscar(p, f"SEÑORA SENADORA {n}") for n in ("CELESTE AMARILLA VDA. DE BOCCIA", "DIONISIO AMARILLA GUIRLAND", "LÍDER AMARILLA", "LILIAN SAMANIEGO", "ARNALDO SAMANIEGO")]
+        ids = [p.buscar(f"SEÑORA SENADORA {n}") for n in ("CELESTE AMARILLA VDA. DE BOCCIA", "DIONISIO AMARILLA GUIRLAND", "LÍDER AMARILLA", "LILIAN SAMANIEGO", "ARNALDO SAMANIEGO")]
         self.assertTrue(all(ids))
         self.assertEqual(len(set(ids)), 5)
-        self.assertIsNone(d.buscar(p, "SEÑOR SENADOR AMARILLA"))
+        self.assertIsNone(p.buscar("SEÑOR SENADOR AMARILLA"))
+        self.assertIsNotNone(p.buscar("SEÑOR SENADOR DIONISIO AMARILLA"))
+        self.assertIsNotNone(p.buscar("SEÑOR SENADOR BASILIO NÚNEZ"))
+        self.assertIsNone(p.buscar("SEÑOR DIPUTADO DIONISIO AMARILLA"))
 
 
 class Quorum(unittest.TestCase):
