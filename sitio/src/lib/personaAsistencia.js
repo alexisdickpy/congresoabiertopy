@@ -1,4 +1,4 @@
-// La asistencia de un diputado, sesión por sesión (#200). Corre en el navegador, con asistencia-diputados/datos.json.
+// La asistencia de un legislador, sesión por sesión (#200, #223). Corre en el navegador, con el datos.json de cada cámara.
 // `resumir` no toca la página, para poder probarla.
 import { fill } from "./rellenar.js";
 

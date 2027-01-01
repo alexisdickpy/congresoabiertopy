@@ -81,12 +81,13 @@ jobs:
           # Del Senado, los diarios que publica SILpy, de a uno y con pausa. También cuenta sus palabras. Siempre los recientes:
           # leer todo tarda más que el límite de esta tarea y se hace a mano.
           leer debates_senado "$RUNNER_TEMP/diarios-senado" --recientes
+          leer asistencia_senado "$RUNNER_TEMP/actas-senado" --recientes
           cat "$RUNNER_TEMP/resumen.txt" >> "$GITHUB_STEP_SUMMARY"
           git restore datos/fuente
 
       - name: Comprobar los datos
         run: |
-          python3 -m unittest laboratorio.pruebas.test_debates laboratorio.pruebas.test_debates_senado laboratorio.pruebas.test_votaciones laboratorio.pruebas.test_audios laboratorio.pruebas.test_asistencia laboratorio.pruebas.test_salarios
+          python3 -m unittest laboratorio.pruebas.test_debates laboratorio.pruebas.test_debates_senado laboratorio.pruebas.test_votaciones laboratorio.pruebas.test_audios laboratorio.pruebas.test_asistencia laboratorio.pruebas.test_asistencia_senado laboratorio.pruebas.test_salarios
           cd sitio
           npm ci --silent
           node pruebas/unidad/laboratorio.test.js
@@ -99,7 +100,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add laboratorio/datos/debates laboratorio/datos/debates-lectura.json laboratorio/datos/debates-senado laboratorio/datos/debates-senado-lectura.json laboratorio/datos/palabras-senado.json laboratorio/datos/*-diputados.json laboratorio/datos/salarios.json
+          git add laboratorio/datos/debates laboratorio/datos/debates-lectura.json laboratorio/datos/debates-senado laboratorio/datos/debates-senado-lectura.json laboratorio/datos/palabras-senado.json laboratorio/datos/asistencia-senado.json laboratorio/datos/*-diputados.json laboratorio/datos/salarios.json
           if git diff --cached --quiet; then
             echo "Nada que confirmar."
             exit 0
@@ -111,7 +112,7 @@ jobs:
           done
           exit 1
 
-      # El sitio lee estas copias: la página /asistencia-diputados/, las fichas de los legisladores (#52), /votaciones/ (#195) y /debate/ (#194, #196, #197, #236).
+      # El sitio lee estas copias: las páginas /asistencia-diputados/ y /asistencia-senado/, las fichas de los legisladores (#52), /votaciones/ (#195) y /debate/ (#194, #196, #197, #236).
       # Cada una pasa sus propias pruebas; si una falla, queda su última versión y las otras se publican igual. Los debates y
       # sus palabras van juntos: la página los muestra como una sola lectura.
       - name: Copiar la asistencia, los salarios, las votaciones, los debates y las grabaciones a main
@@ -131,10 +132,11 @@ jobs:
               echo "copia-de-$prueba" >> "$RUNNER_TEMP/fallas.txt"
             fi
           }
-          cp laboratorio/datos/asistencia-diputados.json laboratorio/datos/salarios.json laboratorio/datos/votaciones-diputados.json laboratorio/datos/palabras-diputados.json laboratorio/datos/palabras-senado.json laboratorio/datos/audios-diputados.json laboratorio/datos/videos-diputados.json laboratorio/datos/videos-senado.json laboratorio/datos/declaraciones.json "$propios/"
+          cp laboratorio/datos/asistencia-diputados.json laboratorio/datos/asistencia-senado.json laboratorio/datos/salarios.json laboratorio/datos/votaciones-diputados.json laboratorio/datos/palabras-diputados.json laboratorio/datos/palabras-senado.json laboratorio/datos/audios-diputados.json laboratorio/datos/videos-diputados.json laboratorio/datos/videos-senado.json laboratorio/datos/declaraciones.json "$propios/"
           rsync -a --delete laboratorio/datos/debates/ "$propios/debates/"
           rsync -a --delete laboratorio/datos/debates-senado/ "$propios/debates-senado/"
           copiar asistencia asistencia-diputados.json
+          copiar asistenciaSenado asistencia-senado.json
           copiar salarios salarios.json
           copiar declaraciones declaraciones.json
           copiar masVotaciones votaciones-diputados.json

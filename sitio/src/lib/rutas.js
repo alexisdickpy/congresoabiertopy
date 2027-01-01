@@ -35,11 +35,11 @@ export const privacidad = () => "/privacidad/";
 export const estadisticas = () => "/estadisticas/";
 /** Sesiones de Diputados sin quórum o levantadas por falta de quórum (#185), y el ancla (id) de qué cubre. */
 export const sesionesSinQuorum = () => "/sesiones-sin-quorum/";
-/** Asistencia a las sesiones de Diputados (#200) y los datos que descarga. Diputado elegido: ?quien=… */
-export const asistenciaDiputados = () => "/asistencia-diputados/";
-export const asistenciaDiputadosDatos = () => `${asistenciaDiputados()}datos.json`;
+/** Asistencia a las sesiones, una página por cámara ("diputados", #200, o "senadores", #223), y los datos que descarga. Persona elegida: ?quien=… */
+export const asistencia = (camara = "diputados") => (camara === "senadores" ? "/asistencia-senado/" : "/asistencia-diputados/");
+export const asistenciaDatos = (camara) => `${asistencia(camara)}datos.json`;
 export const parametroQuien = "quien";
-export const asistenciaDeDiputado = (idLegislador) => `${asistenciaDiputados()}?${parametroQuien}=${idLegislador}`;
+export const asistenciaDe = (idLegislador, camara) => `${asistencia(camara)}?${parametroQuien}=${idLegislador}`;
 export const anclaSesionesEnEstadisticas = "sesiones-sin-quorum";
 export const anclaAsistenciaEnEstadisticas = "asistencia-diputados";
 export const anclaCoberturaSesiones = "que-cubre";

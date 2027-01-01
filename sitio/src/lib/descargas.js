@@ -33,6 +33,7 @@ const TABLAS = {
   "proyectos-recientes": tx.proyectosDeLeyDeCualquier,
   "sesiones-diputados": tx.sesionesDeDiputados,
   "asistencia-diputados": tx.asistenciaDeDiputados,
+  "asistencia-senado": tx.asistenciaDeSenadores,
   salarios: tx.salariosDeLegisladores,
   viajes: tx.viajesOficiales,
   declaraciones: tx.declaracionesJuradas,
