@@ -384,7 +384,7 @@ test("coincidencia de votos: un bloque por grupo, cifras con su denominador, fó
   const visible = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ");
   const calificativo = visible.match(/.{0,30}\b(mejor|peor|ranking|puesto|campe[oó]n|aliado|enemigo|traici[oó]n|leal)\b.{0,20}/i);
   assert.ok(!calificativo, `"${calificativo?.[0]}"`);
-  assert.ok(texto(rutas.legisladores()).includes(`href="${rutas.coincidencia()}"`));
+  assert.ok(texto(rutas.partidos()).includes(`href="${rutas.coincidencia()}"`));
   assert.ok(texto(rutas.votacionesNominales()).includes(`href="${rutas.coincidencia()}"`));
 });
 
