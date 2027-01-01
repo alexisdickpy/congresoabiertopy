@@ -161,6 +161,16 @@ Escribe `datos/salarios.json`. Necesita el `pdftotext` de Xpdf, que en Windows v
 - **Nombres:** si uno no se reconoce, no se guarda nada de esa cámara. Las erratas conocidas están en `EQUIVALENCIAS` y `MEZCLADOS`.
 - **Si una cámara falla**, se conserva su última copia y el programa termina con error.
 
+
+## Asistencia del Senado (#223)
+
+```bash
+python -m laboratorio.asistencia_senado CARPETA   # CARPETA fuera del repositorio: guarda ahí las actas
+python -m laboratorio.asistencia_senado CARPETA --recientes   # las sesiones nuevas y las de los últimos 120 días sin acta
+```
+
+Escribe `datos/asistencia-senado.json` con las actas que publica SILPY, en Word o, si no hay, en PDF (necesita el `pdftotext` de Xpdf). Se pide una página a la vez, con pausa. No deduce la asistencia de nadie: los criterios están al comienzo de `asistencia_senado.py`. Corre cada lunes con los datos de Diputados y se publica en `/asistencia-senado/`.
+
 ## Diario de Sesiones y actas del Senado (#204 y #201)
 
 ```bash
