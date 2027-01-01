@@ -336,26 +336,29 @@ test("sesiones sin quórum: un cuadro y una fila por sesión, con su enlace, y p
   assert.ok(resumen.includes(`href="${url}"`), "Estadísticas no enlaza la página");
 });
 
-test("asistencia de Diputados (#200): una columna por sesión, listas, aviso del Senado y enlaces desde Rankings, Estadísticas y las fichas", () => {
-  const url = rutas.asistenciaDiputados();
-  const html = leer(url);
-  const a = asistencia();
-  const tx = textos.asistencia.pagina;
-  assert.equal([...html.matchAll(/<span class="columna /g)].length, a.sesiones.length);
-  assert.ok(html.includes(tx.senado.etiqueta), "Falta el aviso del Senado");
-  assert.ok(!/<meta name="robots"[^>]*noindex/.test(html) && !html.includes("Versión de prueba"));
-  for (const g of a.grupos) assert.ok(html.includes(`data-grupo="${g.id}"`), g.id);
+test("asistencia a las sesiones (#200, #223): una página por cámara, con botones, columnas, listas y enlaces desde Rankings, Estadísticas y las fichas", () => {
   assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.asistencia}"`), "Falta la sección en la metodología");
   const listas = leer(rutas.rankings());
-  const tarjeta = listas.indexOf(`<aside class="enlace-asistencia"`);
-  assert.ok(tarjeta > listas.indexOf(`id="${rutas.anclasRankings.ausentes}"`) && tarjeta < listas.indexOf(`id="${rutas.anclasRankings.presentes}"`), "La tarjeta va debajo de la lista de ausentes");
-  for (const desde of [rutas.rankings(), rutas.estadisticas(), rutas.sesionesSinQuorum()]) assert.ok(leer(desde).includes(`href="${url}"`), `${desde} no enlaza la página`);
+  for (const camara of ["senadores", "diputados"]) {
+    const url = rutas.asistencia(camara);
+    const html = leer(url);
+    const a = asistencia(camara);
+    assert.equal([...html.matchAll(/<span class="columna /g)].length, a.sesiones.length, url);
+    assert.ok(!/<meta name="robots"[^>]*noindex/.test(html) && !html.includes("Versión de prueba"));
+    assert.ok(html.indexOf(`href="${rutas.asistencia("senadores")}"`) < html.indexOf(`href="${rutas.asistencia("diputados")}"`), "Primero va el Senado");
+    for (const g of a.grupos) assert.ok(html.includes(`data-grupo="${g.id}"`), g.id);
+    const tarjeta = listas.indexOf(`titulo-enlace-asistencia-${camara}`);
+    assert.ok(tarjeta > listas.indexOf(`id="${rutas.anclasRankings.ausentes}"`) && tarjeta < listas.indexOf(`id="${rutas.anclasRankings.presentes}"`), "La tarjeta va debajo de la lista de ausentes");
+    for (const desde of [rutas.rankings(), rutas.estadisticas()]) assert.ok(leer(desde).includes(`href="${url}"`), `${desde} no enlaza ${url}`);
+  }
+  assert.ok(leer(rutas.sesionesSinQuorum()).includes(`href="${rutas.asistencia()}"`));
   for (const p of legisladores()) {
     const bloque = ficha(p).bloques.find((b) => b.periodoVigente);
-    const cifra = bloque && asistenciaDe(bloque.id).find((c) => c.id === "comenzaron");
+    const camara = /SENADORES/i.test(bloque?.camara) ? "senadores" : "diputados";
+    const cifra = bloque && asistenciaDe(bloque.id, camara).find((c) => c.id === "comenzaron");
     const pagina = leer(p.url);
     assert.equal(pagina.includes("data-asistencia"), Boolean(cifra), p.url);
-    if (cifra) assert.ok(pagina.includes(`>${cifra.presentes} de ${cifra.total} (`) && pagina.includes(rutas.asistenciaDeDiputado(bloque.id)), p.url);
+    if (cifra) assert.ok(pagina.includes(`>${cifra.presentes} de ${cifra.total} (`) && pagina.includes(rutas.asistenciaDe(bloque.id, camara)), p.url);
   }
 });
 
@@ -529,7 +532,7 @@ test('rankings, más "rebeldes": cifras con su denominador, enlaces, fotos, mín
   // "rebeldes" solo entre comillas (angulares, rectas o tipográficas), como apodo. "ausentes" y "presentes", nunca (#190):
   // el registro oficial dice quién figura como AUSENTE, no quién estaba en la sesión. La tarjeta que lleva a la asistencia
   // a las sesiones (#200) sí las usa, porque la planilla habla de la sesión.
-  const visible = sinApodos(decodificar(completa.replace(/<header[\s\S]*?<\/header>/, " ").replace(/<aside class="enlace-asistencia[^]*?<\/aside>/, " ").replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")));
+  const visible = sinApodos(decodificar(completa.replace(/<header[\s\S]*?<\/header>/, " ").replace(/<aside class="enlace-asistencia[^]*?<\/aside>/g, " ").replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")));
   const calificativo = visible.match(/.{0,30}\b(mejor|peor|ranking|puesto|campe[oó]n|rebelde|d[ií]scolo|traici[oó]n|leal|vago|falt[oó]n)\b.{0,20}/i);
   assert.ok(!calificativo, `"${calificativo?.[0]}"`);
   const ausentes = visible.match(/.{0,30}\b(ausentes|presentes)\b.{0,20}/);
@@ -840,7 +843,8 @@ test("ningún texto propio presenta AUSENTE como asistencia, faltas o inasistenc
       .replace(new RegExp(`<h2[^>]*id="${rutas.anclasMetodologia.asistencia}"[^]*?(?=<h2)`), " ")
       // Los salarios (#52) hablan de los meses que faltan en las nóminas, no de personas.
       .replace(new RegExp(`<h2[^>]*id="${rutas.anclasMetodologia.salarios}"[^]*?(?=<h2)`), " ")
-      .replaceAll(textos.asistencia.pagina.titulo, " ");
+      .replaceAll(textos.asistencia.pagina.titulo, " ")
+      .replaceAll(textos.asistencia.senado.titulo, " ");
   const aclaraciones = [...new Set(todosLosTextos(textos.rankings).flatMap((t) => unEspacio(t).match(/\([^()]*\bno\b[^()]*\)/gi) ?? []))];
   const urls = [rutas.inicio(), rutas.metodologia(), rutas.legisladores(), rutas.votacionesNominales(), rutas.coincidencia(), rutas.parecidos(), rutas.partidos(), rutas.rankings(), rutas.documentacionApi(), rutas.documentacionMcp(), ...paginasDeVotaciones(), ...algunasVotaciones(), ...legisladores().map((p) => p.url)];
   for (const url of urls) {

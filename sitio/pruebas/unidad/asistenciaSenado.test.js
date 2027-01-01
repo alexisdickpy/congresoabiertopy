@@ -1,0 +1,52 @@
+// Asistencia a las sesiones del Senado (#223). Va aparte de la de Diputados: la tarea semanal publica cada archivo si pasa su prueba.
+import assert from "node:assert/strict";
+import test from "node:test";
+import { asistencia, graficosDe, motivoDe } from "../../src/lib/asistencia.js";
+import { legisladores } from "../../src/lib/legisladores.js";
+import { resumir } from "../../src/lib/personaAsistencia.js";
+
+const a = asistencia("senadores");
+
+test("un solo grupo de sesiones, 45 bancas y quórum de 23", () => {
+  assert.deepEqual([a.bancas, a.quorum, a.grupos.map((g) => g.id)], [45, 23, ["comenzaron"]]);
+  assert.ok(a.sesiones.length >= 201);
+});
+
+test("nadie figura de dos formas en una sesión, y nunca hay más nombres que bancas y reemplazos", () => {
+  for (const s of a.sesiones) {
+    const todos = [...s.presentes, ...s.ausentes, ...s.contradichos];
+    assert.equal(new Set(todos).size, todos.length, s.fecha);
+    assert.ok(todos.length >= 30 && todos.length <= 47, `${s.fecha}: ${todos.length}`);
+  }
+});
+
+test("solo se nombra a senadores", () => {
+  const conFicha = new Set(legisladores().flatMap((p) => p.periodos ?? []).map((x) => x.idLegislador ?? x.id));
+  assert.ok(a.personas.length >= 45);
+  if (conFicha.size) for (const p of a.personas) assert.ok(conFicha.has(p.id), p.nombre);
+});
+
+test("el detalle de cada senador da las mismas cifras que las listas", () => {
+  const datos = JSON.parse(JSON.stringify(a.paraNavegador()));
+  const [g] = a.grupos;
+  for (const p of a.personas) {
+    const [r] = resumir(datos, p.id);
+    const fila = [...g.porAusencias, ...g.bajoMinimo].find((x) => x.id === p.id);
+    assert.deepEqual([r.presentes, r.total], [fila?.presentes ?? 0, fila?.total ?? 0], p.nombre);
+  }
+});
+
+test("el gráfico va por año, del último al primero, y no pierde sesiones", () => {
+  const graficos = graficosDe(a.sesiones);
+  assert.equal(graficos.reduce((n, g) => n + g.sesiones.length, 0), a.sesiones.length);
+  assert.deepEqual(graficos.map((g) => g.anio), [...graficos.map((g) => g.anio)].sort().reverse());
+  for (const g of graficos) assert.ok(g.sesiones[0].rotulo && g.sesiones.every((s) => s.fecha.startsWith(g.anio)), g.anio);
+  assert.equal(graficosDe(a.sesiones.slice(0, 50)).length, 1);
+});
+
+test("cada motivo del Senado tiene su grupo", () => {
+  assert.equal(motivoDe("sin acta publicada"), "sinActa");
+  assert.equal(motivoDe("el acta es de otra sesión: dice 4/12"), "deOtra");
+  assert.equal(motivoDe("el acta no se puede leer"), "noSeLee");
+  assert.equal(motivoDe("el acta no nombra a los presentes"), "noSeLee");
+});

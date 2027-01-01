@@ -12,7 +12,7 @@ test("se cuentan presencias y ausencias, y los empates van por nombre", () => {
 });
 
 test("cada planilla nombra una vez a los 80 diputados", () => {
-  for (const s of asistencia().sesiones) assert.equal(new Set([...s.presentes, ...s.ausentes]).size, BANCAS, s.id);
+  for (const s of asistencia().sesiones) assert.equal(new Set([...s.presentes, ...s.ausentes]).size, BANCAS.diputados, s.id);
 });
 
 test("los dos grupos de sesiones no se mezclan", () => {

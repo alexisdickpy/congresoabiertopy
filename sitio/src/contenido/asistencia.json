@@ -2,6 +2,11 @@
   "pagina": {
     "titulo": "Asistencia a las sesiones de Diputados",
     "descripcion": "Presentes y ausentes en las sesiones de la Cámara de Diputados de Paraguay, según las planillas de asistencia que publica la Cámara.",
+    "camaras": {
+      "elegir": "Elegir una cámara",
+      "senadores": "Senado",
+      "diputados": "Diputados"
+    },
     "intro": "Quiénes figuran presentes o ausentes en la planilla oficial de cada sesión, desde el {desde} hasta el {hasta}.",
     "aviso": "**La planilla no dice por qué alguien no estuvo:** puede haber un permiso, una enfermedad o un viaje oficial. Tampoco es lo mismo que las [ausencias en votaciones nominales]({rankings}), que se cuentan voto por voto.",
     "grafico": {
@@ -13,11 +18,15 @@
       "promedio": "{n} presentes en promedio, en {sesiones} sesiones",
       "globo": "{presentes} presentes y {ausentes} ausentes",
       "ver": "Ver las {n} sesiones y sus planillas",
-      "planilla": "planilla"
+      "planilla": "planilla",
+      "ninguna": "",
+      "elegirAnio": "Elegir un año",
+      "delAnio": "{n} de {bancas} presentes en promedio ({porcentaje}), en {sesiones} sesiones"
     },
     "tipos": {
       "ORDINARIA": "ordinaria",
-      "EXTRAORDINARIA": "extraordinaria"
+      "EXTRAORDINARIA": "extraordinaria",
+      "PREPARATORIA": "preparatoria"
     },
     "listas": {
       "titulo": "Diputado por diputado",
@@ -75,20 +84,14 @@
         "**Sesiones sin quórum:** aquí hay menos que en [Sesiones sin quórum en Diputados]({sesiones}), porque solo se cuentan las que tienen una planilla que se puede usar."
       ]
     },
-    "senado": {
-      "etiqueta": "Senado: en construcción.",
-      "texto": "Por ahora esta página cubre solo Diputados. Las actas del Senado nombran a los presentes al comenzar cada sesión, pero todavía no pudimos revisarlas. Si sirven para este recuento, irán aparte, sin comparar las cámaras."
-    },
     "enlaces": "[Cómo se calcula]({metodologia}) · [Descargar los datos]({datos})",
     "enOtrasPaginas": {
       "titulo": "Asistencia a las sesiones de Diputados",
       "texto": "Quiénes figuran presentes o ausentes en la planilla oficial de cada sesión, desde el {desde} hasta el {hasta}.",
-      "cifra": "{n} de {bancas}",
       "cifraTexto": "diputados presentes en promedio, en las {sesiones} sesiones que comenzaron y tienen una planilla que se puede usar",
       "enlace": "Ver la asistencia de cada diputado",
       "rankingsEtiqueta": "Además de los votos",
       "rankingsTexto": "Quiénes figuran más veces presentes y ausentes en las **sesiones**, según las planillas oficiales. Es otra cifra: las listas de esta página cuentan **votaciones**.",
-      "rankingsSenado": "Senado: en construcción.",
       "boton": "Ver la asistencia"
     },
     "ficha": {
@@ -97,6 +100,66 @@
       "sinQuorum": "Presente en las que no comenzaron por falta de quórum",
       "nota": "Sesiones con una planilla oficial que se puede usar, desde el {desde}. La planilla no dice por qué alguien no estuvo.",
       "enlace": "Ver sesión por sesión"
+    }
+  },
+  "senado": {
+    "titulo": "Asistencia a las sesiones del Senado",
+    "descripcion": "Presentes y ausentes en las sesiones de la Cámara de Senadores de Paraguay, según las actas oficiales de cada sesión.",
+    "intro": "Quiénes figuran presentes o ausentes en el acta oficial de cada sesión, desde el {desde} hasta el {hasta}.",
+    "aviso": "**El acta no dice por qué alguien no estuvo:** puede haber un permiso, una enfermedad o un viaje oficial. Tampoco es lo mismo que las [ausencias en votaciones nominales]({rankings}), que se cuentan voto por voto.",
+    "grafico": {
+      "titulo": "Cuántos senadores estuvieron",
+      "nota": "Cada columna es una sesión. La línea marca el quórum: con menos de {quorum} de los {bancas} senadores no se puede sesionar.",
+      "comenzaron": "Presentes según el acta",
+      "ver": "Ver las {n} sesiones y sus actas",
+      "planilla": "acta",
+      "ninguna": "Ninguna de estas sesiones comenzó con menos. Las que no llegaron a comenzar por falta de quórum todavía no están aquí."
+    },
+    "listas": {
+      "titulo": "Senador por senador",
+      "notas": {
+        "comenzaron": "Las {n} sesiones con un acta que se puede usar. Presente es quien el acta nombra al empezar. No dice si llegó más tarde ni si se retiró antes."
+      },
+      "todos": "Ver los {n} senadores, de más a menos ausencias"
+    },
+    "persona": {
+      "titulo": "Buscar un senador",
+      "etiqueta": "Senador",
+      "nota": "Cada cuadro es una sesión, de la más antigua a la más nueva. Al tocarlo se descarga el acta oficial.",
+      "marcas": {
+        "P": "Presente",
+        "A": "Ausente",
+        "-": "No figura en el acta, o figura de las dos formas"
+      }
+    },
+    "faltan": {
+      "motivos": {
+        "sinActa": "Todavía no tienen acta publicada",
+        "deOtra": "El acta enlazada dice otra fecha",
+        "noSeLee": "El acta no se puede leer o no nombra a los presentes"
+      }
+    },
+    "metodo": {
+      "puntos": [
+        "**Fuente:** las actas que el Senado publica en cada [sesión de SILpy]({fuente}), el sistema de información legislativa del Congreso. Leídas el {leido}. Se revisan una vez por semana.",
+        "**Presente** es quien el acta nombra al empezar, incluido quien preside. **Ausente** es quien el acta nombra como tal, casi siempre “con aviso”.",
+        "**No deducimos nada:** si el acta no nombra a alguien, no lo contamos como ausente. Si lo pone en las dos listas, tampoco se cuenta en esa sesión.",
+        "**Comparación con los votos:** revisamos cada ausencia contra las votaciones nominales de esa sesión en los datos abiertos. En {votaron} de las {ausencias} la persona figura votando.",
+        "**Partido:** el actual, según los datos abiertos del Congreso.",
+        "**Quórum:** la mitad más uno del total de la Cámara (Constitución, artículo 185).",
+        "**No se compara con Diputados:** cada cámara registra la asistencia a su manera."
+      ]
+    },
+    "enOtrasPaginas": {
+      "titulo": "Asistencia a las sesiones del Senado",
+      "texto": "Quiénes figuran presentes o ausentes en el acta oficial de cada sesión, desde el {desde} hasta el {hasta}.",
+      "cifraTexto": "senadores presentes en promedio, en las {sesiones} sesiones con un acta que se puede usar",
+      "enlace": "Ver la asistencia de cada senador",
+      "rankingsTexto": "Quiénes figuran más veces presentes y ausentes en las **sesiones**, según las actas oficiales. Es otra cifra: las listas de esta página cuentan **votaciones**."
+    },
+    "ficha": {
+      "comenzaron": "Presente en las sesiones del Senado",
+      "nota": "Sesiones con un acta oficial que se puede usar, desde el {desde}. El acta no dice por qué alguien no estuvo."
     }
   }
 }
