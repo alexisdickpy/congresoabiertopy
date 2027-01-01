@@ -18,7 +18,10 @@
       "promedio": "{n} presentes en promedio, en {sesiones} sesiones",
       "globo": "{presentes} presentes y {ausentes} ausentes",
       "ver": "Ver las {n} sesiones y sus planillas",
-      "planilla": "planilla"
+      "planilla": "planilla",
+      "ninguna": "",
+      "elegirAnio": "Elegir un año",
+      "delAnio": "{n} de {bancas} presentes en promedio ({porcentaje}), en {sesiones} sesiones"
     },
     "tipos": {
       "ORDINARIA": "ordinaria",
@@ -85,7 +88,6 @@
     "enOtrasPaginas": {
       "titulo": "Asistencia a las sesiones de Diputados",
       "texto": "Quiénes figuran presentes o ausentes en la planilla oficial de cada sesión, desde el {desde} hasta el {hasta}.",
-      "cifra": "{n} de {bancas}",
       "cifraTexto": "diputados presentes en promedio, en las {sesiones} sesiones que comenzaron y tienen una planilla que se puede usar",
       "enlace": "Ver la asistencia de cada diputado",
       "rankingsEtiqueta": "Además de los votos",
@@ -107,10 +109,11 @@
     "aviso": "**El acta no dice por qué alguien no estuvo:** puede haber un permiso, una enfermedad o un viaje oficial. Tampoco es lo mismo que las [ausencias en votaciones nominales]({rankings}), que se cuentan voto por voto.",
     "grafico": {
       "titulo": "Cuántos senadores estuvieron",
-      "nota": "Cada columna es una sesión. Para sesionar hacen falta {quorum} de los {bancas} senadores.",
+      "nota": "Cada columna es una sesión. La línea marca el quórum: con menos de {quorum} de los {bancas} senadores no se puede sesionar.",
       "comenzaron": "Presentes según el acta",
       "ver": "Ver las {n} sesiones y sus actas",
-      "planilla": "acta"
+      "planilla": "acta",
+      "ninguna": "Ninguna de estas sesiones comenzó con menos. Las que no llegaron a comenzar por falta de quórum todavía no están aquí."
     },
     "listas": {
       "titulo": "Senador por senador",

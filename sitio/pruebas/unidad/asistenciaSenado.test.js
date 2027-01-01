@@ -1,7 +1,7 @@
 // Asistencia a las sesiones del Senado (#223). Va aparte de la de Diputados: la tarea semanal publica cada archivo si pasa su prueba.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { asistencia, motivoDe } from "../../src/lib/asistencia.js";
+import { asistencia, graficosDe, motivoDe } from "../../src/lib/asistencia.js";
 import { legisladores } from "../../src/lib/legisladores.js";
 import { resumir } from "../../src/lib/personaAsistencia.js";
 
@@ -34,6 +34,14 @@ test("el detalle de cada senador da las mismas cifras que las listas", () => {
     const fila = [...g.porAusencias, ...g.bajoMinimo].find((x) => x.id === p.id);
     assert.deepEqual([r.presentes, r.total], [fila?.presentes ?? 0, fila?.total ?? 0], p.nombre);
   }
+});
+
+test("el gráfico va por año, del último al primero, y no pierde sesiones", () => {
+  const graficos = graficosDe(a.sesiones);
+  assert.equal(graficos.reduce((n, g) => n + g.sesiones.length, 0), a.sesiones.length);
+  assert.deepEqual(graficos.map((g) => g.anio), [...graficos.map((g) => g.anio)].sort().reverse());
+  for (const g of graficos) assert.ok(g.sesiones[0].rotulo && g.sesiones.every((s) => s.fecha.startsWith(g.anio)), g.anio);
+  assert.equal(graficosDe(a.sesiones.slice(0, 50)).length, 1);
 });
 
 test("cada motivo del Senado tiene su grupo", () => {

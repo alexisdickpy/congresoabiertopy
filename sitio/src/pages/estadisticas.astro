@@ -5,11 +5,13 @@ import Base from "../layouts/Base.astro";
 import AutoresConLeyes from "../components/AutoresConLeyes.astro";
 import BarrasCifras from "../components/BarrasCifras.astro";
 import CuadrosSesiones from "../components/CuadrosSesiones.astro";
+import AnilloCifra from "../components/AnilloCifra.astro";
 import Hemiciclo from "../components/Hemiciclo.astro";
 import ResumenProyectos from "../components/ResumenProyectos.astro";
 import { periodos } from "../lib/datos.js";
 import { asistencia } from "../lib/asistencia.js";
 import { CANTIDAD_AUTORES, estadisticas } from "../lib/estadisticas.js";
+import { proporcion } from "../lib/ficha.js";
 import { fechaCorta, sesionesDiputados } from "../lib/sesiones.js";
 import * as rutas from "../lib/rutas.js";
 import { textosAsistencia } from "../lib/textosAsistencia.js";
@@ -63,7 +65,7 @@ const numero = (n: number) => n.toLocaleString("es-PY");
       <>
         <h2>{txa.titulo}</h2>
         <p class="lectura">{fill(txa.texto, { desde: fechaCorta(a.desde), hasta: fechaCorta(a.hasta) })}</p>
-        <p class="lectura"><strong class="promedio">{fill(txa.cifra, { n: g.promedio, bancas: a.bancas })}</strong> {fill(txa.cifraTexto, { sesiones: g.cantidad })}</p>
+        <ul class="anillo-asistencia"><AnilloCifra etiqueta={fill(txa.cifraTexto, { sesiones: g.cantidad })} cifra={proporcion(g.promedio, a.bancas)} /></ul>
         <p><a href={rutas.asistencia(camara)}>{txa.enlace}</a></p>
       </>
     ))}
@@ -128,8 +130,11 @@ const numero = (n: number) => n.toLocaleString("es-PY");
   h3 {
     margin-top: 0;
   }
-  .promedio {
-    font-size: var(--tamano-titulo-2);
+  .anillo-asistencia {
+    max-width: 32rem;
+    margin: var(--espacio-4) 0;
+    padding: 0;
+    list-style: none;
   }
   .nota {
     margin-top: var(--espacio-3);

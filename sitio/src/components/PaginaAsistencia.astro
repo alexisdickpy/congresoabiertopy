@@ -3,7 +3,7 @@
 // planillas, y las sesiones que no comenzaron por falta de quórum van aparte. En el Senado (#223) sale de sus actas.
 import Base from "../layouts/Base.astro";
 import ListaAsistencia from "./ListaAsistencia.astro";
-import { asistencia, EN_LISTA } from "../lib/asistencia.js";
+import { asistencia, EN_LISTA, graficosDe } from "../lib/asistencia.js";
 import { crudo, fill, md } from "../lib/contenido.js";
 import * as rutas from "../lib/rutas.js";
 import { textosAsistencia } from "../lib/textosAsistencia.js";
@@ -13,6 +13,9 @@ interface Props {
 const { camara } = Astro.props;
 const tx = textosAsistencia(camara) as any;
 const a = asistencia(camara);
+const graficos = graficosDe(a.sesiones);
+const bajoQuorum = a.sesiones.some((s: any) => s.presentes.length < a.quorum);
+const porcentaje = new Intl.NumberFormat("es-PY", { style: "percent", maximumFractionDigits: 0 });
 type Grupo = "comenzaron" | "sinQuorum";
 const fecha = (iso: string) => iso.split("-").reverse().join("/");
 const tipo = (t: string) => tx.tipos[t as keyof typeof tx.tipos];
@@ -34,26 +37,36 @@ const metodo = { fuente: crudo(camara === "senadores" ? "https://silpy.congreso.
   <div class="asistencia" data-datos={rutas.asistenciaDatos(camara)} data-quien={rutas.parametroQuien} data-textos={JSON.stringify({ ...tx.persona, tipos: tx.tipos, grupos: { comenzaron: tx.grafico.comenzaron, sinQuorum: tx.grafico.sinQuorum } })}>
     <section aria-labelledby="general">
       <h2 id="general">{tx.grafico.titulo}</h2>
-      <p class="chico texto-suave lectura">{fill(tx.grafico.nota, { quorum: a.quorum, bancas: a.bancas })}</p>
+      <p class="chico texto-suave lectura">{fill(tx.grafico.nota, { quorum: a.quorum, bancas: a.bancas })}{!bajoQuorum && ` ${tx.grafico.ninguna}`}</p>
       <ul class="leyenda">
         {a.grupos.map((g: any) => <li><i class={`g-${g.id}`}></i><span><strong>{tx.grafico[g.id as Grupo]}</strong><span class="chico texto-suave">{fill(tx.grafico.promedio, { n: g.promedio, sesiones: g.cantidad })}</span></span></li>)}
         <li><i class="linea"></i><strong>{fill(tx.grafico.quorum, { quorum: a.quorum })}</strong></li>
       </ul>
+      {graficos.length > 1 && (
+        <div class="selector anios" role="group" aria-label={tx.grafico.elegirAnio} hidden>
+          {graficos.map((g: any) => <button type="button" data-anio={g.anio}>{g.anio}</button>)}
+        </div>
+      )}
+      {graficos.map((g: any) => (
+      <div data-grafico={g.anio ?? ""}>
+      {g.anio && <p class="del-anio"><strong>{g.anio}:</strong> {fill(tx.grafico.delAnio, { n: Math.round(g.promedio), bancas: a.bancas, porcentaje: porcentaje.format(g.promedio / a.bancas), sesiones: g.sesiones.length })}</p>}
       <div class="grafico" style={`--quorum:${(a.quorum / a.bancas) * 100}%`}>
         <ol class="sesiones">
-          {a.sesiones.map((s: any, i: number) => {
+          {g.sesiones.map((s: any) => {
             const cuantos = fill(tx.grafico.globo, { presentes: s.presentes.length, ausentes: s.ausentes.length });
             return (
               <li data-globo={`${fecha(s.fecha)}, ${tipo(s.tipo)}\n${cuantos}\n${tx.grafico[s.grupo as Grupo]}`}>
                 <span class="solo-lectores">{fecha(s.fecha)}, {tipo(s.tipo)}: {cuantos}</span>
                 <span class={`columna g-${s.grupo}`} aria-hidden="true" style={`height:${(s.presentes.length / a.bancas) * 100}%`}></span>
-                {(i === 0 || a.sesiones[i - 1].fecha.slice(0, 4) !== s.fecha.slice(0, 4)) && <span class="anio" aria-hidden="true">{s.fecha.slice(0, 4)}</span>}
+                {s.rotulo && <span class="anio" aria-hidden="true">{s.rotulo}</span>}
               </li>
             );
           })}
         </ol>
-        <span class="quorum" aria-hidden="true"></span>
+        <span class="quorum" aria-hidden="true">{g.anio && <span>{fill(tx.grafico.quorum, { quorum: a.quorum })}</span>}</span>
       </div>
+      </div>
+      ))}
       <details>
         <summary>{fill(tx.grafico.ver, { n: a.sesiones.length })}</summary>
         <ul class="listado chico">
@@ -122,7 +135,7 @@ const metodo = { fuente: crudo(camara === "senadores" ? "https://silpy.congreso.
 
   const raiz = document.querySelector<HTMLElement>(".asistencia")!;
   const tx = JSON.parse(raiz.dataset.textos!);
-  const eleccion = raiz.querySelector<HTMLElement>(".selector")!;
+  const eleccion = raiz.querySelector<HTMLElement>(".selector:not(.anios)")!;
   const botones = [...eleccion.querySelectorAll<HTMLButtonElement>("[data-ver]")];
   const elegir = (id: string) => {
     for (const b of botones) b.setAttribute("aria-pressed", String(b.dataset.ver === id));
@@ -131,6 +144,19 @@ const metodo = { fuente: crudo(camara === "senadores" ? "https://silpy.congreso.
   elegir(botones[0].dataset.ver!);
   eleccion.hidden = eleccion.hasAttribute("data-uno");
   for (const b of botones) b.addEventListener("click", () => elegir(b.dataset.ver!));
+
+  // Un año a la vez, empezando por el último. Sin JavaScript se ven todos.
+  const anios = raiz.querySelector<HTMLElement>(".anios");
+  if (anios) {
+    const suyos = [...anios.querySelectorAll<HTMLButtonElement>("[data-anio]")];
+    const elegirAnio = (anio: string) => {
+      for (const b of suyos) b.setAttribute("aria-pressed", String(b.dataset.anio === anio));
+      for (const g of raiz.querySelectorAll<HTMLElement>("[data-grafico]")) g.hidden = g.dataset.grafico !== anio;
+    };
+    elegirAnio(suyos[0].dataset.anio!);
+    anios.hidden = false;
+    for (const b of suyos) b.addEventListener("click", () => elegirAnio(b.dataset.anio!));
+  }
 
   const form = raiz.querySelector<HTMLFormElement>(".buscar-persona")!;
   const select = form.querySelector("select")!;
@@ -312,6 +338,22 @@ const metodo = { fuente: crudo(camara === "senadores" ? "https://silpy.congreso.
   }
   .asistencia .selector[hidden] {
     display: none;
+  }
+  .asistencia .selector.anios:not([hidden]) {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    max-width: calc(2 * var(--ancho-selector-doble));
+  }
+  .asistencia .quorum > span {
+    position: absolute;
+    right: 0;
+    bottom: var(--espacio-1);
+    padding: 0 var(--espacio-2);
+    border-radius: var(--radio);
+    background: var(--color-fondo);
+    font-size: var(--tamano-minimo);
+    font-weight: var(--peso-fuerte);
   }
   .asistencia .selector button {
     border-color: var(--color-borde-fuerte);

@@ -4497,6 +4497,16 @@ content:
               - name: planilla
                 label: "planilla"
                 type: string
+              - name: ninguna
+                label: "Aclaración si ninguna sesión tuvo menos que el quórum"
+                type: text
+              - name: elegirAnio
+                label: "Elegir un año"
+                type: string
+              - name: delAnio
+                label: "{n} de {bancas} presentes en promedio ({porcentaje}), en {sesi…"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {bancas}, {porcentaje}, {sesiones}."
           - name: tipos
             label: "tipos"
             type: object
@@ -4662,10 +4672,6 @@ content:
                 label: "Quiénes figuran presentes o ausentes en la planilla oficial de …"
                 type: text
                 description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}, {hasta}."
-              - name: cifra
-                label: "{n} de {bancas}"
-                type: string
-                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {bancas}."
               - name: cifraTexto
                 label: "diputados presentes en promedio, en las {sesiones} sesiones que…"
                 type: text
@@ -4741,6 +4747,9 @@ content:
               - name: planilla
                 label: "acta"
                 type: string
+              - name: ninguna
+                label: "Ninguna de estas sesiones comenzó con menos. Las que no llegar…"
+                type: text
           - name: listas
             label: "listas"
             type: object

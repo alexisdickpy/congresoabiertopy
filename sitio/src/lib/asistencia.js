@@ -121,6 +121,22 @@ export function asistencia(camara = "diputados") {
   return guardado[camara];
 }
 
+/** Más columnas que estas no se distinguen en un gráfico: se separa por año. */
+const EN_UN_GRAFICO = 120;
+
+/** Un gráfico con todas las sesiones, o uno por año, del último al primero: [{ anio, sesiones: [{ …sesión, rotulo }], promedio }]. */
+export function graficosDe(sesiones) {
+  const anioDe = (s) => s.fecha.slice(0, 4);
+  const mes = (s) => new Intl.DateTimeFormat("es", { month: "short", timeZone: "UTC" }).format(new Date(s.fecha));
+  const trimestre = (s) => Math.floor((Number(s.fecha.slice(5, 7)) - 1) / 3);
+  const rotular = (lista, parte, rotulo) => lista.map((s, i) => ({ ...s, rotulo: i === 0 || parte(lista[i - 1]) !== parte(s) ? rotulo(s) : null }));
+  if (sesiones.length <= EN_UN_GRAFICO) return [{ anio: null, sesiones: rotular(sesiones, anioDe, anioDe) }];
+  return [...new Set(sesiones.map(anioDe))].reverse().map((anio) => {
+    const suyas = sesiones.filter((s) => anioDe(s) === anio);
+    return { anio, sesiones: rotular(suyas, trimestre, mes), promedio: suyas.reduce((n, s) => n + s.presentes.length, 0) / suyas.length };
+  });
+}
+
 /** Las cifras de alguien para su ficha: [{ id, presentes, total }], o vacío si no figura en ninguna planilla o acta de esa cámara. */
 export function asistenciaDe(idLegislador, camara = "diputados") {
   return asistencia(camara).grupos.flatMap((g) => {
