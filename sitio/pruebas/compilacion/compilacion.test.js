@@ -21,6 +21,8 @@ import { parecidos } from "../../src/lib/parecidos.js";
 import { asistencia, asistenciaDe } from "../../src/lib/asistencia.js";
 import { guaranies, salarioDe } from "../../src/lib/salarios.js";
 import { viajes, viajesDe } from "../../src/lib/viajes.js";
+import { declaracionesDe } from "../../src/lib/declaraciones.js";
+import { perfilTematico } from "../../src/lib/perfilLegislador.js";
 import { graficos } from "../../src/lib/viajesGraficos.js";
 import { masVotaciones } from "../../src/lib/masVotaciones.js";
 import { videos } from "../../src/lib/grabaciones.js";
@@ -382,7 +384,7 @@ test("coincidencia de votos: un bloque por grupo, cifras con su denominador, fó
   const visible = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ");
   const calificativo = visible.match(/.{0,30}\b(mejor|peor|ranking|puesto|campe[oó]n|aliado|enemigo|traici[oó]n|leal)\b.{0,20}/i);
   assert.ok(!calificativo, `"${calificativo?.[0]}"`);
-  assert.ok(texto(rutas.legisladores()).includes(`href="${rutas.coincidencia()}"`));
+  assert.ok(texto(rutas.partidos()).includes(`href="${rutas.coincidencia()}"`));
   assert.ok(texto(rutas.votacionesNominales()).includes(`href="${rutas.coincidencia()}"`));
 });
 
@@ -1476,12 +1478,33 @@ test("diseño: composición en la portada, estadísticas en el menú y listas la
   assert.ok(!leer(rutas.votosPorTema("salud")).includes("Por bancada"), "Votos por tema no lleva bancadas");
 });
 
+test("legisladores: vistas previas con las cifras de la página completa, antes de la lista (#249)", () => {
+  const html = leer(rutas.legisladores());
+  const marcas = [`href="#${rutas.anclaListaLegisladores}"`, 'data-vista-previa="parecidos"', 'data-vista-previa="apoyo"', 'data-vista-previa="declaraciones"', `id="${rutas.anclaListaLegisladores}"`, 'id="filtro-legisladores"'].map((m) => html.indexOf(m));
+  assert.ok(marcas.every((x, i) => x > 0 && (i === 0 || x > marcas[i - 1])), marcas.join());
+  const datos = (url, id) => JSON.parse(leer(url).match(new RegExp(`id="${id}">([^]*?)</script>`))[1]);
+  assert.deepEqual(datos(rutas.legisladores(), "datos-parecidos"), datos(rutas.inicio(), "datos-parecidos"));
+  const [previa, completa] = [rutas.legisladores(), rutas.parecidos()].map((url) => datos(url, "datos-apoyo").camaras);
+  for (const clave of ["senado", "diputados"]) {
+    assert.deepEqual(Object.keys(previa[clave].vistas), ["consolidado"]);
+    assert.deepEqual(previa[clave].vistas.consolidado, completa[clave].vistas.consolidado);
+    assert.deepEqual(previa[clave].personas, completa[clave].personas);
+  }
+  const apoyoPrevio = texto(rutas.legisladores()).split('data-vista-previa="apoyo"')[1].split('data-vista-previa="declaraciones"')[0];
+  assert.ok(apoyoPrevio.includes(`href="${rutas.apoyo()}"`) && apoyoPrevio.includes("data-grupo-apoyo") && !apoyoPrevio.includes(`<summary>${fijo(textos.apoyo.pagina.verVotaciones)}`));
+  const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(ids).size, ids.length, "Hay identificadores repetidos");
+});
+
 test("ajustes de páginas (#98): tarjetas de enlace, 5 votaciones ajustadas por cámara y textos nuevos", () => {
   const periodo = periodos().find((p) => p.vigente).id;
   const tarjetas = (html) => [...html.matchAll(/<a class="tarjeta-enlace" href="([^"]+)"/g)].map((m) => m[1]);
   const legis = texto(rutas.legisladores());
-  assert.deepEqual(tarjetas(legis), [rutas.parecidos(), rutas.apoyo(), rutas.coincidencia(), rutas.proyectosPresentados(), rutas.votacionesNominales(), rutas.mapaDiputados()]);
-  assert.ok(legis.includes(fijo(textos.legisladores.listado.vistaCoincidenciaDescripcion)));
+  // En Legisladores, botones arriba: uno por sección de la página, que tiene que existir, y uno por página relacionada.
+  const botones = [...legis.split("data-secciones")[1].split("</nav>")[0].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(botones.length, 7);
+  for (const url of botones) assert.ok(url.startsWith("#") ? legis.includes(`id="${url.slice(1)}"`) : existsSync(pagina(url)), url);
+  assert.deepEqual(tarjetas(legis), []);
 
   const vot = texto(rutas.votaciones());
   const { anios } = votacionesDelPeriodo(periodo);
@@ -1628,7 +1651,6 @@ test("la ficha muestra el salario de quien figura en la nómina de su cámara", 
     assert.ok(pagina.includes(`id="${rutas.anclaSalario}"`), p.url);
     for (const x of [s.mensual, s.acumulado]) assert.ok(pagina.includes(`>${guaranies(x.presupuestado)}<`), p.url);
     assert.ok(pagina.includes(s.mensual.nomina.replaceAll("&", "&#38;")) || pagina.includes(s.mensual.nomina), p.url);
-    assert.ok(pagina.includes(textos.legisladores.salario.declaracion.titulo), p.url);
   }
 });
 
@@ -1756,4 +1778,32 @@ test("el chat está en la portada, justo antes del cuadro para colaborar (#245)"
 
 test("la burbuja de chat está en todas las páginas, oculta hasta que haya JavaScript (#245)", () => {
   for (const url of todasLasPaginas()) assert.match(leer(url), /<div class="burbuja" hidden data-direccion="\/chat\/\?ventana"/, url);
+});
+
+test("las declaraciones juradas están en su página, en Legisladores y en cada ficha, sin cédulas ni montos (#46)", () => {
+  const html = leer(rutas.declaracionesJuradas());
+  assert.ok(!/<meta name="robots"[^>]*noindex/.test(html));
+  for (const camara of ["senado", "diputados"]) assert.ok(html.includes(`data-seccion="${camara}"`), camara);
+  for (const [, url] of html.matchAll(/href="(\/legisladores\/[^"]+\/)"/g)) assert.ok(existsSync(pagina(url)), url);
+  assert.doesNotMatch(html, /cedula=|G\. \d/);
+  assert.ok(leer(rutas.legisladores()).includes(`href="${rutas.declaracionesJuradas()}"`));
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.declaraciones}"`), "Sin la sección en la metodología");
+  for (const p of legisladores()) {
+    const bloque = ficha(p).bloques.find((b) => b.periodoVigente);
+    const pag = leer(p.url);
+    assert.equal(pag.includes("data-declaraciones"), Boolean(bloque), p.url);
+    assert.equal(pag.includes("data-declaracion-arriba"), Boolean(bloque) && declaracionesDe(bloque.id).lista.length > 0, p.url);
+    if (bloque) for (const d of declaracionesDe(bloque.id).lista) assert.ok(pag.includes(d.url) && html.includes(d.url), p.url);
+  }
+});
+
+test("la ficha muestra el perfil temático con las cifras de cada tema (#253)", () => {
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.perfilTematico}"`), "Sin la sección en la metodología");
+  for (const p of legisladores()) {
+    const b = ficha(p).bloques[0];
+    const { proyectos, votos } = perfilTematico(b.id, b.periodo, b.camara);
+    const seccion = leer(p.url).split("data-perfil-tematico")[1]?.split("</section>")[0];
+    assert.equal(Boolean(seccion), proyectos.total + votos.total > 0, p.url);
+    if (seccion) assert.equal(seccion.split("<li data-tema=").length - 1, proyectos.temas.length + votos.temas.length, p.url);
+  }
 });

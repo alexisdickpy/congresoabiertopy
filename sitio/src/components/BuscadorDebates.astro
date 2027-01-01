@@ -253,6 +253,7 @@ const tx = textos.debate.buscador;
         cita, pie));
     const veces = vista.plan.largo && vista.modo === "frase" ? x.lugares.length - 1 : 0;
     if (veces) pie.append(el("span", { clase: "texto-suave", texto: veces === 1 ? tx.otraVez : fill(tx.otrasVeces, { cantidad: numero(veces) }) }));
+    if (s.retirado) pie.append(el("span", { clase: "texto-suave", texto: tx.retirado }));
     traer(x)
       .then((f: any) => {
         if (!f) throw new Error("sin fragmento");

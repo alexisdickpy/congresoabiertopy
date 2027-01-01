@@ -253,6 +253,7 @@ Decisión de alcance (#194, #198). `/debate/`, la portada y `/partidos/` usan el
 - **Palabras distintivas** (`lib/palabras.js`). Razón de probabilidades logarítmica con prior de Dirichlet informativo (Monroe, Colaresi y Quinn, 2008): z mayor que 1,96, al menos 10 usos y 1,5 veces más que el resto. En un partido, usadas por dos diputados o más; en un diputado, en tres sesiones o más. Mínimos para comparar: 20.000 palabras por partido y 5.000 por diputado.
 - **Nubes** (`lib/nube.js`). Se dibujan al compilar. El área de cada palabra crece con sus usos. Los nombres de pila sueltos no se muestran, porque a veces son de personas privadas.
 - **Buscador** (`lib/debates.js`, `lib/buscadorDebates.js`). El índice y el texto se reparten al compilar en archivos chicos, sin servidor; el navegador descarga solo los que necesita. Van con `noindex`: los buscadores no los muestran.
+- **Diarios retirados** (#251). Si la Cámara quita un diario de su lista, se conserva mientras su PDF siga publicado, con `retirado` (el día en que se notó), y el buscador lo avisa en cada resultado. Se quita si el PDF deja de existir o si la lista trae otra versión del mismo diario.
 - **Por partido.** Porcentaje de intervenciones de sus diputados en que aparece lo buscado, para que no pese cuántos diputados tiene.
 - **Sin interpretación.** No se clasifica a nadie a favor o en contra ni se resume lo que dijo.
 - **Senado.** No está (#204).
@@ -267,6 +268,17 @@ Decisión de alcance (#196, #197, #236). Van al final de `/debate/`. Son enlaces
 - **Videos del Senado.** El título lleva fecha, tipo y número, y tienen que coincidir con la página de actas, las votaciones o las tramitaciones. Los demás se listan aparte.
 - **Qué se votó.** Votaciones nominales de los datos abiertos: en el Senado, por número de sesión; en Diputados, por fecha y tipo. Con dos sesiones del mismo tipo el mismo día no se muestran, porque no se sabe a cuál corresponden. En Diputados se suman los proyectos de "Más votaciones" (#195), por código de sesión.
 - **Renovación.** YouTube pide renovar o borrar estos datos a los 30 días. La clave de su API está solo en la computadora que hace la lectura.
+
+## Declaraciones juradas de bienes
+
+Decisión de alcance (#46). `/declaraciones-juradas/` y la ficha de cada legislador (`lib/declaraciones.js`, `components/DeclaracionesLegislador.astro`) usan `datos/propios/declaraciones.json`, una lectura propia del portal de la Contraloría. El lector es `laboratorio/declaraciones.py`, en la rama `laboratorio`. El portal no contesta a los servidores de GitHub: se lee los domingos desde una computadora y `.github/workflows/laboratorio-diputados.yml` copia el resultado a `main` cada lunes, si pasa las pruebas.
+
+- **Qué se guarda.** Fecha, motivo, cargo, institución y número de cada documento. Ni bienes, ni montos, ni familiares, ni cédulas. No hay comparaciones ni rankings de patrimonio.
+- **Identidad.** El nombre no contradice al de la API y el documento dice que la persona ocupa un cargo electivo en el Congreso. Si dos personas cumplen, no se guarda ninguna y se avisa.
+- **A mano.** Las excepciones están en `A_MANO`, con su fundamento, y llevan `aMano`: el nombre completo es idéntico, se presentó al asumir, en julio de 2023, y los demás datos del cargo coinciden.
+- **Alcance.** Las cargadas en el sistema del portal desde el 30/06/2023. Las escaneadas no se enlazan porque muestran más datos personales.
+- **Porcentajes.** Sobre los legisladores en ejercicio de cada cámara, sin vitalicios. El año es el de la última declaración.
+- **Ausencia.** No encontrar una declaración no prueba que no se haya presentado.
 
 ## NO VOTA y abstenciones en votaciones nominales
 
@@ -379,7 +391,7 @@ Comprobación. Las pruebas verifican que el resultado no cambia con el orden de 
 
 ## Quiénes apoyaron al Ejecutivo
 
-Decisión de alcance (#163). La sección `#apoyo-al-ejecutivo` de `/quienes-votan-parecido/` agrupa las fotos de los legisladores según la parte de sus votos emitidos que fue a favor de lo que pidió el Poder Ejecutivo, con botones para elegir el gobierno y la cámara. El cálculo está en `sitio/src/lib/apoyo.js` y se rehace en cada compilación, sin lista de votaciones hecha a mano. La portada solo lleva una tarjeta de enlace.
+Decisión de alcance (#163). La sección `#apoyo-al-ejecutivo` de `/quienes-votan-parecido/` agrupa las fotos de los legisladores según la parte de sus votos emitidos que fue a favor de lo que pidió el Poder Ejecutivo, con botones para elegir el gobierno y la cámara. El cálculo está en `sitio/src/lib/apoyo.js` y se rehace en cada compilación, sin lista de votaciones hecha a mano. La portada solo lleva una tarjeta de enlace. La página de legisladores lleva una vista previa con el consolidado y las mismas cifras, sin la lista de votaciones (#249).
 
 - **Votaciones.** Solo nominales, sobre expedientes con `proyecto.iniciativa` = `PODER EJECUTIVO`, de cualquier tipo, ingresados desde el 15/08/2023. Las decisiones a mano alzada no registran el voto de cada persona y no entran.
 - **Solo donde SI acepta el pedido.** Primer o segundo trámite, y un texto oficial reconocido: "(Si) Aprobación…" en Diputados; en el Senado, una descripción que termina en el proyecto de ley, el acuerdo o un capítulo. Lo que no se reconoce queda fuera, así que una redacción nueva se omite en vez de contarse mal. Quedan fuera vetos, tercer trámite, mociones, dictámenes, postergaciones, montos sueltos del presupuesto y la destitución posterior a una intervención.
@@ -542,6 +554,14 @@ Decisión de alcance (#93). Las mismas cifras de los votos por tema, ordenadas p
 - **Menú.** La entrada "Partidos" lleva a `/partidos/`; sin entradas nuevas.
 
 Comprobación. `sitio/pruebas/unidad/perfilPartidos.test.js` comprueba que haya un perfil por partido con legisladores en el período, que cada cifra sea la misma de `votosPorTema` y que los legisladores por cámara coincidan con la composición.
+
+## Perfil temático de cada legislador
+
+Decisión de alcance (#253). La ficha (`lib/perfilLegislador.js`, `components/PerfilTematico.astro`) muestra dos gráficos con la clasificación temática propia.
+
+- **Proyectos.** Los de ley del período en que figura entre los autores, los mismos de su ficha (`lib/expedientes.js`). El porcentaje es sobre el total de sus proyectos; uno con dos temas cuenta en los dos, así que pueden sumar más de 100. La barra gris, "promedio de su cámara", es la misma cuenta con todos los proyectos de los legisladores de su cámara (`lib/proyectosPorPartido.js`).
+- **Votos.** Los de votaciones nominales sobre proyectos de ley, los mismos del resumen de su ficha, en las categorías oficiales y con AUSENTE y NO VOTA en el denominador. Sin cifra única de apoyo.
+- **Orden.** De más a menos proyectos o votaciones, con el tema de reserva al final. No hay ranking de personas.
 
 ## Test de afinidad
 

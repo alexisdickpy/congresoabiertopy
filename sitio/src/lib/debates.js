@@ -68,7 +68,8 @@ export function debates() {
       // Un lugar vacío entre intervenciones: así ninguna frase pasa de una a la otra.
       total++;
     }
-    sesiones.push({ fecha: d.fecha, tipo: d.tipo, url: d.url, intervenciones: propias });
+    // `retirado`: la Cámara ya no lo tiene en su lista, pero su PDF sigue publicado (#251).
+    sesiones.push({ fecha: d.fecha, tipo: d.tipo, url: d.url, intervenciones: propias, ...(d.retirado && { retirado: d.retirado }) });
   }
 
   const comunes = new Set([...lugares].filter(([, l]) => l.length > MUY_COMUN).map(([p]) => p));

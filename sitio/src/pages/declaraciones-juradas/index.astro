@@ -1,0 +1,188 @@
+---
+// Declaraciones juradas de bienes de los legisladores (#46): cuántos figuran en el portal de la Contraloría, de qué año es la
+// última y el enlace a cada PDF oficial. Sin bienes, montos ni comparaciones. Las cámaras no se suman.
+import Base from "../../layouts/Base.astro";
+import GraficosDeclaraciones from "../../components/GraficosDeclaraciones.astro";
+import { crudo, fill, md, textos } from "../../lib/contenido.js";
+import { declaraciones, LICENCIA, PORTAL } from "../../lib/declaraciones.js";
+import { normalizar } from "../../lib/texto.js";
+import * as rutas from "../../lib/rutas.js";
+const tx = textos.declaraciones;
+const { leido, camaras } = declaraciones();
+type Id = "senado" | "diputados";
+type Motivo = keyof typeof tx.motivos;
+const fecha = (iso: string) => iso.split("-").reverse().join("/");
+const metodo = { portal: crudo(PORTAL), licencia: crudo(LICENCIA), fecha: fecha(leido), metodologia: crudo(rutas.metodologia(rutas.anclasMetodologia.declaraciones)) };
+---
+
+<Base titulo={tx.titulo} descripcion={tx.descripcion}>
+  <p class="chico"><a href={rutas.legisladores()}>← {tx.volver}</a></p>
+  <h1>{tx.titulo}</h1>
+  <p class="lectura">{tx.intro}</p>
+
+  <div class="declaraciones" data-camara={rutas.parametroCamaraDeclaraciones}>
+    <div class="selector" role="group" aria-label={tx.elegirCamara} hidden>
+      {camaras.map((c, i) => <button type="button" data-ver={c.id} aria-pressed={i === 0 ? "true" : "false"}>{tx.camaras[c.id as Id]}</button>)}
+    </div>
+
+    {camaras.map((c) => {
+      const personas = [...c.con, ...c.anteriores];
+      return (
+        <section data-seccion={c.id} aria-labelledby={`declaraciones-${c.id}`}>
+          <h2 id={`declaraciones-${c.id}`}>{tx.camaras[c.id as Id]}</h2>
+          <GraficosDeclaraciones camara={c} />
+
+          <h3>{tx.lista.titulo}</h3>
+          <p class="chico texto-suave lectura">{tx.lista.nota}</p>
+          <p class="buscar" hidden>
+            <label for={`buscar-${c.id}`}>{tx.lista.buscar}</label>
+            <input id={`buscar-${c.id}`} type="search" autocomplete="off" />
+          </p>
+          <ul class="personas">
+            {personas.map((p) => (
+              <li data-nombre={normalizar(`${p.nombre} ${p.sigla}`)}>
+                <span class="foto">{p.foto ? <img src={p.foto} alt="" width="48" height="48" loading="lazy" /> : <span class="sin-foto" aria-hidden="true"></span>}</span>
+                <span class="persona"><a href={p.url}>{p.nombre}</a> <span class="chico texto-suave"><span class={`pip ${p.clase}`}></span> {p.sigla}{p.aparte && ` · ${tx.lista.aparte[p.aparte as keyof typeof tx.lista.aparte]}`}</span>
+                  <span class="cuando chico texto-suave">{fill(tx.lista.ultima, { fecha: fecha(p.ultima.fecha), motivo: tx.motivos[p.ultima.motivo as Motivo] })}{p.ultima.aMano && <Fragment> · <a href="#como-se-hizo">{tx.lista.aMano}</a></Fragment>}</span></span>
+                <a class="boton chico" href={p.ultima.url} rel="noopener" aria-label={fill(tx.lista.abrirDe, { nombre: p.nombre, fecha: fecha(p.ultima.fecha) })}>{tx.lista.abrir}</a>
+                {p.declaraciones.length > 1 && (
+                  <details class="chico">
+                    <summary>{fill(p.declaraciones.length === 2 ? tx.lista.otra : tx.lista.otras, { n: p.declaraciones.length - 1 })}</summary>
+                    <ul>{p.declaraciones.slice(1).map((d: any) => <li><a href={d.url} rel="noopener">{fecha(d.fecha)}</a> · {tx.motivos[d.motivo as Motivo]}</li>)}</ul>
+                  </details>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p class="nadie" role="status" hidden>{tx.lista.nadie}</p>
+
+          {c.sin.length > 0 && (
+            <Fragment>
+              <h3>{fill(tx.sin.titulo, { n: c.sin.length })}</h3>
+              <p class="lectura" set:html={md(tx.sin.nota, metodo)} />
+              <ul class="nombres chico">{c.sin.map((p) => <li><span class={`pip ${p.clase}`}></span> <a href={p.url}>{p.nombre}</a> <span class="texto-suave">{p.sigla}</span></li>)}</ul>
+            </Fragment>
+          )}
+        </section>
+      );
+    })}
+  </div>
+
+  <section aria-labelledby="como-se-hizo">
+    <h2 id="como-se-hizo">{tx.metodo.titulo}</h2>
+    <ul class="lectura chico">{tx.metodo.puntos.map((x: string) => <li set:html={md(x, metodo)} />)}</ul>
+  </section>
+</Base>
+
+<script>
+  import { normalizar } from "../../lib/texto.js";
+
+  const raiz = document.querySelector<HTMLElement>(".declaraciones")!;
+  const eleccion = raiz.querySelector<HTMLElement>(".selector")!;
+  const botones = [...eleccion.querySelectorAll<HTMLButtonElement>("[data-ver]")];
+  const secciones = [...raiz.querySelectorAll<HTMLElement>("[data-seccion]")];
+
+  function elegir(id: string | null) {
+    const boton = botones.find((b) => b.dataset.ver === id) ?? botones[0];
+    for (const b of botones) b.setAttribute("aria-pressed", String(b === boton));
+    for (const s of secciones) s.hidden = s.dataset.seccion !== boton.dataset.ver;
+  }
+  for (const b of botones)
+    b.addEventListener("click", () => {
+      elegir(b.dataset.ver!);
+      const url = new URL(location.href);
+      url.searchParams.set(raiz.dataset.camara!, b.dataset.ver!);
+      history.replaceState(null, "", url);
+    });
+  for (const s of secciones) {
+    const filas = [...s.querySelectorAll<HTMLElement>("[data-nombre]")];
+    const campo = s.querySelector<HTMLInputElement>("input")!;
+    campo.closest<HTMLElement>(".buscar")!.hidden = false;
+    campo.addEventListener("input", () => {
+      const palabras = normalizar(campo.value).split(" ").filter(Boolean);
+      for (const f of filas) f.hidden = !palabras.every((p: string) => f.dataset.nombre!.includes(p));
+      s.querySelector<HTMLElement>(".nadie")!.hidden = filas.some((f) => !f.hidden);
+    });
+  }
+  eleccion.hidden = false;
+  elegir(new URL(location.href).searchParams.get(raiz.dataset.camara!));
+</script>
+
+<style>
+  .declaraciones [hidden] {
+    display: none !important;
+  }
+  .declaraciones :is(ul, p) {
+    margin: 0;
+  }
+  .declaraciones ul {
+    padding: 0;
+    list-style: none;
+  }
+  .declaraciones h3 {
+    margin: var(--espacio-6) 0 var(--espacio-2);
+  }
+  .selector {
+    display: flex;
+    margin: var(--espacio-5) 0;
+  }
+  .selector button {
+    border-color: var(--color-borde-fuerte);
+    border-radius: 0;
+    color: var(--color-texto);
+  }
+  .selector button + button {
+    border-left: 0;
+  }
+  .selector button[aria-pressed="true"] {
+    border-color: var(--color-acento);
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+  .buscar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2) var(--espacio-3);
+    align-items: center;
+  }
+  .declaraciones .buscar {
+    margin: var(--espacio-3) 0;
+  }
+  .personas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
+    column-gap: var(--espacio-6);
+  }
+  .personas > li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--espacio-1) var(--espacio-3);
+    align-items: center;
+    align-content: start;
+    padding: var(--espacio-3) 0;
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
+  }
+  .foto :is(img, .sin-foto) {
+    display: block;
+    width: var(--tamano-foto-lista);
+    height: var(--tamano-foto-lista);
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--color-superficie);
+  }
+  .cuando {
+    display: block;
+  }
+  .personas details {
+    grid-column: 2 / -1;
+  }
+  .nombres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2) var(--espacio-5);
+  }
+  .declaraciones .nombres {
+    margin-top: var(--espacio-3);
+  }
+</style>

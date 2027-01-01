@@ -1,0 +1,49 @@
+---
+// Declaraciones juradas de bienes de un legislador en su ficha (#46): fecha, motivo y enlace a cada PDF oficial. Sin bienes
+// ni montos. Los criterios están en lib/declaraciones.js.
+import * as rutas from "../lib/rutas.js";
+import { crudo, fill, md, textos } from "../lib/contenido.js";
+import { declaracionesDe, PORTAL } from "../lib/declaraciones.js";
+interface Props { id: number; nombre: string; camara: string; Titulo: any }
+const { id, nombre, camara, Titulo } = Astro.props;
+const tx = textos.declaraciones;
+const { leido, lista } = declaracionesDe(id);
+const fecha = (iso: string) => iso.split("-").reverse().join("/");
+const pagina = rutas.declaracionesDeCamara(camara === "CAMARA DE SENADORES" ? "senado" : "diputados");
+---
+
+<section class="declaraciones-ficha" id={rutas.anclaDeclaraciones} data-declaraciones>
+  <Titulo>{tx.ficha.titulo}</Titulo>
+  {lista.length === 0 ? <p class="lectura" set:html={md(tx.ficha.ninguna, { portal: crudo(PORTAL) })} /> : (
+    <ul>
+      {lista.map((d: any) => (
+        <li>
+          <a class="boton chico" href={d.url} rel="noopener" aria-label={fill(tx.lista.abrirDe, { nombre, fecha: fecha(d.fecha) })}>{tx.lista.abrir}</a>
+          <span><strong>{fecha(d.fecha)}</strong> <span class="texto-suave chico">· {tx.motivos[d.motivo as keyof typeof tx.motivos]}</span>{d.aMano && <span class="texto-suave chico a-mano">{tx.ficha.aMano}</span>}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+  <p class="chico texto-suave lectura" set:html={md(tx.ficha.nota, { fecha: fecha(leido), pagina: crudo(pagina), metodologia: crudo(rutas.metodologia(rutas.anclasMetodologia.declaraciones)) })} />
+</section>
+
+<style is:global>
+  .declaraciones-ficha ul {
+    display: grid;
+    gap: var(--espacio-3);
+    margin: var(--espacio-3) 0;
+    padding: 0;
+    list-style: none;
+  }
+  .declaraciones-ficha li {
+    display: flex;
+    gap: var(--espacio-3);
+    align-items: center;
+  }
+  .declaraciones-ficha .boton {
+    flex: none;
+  }
+  .declaraciones-ficha .a-mano {
+    display: block;
+  }
+</style>

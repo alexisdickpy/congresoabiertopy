@@ -35,6 +35,7 @@ const TABLAS = {
   "asistencia-diputados": tx.asistenciaDeDiputados,
   salarios: tx.salariosDeLegisladores,
   viajes: tx.viajesOficiales,
+  declaraciones: tx.declaracionesJuradas,
   "votaciones-diputados": tx.masVotacionesDeDiputados,
   "palabras-diputados": tx.palabrasDeDebates,
   "audios-diputados": tx.audiosDeDiputados,
