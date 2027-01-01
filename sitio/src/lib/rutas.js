@@ -106,16 +106,16 @@ export const declaracionesDeCamara = (camara) => `${declaracionesJuradas()}${cam
 /** Bloques de la ficha de un legislador. */
 export const anclaDeclaraciones = "declaraciones-juradas";
 export const anclaPerfilTematico = "perfil-tematico";
-/** Debate (#194, #198): palabras de los debates de Diputados y buscador de lo que dijo cada uno (?buscar=…&quien=…), con los archivos que descarga. */
-export const debate = () => "/debate/";
-export const debateGuia = () => `${debate()}guia.json`;
-export const debateIndice = (n) => `${debate()}indice/${n}.json`;
-export const debateTextos = (n) => `${debate()}textos/${n}.json`;
+/** Debate (#194, #198, #204), una página por cámara ("diputados" o "senadores"): palabras de los debates y buscador de lo que dijo cada uno (?buscar=…&quien=…), con los archivos que descarga. */
+export const debate = (camara = "diputados") => (camara === "senadores" ? "/debate/senado/" : "/debate/");
+export const debateGuia = (camara) => `${debate(camara)}guia.json`;
+export const debateIndice = (n, camara) => `${debate(camara)}indice/${n}.json`;
+export const debateTextos = (n, camara) => `${debate(camara)}textos/${n}.json`;
 export const parametrosDebate = { buscar: "buscar", quien: "quien" };
 export const anclaBuscadorDebate = "buscador";
-/** Lo que se dijo con una palabra; con `quien`, solo un diputado (idLegislador). */
-export const dichoEnDebate = (texto, quien) =>
-  `${debate()}?${new URLSearchParams({ [parametrosDebate.buscar]: texto, ...(quien ? { [parametrosDebate.quien]: quien } : {}) })}#${anclaBuscadorDebate}`;
+/** Lo que se dijo con una palabra; con `quien`, solo un legislador (idLegislador). */
+export const dichoEnDebate = (texto, quien, camara) =>
+  `${debate(camara)}?${new URLSearchParams({ [parametrosDebate.buscar]: texto, ...(quien ? { [parametrosDebate.quien]: quien } : {}) })}#${anclaBuscadorDebate}`;
 /** Audios y videos de las sesiones (#196, #197, #236), al final de /debate/, con los datos que descargan. */
 export const anclaAudios = "escuchar";
 export const anclaVideos = "ver";
@@ -187,11 +187,8 @@ export const parametroPalabra = "palabra";
 /** Más votaciones de Diputados (#195), los datos de su explorador y la votación abierta (?votacion=…). */
 export const votacionesLaboratorio = () => `${laboratorio()}votaciones/`;
 export const votacionesLaboratorioDatos = () => `${votacionesLaboratorio()}datos.json`;
-/** Buscador en los debates de Diputados (#198), los archivos que descarga, y lo buscado (?buscar=…&quien=…). */
+/** Buscador en los debates de Diputados (#198), que descarga los archivos de /debate/, y lo buscado (?buscar=…&quien=…). */
 export const debates = () => `${laboratorio()}debates/`;
-export const debatesGuia = () => `${debates()}guia.json`;
-export const debatesIndice = (n) => `${debates()}indice/${n}.json`;
-export const debatesTextos = (n) => `${debates()}textos/${n}.json`;
 export const parametroBuscar = "buscar";
 /** Audios de las sesiones de Diputados (#196), sus datos y lo elegido (?sesion=… o ?quien=…). */
 export const audios = () => `${laboratorio()}audios/`;

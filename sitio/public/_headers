@@ -11,6 +11,12 @@
   X-Robots-Tag: noindex
 /debate/guia.json
   X-Robots-Tag: noindex
+/debate/senado/indice/*
+  X-Robots-Tag: noindex
+/debate/senado/textos/*
+  X-Robots-Tag: noindex
+/debate/senado/guia.json
+  X-Robots-Tag: noindex
 
 # Editor de textos (#231): no es una página para el público.
 /admin/*

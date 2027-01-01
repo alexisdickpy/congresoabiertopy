@@ -1,28 +1,29 @@
-// Índice de los debates de Diputados (#198). Sin HTML. Lee datos/propios/debates/, que genera
-// laboratorio/debates.py (rama laboratorio) a partir de los Diarios de Sesiones, y lo reparte en archivos chicos: el navegador
+// Índice de los debates de cada cámara (#198, #204). Sin HTML. Lee datos/propios/debates/ y debates-senado/, que generan
+// laboratorio/debates.py y debates_senado.py (rama laboratorio) a partir de los Diarios de Sesiones, y lo reparte en archivos chicos: el navegador
 // descarga solo los de las palabras buscadas y los de los fragmentos que muestra.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { claves, comparar, comprimir, separar } from "./buscadorDebates.js";
-import { CARPETA_DEBATES, carpetaDatos } from "./datos.js";
+import { CARPETAS_DEBATES, carpetaDatos } from "./datos.js";
 import { palabras } from "./palabras.js";
 
-const CARPETA = join(carpetaDatos, CARPETA_DEBATES);
 /** Una palabra con más usos que estos se guarda solo junto a la que la sigue. */
 export const MUY_COMUN = 20000;
 /** Tamaño buscado de cada archivo, sin comprimir: caracteres del índice y palabras de texto. */
 const LARGO_INDICE = 100000;
 const PALABRAS_TEXTO = 3000;
 
-let guardado;
+const guardado = {};
 
-export function debates() {
-  if (guardado) return guardado;
+/** `camara`: "diputados" o "senadores". En la salida, `diputados` son las personas de esa cámara. */
+export function debates(camara = "diputados") {
+  if (guardado[camara]) return guardado[camara];
+  const CARPETA = join(carpetaDatos, CARPETAS_DEBATES[camara]);
   const diarios = readdirSync(CARPETA)
     .map((a) => JSON.parse(readFileSync(join(CARPETA, a), "utf-8")))
     .sort((a, b) => comparar(a.fecha, b.fecha) || comparar(a.url, b.url));
 
-  const diputados = palabras().diputados;
+  const diputados = palabras(camara).diputados;
   const personas = diputados.map(({ id, nombre, corto, sigla, clase, foto, url }) => ({ id, nombre, corto, sigla, clase, foto, url }));
   const lugarDe = new Map(personas.map((p, i) => [Number(p.id), i]));
   // Quien no se pudo unir a un diputado figura con el rótulo del diario, tal cual.
@@ -104,7 +105,7 @@ export function debates() {
     largo += pesa;
   }
 
-  guardado = {
+  guardado[camara] = {
     sesiones,
     diputados,
     palabras: hablas.reduce((s, h) => s + h[1], 0),
@@ -115,5 +116,5 @@ export function debates() {
     /** Lo primero que descarga el navegador: quiénes hablaron, cuándo y en qué archivo está cada cosa. */
     guia: { personas, sesiones, hablas: hablas.flat(), comunes: [...comunes], primeras, inicioTextos },
   };
-  return guardado;
+  return guardado[camara];
 }

@@ -181,6 +181,7 @@ export function direccionesDelSitemap() {
     rutas.viajesOficiales(),
     rutas.declaracionesJuradas(),
     rutas.debate(),
+    rutas.debate("senadores"),
     rutas.chat(),
     rutas.proyectos(),
     rutas.decisionesSinNominal(),

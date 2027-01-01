@@ -1,8 +1,9 @@
-// Palabras de los debates de Diputados (#194). Sin HTML. Lee datos/propios/palabras-diputados.json,
-// que genera laboratorio/palabras.py (rama laboratorio) a partir de los Diarios de Sesiones.
+// Palabras de los debates de cada cámara (#194, #204). Sin HTML. Lee datos/propios/palabras-diputados.json y palabras-senado.json,
+// que generan laboratorio/palabras.py y laboratorio/debates_senado.py (rama laboratorio) a partir de los Diarios de Sesiones.
+// Las cámaras nunca se suman ni se comparan.
 //
 // Criterios:
-// - Solo intervenciones de diputados. La conducción de la sesión y los invitados no cuentan.
+// - Solo intervenciones de legisladores de esa cámara. La conducción de la sesión y los invitados no cuentan.
 // - Las comparaciones son cada 10.000 palabras: unos hablan mucho más que otros.
 // - Palabras distintivas: las que un grupo usa más que el resto, no las que más usa. Se ordenan por la razón de
 //   probabilidades logarítmica con prior de Dirichlet informativo (Monroe, Colaresi y Quinn, 2008), que evita
@@ -33,21 +34,22 @@ const PESO = 2000;
 const TRAMITE = new Set(
   `proyecto proyectos ley leyes comision comisiones articulo articulos dictamen dictamenes aprobacion aprobar aprobado acompañar acompañamiento
   modificacion modificaciones rechazo rechazar declaracion resolucion bancada bancadas informe informes presente propuesta version
-  aplazamiento postergacion mesa directiva presidencia proyectista proyectistas camaras senado senadores senador legisladores legislador
+  aplazamiento postergacion mesa directiva presidencia proyectista proyectistas camaras senado senadores senador senadora senadoras legisladores legislador
   sancion inciso parrafo texto exposicion motivos votar voto votacion debate oradores orador intervencion acta reglamento quorum estudio
   asesora aconseja sine die dias semanas semana meses mes año años ciento horas hora minutos minuto fecha preferencia sobretablas tablas
+  dictaminado dictaminados asuntos figuran remitidos pertinente pertinentes referencia argumentaciones preopinante preopinantes
   presentado presentar presentamos presento proyectada general particular pedido pedidos aprobacion solicitamos trata acompañen acompañe`.split(/\s+/),
 );
 // Muletillas y palabras de enlace: tampoco dicen de qué se habla. También las terminadas en "-mente".
 const MULETILLAS = new Set(
   `asimismo monton vuelta rato repente mencione menciono mencionar disculpen debido necesario mientras efecto ciertos ciertas distintos distintas
   saludarles saludar agradecerle agradecer agradecerles solicitarle ojala distinguidos distinguidas estimados estimadas estimado diferente importante importantes
-  tiempo personas persona situacion millones adelante atras viendo queda quedar parecer imagino poquito etcetera deseo apreciados apreciadas expuesto visto afuera expresar`.split(/\s+/),
+  tiempo personas persona situacion millones adelante atras viendo queda quedar parecer imagino poquito etcetera deseo parentesis fijense cite citar miren mire mira ausente apreciados apreciadas expuesto visto afuera expresar`.split(/\s+/),
 );
 // Nombres de pila sueltos: a veces son de personas privadas, incluso víctimas. Con el apellido sí entran.
 const NOMBRES = new Set(
   `fernanda maria diego guido angel rodrigo aldo walter yamil orlando javier marina kattya mario roberto juan agustin camilo benjamin
-  avelino pedro lalo eusebio santiago hernan raul miguel jose carlos`.split(/\s+/),
+  avelino pedro lalo eusebio santiago joshua patricio efrain noelia margarita hernan raul miguel jose carlos`.split(/\s+/),
 );
 // Más relleno que aparece al alargar las listas, y partículas frecuentes del guaraní.
 const RELLENO = new Set(
@@ -60,7 +62,7 @@ const RELLENO = new Set(
   aprovecho concreta mencionando poquitito insto realizando vayan recibiendo dicha pasando monto contempla total permitira preve permite
   dirigirme existio existir oponerme modo pase pide secundar respecta esperando solucionar conjunto resulta vengo plantear debatido gusta
   demostrado aclare traer espero interesante intencion quiera ende tenes carajo joder mierda falta pasado interes ruego fruto base
-  kuera peeme ikatuhaguaicha ikatu oiva ñane mita ojejapo tapicha rupive piko ojapo pora upei karai mboriahu aime`.split(/\s+/),
+  kuera peeme ikatuhaguaicha ikatu oiva ñane mita ojejapo tapicha rupive piko ojapo pora upei karai mboriahu aime chupekuera ikatuhag uaicha umia ndaikatui ñandengo`.split(/\s+/),
 );
 const ENLACE = new Set(["de", "del", "la", "las", "los", "el", "y", "a", "al", "en"]);
 /** Si un término entra en las listas. Todos se pueden buscar igual. */
@@ -68,7 +70,7 @@ export function vaEnListas(clave, texto = clave) {
   const partes = clave.split(" ").filter((p) => !ENLACE.has(p));
   // Con puso (ko'ápe, he'i) son casi siempre partículas del guaraní.
   if (partes.some((p) => p.includes("'") || TRAMITE.has(p) || MULETILLAS.has(p) || RELLENO.has(p) || p.endsWith("mente"))) return false;
-  if (partes.length === 1 && NOMBRES.has(partes[0])) return false;
+  if (partes.every((p) => NOMBRES.has(p))) return false;
   // Una palabra suelta muy corta solo si es una sigla (IPS).
   return partes.length > 1 || clave.length > 3 || texto === texto.toUpperCase();
 }
@@ -107,11 +109,12 @@ export function sinRepetir(lista, claveDe, cantidad) {
 const deTres = (c) => Array.from({ length: c.length / 3 }, (_, k) => [c[3 * k], c[3 * k + 1], c[3 * k + 2]]);
 const trimestreDe = (mes) => `${mes.slice(0, 4)}-T${Math.ceil(Number(mes.slice(5)) / 3)}`;
 
-let guardado;
+const guardado = {};
 
-export function palabras() {
-  if (guardado) return guardado;
-  const d = leerJson("propios/palabras-diputados.json");
+/** `camara`: "diputados" o "senadores". En la salida, `diputados` son las personas de esa cámara. */
+export function palabras(camara = "diputados") {
+  if (guardado[camara]) return guardado[camara];
+  const d = leerJson(camara === "senadores" ? "propios/palabras-senado.json" : "propios/palabras-diputados.json");
   const { terminos } = d;
   const claveDe = (x) => terminos[x.i][0];
   const visible = (i) => vaEnListas(terminos[i][0], terminos[i][1]);
@@ -119,7 +122,7 @@ export function palabras() {
   const registros = new Map(fuente(d.periodo, "legisladores.json").map((l) => [String(l.idLegislador), l]));
   const slugs = new Map(personas().flatMap((p) => p.legisladores.map((l) => [String(l.idLegislador), p.slug])));
 
-  const todos = Object.entries(d.diputados).map(([id, v]) => {
+  const todos = Object.entries(d[camara]).map(([id, v]) => {
     const l = registros.get(id);
     const partido = partidoActual(l);
     return { id, nombre: legible(`${l.nombres} ${l.apellidos}`), corto: nombreCorto(legible(`${l.nombres} ${l.apellidos}`), l.apellidos), foto: existeEnDatos(`fotos/${d.periodo}/${id}.jpg`) ? rutas.fotoChica(d.periodo, id) : null, url: rutas.legislador(slugs.get(id)), oficial: partido, partido: partidoUnificado(partido), ...v, c: deTres(v.c) };
@@ -189,16 +192,18 @@ export function palabras() {
       .map(([clave, texto, usos], i) => ({ i, clave, texto, usos }))
       .filter((t) => t.clave.includes(" ") === frase && visible(t.i));
 
-  guardado = {
+  guardado[camara] = {
     datos: d,
     totalTodos,
-    atribuido: d.reparto.diputados / (d.reparto.diputados + d.reparto.otros),
+    atribuido: d.reparto[camara] / (d.reparto[camara] + d.reparto.otros),
     sesiones: d.sesiones,
+    /** Sesiones que todavía no tienen diario publicado, si se sabe. */
+    sinDiario: d.sinDiario,
     masUsadas: sinRepetir(lista(false), (t) => t.clave, EN_NUBE.palabras),
     frases: lista(true).slice(0, EN_NUBE.frases),
     partidos,
     diputados,
     trimestres,
   };
-  return guardado;
+  return guardado[camara];
 }

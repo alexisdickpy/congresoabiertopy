@@ -1,10 +1,11 @@
 ---
 // Buscador en los debates de Diputados (#198): quiénes dijeron lo buscado, cuándo, y cada fragmento con su enlace
-// a la página del diario oficial. Descarga solo los archivos que necesita cada búsqueda (laboratorio/debates.js).
+// a la página del diario oficial. Descarga solo los archivos que necesita cada búsqueda (lib/debates.js). Son los mismos del sitio
+// publicado: tenerlos dos veces pasaba el margen de archivos de Cloudflare Pages.
 import textos from "./textos.json";
 import "../components/FotoLegislador.astro";
 import { crudo, md } from "../lib/contenido.js";
-import { debates, parametroBuscar, parametroQuien } from "../lib/rutas.js";
+import { debate, parametroBuscar, parametroQuien } from "../lib/rutas.js";
 interface Props {
   diputados: any[];
   fuente: string;
@@ -13,7 +14,7 @@ const { diputados, fuente } = Astro.props;
 const tx = textos.debates.buscador;
 ---
 
-<section class="debates" data-debates data-base={debates()} data-buscar={parametroBuscar} data-quien={parametroQuien} data-textos={JSON.stringify(tx)}>
+<section class="debates" data-debates data-base={debate()} data-buscar={parametroBuscar} data-quien={parametroQuien} data-textos={JSON.stringify(tx)}>
   <noscript><p set:html={md(tx.sinJavascript, { fuente: crudo(fuente) })} /></noscript>
   <form data-formulario hidden>
     <div class="campos">
@@ -35,7 +36,7 @@ const tx = textos.debates.buscador;
 
 <script>
   import { fill } from "../lib/rellenar.js";
-  import { archivoDe, conTodas, fragmento, lugaresDeFrase, parecidas, planear, porIntervencion, ubicar } from "./buscadorDebates.js";
+  import { archivoDe, conTodas, fragmento, lugaresDeFrase, parecidas, planear, porIntervencion, ubicar } from "../lib/buscadorDebates.js";
 
   const caja = document.querySelector<HTMLElement>("[data-debates]")!;
   const tx = JSON.parse(caja.dataset.textos!);

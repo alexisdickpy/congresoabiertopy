@@ -38,6 +38,7 @@ const TABLAS = {
   declaraciones: tx.declaracionesJuradas,
   "votaciones-diputados": tx.masVotacionesDeDiputados,
   "palabras-diputados": tx.palabrasDeDebates,
+  "palabras-senado": tx.palabrasDeDebatesSenado,
   "audios-diputados": tx.audiosDeDiputados,
 };
 

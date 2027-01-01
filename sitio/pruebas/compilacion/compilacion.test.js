@@ -773,7 +773,7 @@ test("API pública: cada archivo publicado, su documentación, CORS y su índice
 
   // CORS solo para la API: /api/contacto es de otro servicio.
   const reglas = readFileSync(join(dist, "_headers"), "utf-8").split(/\r?\n/).filter((l) => l.trim() && !l.startsWith("#"));
-  const deDebate = [`${rutas.debate()}indice/*`, `${rutas.debate()}textos/*`, rutas.debateGuia(), `${rutas.editor()}*`];
+  const deDebate = [...["diputados", "senadores"].flatMap((c) => [`${rutas.debate(c)}indice/*`, `${rutas.debate(c)}textos/*`, rutas.debateGuia(c)]), `${rutas.editor()}*`];
   assert.deepEqual(reglas.filter((l) => !/^\s/.test(l)), [`${rutas.carpetaApi()}*`, ...deDebate]);
   const conCors = reglas.flatMap((l, i) => (l.trim() === "Access-Control-Allow-Origin: *" ? [reglas.slice(0, i).findLast((x) => !/^\s/.test(x))] : []));
   assert.deepEqual(conCors, [`${rutas.carpetaApi()}*`]);
@@ -1544,11 +1544,9 @@ test("página de partidos: cuadros de coincidencia, nota de la composición, tí
   }
 });
 
-test("el buscador de debates tiene todos los archivos que puede pedir (#198)", () => {
-  const abrir = (url) => JSON.parse(readFileSync(join(dist, url), "utf-8"));
-  const guia = abrir(rutas.debatesGuia());
-  guia.primeras.forEach((palabra, n) => assert.ok(Object.hasOwn(abrir(rutas.debatesIndice(n)), palabra), palabra));
-  guia.inicioTextos.forEach((desde, n) => assert.equal(abrir(rutas.debatesTextos(n))[0].desde, desde));
+test("el buscador de debates del Laboratorio usa los archivos de Debate, sin otra copia (#198)", () => {
+  assert.ok(leer(rutas.debates()).includes(`data-base="${rutas.debate()}"`));
+  assert.ok(!existsSync(join(dist, rutas.debates(), "guia.json")));
   assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.debates()}"`));
 });
 
@@ -1683,29 +1681,34 @@ test("la portada muestra los destinos de los viajes de cada cámara, por separad
   }
 });
 
-test("Debate: primero las nubes y después el buscador, con todos los archivos que puede pedir (#194, #198)", () => {
-  const url = rutas.debate();
+for (const camara of ["diputados", "senadores"]) test(`Debate, ${camara}: primero las nubes y después el buscador, con todos los archivos que puede pedir (#194, #198, #204)`, () => {
+  const url = rutas.debate(camara);
   const html = leer(url);
   assert.ok(!/<meta name="robots"[^>]*noindex/.test(html));
-  const orden = ['id="mas-usadas"', `id="${rutas.anclaPalabrasPartidos}"`, 'id="por-trimestre"', 'id="por-diputado"', `id="${rutas.anclaBuscadorDebate}"`, "data-debates", `id="${rutas.anclaAudios}"`, `id="${rutas.anclaVideos}"`, 'id="como-se-hizo"'].map((x) => html.indexOf(x));
+  const orden = ['id="mas-usadas"', `id="${rutas.anclaPalabrasPartidos}"`, 'id="por-trimestre"', 'id="por-diputado"', `id="${rutas.anclaBuscadorDebate}"`, "data-debates", ...(camara === "diputados" ? [`id="${rutas.anclaAudios}"`] : []), `id="${rutas.anclaVideos}"`, 'id="como-se-hizo"'].map((x) => html.indexOf(x));
   assert.ok(orden.every((n, i) => n > 0 && (!i || n > orden[i - 1])), `Orden ${orden}`);
   const bytes = statSync(pagina(url)).size;
   assert.ok(bytes < 1_000_000, `${url} pesa ${bytes} bytes`);
   assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.debate}"`), "Sin la sección en la metodología");
   const abrir = (ruta) => JSON.parse(readFileSync(join(dist, ruta), "utf-8"));
-  const guia = abrir(rutas.debateGuia());
-  guia.primeras.forEach((palabra, n) => assert.ok(Object.hasOwn(abrir(rutas.debateIndice(n)), palabra), palabra));
-  guia.inicioTextos.forEach((desde, n) => assert.equal(abrir(rutas.debateTextos(n))[0].desde, desde));
-  assert.ok(!existsSync(join(dist, "datos", "propios", "debates")), "El texto de los debates está dos veces");
+  // Lleva a la página de la otra cámara, y se ve cuál es esta.
+  for (const c of ["diputados", "senadores"]) assert.ok(html.includes(`href="${rutas.debate(c)}"`), c);
+  assert.ok(html.includes(`href="${url}" aria-current="page"`));
+  const guia = abrir(rutas.debateGuia(camara));
+  guia.primeras.forEach((palabra, n) => assert.ok(Object.hasOwn(abrir(rutas.debateIndice(n, camara)), palabra), palabra));
+  guia.inicioTextos.forEach((desde, n) => assert.equal(abrir(rutas.debateTextos(n, camara))[0].desde, desde));
+  assert.ok(!existsSync(join(dist, "datos", "propios", camara === "senadores" ? "debates-senado" : "debates")), "El texto de los debates está dos veces");
 });
 
-test("las nubes de cada partido están en Debate y en Partidos, lo que más se repite en Debate y en la portada, y aclaran que son de Diputados (#194)", () => {
-  const { partidos } = palabras();
-  for (const url of [rutas.debate(), rutas.partidos(), rutas.inicio()]) {
+test("las nubes de cada partido están en Debate y en Partidos, lo que más se repite en Debate y en la portada, una cámara por vez (#194, #204)", () => {
+  const cuantos = (c) => palabras(c).partidos.length;
+  const nubesEn = { [rutas.debate()]: cuantos("diputados"), [rutas.debate("senadores")]: cuantos("senadores"), [rutas.partidos()]: cuantos("diputados") + cuantos("senadores"), [rutas.inicio()]: 0 };
+  for (const url of [rutas.debate(), rutas.debate("senadores"), rutas.partidos(), rutas.inicio()]) {
     const html = leer(url);
-    assert.equal([...html.matchAll(/data-nube-partido="/g)].length, url === rutas.inicio() ? 0 : partidos.length, url);
+    assert.equal([...html.matchAll(/data-nube-partido="/g)].length, nubesEn[url], url);
     assert.equal(html.includes('data-panel="frases"'), url !== rutas.partidos(), url);
-    assert.ok(html.includes(textos.debate.aviso.split("**")[1]), `${url} no aclara que es solo Diputados`);
+    assert.ok(html.includes(textos.debate.aviso.split("**")[1]), `${url} no aclara que las cámaras van por separado`);
+    if (url === rutas.partidos() || url === rutas.inicio()) for (const c of ["diputados", "senadores"]) assert.ok(html.includes(`data-elige="${c}"`) && html.includes(`href="${rutas.debate(c)}"`), `${url}: ${c}`);
     for (const [, destino] of html.matchAll(/href="(\/debate\/[^"]*)" data-sugerida/g)) assert.ok(destino.endsWith(`#${rutas.anclaBuscadorDebate}`), destino);
   }
   const html = leer(rutas.partidos());
