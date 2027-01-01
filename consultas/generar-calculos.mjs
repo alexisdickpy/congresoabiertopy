@@ -220,14 +220,15 @@ asunto("viajes", {
   listas: gv.map((g) => ({ titulo: `${g.nombre} con más viajes`, elementos: g.personas.slice(0, 8).map((p) => fila(p.nombre, `${p.total} de ${g.total} viajes (${pct(p.total, g.total)})`, p.total, { detalle: p.sigla, enlace: p.url })) })),
   enlace: rutas.viajesOficiales(), fuente: "Cámara de Senadores y Cámara de Diputados, listas de viajes oficiales", avisos: ["Las dos cámaras publican sus viajes de forma distinta: no se comparan ni se suman."], seguir: ["¿Cuánto gana un senador?", "¿Quién presentó más proyectos?"],
 });
-const w = pal.palabras();
-for (const d of w.diputados) if (d.compara && d.distintivas.length) de(slugDe(d.url)).palabras = d.distintivas.slice(0, 6).map((x) => x.texto);
+// Las dos cámaras, cada una por su lado: nunca se suman ni se comparan.
+const gw = [["Senadores", "senadores"], ["Diputados", "diputados"]].map(([nombre, camara]) => ({ nombre, camara, ...pal.palabras(camara) }));
+for (const w of gw) for (const d of w.diputados) if (d.compara && d.distintivas.length) de(slugDe(d.url)).palabras = d.distintivas.slice(0, 6).map((x) => x.texto);
 asunto("palabras", {
-  frase: `En las sesiones de Diputados, la palabra que más se dijo es “${w.masUsadas[0].texto}”, ${num(w.masUsadas[0].usos)} veces. Le sigue “${w.masUsadas[1].texto}”, ${num(w.masUsadas[1].usos)} veces.`,
+  frase: gw.map((w) => `En las sesiones de ${w.nombre}, la palabra que más se dijo es “${w.masUsadas[0].texto}”, ${num(w.masUsadas[0].usos)} veces. Le sigue “${w.masUsadas[1].texto}”, ${num(w.masUsadas[1].usos)} veces.`).join(" "),
   que: "qué palabras se dijeron más en los debates o sesiones",
-  datos: [`Palabras más usadas en las sesiones de Diputados: ${w.masUsadas.slice(0, 10).map((x) => `${x.texto}, ${num(x.usos)} veces`).join("; ")}.`, `Se contaron ${num(w.totalTodos)} palabras de ${w.sesiones.length} sesiones.`, "De Senadores todavía no hay datos de palabras."],
-  listas: [{ titulo: "Palabras más usadas en Diputados", elementos: w.masUsadas.slice(0, 10).map((x) => fila(x.texto, `${num(x.usos)} veces (${pct(x.usos, w.masUsadas[0].usos)} de la primera)`, x.usos)) }],
-  enlace: `${rutas.debate()}#${rutas.anclaPalabras}`, fuente: "Cámara de Diputados, Diario de Sesiones", avisos: ["Sin contar las palabras comunes del idioma. Por ahora, solo Diputados."], seguir: ["¿Dónde puedo ver los videos de las sesiones?", "¿Qué diputado faltó más a las sesiones?"],
+  datos: gw.map((w) => `Palabras más usadas en las sesiones de ${w.nombre}: ${w.masUsadas.slice(0, 10).map((x) => `${x.texto}, ${num(x.usos)} veces`).join("; ")}. Se contaron ${num(w.totalTodos)} palabras de ${w.sesiones.length} sesiones.`),
+  listas: gw.map((w) => ({ titulo: `Palabras más usadas en ${w.nombre}`, elementos: w.masUsadas.slice(0, 10).map((x) => fila(x.texto, `${num(x.usos)} veces (${pct(x.usos, w.masUsadas[0].usos)} de la primera)`, x.usos)) })),
+  enlace: rutas.debate("senadores"), fuente: "Cámara de Senadores y Cámara de Diputados, Diarios de Sesiones", avisos: ["Sin contar las palabras comunes del idioma. Cada cámara transcribe sus debates a su manera: no se comparan ni se suman."], seguir: ["¿Dónde puedo ver los videos de las sesiones?", "¿Qué diputado faltó más a las sesiones?"],
 });
 const asist = asi.asistencia();
 const com = asist.grupos.find((g) => g.id === "comenzaron");

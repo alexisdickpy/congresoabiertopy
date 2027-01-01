@@ -1,5 +1,5 @@
-# Actualización semanal de los debates, las palabras, las votaciones, los audios, la asistencia y los salarios de Diputados
-# para la versión de prueba (#194, #195, #196, #198, #200, #217, #225).
+# Actualización semanal de los debates, las palabras, las votaciones, los audios, la asistencia y los salarios de Diputados,
+# y de los debates y las palabras del Senado (#204), para la versión de prueba (#194, #195, #196, #198, #200, #217, #225).
 #
 # - Corre desde main, porque GitHub solo ejecuta las tareas programadas de la rama principal, pero confirma en la rama
 #   laboratorio. Al sitio publicado llegan la asistencia (#200), los salarios (#52), las votaciones (#195),
@@ -9,7 +9,8 @@
 # - La lista de sesiones, los legisladores y las votaciones oficiales son los de main, que se sincronizan a diario. Se usan
 #   para leer y comparar, y no se confirman en laboratorio.
 # - Lee las sesiones y los diarios nuevos y los de los últimos 60 días, y las nóminas nuevas y las de los últimos 2 meses.
-#   Lanzada a mano con "completa", vuelve a leer todo.
+#   Lanzada a mano con "completa", vuelve a leer todo, menos el Senado. De este busca los diarios que faltaban de los últimos
+#   180 días, porque salen unos dos meses después.
 # - Las nóminas traen datos de todo el personal: los PDF quedan en la carpeta temporal, que se borra con la máquina.
 # - Si una fuente falla o viene incompleta, se conserva su última copia y se confirma lo demás. Si los datos nuevos no
 #   pasan las pruebas, no se confirma nada. En los dos casos la ejecución queda como fallida y GitHub avisa por correo.
@@ -77,12 +78,15 @@ jobs:
           leer audios "$RUNNER_TEMP/sesiones" $RECIENTES
           leer asistencia "$RUNNER_TEMP/sesiones" $RECIENTES
           leer salarios "$RUNNER_TEMP/nominas" --camara diputados $RECIENTES
+          # Del Senado, los diarios que publica SILpy, de a uno y con pausa. También cuenta sus palabras. Siempre los recientes:
+          # leer todo tarda más que el límite de esta tarea y se hace a mano.
+          leer debates_senado "$RUNNER_TEMP/diarios-senado" --recientes
           cat "$RUNNER_TEMP/resumen.txt" >> "$GITHUB_STEP_SUMMARY"
           git restore datos/fuente
 
       - name: Comprobar los datos
         run: |
-          python3 -m unittest laboratorio.pruebas.test_debates laboratorio.pruebas.test_votaciones laboratorio.pruebas.test_audios laboratorio.pruebas.test_asistencia laboratorio.pruebas.test_salarios
+          python3 -m unittest laboratorio.pruebas.test_debates laboratorio.pruebas.test_debates_senado laboratorio.pruebas.test_votaciones laboratorio.pruebas.test_audios laboratorio.pruebas.test_asistencia laboratorio.pruebas.test_salarios
           cd sitio
           npm ci --silent
           node pruebas/unidad/laboratorio.test.js
@@ -95,12 +99,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add laboratorio/datos/debates laboratorio/datos/debates-lectura.json laboratorio/datos/*-diputados.json laboratorio/datos/salarios.json
+          git add laboratorio/datos/debates laboratorio/datos/debates-lectura.json laboratorio/datos/debates-senado laboratorio/datos/debates-senado-lectura.json laboratorio/datos/palabras-senado.json laboratorio/datos/*-diputados.json laboratorio/datos/salarios.json
           if git diff --cached --quiet; then
             echo "Nada que confirmar."
             exit 0
           fi
-          git commit -q -m "Debates, votaciones, audios y salarios de Diputados actualizados"
+          git commit -q -m "Debates de las dos cámaras, y votaciones, audios y salarios de Diputados actualizados"
           for intento in 1 2 3; do
             git push origin HEAD:laboratorio && exit 0
             git pull --rebase origin laboratorio
@@ -127,13 +131,14 @@ jobs:
               echo "copia-de-$prueba" >> "$RUNNER_TEMP/fallas.txt"
             fi
           }
-          cp laboratorio/datos/asistencia-diputados.json laboratorio/datos/salarios.json laboratorio/datos/votaciones-diputados.json laboratorio/datos/palabras-diputados.json laboratorio/datos/audios-diputados.json laboratorio/datos/videos-diputados.json laboratorio/datos/videos-senado.json laboratorio/datos/declaraciones.json "$propios/"
+          cp laboratorio/datos/asistencia-diputados.json laboratorio/datos/salarios.json laboratorio/datos/votaciones-diputados.json laboratorio/datos/palabras-diputados.json laboratorio/datos/palabras-senado.json laboratorio/datos/audios-diputados.json laboratorio/datos/videos-diputados.json laboratorio/datos/videos-senado.json laboratorio/datos/declaraciones.json "$propios/"
           rsync -a --delete laboratorio/datos/debates/ "$propios/debates/"
+          rsync -a --delete laboratorio/datos/debates-senado/ "$propios/debates-senado/"
           copiar asistencia asistencia-diputados.json
           copiar salarios salarios.json
           copiar declaraciones declaraciones.json
           copiar masVotaciones votaciones-diputados.json
-          copiar debate palabras-diputados.json debates
+          copiar debate palabras-diputados.json debates palabras-senado.json debates-senado
           copiar grabaciones audios-diputados.json videos-diputados.json videos-senado.json
           cd "$RUNNER_TEMP/main"
           if git diff --cached --quiet; then

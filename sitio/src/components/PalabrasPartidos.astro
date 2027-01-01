@@ -1,12 +1,17 @@
 ---
-// Las palabras de cada partido en los debates de Diputados (#194): una nube por partido, con lo que usa bastante más
+// Las palabras de cada partido en los debates de una cámara (#194, #204): una nube por partido, con lo que usa bastante más
 // que los demás (lib/palabras.js). Va en /debate/ y en /partidos/. En el celular se pasan de costado.
 import NubePalabras from "./NubePalabras.astro";
-import { fill, textos } from "../lib/contenido.js";
+import { fill } from "../lib/contenido.js";
 import { MINIMO_PARTIDO, palabras } from "../lib/palabras.js";
 import * as rutas from "../lib/rutas.js";
-const tx = textos.debate.partidos;
-const p = palabras();
+import { textosDebate } from "../lib/textosDebate.js";
+interface Props {
+  camara: string;
+}
+const { camara } = Astro.props;
+const tx = textosDebate(camara).partidos;
+const p = palabras(camara);
 const numero = (n: number) => n.toLocaleString("es-PY");
 const parte = (n: number) => (n / p.totalTodos).toLocaleString("es-PY", { style: "percent", maximumFractionDigits: 1 });
 const cuantos = (n: number) => (n === 1 ? tx.unDiputado : fill(tx.variosDiputados, { cantidad: n }));
@@ -15,7 +20,7 @@ const cuantos = (n: number) => (n === 1 ? tx.unDiputado : fill(tx.variosDiputado
 <ul class="nubes-partidos">
   {p.partidos.map((g: any) => (
     <li class={g.clase} data-nube-partido={g.id}>
-      {g.compara ? <NubePalabras lista={g.distintivas} nombre={g.nombre} sigla={g.sigla} medidas={{ ancho: 460, alto: 330, minimo: 15, maximo: 40, centro: 44 }} /> : <p class="chico">{g.sigla}: {fill(tx.sinMinimo, { minimo: numero(MINIMO_PARTIDO) })}</p>}
+      {g.compara ? <NubePalabras camara={camara} lista={g.distintivas} nombre={g.nombre} sigla={g.sigla} medidas={{ ancho: 460, alto: 330, minimo: 15, maximo: 40, centro: 44 }} /> : <p class="chico">{g.sigla}: {fill(tx.sinMinimo, { minimo: numero(MINIMO_PARTIDO) })}</p>}
       <p class="chico texto-suave pie"><a href={rutas.partidos(g.id)}>{g.nombre}</a><br />{fill(tx.tamano, { diputados: cuantos(g.diputados), palabras: numero(g.palabras), porcentaje: parte(g.palabras) })}</p>
     </li>
   ))}

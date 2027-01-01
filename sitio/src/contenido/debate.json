@@ -1,15 +1,34 @@
 {
   "titulo": "¿De qué se habla en el Congreso?",
-  "descripcion": "Las palabras que más se repiten en los debates de la Cámara de Diputados de Paraguay, qué dijo cada uno, y los audios y videos oficiales de las sesiones del Congreso.",
+  "tituloPagina": "¿De qué se habla en {lugar}?",
+  "camaras": {
+    "elegir": "Elegir una cámara",
+    "senadores": {
+      "boton": "Senado",
+      "lugar": "la Cámara de Senadores",
+      "uno": "senador",
+      "varios": "senadores"
+    },
+    "diputados": {
+      "boton": "Diputados",
+      "lugar": "la Cámara de Diputados",
+      "uno": "diputado",
+      "varios": "diputados"
+    }
+  },
+  "descripcion": "Las palabras que más se repiten en los debates de {lugar} de Paraguay, qué dijo cada {uno} y los videos oficiales de las sesiones del Congreso.",
   "intro": "Análisis de las palabras que se dijeron en los debates, del {desde} al {hasta}.",
-  "aviso": "**Por ahora, solo Diputados.** Vamos a intentar incorporar al Senado.",
-  "avisoVideos": "Del Senado ya están los [videos de sus sesiones]({videos}).",
+  "aviso": "**Cada cámara va por separado.** Sus cifras no se comparan: cada una publica y transcribe sus debates a su manera.",
+  "sesionesConDiario": {
+    "titulo": "Sesiones con diario publicado",
+    "nota": "El Senado suele publicarlo unos dos meses después de la sesión. Las demás todavía no se pueden leer."
+  },
   "lectura": "Repetir una palabra no dice si se habló a favor o en contra.",
   "ayuda": "Más grande, más repetida. Toca cualquier palabra para ver quién la dijo, cuándo y en qué frase.",
   "secciones": "En esta página",
   "cifras": {
     "sesiones": "sesiones",
-    "diputados": "diputados",
+    "diputados": "{varios}",
     "palabras": "palabras"
   },
   "masUsadas": {
@@ -26,10 +45,10 @@
     "titulo": "Las palabras de cada partido",
     "intro": "En cada nube están las palabras que ese partido usa bastante más que los demás. El tamaño muestra cuántas veces las dijo.",
     "tamano": "{diputados} · {palabras} palabras ({porcentaje})",
-    "unDiputado": "1 diputado habló",
-    "variosDiputados": "{cantidad} diputados hablaron",
+    "unDiputado": "1 {uno} habló",
+    "variosDiputados": "{cantidad} {varios} hablaron",
     "sinMinimo": "Habló menos de {minimo} palabras: no alcanza para comparar.",
-    "nota": "Se usa el partido actual de cada diputado para todo el período. En los partidos con un solo diputado, son las palabras de esa persona.",
+    "nota": "Se usa el partido actual de cada {uno} para todo el período. En los partidos con un solo {uno}, son las palabras de esa persona.",
     "enPartidos": "Cada nube reúne las palabras que ese partido usa bastante más que los demás. Más grande, más repetida. Toca una para leer qué se dijo.",
     "verMas": "[Ver el análisis completo y buscar cualquier palabra]({url})"
   },
@@ -50,7 +69,7 @@
     "nombre": "{orden} trimestre de {anio}"
   },
   "diputados": {
-    "titulo": "Las palabras de cada diputado",
+    "titulo": "Las palabras de cada {uno}",
     "intro": "Elige una cara y mira qué palabras usa más que el resto, en al menos {sesiones} sesiones.",
     "filtro": "Buscar por nombre o partido",
     "sinMinimo": "Menos de {minimo} palabras: no alcanza para comparar.",
@@ -63,8 +82,8 @@
     "casiSolo": ", casi nadie más la usa"
   },
   "buscador": {
-    "titulo": "Buscar qué dijo cada diputado",
-    "intro": "Escribe una palabra o una frase y mira quién la dijo, cuándo y con qué palabras, en {intervenciones} intervenciones. Cada resultado lleva a su página del diario oficial.",
+    "titulo": "Buscar qué dijo cada {uno}",
+    "intro": "Escribe una palabra o una frase y mira quién la dijo, cuándo y con qué palabras, en {intervenciones} intervenciones. Cada resultado lleva al documento oficial.",
     "etiqueta": "Palabra o frase",
     "boton": "Buscar",
     "quien": "Quién habla",
@@ -77,7 +96,7 @@
       "transporte público",
       "voto en contra"
     ],
-    "sinJavascript": "El buscador necesita JavaScript. Los diarios completos están en el [sitio de la Cámara]({fuente}).",
+    "sinJavascript": "El buscador necesita JavaScript. Los diarios completos están en su [fuente oficial]({fuente}).",
     "cargando": "Buscando…",
     "error": "No se pudieron cargar los datos. Prueba de nuevo en un momento.",
     "ninguno": "No aparece en los diarios publicados.",
@@ -105,7 +124,7 @@
     "quitar": "Quitar filtros",
     "resultados": "Lo que se dijo",
     "orden": "De lo más reciente a lo más antiguo.",
-    "sinAtribuir": "Sin atribuir a un diputado",
+    "sinAtribuir": "Sin atribuir a un {uno}",
     "rotulo": "En el diario figura como “{rotulo}”.",
     "sesionTipo": {
       "ORDINARIA": "Sesión ordinaria",
@@ -115,6 +134,7 @@
     },
     "sesionSola": "Sesión",
     "pagina": "Página {pagina} del diario oficial (PDF)",
+    "documento": "Ver la sesión y su diario oficial en SILpy",
     "retirado": "La Cámara ya no tiene este diario en su lista, pero el documento sigue publicado.",
     "otraVez": "Aparece 1 vez más en esta intervención.",
     "otrasVeces": "Aparece {cantidad} veces más en esta intervención.",
@@ -122,7 +142,7 @@
     "parecidas": "También se dijo:",
     "cuenta": "{cantidad} ({porcentaje})",
     "partidos": "En cada partido",
-    "partidosNota": "De todas las intervenciones de sus diputados, en cuántas aparece.",
+    "partidosNota": "De todas las intervenciones de sus {varios}, en cuántas aparece.",
     "deTotal": "{cantidad} de {total}"
   },
   "audios": {
@@ -232,6 +252,21 @@
       "**Qué dijo cada uno:** los fragmentos son literales y breves. Para entender qué quiso decir alguien hay que leer la intervención completa. No hay resúmenes ni se clasifica a nadie a favor o en contra. Lo que no se pudo unir con seguridad a un diputado figura sin atribuir, con el rótulo del diario.",
       "**Cómo busca:** no distingue tildes ni mayúsculas, y busca la palabra tal como se escribe: “jubilado” no trae “jubilados”. Si algo no aparece, puede ser que se haya transcripto de otra forma: no prueba que no se haya dicho.",
       "**Audios:** los publica la Cámara de Diputados en [Sesión Digital]({sesionDigital}), desde enero de 2025, y se escuchan desde su sitio. Tienen audio propio, casi siempre, los del espacio de oradores: quien habló en el debate de un proyecto está dentro del audio de ese tema. La cantidad de audios no mide el trabajo de nadie.",
+      "**Videos de Diputados:** el [canal TV Cámara]({canalDiputados}) no dice en el título qué sesión es. Cada video se une a la sesión que coincide con su horario, según Sesión Digital o el Diario de Sesiones.",
+      "**Videos del Senado:** el [canal del Diario de Sesiones]({canalSenado}) sí lo dice. Cada video se une solo si coinciden la fecha y el número de la sesión. El Senado no publica audios por orador que hayamos encontrado.",
+      "**Última lectura:** {leido}. [Más detalles en la metodología]({metodologia})."
+    ],
+    "puntosSenado": [
+      "**Fuente:** el Diario de Sesiones que el Senado publica en cada [sesión de SILpy]({fuente}), el sistema de información legislativa del Congreso. Prevalece siempre el documento oficial: antes de citar, ábrelo desde el enlace de la sesión.",
+      "**Qué se cuenta:** solo lo que dijeron los senadores. No entran la conducción de la sesión, la lectura de Secretaría ni los invitados, tampoco los diputados que hablan en el Senado. Si un senador lee un texto, cuenta como dicho por él.",
+      "**Quién habla:** se toma del encabezado de cada intervención. Se pudo unir a un senador el {atribuido} del texto que no es de la conducción ni de Secretaría. Cuando alguien habla como presidente de una comisión, el diario no da su nombre y queda sin atribuir.",
+      "**Sesiones cubiertas:** las que ya tienen diario publicado, que suele salir unos dos meses después. No todas las sesiones lo tienen.",
+      "**Palabras distintivas:** se comparan los usos de cada grupo con los del resto y se descartan las diferencias que pueden ser casualidad. Un término necesita al menos {usos} usos.",
+      "**Listas:** de las variantes de una palabra, como “público” y “pública”, se muestra solo una, con sus propios usos. Tampoco aparecen los nombres de pila sueltos. Todo eso se puede buscar.",
+      "**Guaraní:** se cuenta igual, pero se escribe de varias formas en la transcripción, así que sus palabras pueden aparecer repartidas. Las que llevan puso no entran en las listas, pero se pueden buscar.",
+      "**Partido:** el actual de cada senador, para todo el período.",
+      "**Qué dijo cada uno:** los fragmentos son literales y breves. Para entender qué quiso decir alguien hay que leer la intervención completa. No hay resúmenes ni se clasifica a nadie a favor o en contra. Lo que no se pudo unir con seguridad a un senador figura sin atribuir, con el rótulo del diario.",
+      "**Cómo busca:** no distingue tildes ni mayúsculas, y busca la palabra tal como se escribe: “jubilado” no trae “jubilados”. Si algo no aparece, puede ser que se haya transcripto de otra forma: no prueba que no se haya dicho.",
       "**Videos de Diputados:** el [canal TV Cámara]({canalDiputados}) no dice en el título qué sesión es. Cada video se une a la sesión que coincide con su horario, según Sesión Digital o el Diario de Sesiones.",
       "**Videos del Senado:** el [canal del Diario de Sesiones]({canalSenado}) sí lo dice. Cada video se une solo si coinciden la fecha y el número de la sesión. El Senado no publica audios por orador que hayamos encontrado.",
       "**Última lectura:** {leido}. [Más detalles en la metodología]({metodologia})."

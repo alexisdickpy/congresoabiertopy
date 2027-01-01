@@ -1,19 +1,21 @@
 ---
-// Buscador en los debates de Diputados (#198): quiénes dijeron lo buscado, cuándo, y cada fragmento con su enlace
-// a la página del diario oficial. Descarga solo los archivos que necesita cada búsqueda (lib/debates.js).
+// Buscador en los debates de una cámara (#198, #204): quiénes dijeron lo buscado, cuándo, y cada fragmento con su enlace
+// a la página del diario oficial o, en el Senado, a la sesión que lo publica. Descarga solo los archivos que necesita cada búsqueda (lib/debates.js).
 // Las palabras de las nubes de la página también buscan aquí.
 import "./FotoLegislador.astro";
-import { crudo, md, textos } from "../lib/contenido.js";
+import { crudo, md } from "../lib/contenido.js";
 import { anclaBuscadorDebate, debate, parametrosDebate } from "../lib/rutas.js";
+import { textosDebate } from "../lib/textosDebate.js";
 interface Props {
+  camara: string;
   diputados: any[];
   fuente: string;
 }
-const { diputados, fuente } = Astro.props;
-const tx = textos.debate.buscador;
+const { camara, diputados, fuente } = Astro.props;
+const tx = textosDebate(camara).buscador;
 ---
 
-<div class="debates" data-debates data-base={debate()} data-ancla={anclaBuscadorDebate} data-buscar={parametrosDebate.buscar} data-quien={parametrosDebate.quien} data-textos={JSON.stringify(tx)}>
+<div class="debates" data-debates data-base={debate(camara)} data-ancla={anclaBuscadorDebate} data-buscar={parametrosDebate.buscar} data-quien={parametrosDebate.quien} data-textos={JSON.stringify(tx)}>
   <noscript><p set:html={md(tx.sinJavascript, { fuente: crudo(fuente) })} /></noscript>
   <form data-formulario hidden>
     <div class="campos">
@@ -258,8 +260,9 @@ const tx = textos.debate.buscador;
       .then((f: any) => {
         if (!f) throw new Error("sin fragmento");
         cita.replaceChildren(f.antes ? "… " : "", ...f.partes.map((t: any) => (t.marca ? el("mark", { texto: t.texto }) : t.texto)), f.despues ? " …" : "");
-        enlace.setAttribute("href", `${s.url.replaceAll(" ", "%20")}#page=${f.pagina}`);
-        enlace.textContent = fill(tx.pagina, { pagina: f.pagina });
+        // Los diarios del Senado son documentos de Word, sin páginas: el enlace va a la sesión.
+        if (f.pagina) enlace.setAttribute("href", `${s.url.replaceAll(" ", "%20")}#page=${f.pagina}`);
+        enlace.textContent = f.pagina ? fill(tx.pagina, { pagina: f.pagina }) : tx.documento;
       })
       .catch(() => (cita.textContent = tx.error))
       .finally(() => li.removeAttribute("aria-busy"));

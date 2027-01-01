@@ -3,7 +3,7 @@
 // división en bancadas (lib/bancadas.js, #183), sigue con "Pregúntale a un partido" (#100), con
 // los cuadros de coincidencia entre todos los pares de partidos de cada cámara (#108, los mismos de
 // /coincidencia-de-votos/), con la unidad de voto en cada partido (lib/unidadDeVoto.js, #176), con las
-// palabras de cada uno en los debates de Diputados (lib/palabras.js, #194) y con los
+// palabras de cada uno en los debates de cada cámara (lib/palabras.js, #194) y con los
 // temas en que se concentran los proyectos de cada partido (lib/proyectosPorPartido.js, #178). Termina con los enlaces a cómo votó cada
 // partido en cada tema: los perfiles (lib/perfilPartidos.js) y las páginas de tema (lib/votosPorTema.js, #37).
 // Esa sección era la página /votos-por-tema/, que ahora redirige aquí (#124). Ninguna cifra suma las dos cámaras.
@@ -12,6 +12,7 @@ import BancadasPorCamara from "../../components/BancadasPorCamara.astro";
 import ComposicionCongreso from "../../components/ComposicionCongreso.astro";
 import CuadroCoincidencia from "../../components/CuadroCoincidencia.astro";
 import PalabrasPartidos from "../../components/PalabrasPartidos.astro";
+import PorCamara from "../../components/PorCamara.astro";
 import PreguntaPartido from "../../components/PreguntaPartido.astro";
 import ProyectosPorPartido from "../../components/ProyectosPorPartido.astro";
 import UnidadDeVoto from "../../components/UnidadDeVoto.astro";
@@ -83,8 +84,14 @@ const temas = votosPorTema(periodo);
     <h2 id="titulo-palabras">{txd.partidos.titulo}</h2>
     <p class="lectura" set:html={md(txd.aviso)} />
     <p class="lectura">{txd.partidos.enPartidos}</p>
-    <PalabrasPartidos />
-    <p class="chico" set:html={md(txd.partidos.verMas, { url: crudo(rutas.debate()) })} />
+    <PorCamara>
+      {["senadores", "diputados"].map((c) => (
+        <Fragment slot={c}>
+          <PalabrasPartidos camara={c} />
+          <p class="chico" set:html={md(txd.partidos.verMas, { url: crudo(rutas.debate(c)) })} />
+        </Fragment>
+      ))}
+    </PorCamara>
   </section>
 
   <section class="proyectos" id={rutas.anclaProyectosPorPartido} aria-labelledby="titulo-proyectos-por-tema">

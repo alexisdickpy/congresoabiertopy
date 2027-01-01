@@ -3220,20 +3220,70 @@ content:
       - name: titulo
         label: "¿De qué se habla en el Congreso?"
         type: string
+      - name: tituloPagina
+        label: "¿De qué se habla en {lugar}?"
+        type: string
+        description: "Partes automáticas, no las borres ni les cambies el nombre: {lugar}."
+      - name: camaras
+        label: "camaras"
+        type: object
+        fields:
+          - name: elegir
+            label: "Elegir una cámara"
+            type: string
+          - name: senadores
+            label: "senadores"
+            type: object
+            fields:
+              - name: boton
+                label: "Senado"
+                type: string
+              - name: lugar
+                label: "la Cámara de Senadores"
+                type: string
+              - name: uno
+                label: "senador"
+                type: string
+              - name: varios
+                label: "senadores"
+                type: string
+          - name: diputados
+            label: "diputados"
+            type: object
+            fields:
+              - name: boton
+                label: "Diputados"
+                type: string
+              - name: lugar
+                label: "la Cámara de Diputados"
+                type: string
+              - name: uno
+                label: "diputado"
+                type: string
+              - name: varios
+                label: "diputados"
+                type: string
       - name: descripcion
-        label: "Las palabras que más se repiten en los debates de la Cámara de …"
+        label: "Las palabras que más se repiten en los debates de {lugar}…"
         type: text
+        description: "Partes automáticas, no las borres ni les cambies el nombre: {lugar}, {uno}."
       - name: intro
         label: "Análisis de las palabras que se dijeron en los debates, del {de…"
         type: text
         description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}, {hasta}."
       - name: aviso
-        label: "**Por ahora, solo Diputados.** Vamos a intentar incorporar al S…"
+        label: "**Cada cámara va por separado.** Sus cifras no se comparan: cad…"
         type: text
-      - name: avisoVideos
-        label: "Del Senado ya están los [videos de sus sesiones]({videos})."
-        type: string
-        description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+      - name: sesionesConDiario
+        label: "sesionesConDiario"
+        type: object
+        fields:
+          - name: titulo
+            label: "Sesiones con diario publicado"
+            type: string
+          - name: nota
+            label: "El Senado suele publicarlo unos dos meses después de la sesión.…"
+            type: text
       - name: lectura
         label: "Repetir una palabra no dice si se habló a favor o en contra."
         type: string
@@ -3251,8 +3301,9 @@ content:
             label: "sesiones"
             type: string
           - name: diputados
-            label: "diputados"
+            label: "{varios}"
             type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {varios}."
           - name: palabras
             label: "palabras"
             type: string
@@ -3300,19 +3351,21 @@ content:
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {diputados}, {palabras}, {porcentaje}."
           - name: unDiputado
-            label: "1 diputado habló"
+            label: "1 {uno} habló"
             type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {uno}."
           - name: variosDiputados
-            label: "{cantidad} diputados hablaron"
+            label: "{cantidad} {varios} hablaron"
             type: string
-            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}."
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {cantidad}, {varios}."
           - name: sinMinimo
             label: "Habló menos de {minimo} palabras: no alcanza para comparar."
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {minimo}."
           - name: nota
-            label: "Se usa el partido actual de cada diputado para todo el período.…"
+            label: "Se usa el partido actual de cada {uno} para todo el período.…"
             type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {uno}."
           - name: enPartidos
             label: "Cada nube reúne las palabras que ese partido usa bastante más q…"
             type: text
@@ -3360,8 +3413,9 @@ content:
         type: object
         fields:
           - name: titulo
-            label: "Las palabras de cada diputado"
+            label: "Las palabras de cada {uno}"
             type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {uno}."
           - name: intro
             label: "Elige una cara y mira qué palabras usa más que el resto, en al …"
             type: text
@@ -3399,8 +3453,9 @@ content:
         type: object
         fields:
           - name: titulo
-            label: "Buscar qué dijo cada diputado"
+            label: "Buscar qué dijo cada {uno}"
             type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {uno}."
           - name: intro
             label: "Escribe una palabra o una frase y mira quién la dijo, cuándo y …"
             type: text
@@ -3499,8 +3554,9 @@ content:
             label: "De lo más reciente a lo más antiguo."
             type: string
           - name: sinAtribuir
-            label: "Sin atribuir a un diputado"
+            label: "Sin atribuir a un {uno}"
             type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {uno}."
           - name: rotulo
             label: "En el diario figura como “{rotulo}”."
             type: string
@@ -3528,6 +3584,9 @@ content:
             label: "Página {pagina} del diario oficial (PDF)"
             type: string
             description: "Partes automáticas, no las borres ni les cambies el nombre: {pagina}."
+          - name: documento
+            label: "Ver la sesión y su diario oficial en SILpy"
+            type: string
           - name: retirado
             label: "La Cámara ya no tiene este diario en su lista, pero el documento sigue publicado."
             type: string
@@ -3552,8 +3611,9 @@ content:
             label: "En cada partido"
             type: string
           - name: partidosNota
-            label: "De todas las intervenciones de sus diputados, en cuántas aparec…"
+            label: "De todas las intervenciones de sus {varios}, en cuántas aparece."
             type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {varios}."
           - name: deTotal
             label: "{cantidad} de {total}"
             type: string
@@ -3847,6 +3907,11 @@ content:
             type: string
           - name: puntos
             label: "puntos"
+            type: text
+            list: true
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
+          - name: puntosSenado
+            label: "puntosSenado"
             type: text
             list: true
             description: "Los enlaces van como [texto](dirección). Podés cambiar el texto; no cambies lo que va entre paréntesis."
@@ -5755,6 +5820,9 @@ content:
             type: text
           - name: palabrasDeDebates
             label: "Cuántas veces dijo cada palabra cada diputado en los debates de…"
+            type: text
+          - name: palabrasDeDebatesSenado
+            label: "Cuántas veces dijo cada palabra cada senador en los debates de…"
             type: text
           - name: audiosDeDiputados
             label: "Audios oficiales de las sesiones de la Cámara de Diputados, por…"
