@@ -99,6 +99,13 @@ export const parametrosViajes = { camara: "camara", buscar: "buscar", anio: "ani
 export const viajesDeCamara = (camara, texto) =>
   `${viajesOficiales()}?${new URLSearchParams({ ...(camara === "senado" ? {} : { [parametrosViajes.camara]: camara }), [parametrosViajes.buscar]: texto })}#lista`;
 export const anclaViajes = "viajes";
+/** Declaraciones juradas de bienes (#46), con la cámara elegida: ?camara=… */
+export const declaracionesJuradas = () => "/declaraciones-juradas/";
+export const parametroCamaraDeclaraciones = "camara";
+export const declaracionesDeCamara = (camara) => `${declaracionesJuradas()}${camara === "senado" ? "" : `?${parametroCamaraDeclaraciones}=${camara}`}`;
+/** Bloques de la ficha de un legislador. */
+export const anclaDeclaraciones = "declaraciones-juradas";
+export const anclaPerfilTematico = "perfil-tematico";
 /** Debate (#194, #198): palabras de los debates de Diputados y buscador de lo que dijo cada uno (?buscar=…&quien=…), con los archivos que descarga. */
 export const debate = () => "/debate/";
 export const debateGuia = () => `${debate()}guia.json`;
@@ -149,6 +156,7 @@ export const anclasMetodologia = {
   temas: "temas-de-las-leyes",
   votosPorTema: "votos-de-partidos-y-bancadas-por-tema",
   perfilPartidos: "perfil-de-cada-partido",
+  perfilTematico: "perfil-tematico-de-cada-legislador",
   testAfinidad: "test-de-afinidad",
   chat: "chat-con-ia",
   mapa: "mapa-de-diputados-por-departamento",
@@ -159,6 +167,7 @@ export const anclasMetodologia = {
   asistencia: "asistencia-a-las-sesiones",
   salarios: "salarios",
   viajes: "viajes-oficiales",
+  declaraciones: "declaraciones-juradas",
   debate: "palabras-de-los-debates",
   grabaciones: "audios-y-videos-de-las-sesiones",
   masVotaciones: "mas-votaciones-de-diputados",

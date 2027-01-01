@@ -34,7 +34,7 @@ const conNombreConocido = todos.some((l) => l.partidoConocido);
       {conNombreConocido && tx.elNombreEntreParentesisEs}
     </p>
   </div>
-  <p><a class="boton" href={`#${rutas.anclaListaLegisladores}`}>{tx.irALaLista} ↓</a></p>
+  <p><a class="boton" href={`#${rutas.anclaListaLegisladores}`}>{tx.irALaLista} ↓</a> <a class="boton" href={rutas.declaracionesJuradas()}>{tx.verDeclaraciones}</a></p>
   <section class="vista-previa" data-vista-previa="parecidos" aria-labelledby="titulo-parecidos">
     <h2 id="titulo-parecidos"><a href={rutas.parecidos()}>{tx.vistaParecidosTitulo}</a></h2>
     <p class="lectura">{textos.parecidos.pagina.bajada}</p>

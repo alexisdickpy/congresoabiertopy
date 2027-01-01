@@ -1,0 +1,64 @@
+{
+  "titulo": "Declaraciones juradas de bienes",
+  "descripcion": "Las declaraciones juradas de bienes y rentas de los legisladores que publica la Contraloría General de la República, con el enlace a cada documento oficial.",
+  "volver": "Legisladores",
+  "intro": "Los legisladores declaran sus bienes, deudas e ingresos ante la Contraloría General de la República, que publica los documentos en su portal. Aquí está el enlace a los de cada senador y diputado de este período.",
+  "elegirCamara": "Cámara",
+  "camaras": {
+    "senado": "Senado",
+    "diputados": "Diputados"
+  },
+  "quienes": {
+    "senado": "senadores",
+    "diputados": "diputados"
+  },
+  "encontradas": {
+    "cuantos": "{n} de {total} {quienes} en ejercicio",
+    "texto": "tienen en el portal al menos una declaración presentada durante este período."
+  },
+  "anios": {
+    "titulo": "¿De qué año es la última de esos {n}?"
+  },
+  "lista": {
+    "titulo": "Ver los documentos",
+    "nota": "El botón descarga el PDF desde el portal de la Contraloría.",
+    "buscar": "Buscar por nombre o partido",
+    "nadie": "No hay nadie con ese nombre en esta lista.",
+    "aparte": {
+      "yaNoEjerce": "ya no ejerce",
+      "vitalicio": "senador vitalicio, sin banca"
+    },
+    "ultima": "Última: {fecha} · {motivo}",
+    "abrir": "PDF oficial",
+    "abrirDe": "PDF oficial de la declaración de {nombre} del {fecha}",
+    "otra": "Otra declaración",
+    "otras": "Otras {n} declaraciones",
+    "aMano": "identificada a mano"
+  },
+  "motivos": {
+    "asuncion": "al asumir el cargo",
+    "baja": "al dejar el cargo",
+    "otro": "actualización u otro motivo"
+  },
+  "sin": {
+    "titulo": "Sin documento encontrado: {n}",
+    "nota": "**No significa que no la hayan presentado.** Puede figurar con otro nombre, no estar cargada todavía o ser un documento escaneado, que aquí no se enlaza. Se puede buscar en el [portal de la Contraloría]({portal})."
+  },
+  "metodo": {
+    "titulo": "Cómo se hizo",
+    "puntos": [
+      "Fuente: [Portal de Declaraciones Juradas]({portal}) de la Contraloría General de la República, leído el {fecha}. El contenido se rige por la [licencia de uso de la información pública]({licencia}) del Estado paraguayo. Esta página no es oficial ni tiene su respaldo.",
+      "Cada persona se reconoce por su nombre y porque el propio documento dice que ocupa un cargo electivo en el Congreso. Así no se confunde con otra que se llame igual. Unas pocas están \"identificadas a mano\": el documento no menciona su cargo en el Congreso, pero el nombre completo es idéntico y la fecha es la de asunción.",
+      "Se muestran solo la fecha, el motivo y el enlace. No copiamos bienes, montos, familiares ni números de cédula, y no comparamos patrimonios.",
+      "La fecha es la del día en que el portal registró la presentación. El motivo es el que eligió quien declara: \"al dejar el cargo\" puede ser un cargo dentro de la cámara, como la presidencia.",
+      "Solo están los documentos cargados en el sistema del portal desde el 30/06/2023. Los escaneados, que son de años anteriores, no se enlazan porque muestran más datos personales.",
+      "Se revisa una vez por semana. [Más en la metodología]({metodologia})."
+    ]
+  },
+  "ficha": {
+    "titulo": "Declaraciones juradas de bienes",
+    "ninguna": "No encontramos una en el [portal de la Contraloría]({portal}) desde julio de 2023. **No significa que no la haya presentado:** puede no estar cargada o ser un documento escaneado.",
+    "aMano": "El documento no menciona su cargo en el Congreso. Se identificó por el nombre completo y la fecha.",
+    "nota": "Documentos oficiales de la Contraloría General de la República, presentados desde julio de 2023. Aquí no copiamos bienes ni montos. Leído el {fecha}. [Ver las de todos los legisladores]({pagina}) · [Cómo se buscan]({metodologia})"
+  }
+}

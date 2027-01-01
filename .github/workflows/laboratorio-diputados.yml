@@ -4,7 +4,8 @@
 # - Corre desde main, porque GitHub solo ejecuta las tareas programadas de la rama principal, pero confirma en la rama
 #   laboratorio. Al sitio publicado llegan la asistencia (#200), los salarios (#52), las votaciones (#195),
 #   los debates con sus palabras (#194, #198) y los audios y videos de las sesiones (#196, #197, #236): si pasan las pruebas,
-#   se copian a main. Los videos los lee los domingos laboratorio.tarea_senado; aquí solo se copian.
+#   se copian a main. Los videos y las declaraciones juradas (#46) los lee los domingos laboratorio.tarea_senado; aquí solo
+#   se copian.
 # - La lista de sesiones, los legisladores y las votaciones oficiales son los de main, que se sincronizan a diario. Se usan
 #   para leer y comparar, y no se confirman en laboratorio.
 # - Lee las sesiones y los diarios nuevos y los de los últimos 60 días, y las nóminas nuevas y las de los últimos 2 meses.
@@ -126,10 +127,11 @@ jobs:
               echo "copia-de-$prueba" >> "$RUNNER_TEMP/fallas.txt"
             fi
           }
-          cp laboratorio/datos/asistencia-diputados.json laboratorio/datos/salarios.json laboratorio/datos/votaciones-diputados.json laboratorio/datos/palabras-diputados.json laboratorio/datos/audios-diputados.json laboratorio/datos/videos-diputados.json laboratorio/datos/videos-senado.json "$propios/"
+          cp laboratorio/datos/asistencia-diputados.json laboratorio/datos/salarios.json laboratorio/datos/votaciones-diputados.json laboratorio/datos/palabras-diputados.json laboratorio/datos/audios-diputados.json laboratorio/datos/videos-diputados.json laboratorio/datos/videos-senado.json laboratorio/datos/declaraciones.json "$propios/"
           rsync -a --delete laboratorio/datos/debates/ "$propios/debates/"
           copiar asistencia asistencia-diputados.json
           copiar salarios salarios.json
+          copiar declaraciones declaraciones.json
           copiar masVotaciones votaciones-diputados.json
           copiar debate palabras-diputados.json debates
           copiar grabaciones audios-diputados.json videos-diputados.json videos-senado.json
@@ -154,6 +156,13 @@ jobs:
               echo "REVISAR, los videos de $camara se leyeron por última vez el $leido" >> "$RUNNER_TEMP/resumen.txt"
             fi
           done
+
+      - name: Avisar si las declaraciones juradas quedaron viejas
+        run: |
+          leido=$(python3 -c "import json; print(json.load(open('laboratorio/datos/declaraciones.json'))['leido'])")
+          if [ "$leido" \< "$(date -d '15 days ago' +%F)" ]; then
+            echo "REVISAR, las declaraciones juradas se leyeron por última vez el $leido" >> "$RUNNER_TEMP/resumen.txt"
+          fi
 
       - name: Avisar si algo falló o hay que revisarlo a mano
         run: |

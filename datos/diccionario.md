@@ -697,3 +697,20 @@ Se publica en `propios/videos-senado.json`.
 | `sinUnir.titulo` | propio | texto | Título original. |
 | `sinUnir.fecha` | propio | fecha | Fecha del título; `null` si no la tiene. |
 | `sinUnir.motivo` | propio | texto | Por qué no se unió. |
+
+## declaraciones
+
+Declaraciones juradas de bienes de los legisladores del período 2023-2028. Es una lectura propia del portal de la Contraloría General de la República. No lleva bienes, montos, familiares ni números de cédula. Que falte una persona no prueba que no haya declarado.
+
+Se publica en `propios/declaraciones.json`.
+
+| Campo | Origen | Tipo | Descripción |
+|---|---|---|---|
+| `leido` | propio | fecha | Última lectura (`aaaa-mm-dd`). |
+| `legisladores` | propio | objeto | Por `idLegislador`, sus declaraciones presentadas desde el 30/06/2023, de la más antigua a la más reciente. |
+| `legisladores.id` | propio | entero | Número de la declaración en el portal. Con él se arma el enlace al PDF oficial. |
+| `legisladores.fecha` | propio | fecha | Día en que el portal registró la presentación. |
+| `legisladores.motivo` | propio | texto | `asuncion`, `baja` u `otro`, según lo que eligió quien declara. |
+| `legisladores.cargo` | propio | texto | Cargo en el Congreso, como figura en el documento. |
+| `legisladores.institucion` | propio | texto | Institución de ese cargo, como figura en el documento. |
+| `legisladores.aMano` | propio | booleano | `true` si el documento no dice que la persona es legisladora y se la identificó a mano. En ese caso no lleva cargo ni institución. |

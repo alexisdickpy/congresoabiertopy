@@ -21,6 +21,8 @@ import { parecidos } from "../../src/lib/parecidos.js";
 import { asistencia, asistenciaDe } from "../../src/lib/asistencia.js";
 import { guaranies, salarioDe } from "../../src/lib/salarios.js";
 import { viajes, viajesDe } from "../../src/lib/viajes.js";
+import { declaracionesDe } from "../../src/lib/declaraciones.js";
+import { perfilTematico } from "../../src/lib/perfilLegislador.js";
 import { graficos } from "../../src/lib/viajesGraficos.js";
 import { masVotaciones } from "../../src/lib/masVotaciones.js";
 import { videos } from "../../src/lib/grabaciones.js";
@@ -1560,7 +1562,6 @@ test("la ficha muestra el salario de quien figura en la nómina de su cámara", 
     assert.ok(pagina.includes(`id="${rutas.anclaSalario}"`), p.url);
     for (const x of [s.mensual, s.acumulado]) assert.ok(pagina.includes(`>${guaranies(x.presupuestado)}<`), p.url);
     assert.ok(pagina.includes(s.mensual.nomina.replaceAll("&", "&#38;")) || pagina.includes(s.mensual.nomina), p.url);
-    assert.ok(pagina.includes(textos.legisladores.salario.declaracion.titulo), p.url);
   }
 });
 
@@ -1688,4 +1689,31 @@ test("el chat está en la portada, justo antes del cuadro para colaborar (#245)"
 
 test("la burbuja de chat está en todas las páginas, oculta hasta que haya JavaScript (#245)", () => {
   for (const url of todasLasPaginas()) assert.match(leer(url), /<div class="burbuja" hidden data-direccion="\/chat\/\?ventana"/, url);
+});
+
+test("las declaraciones juradas están en su página, en Legisladores y en cada ficha, sin cédulas ni montos (#46)", () => {
+  const html = leer(rutas.declaracionesJuradas());
+  assert.ok(!/<meta name="robots"[^>]*noindex/.test(html));
+  for (const camara of ["senado", "diputados"]) assert.ok(html.includes(`data-seccion="${camara}"`), camara);
+  for (const [, url] of html.matchAll(/href="(\/legisladores\/[^"]+\/)"/g)) assert.ok(existsSync(pagina(url)), url);
+  assert.doesNotMatch(html, /cedula=|G\. \d/);
+  assert.ok(leer(rutas.legisladores()).includes(`href="${rutas.declaracionesJuradas()}"`));
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.declaraciones}"`), "Sin la sección en la metodología");
+  for (const p of legisladores()) {
+    const bloque = ficha(p).bloques.find((b) => b.periodoVigente);
+    const pag = leer(p.url);
+    assert.equal(pag.includes("data-declaraciones"), Boolean(bloque), p.url);
+    if (bloque) for (const d of declaracionesDe(bloque.id).lista) assert.ok(pag.includes(d.url) && html.includes(d.url), p.url);
+  }
+});
+
+test("la ficha muestra el perfil temático con las cifras de cada tema (#253)", () => {
+  assert.ok(leer(rutas.metodologia()).includes(`id="${rutas.anclasMetodologia.perfilTematico}"`), "Sin la sección en la metodología");
+  for (const p of legisladores()) {
+    const b = ficha(p).bloques[0];
+    const { proyectos, votos } = perfilTematico(b.id, b.periodo, b.camara);
+    const seccion = leer(p.url).split("data-perfil-tematico")[1]?.split("</section>")[0];
+    assert.equal(Boolean(seccion), proyectos.total + votos.total > 0, p.url);
+    if (seccion) assert.equal(seccion.split("<li data-tema=").length - 1, proyectos.temas.length + votos.temas.length, p.url);
+  }
 });
