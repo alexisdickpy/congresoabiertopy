@@ -78,8 +78,8 @@ export function registrosDeLey() {
 
 /** Carpeta de las fotos de legisladores: se sirven en el sitio, pero no son una tabla de datos. */
 export const CARPETA_FOTOS = "fotos";
-/** Texto de los debates (#198), 27 MB: el sitio lo sirve repartido (lib/debates.js) y no se ofrece para descargar. */
-export const CARPETA_DEBATES = "propios/debates";
+/** Texto de los debates de cada cámara (#198, #204), unos 30 MB cada una: el sitio lo sirve repartido (lib/debates.js) y no se ofrece para descargar. */
+export const CARPETAS_DEBATES = { diputados: "propios/debates", senadores: "propios/debates-senado" };
 
 /**
  * Todos los archivos de datos/, con su ruta relativa (separada con "/") y su tamaño en bytes.
@@ -90,7 +90,7 @@ export function archivosDeDatos(carpeta = carpetaDatos) {
     .flatMap((e) => {
       const ruta = join(carpeta, e.name);
       if (e.isDirectory() && carpeta === carpetaDatos && e.name === CARPETA_FOTOS) return [];
-      if (e.isDirectory() && ruta === join(carpetaDatos, CARPETA_DEBATES)) return [];
+      if (e.isDirectory() && Object.values(CARPETAS_DEBATES).some((c) => ruta === join(carpetaDatos, c))) return [];
       if (e.isDirectory()) return archivosDeDatos(ruta);
       return [{ ruta: relative(carpetaDatos, ruta).split(sep).join("/"), bytes: statSync(ruta).size }];
     })

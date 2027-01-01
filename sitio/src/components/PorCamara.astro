@@ -1,0 +1,43 @@
+---
+// Un bloque de Debate con las dos cámaras, una por vez (#204). Sin JavaScript se ven las dos, cada una con su título.
+import { textos } from "../lib/contenido.js";
+const tx = textos.debate.camaras;
+---
+
+<div class="por-camara" data-elector data-inicial="senadores">
+  <div class="selector" role="group" aria-label={tx.elegir} data-botones hidden>
+    <button type="button" data-elige="senadores">{tx.senadores.boton}</button>
+    <button type="button" data-elige="diputados">{tx.diputados.boton}</button>
+  </div>
+  <div data-panel="senadores"><h3 class="solo-lectores">{tx.senadores.boton}</h3><slot name="senadores" /></div>
+  <div data-panel="diputados"><h3 class="solo-lectores">{tx.diputados.boton}</h3><slot name="diputados" /></div>
+</div>
+
+<script>
+  import { elector } from "../lib/elector.js";
+  for (const caja of document.querySelectorAll<HTMLElement>(".por-camara")) elector(caja);
+</script>
+
+<style>
+  [hidden] {
+    display: none !important;
+  }
+  .selector {
+    display: flex;
+    margin-bottom: var(--espacio-4);
+  }
+  .selector button {
+    border-color: var(--color-borde-fuerte);
+    border-radius: 0;
+    color: var(--color-texto);
+  }
+  .selector button + button {
+    border-left: 0;
+  }
+  .selector button[aria-pressed="true"] {
+    border-color: var(--color-acento);
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: var(--peso-fuerte);
+  }
+</style>

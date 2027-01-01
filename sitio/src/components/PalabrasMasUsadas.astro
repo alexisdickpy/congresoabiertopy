@@ -1,11 +1,16 @@
 ---
-// Lo que más se repite en los debates de Diputados (#194): una nube de palabras y otra de frases, con un botón para pasar de
+// Lo que más se repite en los debates de una cámara (#194, #204): una nube de palabras y otra de frases, con un botón para pasar de
 // una a la otra (lib/palabras.js). Va en /debate/ y en la portada. El título lo pone la página.
 import NubePalabras from "./NubePalabras.astro";
-import { fill, textos } from "../lib/contenido.js";
+import { fill } from "../lib/contenido.js";
 import { palabras } from "../lib/palabras.js";
-const tx = textos.debate;
-const p = palabras();
+import { textosDebate } from "../lib/textosDebate.js";
+interface Props {
+  camara: string;
+}
+const { camara } = Astro.props;
+const tx = textosDebate(camara);
+const p = palabras(camara);
 const numero = (n: number) => n.toLocaleString("es-PY");
 const parte = (n: number) => (n / p.totalTodos).toLocaleString("es-PY", { style: "percent", maximumFractionDigits: 2 });
 const listas = [
@@ -20,7 +25,7 @@ const listas = [
   </div>
   {listas.map((l) => (
     <div data-panel={l.id}>
-      <NubePalabras lista={l.filas} nombre={l.titulo} medidas={{ ancho: 1100, alto: 500, minimo: 15, maximo: l.id === "frases" ? 60 : 92 }} chica={{ ancho: 380, alto: 520, minimo: 14, maximo: l.id === "frases" ? 32 : 54, cuantas: l.id === "frases" ? 24 : 48 }} />
+      <NubePalabras camara={camara} lista={l.filas} nombre={l.titulo} medidas={{ ancho: 1100, alto: 500, minimo: 15, maximo: l.id === "frases" ? 60 : 92 }} chica={{ ancho: 380, alto: 520, minimo: 14, maximo: l.id === "frases" ? 32 : 54, cuantas: l.id === "frases" ? 24 : 48 }} />
       <details class="chico">
         <summary>{tx.masUsadas.numeros}</summary>
         <p class="texto-suave">{tx.masUsadas.numerosNota}</p>

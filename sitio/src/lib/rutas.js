@@ -106,16 +106,16 @@ export const declaracionesDeCamara = (camara) => `${declaracionesJuradas()}${cam
 /** Bloques de la ficha de un legislador. */
 export const anclaDeclaraciones = "declaraciones-juradas";
 export const anclaPerfilTematico = "perfil-tematico";
-/** Debate (#194, #198): palabras de los debates de Diputados y buscador de lo que dijo cada uno (?buscar=…&quien=…), con los archivos que descarga. */
-export const debate = () => "/debate/";
-export const debateGuia = () => `${debate()}guia.json`;
-export const debateIndice = (n) => `${debate()}indice/${n}.json`;
-export const debateTextos = (n) => `${debate()}textos/${n}.json`;
+/** Debate (#194, #198, #204), una página por cámara ("diputados" o "senadores"): palabras de los debates y buscador de lo que dijo cada uno (?buscar=…&quien=…), con los archivos que descarga. */
+export const debate = (camara = "diputados") => (camara === "senadores" ? "/debate/senado/" : "/debate/");
+export const debateGuia = (camara) => `${debate(camara)}guia.json`;
+export const debateIndice = (n, camara) => `${debate(camara)}indice/${n}.json`;
+export const debateTextos = (n, camara) => `${debate(camara)}textos/${n}.json`;
 export const parametrosDebate = { buscar: "buscar", quien: "quien" };
 export const anclaBuscadorDebate = "buscador";
-/** Lo que se dijo con una palabra; con `quien`, solo un diputado (idLegislador). */
-export const dichoEnDebate = (texto, quien) =>
-  `${debate()}?${new URLSearchParams({ [parametrosDebate.buscar]: texto, ...(quien ? { [parametrosDebate.quien]: quien } : {}) })}#${anclaBuscadorDebate}`;
+/** Lo que se dijo con una palabra; con `quien`, solo un legislador (idLegislador). */
+export const dichoEnDebate = (texto, quien, camara) =>
+  `${debate(camara)}?${new URLSearchParams({ [parametrosDebate.buscar]: texto, ...(quien ? { [parametrosDebate.quien]: quien } : {}) })}#${anclaBuscadorDebate}`;
 /** Audios y videos de las sesiones (#196, #197, #236), al final de /debate/, con los datos que descargan. */
 export const anclaAudios = "escuchar";
 export const anclaVideos = "ver";

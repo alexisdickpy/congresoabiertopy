@@ -8,6 +8,7 @@ import PestanaNueva from "../components/PestanaNueva.astro";
 import CuadroTemas from "../components/CuadroTemas.astro";
 import MapaDepartamentos from "../components/MapaDepartamentos.astro";
 import PalabrasMasUsadas from "../components/PalabrasMasUsadas.astro";
+import PorCamara from "../components/PorCamara.astro";
 import UsarDatosPortada from "../components/UsarDatosPortada.astro";
 import UltimaVotacion from "../components/UltimaVotacion.astro";
 import ViajesPortada from "../components/ViajesPortada.astro";
@@ -54,8 +55,14 @@ const mapa = mapaDeDiputados(vigente.id);
     <h2 id="palabras-portada"><a href={rutas.debate()}>{txd.titulo}</a></h2>
     <p class="lectura" set:html={md(txd.aviso)} />
     <p class="lectura chico">{txd.ayuda}</p>
-    <PalabrasMasUsadas />
-    <p class="chico" set:html={md(txd.partidos.verMas, { url: crudo(rutas.debate()) })} />
+    <PorCamara>
+      {["senadores", "diputados"].map((c) => (
+        <Fragment slot={c}>
+          <PalabrasMasUsadas camara={c} />
+          <p class="chico" set:html={md(txd.partidos.verMas, { url: crudo(rutas.debate(c)) })} />
+        </Fragment>
+      ))}
+    </PorCamara>
   </section>
   <ViajesPortada />
   <div class="dos-acciones">

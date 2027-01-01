@@ -9,7 +9,7 @@ const origen = resolve(raiz, "..", "datos");
 const destino = resolve(raiz, "public", "datos");
 
 rmSync(destino, { recursive: true, force: true });
-// El texto de los debates no se copia: el sitio ya lo sirve repartido en /debate/ (lib/debates.js).
-const debates = resolve(origen, "propios", "debates");
-cpSync(origen, destino, { recursive: true, filter: (ruta) => resolve(ruta) !== debates });
+// El texto de los debates no se copia: el sitio ya lo sirve repartido en /debate/ y /debate/senado/ (lib/debates.js).
+const debates = ["debates", "debates-senado"].map((c) => resolve(origen, "propios", c));
+cpSync(origen, destino, { recursive: true, filter: (ruta) => !debates.includes(resolve(ruta)) });
 console.log(`Datos copiados: ${origen} -> ${destino}`);
