@@ -2,7 +2,6 @@
 // Palabras de los debates de una cámara (#194, #204): buscador y nubes de palabras, en general y las distintivas de
 // cada partido, trimestre y diputado (laboratorio/palabras.js). Sin JavaScript se ven todas las nubes seguidas.
 // Versión de prueba: no se indexa. Los textos del Senado son los de Diputados, con los cambios de palabrasSenado.
-import { readFileSync } from "node:fs";
 import Base from "../layouts/Base.astro";
 import FotoLegislador from "../components/FotoLegislador.astro";
 import Aviso from "./Aviso.astro";
@@ -32,9 +31,8 @@ const nombreTrimestre = (t: any) => fill(tx.tiempo.nombre, { orden: orden(t), an
 const masHablado = Math.max(...p.trimestres.map((t: any) => t.palabras));
 const anios = [...new Set(p.trimestres.map((t: any) => t.id.slice(0, 4)))] as string[];
 const primero = p.diputados.find((d: any) => d.compara).id;
-// Del Senado se sabe qué sesiones todavía no tienen diario.
-const sinDiario = camara === "senadores" ? Object.keys(JSON.parse(readFileSync("../laboratorio/datos/debates-senado-lectura.json", "utf-8")).sinDiario).length : 0;
-const todas = p.sesiones.length + sinDiario;
+// Del Senado se sabe cuántas sesiones todavía no tienen diario.
+const todas = p.sesiones.length + (p.datos.sinDiario ?? 0);
 const valores = {
   cubiertas: `${p.sesiones.length} de ${todas} (${Math.round((p.sesiones.length / todas) * 100)}%)`,
   fuente: crudo(p.datos.fuente),

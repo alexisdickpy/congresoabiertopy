@@ -274,7 +274,9 @@ def resumir(debates, lectura, salida, personas, **camara):
     with ProcessPoolExecutor(4) as e:
         documentos = list(e.map(leer_debate, archivos, chunksize=8))
     datos, sin_unir = contar(documentos, personas, **camara)
-    datos = {"leido": json.loads(lectura.read_text("utf-8"))["leido"], **datos}
+    leida = json.loads(lectura.read_text("utf-8"))
+    # Del Senado se sabe cuántas sesiones todavía no tienen diario.
+    datos = {"leido": leida["leido"], **({"sinDiario": len(leida["sinDiario"])} if "sinDiario" in leida else {}), **datos}
     salida.write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8", newline="\n")
     print(f"Palabras: {len(documentos)} diarios; {len(datos['terminos'])} términos; reparto {datos['reparto']}")
     print("Más texto sin unir a un legislador:", sin_unir.most_common(10))
