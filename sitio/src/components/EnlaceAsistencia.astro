@@ -1,23 +1,29 @@
 ---
-// Tarjeta de Rankings que lleva a la asistencia a las sesiones de Diputados (#200): el promedio en un anillo, qué es y el
-// botón. Aclara que esa página cuenta sesiones y Rankings, votaciones, y que el Senado está en construcción.
-import { asistencia, BANCAS } from "../lib/asistencia.js";
-import { fill, md, textos } from "../lib/contenido.js";
+// Tarjeta de Rankings que lleva a la asistencia a las sesiones de una cámara (#200, #223): el promedio en un anillo, qué es y el
+// botón. Aclara que esa página cuenta sesiones y Rankings, votaciones.
+import { asistencia } from "../lib/asistencia.js";
+import { fill, md } from "../lib/contenido.js";
 import * as rutas from "../lib/rutas.js";
-const tx = textos.asistencia.pagina.enOtrasPaginas;
-const g = asistencia().grupos.find((x: any) => x.id === "comenzaron")!;
+import { textosAsistencia } from "../lib/textosAsistencia.js";
+interface Props {
+  camara: "diputados" | "senadores";
+}
+const { camara } = Astro.props;
+const tx = textosAsistencia(camara).enOtrasPaginas;
+const a = asistencia(camara);
+const g = a.grupos.find((x: any) => x.id === "comenzaron")!;
 ---
 
-<aside class="enlace-asistencia" aria-labelledby="titulo-enlace-asistencia">
-  <p class="anillo" style={`--parte:${((g.promedio / BANCAS) * 100).toFixed(1)}%`}>
-    <strong>{g.promedio}</strong><span class="chico"> de {BANCAS}</span>
+<aside class="enlace-asistencia" aria-labelledby={`titulo-enlace-asistencia-${camara}`}>
+  <p class="anillo" style={`--parte:${((g.promedio / a.bancas) * 100).toFixed(1)}%`}>
+    <strong>{g.promedio}</strong><span class="chico"> de {a.bancas}</span>
     <span class="solo-lectores"> {fill(tx.cifraTexto, { sesiones: g.cantidad })}</span>
   </p>
   <div>
     <p class="etiqueta">{tx.rankingsEtiqueta}</p>
-    <h3 id="titulo-enlace-asistencia">{tx.titulo}</h3>
+    <h3 id={`titulo-enlace-asistencia-${camara}`}>{tx.titulo}</h3>
     <p set:html={md(tx.rankingsTexto)} />
-    <p class="acciones"><a class="boton" href={rutas.asistenciaDiputados()}>{tx.boton}</a> <span class="chico texto-suave">{tx.rankingsSenado}</span></p>
+    <p class="acciones"><a class="boton" href={rutas.asistencia(camara)}>{tx.boton}</a></p>
   </div>
 </aside>
 

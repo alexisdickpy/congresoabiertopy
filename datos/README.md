@@ -45,6 +45,7 @@ No editar estos archivos a mano, salvo las notas manuales de `propios/notas.json
 | `propios/declaraciones.json` | Declaraciones juradas de bienes de los legisladores en el portal de la Contraloría: fecha, motivo, cargo y número de cada documento, sin bienes ni montos. Se lee los domingos y lo copia cada lunes `.github/workflows/laboratorio-diputados.yml`. |
 | `propios/salarios.json` | Montos que figuran cada mes a nombre de cada legislador en la nómina de su cámara. Lo actualiza cada lunes `.github/workflows/laboratorio-diputados.yml`. |
 | `propios/asistencia-diputados.json` | Quiénes figuran presentes o ausentes en cada sesión de la Cámara de Diputados, según sus planillas en PDF, y las sesiones sin una planilla que se pueda usar. Lo actualiza cada lunes `.github/workflows/laboratorio-diputados.yml`. |
+| `propios/asistencia-senado.json` | Lo mismo de la Cámara de Senadores, según las actas que publica SILpy. Lo actualiza la misma tarea. |
 | `propios/afiliaciones.json` | Cambios de partido conocidos que la API todavía no registra, con fecha y fuentes. No se aplican a los votos. |
 | `propios/temas.json` | Temas de la clasificación temática propia, con la definición de cada uno y las palabras clave de sus reglas. |
 | `propios/test-afinidad.json` | Preguntas del test de afinidad, cada una con su ley, su tema, una explicación breve con sus fuentes, las votaciones nominales que compara y el voto oficial que equivale a "A favor". Es un dato propio. |

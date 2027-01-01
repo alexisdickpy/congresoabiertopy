@@ -464,7 +464,7 @@ Se publica en `fuente/{período}/sesiones-diputados.json` y `fuente/{período}/s
 
 ## asistencia-diputados
 
-Quiénes figuran presentes o ausentes en cada sesión de la Cámara de Diputados. Es una lectura propia de las planillas de asistencia en PDF que la Cámara publica en Sesión Digital, desde el 04/03/2025. No son las ausencias en votaciones nominales. No hay datos del Senado.
+Quiénes figuran presentes o ausentes en cada sesión de la Cámara de Diputados. Es una lectura propia de las planillas de asistencia en PDF que la Cámara publica en Sesión Digital, desde el 04/03/2025. No son las ausencias en votaciones nominales. Las del Senado están en `asistencia-senado`, y no se comparan.
 
 Se publica en `propios/asistencia-diputados.json`.
 
@@ -479,6 +479,32 @@ Se publica en `propios/asistencia-diputados.json`.
 | `sesiones.presentes` | propio | lista de enteros | `idLegislador` de quienes figuran presentes. No indica cuánto tiempo estuvieron. |
 | `sesiones.ausentes` | propio | lista de enteros | `idLegislador` de quienes figuran ausentes. La planilla no dice el motivo. |
 | `excluidas` | propio | lista | Sesiones sin una planilla que se pueda usar, con los campos `sesion`, `fecha` y `url`. No se completan. |
+| `excluidas.motivo` | propio | texto | Por qué no se usa. |
+
+## asistencia-senado
+
+Quiénes figuran presentes o ausentes en cada sesión de la Cámara de Senadores. Es una lectura propia de las actas que publica SILpy, desde julio de 2023. El acta nombra a los presentes al empezar: no dice quién llegó después o se retiró. No son las ausencias en votaciones nominales ni se comparan con Diputados.
+
+Se publica en `propios/asistencia-senado.json`.
+
+| Campo | Origen | Tipo | Descripción |
+|---|---|---|---|
+| `fuente` | propio | texto | Página donde SILpy lista las sesiones y sus actas. |
+| `leido` | propio | fecha | Última lectura de las actas (`aaaa-mm-dd`). |
+| `sesiones` | propio | lista | Sesiones con un acta que se puede usar. |
+| `sesiones.sesion` | propio | entero | Número de la sesión en SILpy, el mismo `idSesion` de los datos abiertos. |
+| `sesiones.fecha` | propio | fecha | Fecha de la sesión. |
+| `sesiones.tipo` | propio | texto | `ORDINARIA`, `EXTRAORDINARIA` o `PREPARATORIA`. |
+| `sesiones.numero` | propio | entero | Número de la sesión dentro de su tipo. |
+| `sesiones.url` | propio | texto | Página oficial de la sesión. |
+| `sesiones.acta` | propio | texto | Acta oficial. |
+| `sesiones.presentes` | propio | lista de enteros | `idLegislador` de quienes el acta nombra al empezar, con quien preside. |
+| `sesiones.conAviso` | propio | lista de enteros | `idLegislador` de quienes figuran «ausentes con aviso». |
+| `sesiones.otrosAusentes` | propio | lista de enteros | `idLegislador` de quienes figuran ausentes sin que el acta diga «con aviso». |
+| `sesiones.contradichos` | propio | lista de enteros | `idLegislador` de quienes figuran en las dos listas. No se cuentan. |
+| `sesiones.sinUnir` | propio | lista de textos | Nombres del acta que no se pudieron unir a un único senador. |
+| `sesiones.votaron` | propio | lista de enteros | `idLegislador` de ausentes que figuran votando en esa sesión en los datos abiertos. |
+| `excluidas` | propio | lista | Sesiones sin un acta que se pueda usar, con los campos `sesion`, `fecha`, `tipo`, `numero` y `url`. No se completan. |
 | `excluidas.motivo` | propio | texto | Por qué no se usa. |
 
 ## salarios

@@ -4424,7 +4424,7 @@ content:
                 label: "Ver sus viajes en la lista de Diputados"
                 type: string
   - name: paginaAsistencia
-    label: "Asistencia a las sesiones de Diputados"
+    label: "Asistencia a las sesiones"
     type: file
     path: sitio/src/contenido/asistencia.json
     format: json
@@ -4440,6 +4440,19 @@ content:
           - name: descripcion
             label: "Presentes y ausentes en las sesiones de la Cámara de Diputados …"
             type: text
+          - name: camaras
+            label: "camaras"
+            type: object
+            fields:
+              - name: elegir
+                label: "Elegir una cámara"
+                type: string
+              - name: senadores
+                label: "Senado"
+                type: string
+              - name: diputados
+                label: "Diputados"
+                type: string
           - name: intro
             label: "Quiénes figuran presentes o ausentes en la planilla oficial de …"
             type: text
@@ -4493,6 +4506,9 @@ content:
                 type: string
               - name: EXTRAORDINARIA
                 label: "extraordinaria"
+                type: string
+              - name: PREPARATORIA
+                label: "preparatoria"
                 type: string
           - name: listas
             label: "listas"
@@ -4631,16 +4647,6 @@ content:
                 label: "Cómo se hizo: puntos"
                 type: text
                 list: true
-          - name: senado
-            label: "senado"
-            type: object
-            fields:
-              - name: etiqueta
-                label: "Senado: en construcción."
-                type: string
-              - name: texto
-                label: "Por ahora esta página cubre solo Diputados. Las actas del Senad…"
-                type: text
           - name: enlaces
             label: "[Cómo se calcula]({metodologia}) · [Descargar los datos]({datos…"
             type: text
@@ -4673,9 +4679,6 @@ content:
               - name: rankingsTexto
                 label: "Quiénes figuran más veces presentes y ausentes en las **sesione…"
                 type: text
-              - name: rankingsSenado
-                label: "Senado: en construcción."
-                type: string
               - name: boton
                 label: "Ver la asistencia"
                 type: string
@@ -4699,6 +4702,147 @@ content:
               - name: enlace
                 label: "Ver sesión por sesión"
                 type: string
+      - name: senado
+        label: "Senado: solo lo que cambia"
+        type: object
+        fields:
+          - name: titulo
+            label: "Asistencia a las sesiones del Senado"
+            type: string
+          - name: descripcion
+            label: "Presentes y ausentes en las sesiones de la Cámara de Senadores…"
+            type: text
+          - name: intro
+            label: "Quiénes figuran presentes o ausentes en el acta oficial de cad…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}, {hasta}."
+          - name: aviso
+            label: "**El acta no dice por qué alguien no estuvo:** puede haber un …"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {rankings}."
+          - name: grafico
+            label: "grafico"
+            type: object
+            fields:
+              - name: titulo
+                label: "Cuántos senadores estuvieron"
+                type: string
+              - name: nota
+                label: "Cada columna es una sesión. Para sesionar hacen falta {quorum}…"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {quorum}, {bancas}."
+              - name: comenzaron
+                label: "Presentes según el acta"
+                type: string
+              - name: ver
+                label: "Ver las {n} sesiones y sus actas"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+              - name: planilla
+                label: "acta"
+                type: string
+          - name: listas
+            label: "listas"
+            type: object
+            fields:
+              - name: titulo
+                label: "Senador por senador"
+                type: string
+              - name: notas
+                label: "notas"
+                type: object
+                fields:
+                  - name: comenzaron
+                    label: "Las {n} sesiones con un acta que se puede usar. Presente es qu…"
+                    type: text
+                    description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+              - name: todos
+                label: "Ver los {n} senadores, de más a menos ausencias"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: persona
+            label: "persona"
+            type: object
+            fields:
+              - name: titulo
+                label: "Buscar un senador"
+                type: string
+              - name: etiqueta
+                label: "Senador"
+                type: string
+              - name: nota
+                label: "Cada cuadro es una sesión, de la más antigua a la más nueva. A…"
+                type: text
+              - name: marcas
+                label: "marcas"
+                type: object
+                fields:
+                  - name: P
+                    label: "Presente"
+                    type: string
+                  - name: A
+                    label: "Ausente"
+                    type: string
+                  - name: "-"
+                    label: "No figura en el acta, o figura de las dos formas"
+                    type: string
+          - name: faltan
+            label: "faltan"
+            type: object
+            fields:
+              - name: motivos
+                label: "motivos"
+                type: object
+                fields:
+                  - name: sinActa
+                    label: "Todavía no tienen acta publicada"
+                    type: string
+                  - name: deOtra
+                    label: "El acta enlazada dice otra fecha"
+                    type: string
+                  - name: noSeLee
+                    label: "El acta no se puede leer o no nombra a los presentes"
+                    type: string
+          - name: metodo
+            label: "metodo"
+            type: object
+            fields:
+              - name: puntos
+                label: "Cómo se hizo: puntos"
+                type: text
+                list: true
+          - name: enOtrasPaginas
+            label: "enOtrasPaginas"
+            type: object
+            fields:
+              - name: titulo
+                label: "Asistencia a las sesiones del Senado"
+                type: string
+              - name: texto
+                label: "Quiénes figuran presentes o ausentes en el acta oficial de cad…"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}, {hasta}."
+              - name: cifraTexto
+                label: "senadores presentes en promedio, en las {sesiones} sesiones co…"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {sesiones}."
+              - name: enlace
+                label: "Ver la asistencia de cada senador"
+                type: string
+              - name: rankingsTexto
+                label: "Quiénes figuran más veces presentes y ausentes en las **sesion…"
+                type: text
+          - name: ficha
+            label: "ficha"
+            type: object
+            fields:
+              - name: comenzaron
+                label: "Presente en las sesiones del Senado"
+                type: string
+              - name: nota
+                label: "Sesiones con un acta oficial que se puede usar, desde el {desd…"
+                type: text
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}."
   - name: paginaParecidos
     label: "Quiénes votan parecido"
     type: file
@@ -5814,6 +5958,9 @@ content:
             type: text
           - name: asistenciaDeDiputados
             label: "Quiénes figuran presentes o ausentes en cada sesión de la Cámar…"
+            type: text
+          - name: asistenciaDeSenadores
+            label: "Quiénes figuran presentes o ausentes en cada sesión del Senado…"
             type: text
           - name: masVotacionesDeDiputados
             label: "Votaciones de la Cámara de Diputados leídas de las planillas qu…"

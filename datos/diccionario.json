@@ -1780,7 +1780,7 @@
       ]
     },
     "asistencia-diputados": {
-      "descripcion": "Quiénes figuran presentes o ausentes en cada sesión de la Cámara de Diputados. Es una lectura propia de las planillas de asistencia en PDF que la Cámara publica en Sesión Digital, desde el 04/03/2025. No son las ausencias en votaciones nominales. No hay datos del Senado.",
+      "descripcion": "Quiénes figuran presentes o ausentes en cada sesión de la Cámara de Diputados. Es una lectura propia de las planillas de asistencia en PDF que la Cámara publica en Sesión Digital, desde el 04/03/2025. No son las ausencias en votaciones nominales. Las del Senado están en `asistencia-senado`, y no se comparan.",
       "archivos": [
         "propios/asistencia-diputados.json"
       ],
@@ -1838,6 +1838,116 @@
           "origen": "propio",
           "tipo": "lista",
           "descripcion": "Sesiones sin una planilla que se pueda usar, con los campos `sesion`, `fecha` y `url`. No se completan."
+        },
+        {
+          "campo": "excluidas.motivo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Por qué no se usa."
+        }
+      ]
+    },
+    "asistencia-senado": {
+      "descripcion": "Quiénes figuran presentes o ausentes en cada sesión de la Cámara de Senadores. Es una lectura propia de las actas que publica SILpy, desde julio de 2023. El acta nombra a los presentes al empezar: no dice quién llegó después o se retiró. No son las ausencias en votaciones nominales ni se comparan con Diputados.",
+      "archivos": [
+        "propios/asistencia-senado.json"
+      ],
+      "campos": [
+        {
+          "campo": "fuente",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Página donde SILpy lista las sesiones y sus actas."
+        },
+        {
+          "campo": "leido",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Última lectura de las actas (`aaaa-mm-dd`)."
+        },
+        {
+          "campo": "sesiones",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Sesiones con un acta que se puede usar."
+        },
+        {
+          "campo": "sesiones.sesion",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "Número de la sesión en SILpy, el mismo `idSesion` de los datos abiertos."
+        },
+        {
+          "campo": "sesiones.fecha",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Fecha de la sesión."
+        },
+        {
+          "campo": "sesiones.tipo",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "`ORDINARIA`, `EXTRAORDINARIA` o `PREPARATORIA`."
+        },
+        {
+          "campo": "sesiones.numero",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "Número de la sesión dentro de su tipo."
+        },
+        {
+          "campo": "sesiones.url",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Página oficial de la sesión."
+        },
+        {
+          "campo": "sesiones.acta",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Acta oficial."
+        },
+        {
+          "campo": "sesiones.presentes",
+          "origen": "propio",
+          "tipo": "lista de enteros",
+          "descripcion": "`idLegislador` de quienes el acta nombra al empezar, con quien preside."
+        },
+        {
+          "campo": "sesiones.conAviso",
+          "origen": "propio",
+          "tipo": "lista de enteros",
+          "descripcion": "`idLegislador` de quienes figuran «ausentes con aviso»."
+        },
+        {
+          "campo": "sesiones.otrosAusentes",
+          "origen": "propio",
+          "tipo": "lista de enteros",
+          "descripcion": "`idLegislador` de quienes figuran ausentes sin que el acta diga «con aviso»."
+        },
+        {
+          "campo": "sesiones.contradichos",
+          "origen": "propio",
+          "tipo": "lista de enteros",
+          "descripcion": "`idLegislador` de quienes figuran en las dos listas. No se cuentan."
+        },
+        {
+          "campo": "sesiones.sinUnir",
+          "origen": "propio",
+          "tipo": "lista de textos",
+          "descripcion": "Nombres del acta que no se pudieron unir a un único senador."
+        },
+        {
+          "campo": "sesiones.votaron",
+          "origen": "propio",
+          "tipo": "lista de enteros",
+          "descripcion": "`idLegislador` de ausentes que figuran votando en esa sesión en los datos abiertos."
+        },
+        {
+          "campo": "excluidas",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Sesiones sin un acta que se pueda usar, con los campos `sesion`, `fecha`, `tipo`, `numero` y `url`. No se completan."
         },
         {
           "campo": "excluidas.motivo",

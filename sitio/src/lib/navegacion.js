@@ -91,7 +91,7 @@ export const menuPrincipal = () => [
   { url: rutas.viajesOficiales(), texto: tx.viajes },
   { url: rutas.debate(), texto: tx.debate },
   entradaDeVista("votaciones"),
-  { url: rutas.estadisticas(), texto: tx.estadisticas, incluye: [rutas.sesionesSinQuorum(), rutas.asistenciaDiputados()] },
+  { url: rutas.estadisticas(), texto: tx.estadisticas, incluye: [rutas.sesionesSinQuorum(), rutas.asistencia(), rutas.asistencia("senadores")] },
   { url: rutas.testAfinidad(), texto: txc.testDeAfinidad },
   { url: rutas.botTelegram(), texto: tx.botDeTelegram, externo: true },
   { url: rutas.documentacionApi(), texto: tx.api, soloEscritorio: true },

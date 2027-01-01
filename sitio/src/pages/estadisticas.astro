@@ -8,10 +8,11 @@ import CuadrosSesiones from "../components/CuadrosSesiones.astro";
 import Hemiciclo from "../components/Hemiciclo.astro";
 import ResumenProyectos from "../components/ResumenProyectos.astro";
 import { periodos } from "../lib/datos.js";
-import { asistencia, BANCAS } from "../lib/asistencia.js";
+import { asistencia } from "../lib/asistencia.js";
 import { CANTIDAD_AUTORES, estadisticas } from "../lib/estadisticas.js";
 import { fechaCorta, sesionesDiputados } from "../lib/sesiones.js";
 import * as rutas from "../lib/rutas.js";
+import { textosAsistencia } from "../lib/textosAsistencia.js";
 import { textos, fill, md, crudo } from "../lib/contenido.js";
 const tx = textos.estadisticas.pagina;
 const txc = textos.general.comunes;
@@ -20,9 +21,10 @@ const periodo = periodos().find((p) => p.vigente).id;
 const e = estadisticas(periodo);
 const txs = textos.sesiones.pagina;
 const sesiones = sesionesDiputados(periodo);
-const txa = textos.asistencia.pagina.enOtrasPaginas;
-const asist = asistencia();
-const comenzaron = asist.grupos.find((g: any) => g.id === "comenzaron");
+const asistencias = ["senadores", "diputados"].map((camara) => {
+  const a = asistencia(camara);
+  return { camara, a, g: a.grupos.find((g: any) => g.id === "comenzaron")!, txa: textosAsistencia(camara).enOtrasPaginas };
+});
 const numero = (n: number) => n.toLocaleString("es-PY");
 ---
 
@@ -57,10 +59,14 @@ const numero = (n: number) => n.toLocaleString("es-PY");
   <p><a href={rutas.sesionesSinQuorum()}>{txs.enEstadisticasEnlace}</a></p>
 
   <section id={rutas.anclaAsistenciaEnEstadisticas}>
-    <h2>{txa.titulo}</h2>
-    <p class="lectura">{fill(txa.texto, { desde: fechaCorta(asist.desde), hasta: fechaCorta(asist.hasta) })}</p>
-    <p class="lectura"><strong class="promedio">{fill(txa.cifra, { n: comenzaron.promedio, bancas: BANCAS })}</strong> {fill(txa.cifraTexto, { sesiones: comenzaron.cantidad })}</p>
-    <p><a href={rutas.asistenciaDiputados()}>{txa.enlace}</a></p>
+    {asistencias.map(({ camara, a, g, txa }) => (
+      <>
+        <h2>{txa.titulo}</h2>
+        <p class="lectura">{fill(txa.texto, { desde: fechaCorta(a.desde), hasta: fechaCorta(a.hasta) })}</p>
+        <p class="lectura"><strong class="promedio">{fill(txa.cifra, { n: g.promedio, bancas: a.bancas })}</strong> {fill(txa.cifraTexto, { sesiones: g.cantidad })}</p>
+        <p><a href={rutas.asistencia(camara)}>{txa.enlace}</a></p>
+      </>
+    ))}
   </section>
 
   <h2>{txc.leyesSancionadas}</h2>

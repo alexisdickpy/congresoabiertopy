@@ -145,7 +145,7 @@ const descripcion = descripcionDeLegislador(f, sinDato);
 
             <PerfilTematico id={b.id} slug={persona.slug} periodo={b.periodo} camara={b.camara} Titulo={Titulo} />
 
-            {b.periodoVigente && <AsistenciaSesiones id={b.id} Titulo={Titulo} />}
+            {b.periodoVigente && <AsistenciaSesiones id={b.id} camara={/SENADORES/i.test(b.camara) ? "senadores" : "diputados"} Titulo={Titulo} />}
 
             {
               b.ausencias.total > 0 && (

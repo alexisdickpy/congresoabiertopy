@@ -207,7 +207,17 @@ Decisión de alcance (#200). `/asistencia-diputados/` (`lib/asistencia.js`) usa 
 - **Listas.** Porcentaje sobre las sesiones del grupo en que figura cada diputado, con un mínimo de la mitad de esas sesiones. Los empates van por orden alfabético.
 - **Relación con AUSENTE al votar.** Son medidas distintas: en las 18 sesiones de 2026 con planilla legible y votaciones nominales de la primera revisión, 2.119 de las 3.267 marcas AUSENTE corresponden a diputados que la planilla del mismo día da por presentes. Por eso Rankings solo enlaza la página, sin sumar una lista de asistencia.
 - **Verificación (25/12/2026).** Las 98 planillas usadas se leyeron también con otro programa: 97 coinciden nombre por nombre y en la restante el error era de la segunda lectura.
-- **Senado.** En construcción: sus actas nombran a los presentes al comenzar la sesión, pero falta revisarlas (#223).
+
+## Asistencia a las sesiones del Senado
+
+`/asistencia-senado/` (#223) usa `datos/propios/asistencia-senado.json`, una lectura propia de las actas que publica SILpy en la página de cada sesión. El lector es `laboratorio/asistencia_senado.py`, en la rama `laboratorio`, y corre en la misma tarea de los lunes. Comparte página, cálculo y criterios de las listas con Diputados, pero las cámaras nunca se suman ni se comparan.
+
+- **Presente** es quien el acta nombra al empezar, incluido quien preside. No dice quién llegó después ni quién se retiró.
+- **Ausente** es quien el acta nombra como tal. No se deduce: a quien no figura en ninguna lista no se lo cuenta en esa sesión, y tampoco a quien figura en las dos.
+- **Nombres.** Cada uno se une a un senador solo si todas sus palabras son de esa única persona. Los demás quedan en `sinUnir`.
+- **Qué actas se usan.** Las que dicen la fecha de la sesión. Las demás figuran en la página con su motivo.
+- **Verificación (01/01/2027).** De 210 sesiones, 201 tienen un acta que se puede usar: 8 no tienen acta publicada y 1 enlaza la de otra fecha. De las 919 ausencias, solo una no dice «con aviso», y ninguna es de alguien que figure votando en esa sesión en los datos abiertos. 2 actas traen un nombre sin unir y otras 2 ponen a alguien en las dos listas.
+- **Quórum.** 23 de 45 (Constitución, artículo 185). Las sesiones que no comenzaron no tienen página propia en el Senado (#201).
 
 ## Salarios de los legisladores
 
