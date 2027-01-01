@@ -44,6 +44,16 @@ test("el gráfico va por año, del último al primero, y no pierde sesiones", ()
   assert.equal(graficosDe(a.sesiones.slice(0, 50)).length, 1);
 });
 
+test("las levantadas por falta de quórum llevan el texto del acta, y las que no comenzaron van aparte (#201)", () => {
+  const levantadas = a.sesiones.filter((s) => s.levantada);
+  assert.ok(levantadas.length >= 78);
+  for (const s of levantadas) assert.match(s.levantada.texto, /(qu|cu)[óo]rum/i, s.fecha);
+  assert.equal(graficosDe(a.sesiones).reduce((n, g) => n + g.levantadas, 0), levantadas.length);
+  const ordinarias = new Set([...a.sesiones, ...a.excluidas].filter((s) => s.tipo === "ORDINARIA").map((s) => s.fecha));
+  assert.ok(a.noComenzaron.length >= 5);
+  for (const x of a.noComenzaron) assert.ok(!ordinarias.has(x.fecha) && /^(acta|diario)$/.test(x.documento), x.fecha);
+});
+
 test("cada motivo del Senado tiene su grupo", () => {
   assert.equal(motivoDe("sin acta publicada"), "sinActa");
   assert.equal(motivoDe("el acta es de otra sesión: dice 4/12"), "deOtra");

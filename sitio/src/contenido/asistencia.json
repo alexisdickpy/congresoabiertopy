@@ -113,7 +113,11 @@
       "comenzaron": "Presentes según el acta",
       "ver": "Ver las {n} sesiones y sus actas",
       "planilla": "acta",
-      "ninguna": "Ninguna de estas sesiones comenzó con menos. Las que no llegaron a comenzar por falta de quórum todavía no están aquí."
+      "ninguna": "Ninguna de estas sesiones comenzó con menos. Las que no llegaron a comenzar van aparte, más abajo.",
+      "levantadas": "Se levantó por falta de quórum",
+      "cuantasLevantadas": "{n} de esas sesiones ({porcentaje})",
+      "delAnioLevantadas": "{n} se levantaron por falta de quórum ({porcentaje})",
+      "levantadaHora": "Se levantó por falta de quórum a las {hora}"
     },
     "listas": {
       "titulo": "Senador por senador",
@@ -161,5 +165,20 @@
       "comenzaron": "Presente en las sesiones del Senado",
       "nota": "Sesiones con un acta oficial que se puede usar, desde el {desde}. El acta no dice por qué alguien no estuvo."
     }
+  },
+  "quorumSenado": {
+    "titulo": "Sesiones que se quedaron sin quórum",
+    "total": "Sesiones que comenzaron y se levantaron por falta de quórum",
+    "nota": "Según el acta de cada sesión. El acta no dice quiénes se retiraron ni por qué. Una sesión levantada puede haber durado varias horas y aprobado proyectos.",
+    "ver": "Ver las {n} sesiones y lo que dice cada acta",
+    "hora": "a las {hora}",
+    "acta": "acta",
+    "noComenzaronTitulo": "Ordinarias que no llegaron a comenzar",
+    "noComenzaronNota": "El Senado no publica una lista de estas sesiones. Encontramos {n} mencionadas en el acta o en el Diario de Sesiones de la extraordinaria de ese mismo día. Puede haber más.",
+    "documentos": {
+      "acta": "lo que dice el acta",
+      "diario": "lo que se dijo en la sesión, según el Diario de Sesiones"
+    },
+    "diputados": "Diputados registra el quórum de otra manera y tiene [su propia página]({url}). Las cámaras no se comparan."
   }
 }

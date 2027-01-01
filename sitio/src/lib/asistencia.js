@@ -72,14 +72,14 @@ function deDiputados() {
   return { leido: datos.leido, sesiones, excluidas: conocidas(datos.excluidas).map((x) => ({ ...x, motivo: motivoDe(x.motivo), pagina: oficiales.get(x.sesion).url })) };
 }
 
-/** Lo mismo del Senado. A quien el acta pone en las dos listas no se lo cuenta. */
+/** Lo mismo del Senado. `levantada` es la hora y el texto del acta si se levantó por falta de quórum (#201). A quien el acta pone en las dos listas no se lo cuenta. */
 function deSenadores() {
   const datos = leerJson("propios/asistencia-senado.json");
-  const sesiones = datos.sesiones.map((s) => ({ id: s.sesion, fecha: s.fecha, tipo: s.tipo, grupo: "comenzaron", url: s.acta, presentes: s.presentes, ausentes: [...s.conAviso, ...s.otrosAusentes], contradichos: s.contradichos, numero: s.numero }))
+  const sesiones = datos.sesiones.map((s) => ({ id: s.sesion, fecha: s.fecha, tipo: s.tipo, grupo: "comenzaron", url: s.acta, presentes: s.presentes, ausentes: [...s.conAviso, ...s.otrosAusentes], contradichos: s.contradichos, numero: s.numero, levantada: s.sinQuorum ?? null }))
     .sort((a, b) => a.fecha.localeCompare(b.fecha) || a.numero - b.numero);
   const suma = (f) => datos.sesiones.reduce((n, s) => n + f(s), 0);
   const conVotos = { ausencias: suma((s) => s.conAviso.length + s.otrosAusentes.length), votaron: suma((s) => s.votaron.length) };
-  return { leido: datos.leido, conVotos, sesiones, excluidas: datos.excluidas.map((x) => ({ ...x, motivo: motivoDe(x.motivo), pagina: x.url })) };
+  return { leido: datos.leido, conVotos, sesiones, noComenzaron: datos.noComenzaron ?? [], excluidas: datos.excluidas.map((x) => ({ ...x, motivo: motivoDe(x.motivo), pagina: x.url })) };
 }
 
 const guardado = {};
@@ -87,7 +87,7 @@ const guardado = {};
 /** `camara`: "diputados" o "senadores". */
 export function asistencia(camara = "diputados") {
   if (guardado[camara]) return guardado[camara];
-  const { leido, sesiones, excluidas, conVotos } = camara === "senadores" ? deSenadores() : deDiputados();
+  const { leido, sesiones, excluidas, conVotos, noComenzaron } = camara === "senadores" ? deSenadores() : deDiputados();
   const personas = fichas(new Set(sesiones.flatMap((s) => [...s.presentes, ...s.ausentes])))
     .map((p) => ({ ...p, marcas: sesiones.map((s) => (s.presentes.includes(p.id) ? "P" : s.ausentes.includes(p.id) ? "A" : "-")).join("") }))
     .sort((a, b) => normalizar(a.nombre).localeCompare(normalizar(b.nombre), "es"));
@@ -108,7 +108,7 @@ export function asistencia(camara = "diputados") {
     };
   });
   guardado[camara] = {
-    leido, sesiones, grupos, personas, excluidas, conVotos,
+    leido, sesiones, grupos, personas, excluidas, conVotos, noComenzaron,
     bancas: BANCAS[camara],
     quorum: quorumDe(camara),
     desde: sesiones[0].fecha,
@@ -124,7 +124,7 @@ export function asistencia(camara = "diputados") {
 /** Más columnas que estas no se distinguen en un gráfico: se separa por año. */
 const EN_UN_GRAFICO = 120;
 
-/** Un gráfico con todas las sesiones, o uno por año, del último al primero: [{ anio, sesiones: [{ …sesión, rotulo }], promedio }]. */
+/** Un gráfico con todas las sesiones, o uno por año, del último al primero: [{ anio, sesiones: [{ …sesión, rotulo }], promedio, levantadas }]. */
 export function graficosDe(sesiones) {
   const anioDe = (s) => s.fecha.slice(0, 4);
   const mes = (s) => new Intl.DateTimeFormat("es", { month: "short", timeZone: "UTC" }).format(new Date(s.fecha));
@@ -133,7 +133,7 @@ export function graficosDe(sesiones) {
   if (sesiones.length <= EN_UN_GRAFICO) return [{ anio: null, sesiones: rotular(sesiones, anioDe, anioDe) }];
   return [...new Set(sesiones.map(anioDe))].reverse().map((anio) => {
     const suyas = sesiones.filter((s) => anioDe(s) === anio);
-    return { anio, sesiones: rotular(suyas, trimestre, mes), promedio: suyas.reduce((n, s) => n + s.presentes.length, 0) / suyas.length };
+    return { anio, sesiones: rotular(suyas, trimestre, mes), promedio: suyas.reduce((n, s) => n + s.presentes.length, 0) / suyas.length, levantadas: suyas.filter((s) => s.levantada).length };
   });
 }
 

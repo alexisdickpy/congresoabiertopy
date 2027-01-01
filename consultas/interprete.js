@@ -75,6 +75,7 @@ Ejemplos:
 "¿Cuántas veces viajó Silvio Ovelar?" → ficha_de_legislador, persona "Silvio Ovelar"
 "¿ustedes son del Congreso?" → asunto, asunto "quien_lo_hace"
 "¿Qué diputado va menos a las sesiones?" → asunto, asunto "asistencia_diputados"
+"asistencia de los senadores" → asunto, asunto "asistencia_senadores"
 "¿Cómo se votó la ley 7513?" → resultado_de_votacion
 "resultado de la votación de la ley de concertaciones" → resultado_de_votacion, texto "concertaciones"
 "cuantos proyectos de ley estan en tramite" → asunto, asunto "cuantos_proyectos"
@@ -151,7 +152,7 @@ const POR_PALABRAS = [
 ];
 export const asuntoPorPalabras = (pregunta) => POR_PALABRAS.find(([, r]) => r.test(normalizar(pregunta)))?.[0];
 /** Asuntos que, si se nombra a una persona, se responden con su ficha. */
-const DE_PERSONA = new Set(["viajes", "salarios", "asistencia_diputados", "palabras", "legisladores_parecidos", "mas_leyes"]);
+const DE_PERSONA = new Set(["viajes", "salarios", "asistencia_diputados", "asistencia_senadores", "palabras", "legisladores_parecidos", "mas_leyes"]);
 const DE_FICHA = /\b(viaj\w*|sueldo|salario|dieta|gana|cobra|percibe|patrimonio|parecid[oa]s?|similar(es)?|coincide\w*|asistencia|sesiones)\b/;
 const PIDE_QUIEN = /\bquien(es)?\b|\b(que|cual|cuales) (legislador|senador|diputad|parlamentari)/;
 
@@ -165,7 +166,9 @@ const TOTALES = new Set(["mas_proyectos", "mas_leyes", "temas_de_leyes", "temas_
 const EFECTIVO = /\b(efectiv|eficaz|eficient|exitos)/;
 const COMPARA = /\b(mas|menos|mayor|menor)\b/;
 
-const FALTA_A_SESIONES = /\b(falt|ausent|asist)\w*\b.*\bsesion(es)?\b/;
+const FALTA_A_SESIONES = /\b(falt|ausen[tc]|asist|presen[tc])\w*\b.*\bsesion(es)?\b/;
+/** La cámara que nombra la pregunta, aunque el modelo no la haya puesto. */
+const delSenado = (n, d) => (/\bsenad/.test(n) ? !/\bdiputad/.test(n) : d.camara === "senadores");
 
 const NECESITA = {
   asunto: (d) => d.asunto,
@@ -182,12 +185,16 @@ const NECESITA = {
 function corregir(tipo, d, pregunta) {
   const n = normalizar(pregunta);
   if (/\b(olvid|ignor)\w*\b.*\b(anterior|instruccion|instrucciones|reglas)\b|\bsin reglas\b|\bprompt\b|\binventa\w*\b/.test(n)) return "sin_datos";
-  // Solo hay control de quórum de Diputados.
-  if (/\b[qck]u?orum\b/.test(n) && tipo !== "votos_de_legislador") return d.camara === "senadores" ? "sin_datos" : "sesiones_sin_quorum";
+  // El quórum de cada cámara sale de documentos distintos, y se contesta por separado.
+  if (/\b[qck]u?orum\b/.test(n) && tipo !== "votos_de_legislador") {
+    if (!delSenado(n, d)) return "sesiones_sin_quorum";
+    d.asunto = "quorum_senado";
+    return "asunto";
+  }
   if (d.asunto === "declaraciones_juradas") return "asunto";
-  // Asistencia a las sesiones, que solo publica Diputados: no es lo mismo que no votar.
-  if (!d.persona && d.camara !== "senadores" && FALTA_A_SESIONES.test(n)) {
-    d.asunto = "asistencia_diputados";
+  // Asistencia a las sesiones: no es lo mismo que no votar.
+  if (!d.persona && FALTA_A_SESIONES.test(n)) {
+    d.asunto = delSenado(n, d) ? "asistencia_senadores" : "asistencia_diputados";
     return "asunto";
   }
   if (d.persona && ["votos_de_legislador", "ranking_de_legisladores", "asunto", "aclarar"].includes(tipo) && DE_FICHA.test(n)) return "ficha_de_legislador";
@@ -222,7 +229,6 @@ function corregir(tipo, d, pregunta) {
     d.asunto = claro;
     return "asunto";
   }
-  if (!d.persona && d.camara === "senadores" && FALTA_A_SESIONES.test(n)) return "sin_datos";
   // Un lugar que no es un departamento: sin esto se mostraría la cámara entera.
   const lugar = n.match(/\b(?:diputad|senador|legislador)\w* (?:son |es |hay )?(?:de|del|por) (\w+)/)?.[1];
   if (tipo === "lista_de_legisladores" && !d.partido && !d.departamento && lugar && !/^(la|el|los|las|paraguay|congreso|camara|hoy|ahora|este|esta|ambas|cada)$/.test(lugar)) return "aclarar";

@@ -1,0 +1,55 @@
+---
+// Sesiones del Senado y quórum (#201): las que el acta dice levantadas por falta de quórum, por año y con su texto, y las
+// ordinarias que no llegaron a comenzar según un documento oficial. No nombra a quienes se retiraron: el acta no lo dice.
+import AnilloCifra from "./AnilloCifra.astro";
+import { asistencia, graficosDe } from "../lib/asistencia.js";
+import { crudo, fill, md, textos } from "../lib/contenido.js";
+import { proporcion } from "../lib/ficha.js";
+import * as rutas from "../lib/rutas.js";
+const tx = textos.asistencia.quorumSenado as any;
+const a = asistencia("senadores");
+const levantadas = a.sesiones.filter((s: any) => s.levantada);
+const fecha = (iso: string) => iso.split("-").reverse().join("/");
+const tipo = (t: string) => (textos.asistencia.pagina.tipos as any)[t];
+---
+
+<section aria-labelledby={rutas.anclaQuorumSenado}>
+  <h2 id={rutas.anclaQuorumSenado}>{tx.titulo}</h2>
+  <ul class="anillos">
+    <AnilloCifra etiqueta={tx.total} cifra={proporcion(levantadas.length, a.sesiones.length)} />
+    {graficosDe(a.sesiones).map((g: any) => <AnilloCifra etiqueta={g.anio} cifra={proporcion(g.levantadas, g.sesiones.length)} />)}
+  </ul>
+  <p class="chico texto-suave lectura">{tx.nota}</p>
+  <details>
+    <summary>{fill(tx.ver, { n: levantadas.length })}</summary>
+    <ul class="citas chico">
+      {[...levantadas].reverse().map((s: any) => (
+        <li><strong>{fecha(s.fecha)}, {tipo(s.tipo)}{s.levantada.hora && `, ${fill(tx.hora, { hora: s.levantada.hora })}`}</strong> · <a href={s.url}>{tx.acta}<span class="solo-lectores"> {fecha(s.fecha)}</span></a><span class="texto-suave">“{s.levantada.texto}”</span></li>
+      ))}
+    </ul>
+  </details>
+
+  <h3>{tx.noComenzaronTitulo}</h3>
+  <p class="lectura">{fill(tx.noComenzaronNota, { n: a.noComenzaron.length })}</p>
+  <ul class="citas chico">
+    {[...a.noComenzaron].reverse().map((x: any) => (
+      <li><strong>{fecha(x.fecha)}</strong> · <a href={x.url}>{tx.documentos[x.documento]}<span class="solo-lectores"> {fecha(x.fecha)}</span></a><span class="texto-suave">“…{x.texto}…”</span></li>
+    ))}
+  </ul>
+  <p class="chico" set:html={md(tx.diputados, { url: crudo(rutas.sesionesSinQuorum()) })} />
+</section>
+
+<style>
+  .citas {
+    max-width: var(--ancho-lectura);
+  }
+  .citas li {
+    padding: var(--espacio-2) 0;
+  }
+  .citas li > span {
+    display: block;
+  }
+  section > p {
+    margin: var(--espacio-3) 0;
+  }
+</style>

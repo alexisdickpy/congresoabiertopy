@@ -3135,11 +3135,12 @@ content:
             type: text
             description: "Partes automáticas, no las borres ni les cambies el nombre: {periodo}, {inicio}."
           - name: coberturaSenadoTitulo
-            label: "Por qué no está el Senado"
+            label: "Dónde está el Senado"
             type: string
           - name: coberturaSenado
-            label: "En el sitio del Senado no encontramos un registro del control de …"
+            label: "El Senado no publica un control de quórum por sesión como el…"
             type: text
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto, no la dirección. Partes automáticas, no las borres ni les cambies el nombre: {senado}."
           - name: coberturaPersonasTitulo
             label: "Por qué no dice quiénes faltaron"
             type: string
@@ -4750,6 +4751,21 @@ content:
               - name: ninguna
                 label: "Ninguna de estas sesiones comenzó con menos. Las que no llegar…"
                 type: text
+              - name: levantadas
+                label: "Se levantó por falta de quórum"
+                type: string
+              - name: cuantasLevantadas
+                label: "{n} de esas sesiones ({porcentaje})"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {porcentaje}."
+              - name: delAnioLevantadas
+                label: "{n} se levantaron por falta de quórum ({porcentaje})"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {porcentaje}."
+              - name: levantadaHora
+                label: "Se levantó por falta de quórum a las {hora}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {hora}."
           - name: listas
             label: "listas"
             type: object
@@ -4852,6 +4868,51 @@ content:
                 label: "Sesiones con un acta oficial que se puede usar, desde el {desd…"
                 type: text
                 description: "Partes automáticas, no las borres ni les cambies el nombre: {desde}."
+      - name: quorumSenado
+        label: "quorumSenado"
+        type: object
+        fields:
+          - name: titulo
+            label: "Sesiones que se quedaron sin quórum"
+            type: string
+          - name: total
+            label: "Sesiones que comenzaron y se levantaron por falta de quórum"
+            type: string
+          - name: nota
+            label: "Según el acta de cada sesión. El acta no dice quiénes se…"
+            type: text
+          - name: ver
+            label: "Ver las {n} sesiones y lo que dice cada acta"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: hora
+            label: "a las {hora}"
+            type: string
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {hora}."
+          - name: acta
+            label: "acta"
+            type: string
+          - name: noComenzaronTitulo
+            label: "Ordinarias que no llegaron a comenzar"
+            type: string
+          - name: noComenzaronNota
+            label: "El Senado no publica una lista de estas sesiones. Encontramos…"
+            type: text
+            description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+          - name: documentos
+            label: "documentos"
+            type: object
+            fields:
+              - name: acta
+                label: "lo que dice el acta"
+                type: string
+              - name: diario
+                label: "lo que se dijo en la sesión, según el Diario de Sesiones"
+                type: string
+          - name: diputados
+            label: "Diputados registra el quórum de otra manera y tiene [su propia…"
+            type: text
+            description: "Los enlaces van como [texto](dirección). Podés cambiar el texto, no la dirección. Partes automáticas, no las borres ni les cambies el nombre: {url}."
   - name: paginaParecidos
     label: "Quiénes votan parecido"
     type: file

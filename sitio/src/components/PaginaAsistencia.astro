@@ -3,6 +3,7 @@
 // planillas, y las sesiones que no comenzaron por falta de quórum van aparte. En el Senado (#223) sale de sus actas.
 import Base from "../layouts/Base.astro";
 import ListaAsistencia from "./ListaAsistencia.astro";
+import QuorumSenado from "./QuorumSenado.astro";
 import { asistencia, EN_LISTA, graficosDe } from "../lib/asistencia.js";
 import { crudo, fill, md } from "../lib/contenido.js";
 import * as rutas from "../lib/rutas.js";
@@ -14,6 +15,7 @@ const { camara } = Astro.props;
 const tx = textosAsistencia(camara) as any;
 const a = asistencia(camara);
 const graficos = graficosDe(a.sesiones);
+const levantadas = a.sesiones.filter((s: any) => s.levantada).length;
 const bajoQuorum = a.sesiones.some((s: any) => s.presentes.length < a.quorum);
 const porcentaje = new Intl.NumberFormat("es-PY", { style: "percent", maximumFractionDigits: 0 });
 type Grupo = "comenzaron" | "sinQuorum";
@@ -40,6 +42,7 @@ const metodo = { fuente: crudo(camara === "senadores" ? "https://silpy.congreso.
       <p class="chico texto-suave lectura">{fill(tx.grafico.nota, { quorum: a.quorum, bancas: a.bancas })}{!bajoQuorum && ` ${tx.grafico.ninguna}`}</p>
       <ul class="leyenda">
         {a.grupos.map((g: any) => <li><i class={`g-${g.id}`}></i><span><strong>{tx.grafico[g.id as Grupo]}</strong><span class="chico texto-suave">{fill(tx.grafico.promedio, { n: g.promedio, sesiones: g.cantidad })}</span></span></li>)}
+        {levantadas > 0 && <li><i class="g-levantada"></i><span><strong>{tx.grafico.levantadas}</strong><span class="chico texto-suave">{fill(tx.grafico.cuantasLevantadas, { n: levantadas, porcentaje: porcentaje.format(levantadas / a.sesiones.length) })}</span></span></li>}
         <li><i class="linea"></i><strong>{fill(tx.grafico.quorum, { quorum: a.quorum })}</strong></li>
       </ul>
       {graficos.length > 1 && (
@@ -49,15 +52,16 @@ const metodo = { fuente: crudo(camara === "senadores" ? "https://silpy.congreso.
       )}
       {graficos.map((g: any) => (
       <div data-grafico={g.anio ?? ""}>
-      {g.anio && <p class="del-anio"><strong>{g.anio}:</strong> {fill(tx.grafico.delAnio, { n: Math.round(g.promedio), bancas: a.bancas, porcentaje: porcentaje.format(g.promedio / a.bancas), sesiones: g.sesiones.length })}</p>}
+      {g.anio && <p class="del-anio"><strong>{g.anio}:</strong> {fill(tx.grafico.delAnio, { n: Math.round(g.promedio), bancas: a.bancas, porcentaje: porcentaje.format(g.promedio / a.bancas), sesiones: g.sesiones.length })}{g.levantadas > 0 && `. ${fill(tx.grafico.delAnioLevantadas, { n: g.levantadas, porcentaje: porcentaje.format(g.levantadas / g.sesiones.length) })}`}</p>}
       <div class="grafico" style={`--quorum:${(a.quorum / a.bancas) * 100}%`}>
         <ol class="sesiones">
           {g.sesiones.map((s: any) => {
             const cuantos = fill(tx.grafico.globo, { presentes: s.presentes.length, ausentes: s.ausentes.length });
+            const levantada = s.levantada && (s.levantada.hora ? fill(tx.grafico.levantadaHora, { hora: s.levantada.hora }) : tx.grafico.levantadas);
             return (
-              <li data-globo={`${fecha(s.fecha)}, ${tipo(s.tipo)}\n${cuantos}\n${tx.grafico[s.grupo as Grupo]}`}>
-                <span class="solo-lectores">{fecha(s.fecha)}, {tipo(s.tipo)}: {cuantos}</span>
-                <span class={`columna g-${s.grupo}`} aria-hidden="true" style={`height:${(s.presentes.length / a.bancas) * 100}%`}></span>
+              <li data-globo={`${fecha(s.fecha)}, ${tipo(s.tipo)}\n${cuantos}\n${levantada || tx.grafico[s.grupo as Grupo]}`}>
+                <span class="solo-lectores">{fecha(s.fecha)}, {tipo(s.tipo)}: {cuantos}{levantada && `. ${levantada}`}</span>
+                <span class={`columna g-${levantada ? "levantada" : s.grupo}`} aria-hidden="true" style={`height:${(s.presentes.length / a.bancas) * 100}%`}></span>
                 {s.rotulo && <span class="anio" aria-hidden="true">{s.rotulo}</span>}
               </li>
             );
@@ -74,6 +78,8 @@ const metodo = { fuente: crudo(camara === "senadores" ? "https://silpy.congreso.
         </ul>
       </details>
     </section>
+
+    {camara === "senadores" && <QuorumSenado />}
 
     <section aria-labelledby="diputados">
       <h2 id="diputados">{tx.listas.titulo}</h2>
@@ -235,6 +241,7 @@ const metodo = { fuente: crudo(camara === "senadores" ? "https://silpy.congreso.
 <style is:global>
   /* Global porque el detalle de cada diputado lo arma el navegador. */
   .asistencia .g-comenzaron { --serie: var(--color-enlace); }
+  .asistencia .g-levantada { --serie: var(--color-acento); }
   .asistencia .g-sinQuorum { --serie: var(--color-acento); }
   .asistencia .marca-P { --serie: var(--color-acento); }
   .asistencia .marca-A { --serie: var(--color-borde); }

@@ -239,9 +239,10 @@ asunto("asistencia_diputados", {
   que: "qué diputados faltan más o asisten más a las SESIONES, asistencia, presencia (no es ausencia al votar)",
   datos: [`Asistencia a las ${com.cantidad} sesiones de Diputados que comenzaron y tienen planilla publicada. Con más ausencias, en ejercicio: ${ulti(com.porAusencias).slice(0, 5).map((f) => `${f.nombre} (${f.sigla}), ausente en ${f.ausentes} de ${f.total} (${pct(f.ausentes, f.total)})`).join("; ")}.`, `Con más presencias, en ejercicio: ${ulti(com.porPresencias).slice(0, 5).map((f) => `${f.nombre} (${f.sigla}), presente en ${f.presentes} de ${f.total} (${pct(f.presentes, f.total)})`).join("; ")}.`, "Los senadores se cuentan aparte, con sus actas, y no se comparan."],
   listas: [["Con más ausencias", "porAusencias", "ausentes"], ["Con más presencias", "porPresencias", "presentes"]].map(([titulo, l, k]) => ({ titulo, elementos: ulti(com[l]).slice(0, 6).map((f) => fila(f.nombre, `${f[k]} de ${f.total} sesiones (${pct(f[k], f.total)})`, f[k] / f.total, { detalle: f.sigla, enlace: f.url })) })),
-  enlace: rutas.asistencia(), fuente: "Cámara de Diputados, planillas de asistencia", avisos: ["Presente es quien se registró, aunque después se haya retirado."], seguir: ["¿Quiénes faltan más a votar?", "¿Cuántas sesiones quedaron sin quórum?"],
+  enlace: rutas.asistencia(), fuente: "Cámara de Diputados, planillas de asistencia", avisos: ["Presente es quien se registró, aunque después se haya retirado."], seguir: ["¿Qué senadores faltan más a las sesiones?", "¿Quiénes faltan más a votar?", "¿Cuántas sesiones quedaron sin quórum?"],
 });
-const asistS = asi.asistencia("senadores").grupos[0];
+const senado = asi.asistencia("senadores");
+const asistS = senado.grupos[0];
 for (const f of [...asistS.porAusencias, ...asistS.bajoMinimo]) de(slugDe(f.url)).asistencia = [f.presentes, f.total];
 asunto("asistencia_senadores", {
   frase: (() => { const f = ulti(asistS.porAusencias)[0]; return `Entre los senadores en ejercicio, quien figura más veces ausente en las actas es ${f.nombre} (${f.sigla}): en ${f.ausentes} de ${f.total} sesiones (${pct(f.ausentes, f.total)}).`; })(),
@@ -249,6 +250,14 @@ asunto("asistencia_senadores", {
   datos: [`Asistencia a las ${asistS.cantidad} sesiones del Senado con un acta que se puede usar. Con más ausencias, en ejercicio: ${ulti(asistS.porAusencias).slice(0, 5).map((f) => `${f.nombre} (${f.sigla}), ausente en ${f.ausentes} de ${f.total} (${pct(f.ausentes, f.total)})`).join("; ")}.`, `Con más presencias, en ejercicio: ${ulti(asistS.porPresencias).slice(0, 5).map((f) => `${f.nombre} (${f.sigla}), presente en ${f.presentes} de ${f.total} (${pct(f.presentes, f.total)})`).join("; ")}.`, "Los diputados se cuentan aparte, con sus planillas, y no se comparan."],
   listas: [["Con más ausencias", "porAusencias", "ausentes"], ["Con más presencias", "porPresencias", "presentes"]].map(([titulo, l, k]) => ({ titulo, elementos: ulti(asistS[l]).slice(0, 6).map((f) => fila(f.nombre, `${f[k]} de ${f.total} sesiones (${pct(f[k], f.total)})`, f[k] / f.total, { detalle: f.sigla, enlace: f.url })) })),
   enlace: rutas.asistencia("senadores"), fuente: "Cámara de Senadores, actas de las sesiones", avisos: ["Presente es quien el acta nombra al empezar. El acta no dice el motivo de una ausencia."], seguir: ["¿Qué diputados faltan más a las sesiones?", "¿Quiénes faltan más a votar?"],
+});
+const levantadas = senado.sesiones.filter((s) => s.levantada);
+asunto("quorum_senado", {
+  frase: `En el Senado, ${levantadas.length} de ${senado.sesiones.length} sesiones (${pct(levantadas.length, senado.sesiones.length)}) comenzaron y se levantaron por falta de quórum, según sus actas.`,
+  que: "cuántas sesiones del SENADO se levantaron o se quedaron sin quórum",
+  datos: [`Sesiones del Senado levantadas por falta de quórum, según sus actas: ${levantadas.length} de ${senado.sesiones.length}.`, `Ordinarias del Senado que no llegaron a comenzar y que menciona un documento oficial: ${senado.noComenzaron.length}. El Senado no publica una lista completa.`],
+  listas: [{ titulo: "Levantadas por falta de quórum, por año", elementos: asi.graficosDe(senado.sesiones).map((g) => fila(g.anio, `${g.levantadas} de ${g.sesiones.length} sesiones (${pct(g.levantadas, g.sesiones.length)})`, g.levantadas / g.sesiones.length)) }],
+  enlace: rutas.quorumSenado(), fuente: "Cámara de Senadores, actas de las sesiones", avisos: ["El acta no dice quiénes se retiraron. Una sesión levantada puede haber durado varias horas."], seguir: ["¿Cuántas sesiones de Diputados quedaron sin quórum?", "¿Qué senadores faltan más a las sesiones?"],
 });
 const { enEjercicio, noEjercen } = listados.listado(P);
 const montos = { senado: [], diputados: [] };
