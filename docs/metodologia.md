@@ -216,7 +216,7 @@ Decisión de alcance (#200). `/asistencia-diputados/` (`lib/asistencia.js`) usa 
 - **Ausente** es quien el acta nombra como tal. No se deduce: a quien no figura en ninguna lista no se lo cuenta en esa sesión, y tampoco a quien figura en las dos.
 - **Nombres.** Cada uno se une a un senador solo si todas sus palabras son de esa única persona. Los demás quedan en `sinUnir`.
 - **Qué actas se usan.** Las que dicen la fecha de la sesión. Las demás figuran en la página con su motivo.
-- **Verificación (01/01/2027).** De 210 sesiones, 201 tienen un acta que se puede usar: 8 no tienen acta publicada y 1 enlaza la de otra fecha. De las 919 ausencias, solo una no dice «con aviso», y ninguna es de alguien que figure votando en esa sesión en los datos abiertos. 2 actas traen un nombre sin unir y otras 2 ponen a alguien en las dos listas.
+- **Verificación (01/01/2027).** De 210 sesiones, 201 tienen un acta que se puede usar: 8 no tienen acta publicada y 1 enlaza la de otra fecha. De las 922 ausencias, solo una no dice «con aviso», y ninguna es de alguien que figure votando en esa sesión en los datos abiertos. 2 actas traen un nombre sin unir y otras 2 ponen a alguien en las dos listas.
 - **Quórum.** 23 de 45 (Constitución, artículo 185). Las sesiones que no comenzaron no tienen página propia en el Senado (#201).
 
 ## Salarios de los legisladores
