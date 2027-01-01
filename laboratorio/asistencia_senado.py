@@ -15,6 +15,9 @@ Criterios:
 - Se prefiere el acta en Word. Las que están solo en PDF se leen con el pdftotext de Xpdf. Un acta vale si es de la fecha y el tipo de la sesión.
 - "votaron" son los ausentes según el acta que figuran con un voto en esa sesión en los datos abiertos: pueden haber llegado
   después. Se informa, no se corrige.
+- "sinQuorum" (#201) es la hora en la que el acta dice que la sesión se levantó por falta de quórum, con su texto. No dice quién se fue.
+- Las sesiones que no llegaron a comenzar no están en SILPY. "noComenzaron" son las que un acta o un diario menciona, revisadas
+  a mano (NO_COMENZARON). No es una lista completa, y no se deduce ninguna por su fecha.
 """
 
 import csv
@@ -43,12 +46,27 @@ SIN_VOTO = ("", "AUSENTE", "NO VOTA")
 UNIDADES = {p: n for n, p in enumerate(
     "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte "
     "veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve treinta".split())} | {"primer": 1, "primero": 1, "un": 1, "veintiun": 21}
+DECENAS = {"cuarenta": 40, "cincuenta": 50}
 RE_FECHA = re.compile(r"\bal?\s+(?:los\s+)?(\w+)(\s+y\s+un[o]?)?\s+d[ií]as?\s+del?\s+(?:mes\s+)?(?:del?\s+)?(\w+)", re.I)
 RE_PRESIDE = re.compile(r"bajo la presidencia\s+(?:provisional\s+|en ejercicio\s+)?(?:del?|de la)\s+(?:señora?\s+)?(?:senadora?\s+)?(.+?),?\s+(?:y\s+)?con la asistencia", re.I)
 RE_PRESENTES = re.compile(r"con la asistencia de\s+(?:l[oa]s\s+)?(?:señor[ea]s\s+)?(?:senador[ea]s\s*)?[:;,]?\s*", re.I)
 # "Ausentes con Aviso los señores senadores; …", "Se encuentran ausentes con aviso, los señores senadores: …", "Ausente con aviso:
 # el señor senador …" y "Se encuentra ausente: el señor senador …". "AUSENTES: … TOTAL" es de otro registro y no se lee.
 RE_AUSENTES = re.compile(r"^(?:ausentes?\s+(con aviso|sin aviso)|se encuentran?\s+ausentes?(?:\s+(con aviso|sin aviso))?)\s*[:;,]?\s+(?:(?:el|la|l[oa]s)\s+)?(?:señor[ea]?s?\s+)?(?:senador[ea]?s?\s*)?[:;,]?\s*", re.I)
+
+# "la Presidencia se percata de la falta del quorum correspondiente y decide levantar la sesión siendo las dieciséis horas con cinco
+# minutos", "se percata e a falta del quorum", "al no haber el quorum", "no habiendo quórum, la sesión no se reanuda".
+RE_SIN_QUORUM = re.compile(r"(?:falta\s+del?|\bsin(?:\s+el)?|\bno\s+(?:haber|habiendo|hay)(?:\s+el)?)\s+(?:qu|cu)[óo]rum\b.{0,200}?(?:\blevant|\bno se reanuda)", re.I)
+RE_HORA = re.compile(r"\blas\s+(\w+)\s+horas?(?:\s+(?:con|y)\s+(\w+(?:\s+y\s+\w+)?)\s+minutos?)?", re.I)
+RE_ORDINARIA = re.compile(r"(?:qu|cu)[óo]rum\b.{0,80}\bsesi[óo]n ordinaria|\bsesi[óo]n ordinaria\b.{0,80}(?:qu|cu)[óo]rum", re.I)
+#: (fecha, sesión extraordinaria de ese día, documento, texto oficial). Ese día no hay una sesión ordinaria en SILPY.
+NO_COMENZARON = [
+    ("2024-11-06", 110062, "acta", "El señor senador Colym Soroka justifica su llegada tardía en la Sesión Ordinaria que no fue realizada, por la falta del quórum correspondiente"),
+    ("2025-03-26", 110482, "diario", "no tuvimos el cuórum correspondiente para la sesión ordinaria, inmediatamente hemos convocado para una extraordinaria"),
+    ("2025-12-17", 111552, "diario", "hoy llegaron una hora atrasados, dejaron sin cuórum la sesión ordinaria, se tuvo que llamar a extraordinaria"),
+    ("2026-09-02", 112462, "acta", "la falta de quórum para la sesión ordinaria prevista para la fecha, situación que motivó la convocatoria de la presente sesión extraordinaria"),
+    ("2026-12-02", 112962, "acta", "la falta de quórum en la sesión ordinaria, que obliga a convocar a sesiones extraordinarias"),
+]
 
 
 def partes(nombre):
@@ -97,6 +115,26 @@ def fecha_de(texto):
     return (palabras.MESES.index(mes) + 1, dia + bool(m[2])) if dia and mes in palabras.MESES else None
 
 
+def numero(texto):
+    """"treinta y cinco" → 35. None si no es un número de 0 a 59."""
+    suyas = [UNIDADES.get(x, DECENAS.get(x)) for x in palabras.sin_tildes(texto.lower()).split() if x != "y"]
+    return sum(suyas) if suyas and None not in suyas and sum(suyas) < 60 else None
+
+
+def levantada(lineas):
+    """{hora, texto} si el acta dice que la sesión se levantó por falta de quórum, o None. La hora es None si no se entiende."""
+    for x in reversed(lineas):
+        if not (m := RE_SIN_QUORUM.search(x)):
+            continue
+        # La hora va casi siempre después del levantamiento; si no, entre el quórum y el levantamiento o justo antes.
+        cerca = RE_HORA.search(x, m.start()) or next(iter(reversed(list(RE_HORA.finditer(x)))), None)
+        hora = numero(cerca[1]) if cerca else None
+        minutos = numero(cerca[2]) if cerca and cerca[2] else 0
+        frase = re.split(r"(?<=[a-záéíóú”]\.)\s+(?=[A-ZÁÉÍÓÚ])", x[: m.start()])[-1] + x[m.start():]
+        return {"hora": f"{hora:02}:{minutos:02}" if hora is not None and minutos is not None else None, "texto": frase.strip(" -–")}
+    return None
+
+
 def unir_cortadas(lineas):
     """Une una lista de nombres que sigue en el renglón de abajo: la que termina en coma (acta del 09/07/2025)."""
     salida = []
@@ -139,6 +177,7 @@ def leer(lineas, sesion, personas):
         "otrosAusentes": sorted(set(otros_ausentes) - dobles),
         "contradichos": sorted(dobles),
         "sinUnir": sueltos,
+        "sinQuorum": levantada(lineas),
     }
     return (salida, None) if len(presentes) >= 2 else (None, SIN_LISTA)
 
@@ -174,6 +213,10 @@ def armar(sesion, carpeta, personas):
             continue
         datos, motivo = leer(lineas, sesion, personas)
         if datos:
+            if sesion["fecha"] not in {x[0] for x in NO_COMENZARON}:
+                for x in lineas:
+                    if RE_ORDINARIA.search(x) and not RE_SIN_QUORUM.search(x):
+                        print(f"REVISAR, el acta del {sesion['fecha']} puede mencionar una ordinaria que no comenzó: {x[:300]}")
             return {"acta": url, **datos}, None
     return None, motivo
 
@@ -218,11 +261,17 @@ def renovar(carpeta, previo, recientes):
     for s in buenas:
         if s["sesion"] not in antes and (s["sinUnir"] or s["contradichos"]):
             print(f"REVISAR, acta del {s['fecha']}: sin unir {s['sinUnir']}; en las dos listas {s['contradichos']}")
+    ordinarias = {s["fecha"] for s in sesiones if s["tipo"] == "ORDINARIA"}
+    for fecha, sesion, _, _ in NO_COMENZARON:
+        if fecha in ordinarias or not any(s["id"] == sesion and s["fecha"] == fecha for s in sesiones):
+            print(f"REVISAR, ordinaria que figura como no comenzada: {fecha}")
+    print(f"{sum(1 for s in buenas if s['sinQuorum'])} sesiones levantadas por falta de quórum")
     for x in excluidas:
         if x["motivo"] != SIN_ACTA and motivos.get(x["sesion"]) != x["motivo"]:
             print(f"REVISAR, sesión del {x['fecha']} que no se usa: {x['motivo']}")
+    no_comenzaron = [{"fecha": f, "sesion": s, "url": SESION + str(s), "documento": d, "texto": x} for f, s, d, x in NO_COMENZARON]
     una = lambda lista: "[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in lista) + "\n]"
-    return f'{{"fuente": "{LISTADO}", "leido": "{hoy()}", "sesiones": {una(buenas)}, "excluidas": {una(excluidas)}}}'
+    return f'{{"fuente": "{LISTADO}", "leido": "{hoy()}", "sesiones": {una(buenas)}, "excluidas": {una(excluidas)}, "noComenzaron": {una(no_comenzaron)}}}'
 
 
 def principal(argumentos=None):

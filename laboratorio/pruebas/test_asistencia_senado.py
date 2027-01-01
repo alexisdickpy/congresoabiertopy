@@ -41,6 +41,19 @@ class Acta(unittest.TestCase):
         self.assertEqual(a.separar("Juan AfaraColym Soroka", PERSONAS), ([1, 4], []))
         self.assertEqual(a.separar("Samaniego y Pedro Afara", PERSONAS), ([], ["Samaniego", "Pedro Afara"]))
 
+    def test_levantada_por_falta_de_quorum(self):
+        for linea, hora in (
+            ("Expone. Antes de pasar al siguiente punto, la Presidencia se percata de la falta del quorum correspondiente y decide levantar la sesión siendo las dieciséis horas con cinco minutos. -", "16:05"),
+            ("La Presidencia constata la falta de quórum y levanta la sesión a las nueve horas y cincuenta y seis minutos.", "09:56"),
+            ("Se verifica la falta de quórum. Siendo las catorce horas con veintiséis minutos, se levanta la sesión.", "14:26"),
+            ("Agotado el tiempo, siendo las quince horas con cinco minutos y no habiendo quórum, la sesión no se reanuda.", "15:05"),
+            ("la Presidencia se percata e a falta del quorum correspondiente y decide levantar la Sesión siendo las trece horas.", "13:00"),
+        ):
+            self.assertEqual(a.levantada(["Punto A", linea])["hora"], hora, linea)
+        self.assertTrue(a.levantada(["Expone. La Presidencia constata la falta de quórum y levanta la sesión."])["texto"].startswith("La Presidencia"))
+        for linea in ("Reflexiona sobre la falta de quórum en las sesiones.", "No habiendo más puntos, se levanta la sesión siendo las trece horas.", "La Sesión Ordinaria que no fue realizada, por la falta del quórum correspondiente."):
+            self.assertIsNone(a.levantada([linea]), linea)
+
     def test_acta_en_pdf(self):
         texto = "\n".join(x.replace(" ", "\n", 3) + "\n" for x in acta("Juan Afara y Colym Soroka.", "Ausente con Aviso el señor senador; Dionisio Amarilla."))
         d, _ = a.leer(a.parrafos(texto), SESION, PERSONAS)
@@ -60,6 +73,15 @@ class Archivo(unittest.TestCase):
             todos = s["presentes"] + s["conAviso"] + s["otrosAusentes"] + s["contradichos"]
             self.assertEqual(len(todos), len(set(todos)), s["fecha"])
             self.assertTrue(30 <= len(todos) <= 47, f"{s['fecha']}: {len(todos)}")
+
+    def test_sin_quorum(self):
+        datos = json.loads(a.SALIDA.read_text("utf-8"))
+        suyas = [s["sinQuorum"] for s in datos["sesiones"] if s["sinQuorum"]]
+        self.assertGreaterEqual(len(suyas), 60)
+        for x in suyas:
+            self.assertRegex(x["hora"], r"^([01]\d|2[0-3]):[0-5]\d$")
+        ordinarias = {s["fecha"] for s in datos["sesiones"] + datos["excluidas"] if s["tipo"] == "ORDINARIA"}
+        self.assertFalse(ordinarias & {x["fecha"] for x in datos["noComenzaron"]})
 
 
 if __name__ == "__main__":

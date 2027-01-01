@@ -169,7 +169,7 @@ python -m laboratorio.asistencia_senado CARPETA   # CARPETA fuera del repositori
 python -m laboratorio.asistencia_senado CARPETA --recientes   # las sesiones nuevas y las de los últimos 120 días sin acta
 ```
 
-Escribe `datos/asistencia-senado.json` con las actas que publica SILPY, en Word o, si no hay, en PDF (necesita el `pdftotext` de Xpdf). Se pide una página a la vez, con pausa. No deduce la asistencia de nadie: los criterios están al comienzo de `asistencia_senado.py`. Corre cada lunes con los datos de Diputados y se publica en `/asistencia-senado/`.
+Escribe `datos/asistencia-senado.json` con las actas que publica SILPY, en Word o, si no hay, en PDF (necesita el `pdftotext` de Xpdf). Se pide una página a la vez, con pausa. No deduce la asistencia de nadie: los criterios están al comienzo de `asistencia_senado.py`. Corre cada lunes con los datos de Diputados y se publica en `/asistencia-senado/`. También anota la hora de las sesiones que el acta dice levantadas por falta de quórum (#201). Las que no llegaron a comenzar no están en SILPY: solo figuran las que un acta o un diario menciona, revisadas a mano. El programa avisa con "REVISAR" cuando un acta nueva parece mencionar otra.
 
 ## Diario de Sesiones y actas del Senado (#204 y #201)
 
