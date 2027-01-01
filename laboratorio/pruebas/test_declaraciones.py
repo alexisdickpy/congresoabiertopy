@@ -12,7 +12,7 @@ OTRO_CARGO = {"institucionActual": "MINISTERIO DE SALUD", "cargo": "SERVICIOS GE
 
 
 def fila(id_, nombre, cedula, fecha="2023-07-10 12:00:00", fisico=False):
-    return {"id": id_, "nombres": nombre, "cedula": cedula, "fecha": fecha, "fisico": fisico}
+    return {"id": id_, "nombres": nombre, "cedula": cedula, "fecha": fecha, "fisico": fisico, "periodo": 2023}
 
 
 def documento(*cargos, **cambios):
@@ -75,6 +75,15 @@ class Lectura(unittest.TestCase):
         self.assertIsNone(d.leer_declaracion(documento(CARGO, descEstado="PENDIENTE")))
         self.assertIsNone(d.leer_declaracion(documento(CARGO, fechaConfirmacion="2022-07-12 12:00:00")))
 
+    def test_la_revisada_a_mano_se_marca(self):
+        with mock.patch.object(d, "A_MANO", {1: {7}}):
+            datos, _, _ = self.leer([fila(7, "ANA BELEN NUÑEZ BENITEZ", 123), fila(8, "ANA BELEN NUÑEZ BENITEZ", 123)], {7: documento(OTRO_CARGO), 8: documento(OTRO_CARGO)})
+        self.assertEqual(datos["legisladores"], {"1": [{"id": 7, "fecha": "2023-07-11", "motivo": "asuncion", "aMano": True}]})
+
+    def test_cuenta_la_fecha_de_presentacion_y_no_la_de_inicio(self):
+        datos, _, _ = self.leer([fila(7, "ANA NUÑEZ", 123, fecha="2018-08-07 14:30:50")], {7: documento(CARGO)})
+        self.assertEqual(datos["legisladores"]["1"][0]["fecha"], "2023-07-11")
+
     def test_el_portal_no_responde(self):
         with mock.patch.object(d.urllib.request, "urlopen", side_effect=OSError("https://portal/?filtros=ANA")), mock.patch.object(d.time, "sleep"):
             with self.assertRaises(RuntimeError) as e:
@@ -92,10 +101,10 @@ class Datos(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         for lista in datos["legisladores"].values():
             for x in lista:
-                self.assertEqual(set(x), {"id", "fecha", "motivo", "cargo", "institucion"})
+                self.assertEqual(set(x) - {"id", "fecha", "motivo"}, {"aMano"} if x.get("aMano") else {"cargo", "institucion"})
                 self.assertIn(x["motivo"], d.MOTIVOS.values())
                 self.assertTrue(d.DESDE <= x["fecha"] <= datos["leido"], x)
-                self.assertFalse(re.search(r"\d{5}", x["cargo"] + x["institucion"]), x)
+                self.assertFalse(re.search(r"\d{5}", x.get("cargo", "") + x.get("institucion", "")), x)
 
 
 if __name__ == "__main__":

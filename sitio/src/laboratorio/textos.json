@@ -919,7 +919,7 @@
     },
     "encontradas": {
       "cuantos": "{n} de {total} {quienes} en ejercicio",
-      "texto": "tienen en el portal al menos una declaración presentada en el cargo durante este período."
+      "texto": "tienen en el portal al menos una declaración presentada durante este período."
     },
     "anios": {
       "titulo": "¿De qué año es la última de esos {n}?"
@@ -952,7 +952,7 @@
       "titulo": "Cómo se hizo",
       "puntos": [
         "Fuente: [Portal de Declaraciones Juradas]({portal}) de la Contraloría General de la República, leído el {fecha}. El contenido se rige por la [licencia de uso de la información pública]({licencia}) del Estado paraguayo. Esta página no es oficial ni tiene su respaldo.",
-        "Cada persona se reconoce por su nombre y porque el propio documento dice que ocupa un cargo electivo en el Congreso. Así no se confunde con otra que se llame igual.",
+        "Cada persona se reconoce por su nombre y porque el propio documento dice que ocupa un cargo electivo en el Congreso. Así no se confunde con otra que se llame igual. Unas pocas se identificaron a mano: el documento no menciona su cargo en el Congreso, pero el nombre completo es idéntico y la fecha es la de asunción.",
         "Se muestran solo la fecha, el motivo y el enlace. No copiamos bienes, montos, familiares ni números de cédula, y no comparamos patrimonios.",
         "La fecha es la del día en que el portal registró la presentación. El motivo es el que eligió quien declara: \"al dejar el cargo\" puede ser un cargo dentro de la cámara, como la presidencia.",
         "Solo están los documentos cargados en el sistema del portal desde el 30/06/2023. Los escaneados, que son de años anteriores, no se enlazan porque muestran más datos personales."

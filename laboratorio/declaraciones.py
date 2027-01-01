@@ -16,6 +16,10 @@ Criterios:
   ni montos, ni familiares. La cédula se usa en memoria para no confundir a personas con el mismo nombre.
 - Una persona se reconoce si su nombre no contradice al de la API del Congreso y, además, la propia declaración dice que
   ocupa un cargo electivo en el Congreso. Si dos personas distintas cumplen, no se guarda ninguna y se avisa con REVISAR.
+- A_MANO tiene las que se revisaron una por una porque el documento no menciona el cargo en el Congreso: el nombre completo
+  es idéntico y se presentó al asumir, en julio de 2023. Se guardan con `"aMano": true`, y la página lo aclara.
+- La fecha de la lista del portal es la del día en que se empezó el documento, que puede ser de años antes: la de
+  presentación está solo en el documento. Por eso la lista se filtra por el año de la declaración.
 - Solo las cargadas en el sistema del portal, donde la Contraloría tapa teléfono, domicilio y cuentas. Las escaneadas son
   anteriores y no se enlazan.
 - Solo las presentadas desde DESDE. No encontrar una declaración no prueba que no se haya presentado.
@@ -41,6 +45,9 @@ MINIMO = 0.95
 MOTIVOS = {"ASUNCION AL CARGO": "asuncion", "BAJA DEL CARGO": "baja", "OTRO": "otro"}
 # Quienes figuran en el portal con otro apellido, y cómo.
 EQUIVALENCIAS = {101349: "REGINA LIZARELLA VALIENTE CABRERA", 101350: "CELESTE JOSEFINA AMARILLA VIUDA DE BOCCIA"}
+# {legislador: declaraciones}. 101453 declara sus cargos municipales en Villarrica, de su departamento; 101459, el de jefe de
+# división en la Cámara de Diputados desde el 01/07/2023, por resolución de la justicia electoral.
+A_MANO = {101453: {3651557}, 101459: {3651407}}
 RE_CONGRESO = re.compile(r"camara de (senadores|diputados)|congreso|senado")
 RE_CARGO = re.compile(r"^(honorable )?(senador|diputad)")
 
@@ -71,7 +78,7 @@ def buscar(nombre):
         filas += d.get("lista") or []
         if len(filas) >= d["total"]:
             break
-    return [f for f in filas if not f["fisico"] and f["fecha"][:10] >= "2023-06-01"]
+    return [f for f in filas if not f["fisico"] and (f["periodo"] or 9999) >= int(DESDE[:4])]
 
 
 def consultas(persona):
@@ -95,25 +102,28 @@ def mismo_nombre(nombre, persona):
     return bool(set(n) & set(t) and a[0] in t and (set(t) <= set(n + a) or set(n + a) <= set(t)))
 
 
-def leer_declaracion(d):
-    """Lo que se guarda de una declaración, o None si no es de un cargo electivo en el Congreso."""
+def leer_declaracion(d, a_mano=False):
+    """Lo que se guarda de una declaración, o None si no es de un cargo electivo en el Congreso ni está en A_MANO."""
     if d.get("descEstado") != "CONFIRMADO" or not d.get("fechaConfirmacion"):
         return None
+    # La hora viene en UTC; Paraguay está tres horas atrás.
+    dia = (datetime.fromisoformat(d["fechaConfirmacion"]) - timedelta(hours=3)).date().isoformat()
+    if dia < DESDE:
+        return None
+    datos = {"fecha": dia, "motivo": MOTIVOS.get(d.get("descTipoPresentacion"), "otro")}
     for f in d.get("detalleFuncionarios") or []:
         cargo, institucion = (sin_tildes(f.get(k) or "").strip() for k in ("cargo", "institucionActual"))
         electo = (f.get("tipoCargo") or "").startswith("ELECTO")
         if RE_CONGRESO.search(institucion) and (electo or RE_CARGO.match(cargo)):
-            # La hora viene en UTC; Paraguay está tres horas atrás.
-            dia = (datetime.fromisoformat(d["fechaConfirmacion"]) - timedelta(hours=3)).date().isoformat()
-            return {"fecha": dia, "motivo": MOTIVOS.get(d.get("descTipoPresentacion"), "otro"),
-                    "cargo": f["cargo"].strip(), "institucion": f["institucionActual"].strip()} if dia >= DESDE else None
-    return None
+            return {**datos, "cargo": f["cargo"].strip(), "institucion": f["institucionActual"].strip()}
+    return {**datos, "aMano": True} if a_mano else None
 
 
 def de_persona(persona, conocidas):
     """(declaraciones, aviso) de un legislador. `conocidas`: {número: declaración ya guardada}."""
     siempre, repuesto = consultas(persona)
     vistas, elegidas, cedulas = {}, {}, {}
+    a_mano = A_MANO.get(persona["idLegislador"], ())
     for i, consulta in enumerate(siempre + repuesto):
         if i >= len(siempre) and elegidas:
             break
@@ -122,7 +132,7 @@ def de_persona(persona, conocidas):
         for f in filas:
             if not (f["cedula"] in cedulas or mismo_nombre(f["nombres"], persona)):
                 continue
-            d = conocidas.get(f["id"]) or leer_declaracion(pedir(f"djb-descargarjson/{f['id']}"))
+            d = conocidas.get(f["id"]) or leer_declaracion(pedir(f"djb-descargarjson/{f['id']}"), f["id"] in a_mano)
             if d:
                 elegidas[f["id"]] = {"id": f["id"], **d}
                 cedulas.setdefault(f["cedula"], f["nombres"])

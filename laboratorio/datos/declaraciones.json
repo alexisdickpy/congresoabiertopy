@@ -24,6 +24,15 @@
     "institucion": "CONGRESO NACIONAL"
    }
   ],
+  "101340": [
+   {
+    "id": 3648713,
+    "fecha": "2023-07-12",
+    "motivo": "asuncion",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   }
+  ],
   "101341": [
    {
     "id": 3650698,
@@ -414,6 +423,13 @@
   ],
   "101368": [
    {
+    "id": 3399830,
+    "fecha": "2023-07-05",
+    "motivo": "baja",
+    "cargo": "SENADOR DE LA NACION",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
+   {
     "id": 3646621,
     "fecha": "2023-07-05",
     "motivo": "otro",
@@ -454,6 +470,13 @@
    }
   ],
   "101371": [
+   {
+    "id": 3646712,
+    "fecha": "2023-07-05",
+    "motivo": "baja",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "HONORABLE CAMARA DE SENADORES"
+   },
    {
     "id": 3646848,
     "fecha": "2023-07-05",
@@ -617,6 +640,13 @@
    }
   ],
   "101379": [
+   {
+    "id": 3512560,
+    "fecha": "2023-07-15",
+    "motivo": "otro",
+    "cargo": "SENADOR NACIONAL",
+    "institucion": "CONGRESO NACIONAL"
+   },
    {
     "id": 3649867,
     "fecha": "2023-07-15",
@@ -1474,6 +1504,14 @@
     "institucion": "HONORABLE CAMARA DE DIPUTADOS"
    }
   ],
+  "101453": [
+   {
+    "id": 3651557,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "aMano": true
+   }
+  ],
   "101454": [
    {
     "id": 3649198,
@@ -1526,6 +1564,14 @@
     "institucion": "HONORABLE CAMARA DE DIPUTADOS"
    }
   ],
+  "101459": [
+   {
+    "id": 3651407,
+    "fecha": "2023-07-20",
+    "motivo": "asuncion",
+    "aMano": true
+   }
+  ],
   "101460": [
    {
     "id": 3648401,
@@ -1542,6 +1588,15 @@
     "motivo": "otro",
     "cargo": "DIPUTADO",
     "institucion": "CONGRESO NACIONAL"
+   }
+  ],
+  "101462": [
+   {
+    "id": 3649897,
+    "fecha": "2023-07-21",
+    "motivo": "asuncion",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
    }
   ],
   "101463": [
@@ -1584,6 +1639,13 @@
    }
   ],
   "101465": [
+   {
+    "id": 3520283,
+    "fecha": "2023-07-11",
+    "motivo": "otro",
+    "cargo": "DIPUTADO",
+    "institucion": "HONORABLE CAMARA DE DIPUTADOS"
+   },
    {
     "id": 3970300,
     "fecha": "2025-01-31",
