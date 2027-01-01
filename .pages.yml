@@ -1240,9 +1240,6 @@ content:
           - name: verApoyo
             label: "Vista previa de quiénes apoyaron al Ejecutivo: enlace a la página"
             type: string
-          - name: vistaCoincidenciaTitulo
-            label: "Botón de coincidencia de votos"
-            type: string
           - name: enEjercicio
             label: "En ejercicio"
             type: string
@@ -1887,7 +1884,7 @@ content:
                 label: "Sus proyectos"
                 type: string
               - name: referencia
-                label: "Los de toda su cámara"
+                label: "Promedio de su cámara"
                 type: string
               - name: ninguno
                 label: "No figura entre los autores de ningún proyecto de ley del per…"

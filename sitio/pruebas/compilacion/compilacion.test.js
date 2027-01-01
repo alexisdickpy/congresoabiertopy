@@ -1498,7 +1498,7 @@ test("ajustes de páginas (#98): tarjetas de enlace, 5 votaciones ajustadas por 
   const legis = texto(rutas.legisladores());
   // En Legisladores, botones arriba: uno por sección de la página, que tiene que existir, y uno por página relacionada.
   const botones = [...legis.split("data-secciones")[1].split("</nav>")[0].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(botones.length, 8);
+  assert.equal(botones.length, 7);
   for (const url of botones) assert.ok(url.startsWith("#") ? legis.includes(`id="${url.slice(1)}"`) : existsSync(pagina(url)), url);
   assert.deepEqual(tarjetas(legis), []);
 

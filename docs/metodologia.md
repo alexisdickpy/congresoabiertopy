@@ -559,7 +559,7 @@ Comprobación. `sitio/pruebas/unidad/perfilPartidos.test.js` comprueba que haya 
 
 Decisión de alcance (#253). La ficha (`lib/perfilLegislador.js`, `components/PerfilTematico.astro`) muestra dos gráficos con la clasificación temática propia.
 
-- **Proyectos.** Los de ley del período en que figura entre los autores, los mismos de su ficha (`lib/expedientes.js`). El porcentaje es sobre el total de sus proyectos; uno con dos temas cuenta en los dos, así que pueden sumar más de 100. La barra gris es la misma cuenta con todos los proyectos de los legisladores de su cámara (`lib/proyectosPorPartido.js`).
+- **Proyectos.** Los de ley del período en que figura entre los autores, los mismos de su ficha (`lib/expedientes.js`). El porcentaje es sobre el total de sus proyectos; uno con dos temas cuenta en los dos, así que pueden sumar más de 100. La barra gris, "promedio de su cámara", es la misma cuenta con todos los proyectos de los legisladores de su cámara (`lib/proyectosPorPartido.js`).
 - **Votos.** Los de votaciones nominales sobre proyectos de ley, los mismos del resumen de su ficha, en las categorías oficiales y con AUSENTE y NO VOTA en el denominador. Sin cifra única de apoyo.
 - **Orden.** De más a menos proyectos o votaciones, con el tema de reserva al final. No hay ranking de personas.
 

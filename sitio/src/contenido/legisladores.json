@@ -25,7 +25,6 @@
     "irALaLista": "Ir a la lista de legisladores",
     "verParecidos": "Ver el mapa completo y comparar legisladores",
     "verApoyo": "Ver cómo votó cada uno y en qué votaciones",
-    "vistaCoincidenciaTitulo": "Coincidencia de votos entre partidos y bancadas",
     "enEjercicio": "En ejercicio",
     "legisladoresEnEjercicio": "Legisladores en ejercicio",
     "yaNoEjercenEnEl": "Ya no ejercen en el período",
@@ -275,10 +274,10 @@
     "titulo": "Perfil temático",
     "proyectos": {
       "titulo": "En qué temas presenta proyectos",
-      "base": "Qué porcentaje de sus {total} proyectos de ley trata de cada tema. Abajo, en gris, el mismo porcentaje con los proyectos de toda su cámara, para comparar.",
+      "base": "Qué porcentaje de sus {total} proyectos de ley trata de cada tema. Abajo, en gris, el promedio de su cámara: el mismo porcentaje, con los proyectos de todos sus legisladores.",
       "baseUno": "Presentó un solo proyecto de ley.",
       "propios": "Sus proyectos",
-      "referencia": "Los de toda su cámara",
+      "referencia": "Promedio de su cámara",
       "ninguno": "No figura entre los autores de ningún proyecto de ley del período.",
       "verLista": "Ver la lista de sus proyectos"
     },
