@@ -532,7 +532,7 @@ test('rankings, más "rebeldes": cifras con su denominador, enlaces, fotos, mín
   // "rebeldes" solo entre comillas (angulares, rectas o tipográficas), como apodo. "ausentes" y "presentes", nunca (#190):
   // el registro oficial dice quién figura como AUSENTE, no quién estaba en la sesión. La tarjeta que lleva a la asistencia
   // a las sesiones (#200) sí las usa, porque la planilla habla de la sesión.
-  const visible = sinApodos(decodificar(completa.replace(/<header[\s\S]*?<\/header>/, " ").replace(/<aside class="enlace-asistencia[^]*?<\/aside>/, " ").replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")));
+  const visible = sinApodos(decodificar(completa.replace(/<header[\s\S]*?<\/header>/, " ").replace(/<aside class="enlace-asistencia[^]*?<\/aside>/g, " ").replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")));
   const calificativo = visible.match(/.{0,30}\b(mejor|peor|ranking|puesto|campe[oó]n|rebelde|d[ií]scolo|traici[oó]n|leal|vago|falt[oó]n)\b.{0,20}/i);
   assert.ok(!calificativo, `"${calificativo?.[0]}"`);
   const ausentes = visible.match(/.{0,30}\b(ausentes|presentes)\b.{0,20}/);
