@@ -1,0 +1,77 @@
+---
+// Los dos gráficos de declaraciones juradas de una cámara (#46): qué parte tiene un documento en el portal y de qué año es
+// el último. Los usan la página de declaraciones juradas y su vista previa en Legisladores.
+import { fill, textos } from "../lib/contenido.js";
+interface Props { camara: any; Titulo?: any }
+const { camara: c, Titulo = "h3" } = Astro.props;
+const tx = textos.declaraciones;
+const mayor = Math.max(...c.anios.map((a: any) => a.cantidad));
+---
+
+<div class="graficos-declaraciones">
+  <div class="encontradas">
+    <span class="anillo" style={`--parte:${(c.encontradas.porcentaje * 100).toFixed(1)}%`} aria-hidden="true"><b>{c.encontradas.porcentajeTexto}</b></span>
+    <p><strong>{fill(tx.encontradas.cuantos, { n: c.con.length, total: c.con.length + c.sin.length, quienes: tx.quienes[c.id as keyof typeof tx.quienes] })}</strong> {tx.encontradas.texto}</p>
+  </div>
+  <div>
+    <Titulo>{fill(tx.anios.titulo, { n: c.con.length })}</Titulo>
+    <ul class="anios">
+      {c.anios.map((a: any) => (
+        <li><span>{a.anio}</span><span class="barra" aria-hidden="true"><i style={`width:${(a.cantidad / mayor) * 100}%`}></i></span><span><strong>{a.porcentajeTexto}</strong> <span class="chico texto-suave">({a.cantidad})</span></span></li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .graficos-declaraciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: var(--espacio-5) var(--espacio-6);
+    align-items: center;
+  }
+  .graficos-declaraciones :is(h3, h4) {
+    margin: 0 0 var(--espacio-2);
+  }
+  .graficos-declaraciones :is(p, ul) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .encontradas {
+    display: flex;
+    gap: var(--espacio-4);
+    align-items: center;
+  }
+  .anillo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 8rem;
+    height: 8rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--color-fondo) 74%, transparent 75%), conic-gradient(var(--color-acento) var(--parte), var(--color-borde) 0);
+  }
+  .anillo b {
+    font-family: var(--fuente-titulo);
+    font-size: var(--tamano-titulo-3, 1.25rem);
+  }
+  .anios li {
+    display: grid;
+    grid-template-columns: 3rem 1fr 7rem;
+    gap: var(--espacio-3);
+    align-items: center;
+    padding: var(--espacio-1) 0;
+  }
+  .barra {
+    height: 1rem;
+    background: var(--color-superficie);
+    border-radius: var(--radio);
+  }
+  .barra i {
+    display: block;
+    height: 100%;
+    background: var(--color-acento);
+    border-radius: var(--radio);
+  }
+</style>

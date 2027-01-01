@@ -1476,7 +1476,7 @@ test("diseño: composición en la portada, estadísticas en el menú y listas la
 
 test("legisladores: vistas previas con las cifras de la página completa, antes de la lista (#249)", () => {
   const html = leer(rutas.legisladores());
-  const marcas = [`href="#${rutas.anclaListaLegisladores}"`, 'data-vista-previa="parecidos"', 'data-vista-previa="apoyo"', 'class="tarjetas-enlace"', `id="${rutas.anclaListaLegisladores}"`, 'id="filtro-legisladores"'].map((m) => html.indexOf(m));
+  const marcas = [`href="#${rutas.anclaListaLegisladores}"`, 'data-vista-previa="parecidos"', 'data-vista-previa="apoyo"', 'data-vista-previa="declaraciones"', `id="${rutas.anclaListaLegisladores}"`, 'id="filtro-legisladores"'].map((m) => html.indexOf(m));
   assert.ok(marcas.every((x, i) => x > 0 && (i === 0 || x > marcas[i - 1])), marcas.join());
   const datos = (url, id) => JSON.parse(leer(url).match(new RegExp(`id="${id}">([^]*?)</script>`))[1]);
   assert.deepEqual(datos(rutas.legisladores(), "datos-parecidos"), datos(rutas.inicio(), "datos-parecidos"));
@@ -1486,7 +1486,7 @@ test("legisladores: vistas previas con las cifras de la página completa, antes 
     assert.deepEqual(previa[clave].vistas.consolidado, completa[clave].vistas.consolidado);
     assert.deepEqual(previa[clave].personas, completa[clave].personas);
   }
-  const apoyoPrevio = texto(rutas.legisladores()).split('data-vista-previa="apoyo"')[1].split('class="tarjetas-enlace"')[0];
+  const apoyoPrevio = texto(rutas.legisladores()).split('data-vista-previa="apoyo"')[1].split('data-vista-previa="declaraciones"')[0];
   assert.ok(apoyoPrevio.includes(`href="${rutas.apoyo()}"`) && apoyoPrevio.includes("data-grupo-apoyo") && !apoyoPrevio.includes(`<summary>${fijo(textos.apoyo.pagina.verVotaciones)}`));
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(ids).size, ids.length, "Hay identificadores repetidos");
@@ -1496,8 +1496,11 @@ test("ajustes de páginas (#98): tarjetas de enlace, 5 votaciones ajustadas por 
   const periodo = periodos().find((p) => p.vigente).id;
   const tarjetas = (html) => [...html.matchAll(/<a class="tarjeta-enlace" href="([^"]+)"/g)].map((m) => m[1]);
   const legis = texto(rutas.legisladores());
-  assert.deepEqual(tarjetas(legis), [rutas.coincidencia(), rutas.proyectosPresentados(), rutas.votacionesNominales(), rutas.mapaDiputados()]);
-  assert.ok(legis.includes(fijo(textos.legisladores.listado.vistaCoincidenciaDescripcion)));
+  // En Legisladores, botones arriba: uno por sección de la página, que tiene que existir, y uno por página relacionada.
+  const botones = [...legis.split("data-secciones")[1].split("</nav>")[0].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(botones.length, 8);
+  for (const url of botones) assert.ok(url.startsWith("#") ? legis.includes(`id="${url.slice(1)}"`) : existsSync(pagina(url)), url);
+  assert.deepEqual(tarjetas(legis), []);
 
   const vot = texto(rutas.votaciones());
   const { anios } = votacionesDelPeriodo(periodo);
@@ -1703,6 +1706,7 @@ test("las declaraciones juradas están en su página, en Legisladores y en cada 
     const bloque = ficha(p).bloques.find((b) => b.periodoVigente);
     const pag = leer(p.url);
     assert.equal(pag.includes("data-declaraciones"), Boolean(bloque), p.url);
+    assert.equal(pag.includes("data-declaracion-arriba"), Boolean(bloque) && declaracionesDe(bloque.id).lista.length > 0, p.url);
     if (bloque) for (const d of declaracionesDe(bloque.id).lista) assert.ok(pag.includes(d.url) && html.includes(d.url), p.url);
   }
 });

@@ -26,14 +26,16 @@ const Subtitulo = Titulo === "h2" ? "h3" : "h4";
         <Subtitulo>{tx.proyectos.titulo}</Subtitulo>
         {proyectos.total === 0 ? <p class="chico">{tx.proyectos.ninguno}</p> : (
           <Fragment>
-            <p class="chico texto-suave">{fill(proyectos.total === 1 ? tx.proyectos.baseUno : tx.proyectos.base, { total: proyectos.total })} <span class="referencia"><i class="marca-muestra" aria-hidden="true" /> {tx.proyectos.referencia}</span></p>
+            <p class="chico texto-suave">{fill(proyectos.total === 1 ? tx.proyectos.baseUno : tx.proyectos.base, { total: proyectos.total })}</p>
+            <ul class="leyenda chico"><li><i class="muestra de-tema" aria-hidden="true" />{tx.proyectos.propios}</li><li><i class="muestra" aria-hidden="true" />{tx.proyectos.referencia}</li></ul>
             {[proyectosVista, proyectosResto].map((lista, n) => {
               const filas = (
                 <ul>
                   {lista.map((t: any) => (
                     <li data-tema={t.id}>
-                      <span class="rotulo"><span>{t.nombre}</span><span><b>{t.porcentajeTexto}</b> <span class="texto-suave">({t.cantidad})</span></span></span>
-                      <span class="pista" aria-hidden="true"><i style={`width:${ancho(t.porcentaje)}`} /><i class="marca" style={`left:${ancho(t.habitual)}`} title={fill(tx.proyectos.habitual, { porcentaje: porcentaje.format(t.habitual) })} /></span>
+                      <span class="nombre">{t.nombre}</span>
+                      <span class="fila"><span class="pista" aria-hidden="true"><i style={`width:${ancho(t.porcentaje)}`} /></span><span><b>{t.porcentajeTexto}</b> <span class="texto-suave">({t.cantidad})</span></span></span>
+                      <span class="fila de-camara texto-suave"><span class="pista" aria-hidden="true"><i style={`width:${ancho(t.habitual)}`} /></span><span><span class="solo-lectores">{tx.proyectos.referencia}: </span>{porcentaje.format(t.habitual)}</span></span>
                     </li>
                   ))}
                 </ul>
@@ -105,39 +107,48 @@ const Subtitulo = Titulo === "h2" ? "h3" : "h4";
   .perfil-tematico .rotulo > :last-child {
     flex: none;
   }
-  .perfil-tematico .pista {
-    position: relative;
+  .perfil-tematico .nombre {
     display: block;
+    font-size: var(--tamano-chico);
+  }
+  .perfil-tematico .fila {
+    display: grid;
+    grid-template-columns: 1fr 6rem;
+    gap: var(--espacio-3);
+    align-items: center;
+    font-size: var(--tamano-chico);
+  }
+  .perfil-tematico .fila.de-camara {
+    font-size: var(--tamano-minimo);
+  }
+  .perfil-tematico .pista {
     height: var(--alto-barra-votos);
     background: var(--color-superficie);
     border-radius: var(--radio);
   }
-  .perfil-tematico .pista i:first-child {
+  .perfil-tematico .de-camara .pista {
+    height: calc(var(--alto-barra-votos) / 2);
+  }
+  .perfil-tematico .pista i {
     display: block;
     height: 100%;
     background: var(--color-tema, var(--color-acento));
     border-radius: var(--radio);
   }
-  .perfil-tematico .marca,
-  .perfil-tematico .marca-muestra {
-    width: var(--foco-ancho);
-    background: var(--color-texto);
-    box-shadow: 0 0 0 var(--borde-ancho) var(--color-fondo);
+  .perfil-tematico .de-camara .pista i,
+  .perfil-tematico .muestra {
+    background: var(--color-texto-suave);
   }
-  .perfil-tematico .marca {
-    position: absolute;
-    top: calc(-1 * var(--espacio-1) / 2);
-    bottom: calc(-1 * var(--espacio-1) / 2);
-    transform: translateX(-50%);
-  }
-  .perfil-tematico .marca-muestra {
+  .perfil-tematico .muestra {
     display: inline-block;
-    height: var(--tamano-pip);
-    margin: 0 var(--espacio-1);
-    vertical-align: -0.1em;
+    width: var(--espacio-5);
+    height: calc(var(--alto-barra-votos) / 2);
+    margin-right: var(--espacio-2);
+    vertical-align: middle;
   }
-  .perfil-tematico .referencia {
-    white-space: nowrap;
+  .perfil-tematico .muestra.de-tema {
+    height: var(--alto-barra-votos);
+    background: var(--color-acento);
   }
   .perfil-tematico .partes,
   .perfil-tematico .leyenda {

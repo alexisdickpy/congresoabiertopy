@@ -1205,26 +1205,17 @@ content:
             label: "El nombre entre paréntesis es el nombre por el que se conoce a un…"
             type: text
           - name: otrasVistas
-            label: "Otras vistas (nombre de las tarjetas para lectores de pantalla)"
+            label: "Botones de arriba: nombre del grupo para lectores de pantalla"
             type: string
           - name: vistaVotacionesTitulo
-            label: "Tarjeta de votaciones nominales por legislador: título"
+            label: "Botón de votaciones nominales por legislador"
             type: string
-          - name: vistaVotacionesDescripcion
-            label: "Tarjeta de votaciones nominales por legislador: descripción"
-            type: text
           - name: vistaProyectosTitulo
-            label: "Tarjeta de proyectos de cada legislador: título"
+            label: "Botón de proyectos de cada legislador"
             type: string
-          - name: vistaProyectosDescripcion
-            label: "Tarjeta de proyectos de cada legislador: descripción"
-            type: text
           - name: vistaMapaTitulo
-            label: "Tarjeta del mapa de diputados: título"
+            label: "Botón del mapa de diputados"
             type: string
-          - name: vistaMapaDescripcion
-            label: "Tarjeta del mapa de diputados: descripción"
-            type: text
           - name: vistaParecidosTitulo
             label: "Tarjeta de quiénes votan parecido: título"
             type: string
@@ -1238,7 +1229,7 @@ content:
             label: "Tarjeta de quiénes apoyaron al Ejecutivo: descripción"
             type: text
           - name: verDeclaraciones
-            label: "Botón que lleva a las declaraciones juradas"
+            label: "Vista previa de declaraciones juradas: enlace a la página"
             type: string
           - name: irALaLista
             label: "Botón que baja a la lista de legisladores"
@@ -1250,11 +1241,8 @@ content:
             label: "Vista previa de quiénes apoyaron al Ejecutivo: enlace a la página"
             type: string
           - name: vistaCoincidenciaTitulo
-            label: "Tarjeta de coincidencia de votos: título"
+            label: "Botón de coincidencia de votos"
             type: string
-          - name: vistaCoincidenciaDescripcion
-            label: "Tarjeta de coincidencia de votos: descripción"
-            type: text
           - name: enEjercicio
             label: "En ejercicio"
             type: string
@@ -1889,19 +1877,18 @@ content:
                 label: "En qué temas presenta proyectos"
                 type: string
               - name: base
-                label: "Parte de sus {total} proyectos de ley."
-                type: string
+                label: "Qué porcentaje de sus {total} proyectos de ley trata de cada…"
+                type: text
                 description: "Partes automáticas, no las borres ni les cambies el nombre: {total}."
               - name: baseUno
                 label: "Presentó un solo proyecto de ley."
                 type: string
+              - name: propios
+                label: "Sus proyectos"
+                type: string
               - name: referencia
-                label: "el conjunto de su cámara"
+                label: "Los de toda su cámara"
                 type: string
-              - name: habitual
-                label: "En toda su cámara: {porcentaje}"
-                type: string
-                description: "Partes automáticas, no las borres ni les cambies el nombre: {porcentaje}."
               - name: ninguno
                 label: "No figura entre los autores de ningún proyecto de ley del per…"
                 type: string
@@ -4021,6 +4008,24 @@ content:
           - name: titulo
             label: "Declaraciones juradas de bienes"
             type: string
+          - name: arriba
+            label: "Entre los datos de arriba de la ficha"
+            type: object
+            fields:
+              - name: titulo
+                label: "Última declaración jurada de bienes"
+                type: string
+              - name: ultima
+                label: "{fecha} (PDF)"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {fecha}."
+              - name: verTodas
+                label: "ver las {n}"
+                type: string
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}."
+              - name: verDetalle
+                label: "ver el detalle"
+                type: string
           - name: ninguna
             label: "No encontramos una en el [portal de la Contraloría]({portal})…"
             type: text

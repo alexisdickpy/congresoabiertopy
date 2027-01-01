@@ -1,0 +1,18 @@
+---
+// La última declaración jurada, entre los datos de arriba de la ficha (#46). Las demás están en DeclaracionesLegislador.astro.
+import * as rutas from "../lib/rutas.js";
+import { fill, textos } from "../lib/contenido.js";
+import { declaracionesDe } from "../lib/declaraciones.js";
+interface Props { id: number; nombre: string }
+const { id, nombre } = Astro.props;
+const tx = textos.declaraciones;
+const { lista } = declaracionesDe(id);
+const fecha = lista[0]?.fecha.split("-").reverse().join("/");
+---
+
+{lista.length > 0 && (
+  <div data-declaracion-arriba>
+    <dt>{tx.ficha.arriba.titulo}</dt>
+    <dd><a href={lista[0].url} rel="noopener" aria-label={fill(tx.lista.abrirDe, { nombre, fecha })}>{fill(tx.ficha.arriba.ultima, { fecha })}</a> <span class="chico">· <a href={`#${rutas.anclaDeclaraciones}`}>{lista.length > 1 ? fill(tx.ficha.arriba.verTodas, { n: lista.length }) : tx.ficha.arriba.verDetalle}</a></span></dd>
+  </div>
+)}

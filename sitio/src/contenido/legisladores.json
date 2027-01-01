@@ -14,13 +14,10 @@
     "senadoresYDiputadosDelCongreso": "Senadores y diputados del Congreso Nacional del Paraguay en el período legislativo {periodo}, con su partido, su bancada, sus votos en las votaciones nominales y las leyes de su autoría.",
     "legisladoresEnEjercicioEnEl": "{enEjercicio} legisladores en ejercicio en el período legislativo {periodo}, primero los de la Cámara de Senadores y luego los de Diputados, por apellido. Cada nombre lleva a su ficha, con sus votos y las leyes de su autoría.",
     "losDatosSonLosQue": "Los datos respecto al partido y bancada son los que el Congreso registra para cada legislador en el periodo a través de la API, no necesariamente representan los vigentes a la fecha. Los senadores se eligen en una circunscripción nacional, por eso se registra su departamento como NACIONAL.",
-    "otrasVistas": "Otras vistas de los legisladores",
+    "otrasVistas": "Secciones y páginas de los legisladores",
     "vistaVotacionesTitulo": "Votaciones nominales por legislador",
-    "vistaVotacionesDescripcion": "Una tabla con las ausencias, NO VOTA, abstenciones y votos distintos a la mayoría de su bancada y de su partido de todos los legisladores, cada cifra con su denominador.",
     "vistaProyectosTitulo": "Proyectos de ley de cada legislador",
-    "vistaProyectosDescripcion": "Cuántos presentó cada uno, cuántos ya son ley y cuántos siguen en trámite.",
     "vistaMapaTitulo": "Mapa de diputados por departamento",
-    "vistaMapaDescripcion": "Cuántos diputados tiene cada departamento y quiénes son.",
     "vistaParecidosTitulo": "Quiénes votan parecido",
     "vistaParecidosDescripcion": "Un mapa con las fotos de los legisladores, más cerca cuanto más veces votaron igual, y un comparador.",
     "vistaApoyoTitulo": "Quiénes apoyaron al Ejecutivo",
@@ -29,13 +26,12 @@
     "verParecidos": "Ver el mapa completo y comparar legisladores",
     "verApoyo": "Ver cómo votó cada uno y en qué votaciones",
     "vistaCoincidenciaTitulo": "Coincidencia de votos entre partidos y bancadas",
-    "vistaCoincidenciaDescripcion": "Qué tan seguido dos partidos o dos bancadas votaron lo mismo.",
     "enEjercicio": "En ejercicio",
     "legisladoresEnEjercicio": "Legisladores en ejercicio",
     "yaNoEjercenEnEl": "Ya no ejercen en el período",
     "legisladoresDelPeriodoQueYa": "{noEjercen} legisladores del período {periodo} que ya no figuran entre los que están en ejercicio según la API (por ejemplo, por renuncia, pérdida de investidura o fin de una suplencia). Sus fichas conservan sus votos y sus leyes.",
     "legisladoresQueYaNoEjercen": "Legisladores que ya no ejercen",
-    "verDeclaraciones": "Ver sus declaraciones juradas"
+    "verDeclaraciones": "Ver la lista completa, con el documento de cada uno"
   },
   "ficha": {
     "todosLosLegisladores": "[← Todos los legisladores]({url1})",
@@ -279,10 +275,10 @@
     "titulo": "Perfil temático",
     "proyectos": {
       "titulo": "En qué temas presenta proyectos",
-      "base": "Parte de sus {total} proyectos de ley.",
+      "base": "Qué porcentaje de sus {total} proyectos de ley trata de cada tema. Abajo, en gris, el mismo porcentaje con los proyectos de toda su cámara, para comparar.",
       "baseUno": "Presentó un solo proyecto de ley.",
-      "referencia": "el conjunto de su cámara",
-      "habitual": "En toda su cámara: {porcentaje}",
+      "propios": "Sus proyectos",
+      "referencia": "Los de toda su cámara",
       "ninguno": "No figura entre los autores de ningún proyecto de ley del período.",
       "verLista": "Ver la lista de sus proyectos"
     },

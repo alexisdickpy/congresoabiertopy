@@ -57,6 +57,12 @@
   },
   "ficha": {
     "titulo": "Declaraciones juradas de bienes",
+    "arriba": {
+      "titulo": "Última declaración jurada de bienes",
+      "ultima": "{fecha} (PDF)",
+      "verTodas": "ver las {n}",
+      "verDetalle": "ver el detalle"
+    },
     "ninguna": "No encontramos una en el [portal de la Contraloría]({portal}) desde julio de 2023. **No significa que no la haya presentado:** puede no estar cargada o ser un documento escaneado.",
     "aMano": "El documento no menciona su cargo en el Congreso. Se identificó por el nombre completo y la fecha.",
     "nota": "Documentos oficiales de la Contraloría General de la República, presentados desde julio de 2023. Aquí no copiamos bienes ni montos. Leído el {fecha}. [Ver las de todos los legisladores]({pagina}) · [Cómo se buscan]({metodologia})"

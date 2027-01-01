@@ -2,6 +2,7 @@
 // Declaraciones juradas de bienes de los legisladores (#46): cuántos figuran en el portal de la Contraloría, de qué año es la
 // última y el enlace a cada PDF oficial. Sin bienes, montos ni comparaciones. Las cámaras no se suman.
 import Base from "../../layouts/Base.astro";
+import GraficosDeclaraciones from "../../components/GraficosDeclaraciones.astro";
 import { crudo, fill, md, textos } from "../../lib/contenido.js";
 import { declaraciones, LICENCIA, PORTAL } from "../../lib/declaraciones.js";
 import { normalizar } from "../../lib/texto.js";
@@ -25,25 +26,11 @@ const metodo = { portal: crudo(PORTAL), licencia: crudo(LICENCIA), fecha: fecha(
     </div>
 
     {camaras.map((c) => {
-      const mayor = Math.max(...c.anios.map((a) => a.cantidad));
       const personas = [...c.con, ...c.anteriores];
       return (
         <section data-seccion={c.id} aria-labelledby={`declaraciones-${c.id}`}>
           <h2 id={`declaraciones-${c.id}`}>{tx.camaras[c.id as Id]}</h2>
-          <div class="graficos">
-            <div class="encontradas">
-              <span class="anillo" style={`--parte:${(c.encontradas.porcentaje * 100).toFixed(1)}%`} aria-hidden="true"><b>{c.encontradas.porcentajeTexto}</b></span>
-              <p><strong>{fill(tx.encontradas.cuantos, { n: c.con.length, total: c.con.length + c.sin.length, quienes: tx.quienes[c.id as Id] })}</strong> {tx.encontradas.texto}</p>
-            </div>
-            <div>
-              <h3>{fill(tx.anios.titulo, { n: c.con.length })}</h3>
-              <ul class="anios">
-                {c.anios.map((a) => (
-                  <li><span>{a.anio}</span><span class="barra" aria-hidden="true"><i style={`width:${(a.cantidad / mayor) * 100}%`}></i></span><span><strong>{a.porcentajeTexto}</strong> <span class="chico texto-suave">({a.cantidad})</span></span></li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <GraficosDeclaraciones camara={c} />
 
           <h3>{tx.lista.titulo}</h3>
           <p class="chico texto-suave lectura">{tx.lista.nota}</p>
@@ -152,51 +139,6 @@ const metodo = { portal: crudo(PORTAL), licencia: crudo(LICENCIA), fecha: fecha(
     background: var(--color-acento);
     color: var(--color-sobre-acento);
     font-weight: var(--peso-fuerte);
-  }
-  .graficos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
-    gap: var(--espacio-5) var(--espacio-6);
-    align-items: center;
-  }
-  .graficos h3 {
-    margin-top: 0;
-  }
-  .encontradas {
-    display: flex;
-    gap: var(--espacio-4);
-    align-items: center;
-  }
-  .anillo {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 8rem;
-    height: 8rem;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, var(--color-fondo) 74%, transparent 75%), conic-gradient(var(--color-acento) var(--parte), var(--color-borde) 0);
-  }
-  .anillo b {
-    font-family: var(--fuente-titulo);
-    font-size: var(--tamano-titulo-3, 1.25rem);
-  }
-  .anios li {
-    display: grid;
-    grid-template-columns: 3rem 1fr 7rem;
-    gap: var(--espacio-3);
-    align-items: center;
-    padding: var(--espacio-1) 0;
-  }
-  .barra {
-    height: 1rem;
-    background: var(--color-superficie);
-    border-radius: var(--radio);
-  }
-  .barra i {
-    display: block;
-    height: 100%;
-    background: var(--color-acento);
-    border-radius: var(--radio);
   }
   .buscar {
     display: flex;
