@@ -279,9 +279,9 @@ Decisión de alcance (#196, #197, #236). Van al final de `/debate/`. Son enlaces
 - **Audios de Diputados.** Sesión Digital, desde enero de 2025. El orador se une a un diputado si hay una única opción; si el nombre del archivo lo contradice, queda sin unir. Un enlace que no responde no se ofrece.
 - **Videos de Diputados.** El título del canal TV Cámara no dice qué sesión es: se unen por horario. La transmisión y la sesión tienen que coincidir al menos 10 minutos, o la mitad de la sesión si duró menos de 20. Sin hora de cierre, vale la transmisión que estaba en el aire al abrir la sesión.
 - **Horario de Diputados.** Desde 2025, Sesión Digital; antes, la hora que anota el Diario de Sesiones. No se usa la apertura de SILpy, que muchas veces es la hora de la convocatoria.
-- **Videos del Senado.** El título lleva fecha, tipo y número, y tienen que coincidir con la página de actas, las votaciones o las tramitaciones. Los demás se listan aparte.
+- **Videos del Senado.** El título lleva fecha, tipo y número, y tienen que coincidir con el listado de sesiones de SILpy, las votaciones o las tramitaciones. Los demás se listan aparte.
 - **Qué se votó.** Votaciones nominales de los datos abiertos: en el Senado, por número de sesión; en Diputados, por fecha y tipo. Con dos sesiones del mismo tipo el mismo día no se muestran, porque no se sabe a cuál corresponden. En Diputados se suman los proyectos de "Más votaciones" (#195), por código de sesión.
-- **Renovación.** YouTube pide renovar o borrar estos datos a los 30 días. La clave de su API está solo en la computadora que hace la lectura.
+- **Renovación.** YouTube pide renovar o borrar estos datos a los 30 días. Los lee cada lunes `.github/workflows/laboratorio-diputados.yml` (#255), con la clave de la API en un secreto de GitHub.
 
 ## Declaraciones juradas de bienes
 
