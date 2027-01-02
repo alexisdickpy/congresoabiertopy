@@ -1,6 +1,6 @@
 // Asistencia a las sesiones de cada cámara (#200, #223). Sin HTML. Lee datos/propios/asistencia-diputados.json, hecho con las
 // planillas de la Cámara, y asistencia-senado.json, con las actas del Senado. Los arma cada semana
-// .github/workflows/laboratorio-diputados.yml. Las cámaras nunca se suman ni se comparan. En Diputados, las sesiones que comenzaron y las que no, por falta de quórum,
+// .github/workflows/semanal.yml. Las cámaras nunca se suman ni se comparan. En Diputados, las sesiones que comenzaron y las que no, por falta de quórum,
 // van siempre por separado. No es lo mismo que las ausencias en votaciones nominales.
 import { existeEnDatos, fuente, leerJson, periodos, personas as personasDeDatos } from "./datos.js";
 import { clasePartido, siglaDe } from "./partidos.js";

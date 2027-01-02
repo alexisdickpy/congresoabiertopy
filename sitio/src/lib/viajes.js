@@ -1,5 +1,5 @@
 // Viajes oficiales de los legisladores (#199). Sin HTML. Lee datos/propios/viajes.json, que arma cada semana
-// .github/workflows/viajes.yml con las listas de cada cámara. En la página van siempre por separado; en la ficha de un
+// .github/workflows/semanal.yml con las listas de cada cámara. En la página van siempre por separado; en la ficha de un
 // legislador se juntan los suyos (viajesDe).
 import { fichas } from "./asistencia.js";
 import { leerJson } from "./datos.js";

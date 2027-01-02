@@ -199,7 +199,7 @@ Decisión de alcance (#185). `/sesiones-sin-quorum/` (`lib/sesiones.js`) usa `se
 
 ## Asistencia a las sesiones de Diputados
 
-Decisión de alcance (#200). `/asistencia-diputados/` (`lib/asistencia.js`) usa `datos/propios/asistencia-diputados.json`, una lectura propia de las planillas en PDF de Sesión Digital. El lector es `laboratorio/asistencia.py`, en la rama `laboratorio`. Corre cada lunes (`.github/workflows/laboratorio-diputados.yml`), y el resultado se copia a `main` si pasa las pruebas.
+Decisión de alcance (#200). `/asistencia-diputados/` (`lib/asistencia.js`) usa `datos/propios/asistencia-diputados.json`, una lectura propia de las planillas en PDF de Sesión Digital. El lector es `laboratorio/asistencia.py`, en la rama `laboratorio`. Corre cada semana (`.github/workflows/semanal.yml`), y el resultado se copia a `main` si pasa las pruebas.
 
 - **Qué planillas se usan.** Las que son de esa sesión, nombran a los 80 diputados, coinciden con sus propios totales y permiten unir cada nombre a un solo diputado. Se descarta la que da por ausente a alguien que votó en esa sesión y la que repite la de otra. Las sesiones sin planilla utilizable figuran con su motivo. No se deduce la asistencia de nadie.
 - **Presente** es quien figura registrado, aunque después se haya retirado. La planilla no dice el motivo de una ausencia.
@@ -210,7 +210,7 @@ Decisión de alcance (#200). `/asistencia-diputados/` (`lib/asistencia.js`) usa 
 
 ## Asistencia a las sesiones del Senado
 
-`/asistencia-senado/` (#223) usa `datos/propios/asistencia-senado.json`, una lectura propia de las actas que publica SILpy en la página de cada sesión. El lector es `laboratorio/asistencia_senado.py`, en la rama `laboratorio`, y corre en la misma tarea de los lunes. Comparte página, cálculo y criterios de las listas con Diputados, pero las cámaras nunca se suman ni se comparan.
+`/asistencia-senado/` (#223) usa `datos/propios/asistencia-senado.json`, una lectura propia de las actas que publica SILpy en la página de cada sesión. El lector es `laboratorio/asistencia_senado.py`, en la rama `laboratorio`, y corre en la misma tarea semanal. Comparte página, cálculo y criterios de las listas con Diputados, pero las cámaras nunca se suman ni se comparan.
 
 - **Presente** es quien el acta nombra al empezar, incluido quien preside. No dice quién llegó después ni quién se retiró.
 - **Ausente** es quien el acta nombra como tal. No se deduce: a quien no figura en ninguna lista no se lo cuenta en esa sesión, y tampoco a quien figura en las dos.
@@ -225,7 +225,7 @@ Decisión de alcance (#200). `/asistencia-diputados/` (`lib/asistencia.js`) usa 
 
 ## Salarios de los legisladores
 
-Decisión de alcance (#52). La ficha de cada legislador (`lib/salarios.js`, `components/SalarioLegislador.astro`) usa `datos/propios/salarios.json`, una lectura propia de las nóminas mensuales en PDF que cada cámara publica por la Ley 5189/2014. El lector es `laboratorio/salarios.py`, en la rama `laboratorio`. El resultado se copia a `main` cada lunes (`.github/workflows/laboratorio-diputados.yml`) si pasa las pruebas.
+Decisión de alcance (#52). La ficha de cada legislador (`lib/salarios.js`, `components/SalarioLegislador.astro`) usa `datos/propios/salarios.json`, una lectura propia de las nóminas mensuales en PDF que cada cámara publica por la Ley 5189/2014. El lector es `laboratorio/salarios.py`, en la rama `laboratorio`. El resultado se copia a `main` cada semana (`.github/workflows/semanal.yml`) si pasa las pruebas.
 
 - **Por mes.** Objetos del gasto 112 (dieta) y 113 (gastos de representación), columna "presupuestado", de la última nómina con monto devengado y sin pagos de otro mes.
 - **Acumulado.** La suma de esos dos conceptos en todas las nóminas publicadas desde julio de 2023, con los pagos de otro mes. No cuenta las filas con devengado 0. No se estiman los meses sin nómina o con nómina incompleta: la ficha los nombra.
@@ -237,7 +237,7 @@ Decisión de alcance (#52). La ficha de cada legislador (`lib/salarios.js`, `com
 
 ## Viajes oficiales de los legisladores
 
-Decisión de alcance (#199). `/viajes/` (`lib/viajes.js`, `lib/viajesGraficos.js`) y la ficha de cada legislador (`components/ViajesLegislador.astro`) usan `datos/propios/viajes.json`, una lectura propia de las listas de transparencia de cada cámara. El lector es `laboratorio/viajes.py`, en la rama `laboratorio`. El resultado se copia a `main` cada lunes (`.github/workflows/viajes.yml`) si pasa las pruebas.
+Decisión de alcance (#199). `/viajes/` (`lib/viajes.js`, `lib/viajesGraficos.js`) y la ficha de cada legislador (`components/ViajesLegislador.astro`) usan `datos/propios/viajes.json`, una lectura propia de las listas de transparencia de cada cámara. El lector es `laboratorio/viajes.py`, en la rama `laboratorio`. El resultado se copia a `main` cada semana (`.github/workflows/semanal.yml`) si pasa las pruebas.
 
 - **Unidad.** Un legislador en un viaje. No cuentan los no realizados, los repetidos (misma persona, fecha y país) ni los que no nombran a los legisladores.
 - **Motivo.** Se clasifica por las palabras de la lista (`motivoDe`). El color es el motivo, nunca el partido.
@@ -250,7 +250,7 @@ Decisión de alcance (#199). `/viajes/` (`lib/viajes.js`, `lib/viajesGraficos.js
 
 ## Más votaciones de Diputados
 
-Decisión de alcance (#195). `/votaciones/` y las fichas de las leyes muestran, aparte, las votaciones de las planillas de Sesión Digital que no están en los datos abiertos. El lector es `laboratorio/votaciones.py`, en la rama `laboratorio`; el resultado se copia a `main` cada lunes si pasa las pruebas: `datos/propios/votaciones-diputados.json`.
+Decisión de alcance (#195). `/votaciones/` y las fichas de las leyes muestran, aparte, las votaciones de las planillas de Sesión Digital que no están en los datos abiertos. El lector es `laboratorio/votaciones.py`, en la rama `laboratorio`; el resultado se copia a `main` cada semana si pasa las pruebas: `datos/propios/votaciones-diputados.json`.
 
 - **Otra fuente.** No entra en rankings, porcentajes, gráficos ni en la API pública, porque no nombra a los ausentes y no siempre coincide con los datos abiertos.
 - **Planillas.** Se usan las que cuadran con los totales que declaran y cuyos nombres corresponden, cada uno, a un único diputado. Las demás quedan en `excluidas`, con su motivo.
@@ -261,7 +261,7 @@ Decisión de alcance (#195). `/votaciones/` y las fichas de las leyes muestran, 
 
 ## Palabras de los debates
 
-Decisión de alcance (#194, #198, #204). `/debate/` (Diputados), `/debate/senado/`, la portada y `/partidos/` usan el Diario de Sesiones de cada cámara, siempre por separado. Los lectores son `laboratorio/debates.py` y `laboratorio/palabras.py`, para Diputados, y `laboratorio/debates_senado.py`, en la rama `laboratorio`. El resultado se copia a `main` cada lunes (`.github/workflows/laboratorio-diputados.yml`) si pasa las pruebas, siempre de a dos: `datos/propios/debates/` con `palabras-diputados.json`, y `datos/propios/debates-senado/` con `palabras-senado.json`.
+Decisión de alcance (#194, #198, #204). `/debate/` (Diputados), `/debate/senado/`, la portada y `/partidos/` usan el Diario de Sesiones de cada cámara, siempre por separado. Los lectores son `laboratorio/debates.py` y `laboratorio/palabras.py`, para Diputados, y `laboratorio/debates_senado.py`, en la rama `laboratorio`. El resultado se copia a `main` cada semana (`.github/workflows/semanal.yml`) si pasa las pruebas, siempre de a dos: `datos/propios/debates/` con `palabras-diputados.json`, y `datos/propios/debates-senado/` con `palabras-senado.json`.
 
 - **Unidad.** Las palabras dichas por diputados. La conducción, la Secretaría y los invitados no cuentan.
 - **Palabras distintivas** (`lib/palabras.js`). Razón de probabilidades logarítmica con prior de Dirichlet informativo (Monroe, Colaresi y Quinn, 2008): z mayor que 1,96, al menos 10 usos y 1,5 veces más que el resto. En un partido, usadas por dos diputados o más; en un diputado, en tres sesiones o más. Mínimos para comparar: 20.000 palabras por partido y 5.000 por diputado.
@@ -281,11 +281,11 @@ Decisión de alcance (#196, #197, #236). Van al final de `/debate/`. Son enlaces
 - **Horario de Diputados.** Desde 2025, Sesión Digital; antes, la hora que anota el Diario de Sesiones. No se usa la apertura de SILpy, que muchas veces es la hora de la convocatoria.
 - **Videos del Senado.** El título lleva fecha, tipo y número, y tienen que coincidir con el listado de sesiones de SILpy, las votaciones o las tramitaciones. Los demás se listan aparte.
 - **Qué se votó.** Votaciones nominales de los datos abiertos: en el Senado, por número de sesión; en Diputados, por fecha y tipo. Con dos sesiones del mismo tipo el mismo día no se muestran, porque no se sabe a cuál corresponden. En Diputados se suman los proyectos de "Más votaciones" (#195), por código de sesión.
-- **Renovación.** YouTube pide renovar o borrar estos datos a los 30 días. Los lee cada lunes `.github/workflows/laboratorio-diputados.yml` (#255), con la clave de la API en un secreto de GitHub.
+- **Renovación.** YouTube pide renovar o borrar estos datos a los 30 días. Los lee cada semana `.github/workflows/semanal.yml` (#255), con la clave de la API en un secreto de GitHub.
 
 ## Declaraciones juradas de bienes
 
-Decisión de alcance (#46). `/declaraciones-juradas/` y la ficha de cada legislador (`lib/declaraciones.js`, `components/DeclaracionesLegislador.astro`) usan `datos/propios/declaraciones.json`, una lectura propia del portal de la Contraloría. El lector es `laboratorio/declaraciones.py`, en la rama `laboratorio`. El portal no contesta a los servidores de GitHub: se lee los domingos desde una computadora y `.github/workflows/laboratorio-diputados.yml` copia el resultado a `main` cada lunes, si pasa las pruebas.
+Decisión de alcance (#46). `/declaraciones-juradas/` y la ficha de cada legislador (`lib/declaraciones.js`, `components/DeclaracionesLegislador.astro`) usan `datos/propios/declaraciones.json`, una lectura propia del portal de la Contraloría. El lector es `laboratorio/declaraciones.py`, en la rama `laboratorio`. El portal no contesta a los servidores de GitHub: se lee los jueves desde una computadora y `.github/workflows/semanal.yml` copia el resultado a `main` cada semana, si pasa las pruebas.
 
 - **Qué se guarda.** Fecha, motivo, cargo, institución y número de cada documento. Ni bienes, ni montos, ni familiares, ni cédulas. No hay comparaciones ni rankings de patrimonio.
 - **Identidad.** El nombre no contradice al de la API y el documento dice que la persona ocupa un cargo electivo en el Congreso. Si dos personas cumplen, no se guarda ninguna y se avisa.
