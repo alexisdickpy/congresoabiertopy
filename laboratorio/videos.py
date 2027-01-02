@@ -176,7 +176,7 @@ def renovar(carpeta, previo, recientes):
         if (x["id"], x["motivo"]) not in conocidos:
             print("REVISAR, video sin unir:", x["motivo"], "|", x["titulo"])
     return json.dumps({
-        "canal": f"https://www.youtube.com/channel/{CANAL}", "listado": LISTADO, "leido": hoy(),
+        "canal": f"https://www.youtube.com/channel/{CANAL}", "actas": LISTADO, "leido": hoy(),
         "ultima": max(sesiones), "sesiones": unidas, "sinUnir": sueltos,
     }, ensure_ascii=False, indent=1)
 
