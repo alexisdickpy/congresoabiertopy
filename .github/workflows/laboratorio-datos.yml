@@ -1,19 +1,16 @@
-# Une cada semana la rama principal a la rama laboratorio, para que la versión de prueba tenga los datos oficiales al día (#222).
+# Une la rama principal a la rama laboratorio, para que la versión de prueba tenga los datos oficiales al día (#222).
+# Se lanza a mano, cuando hace falta trabajar en una prueba. Lo que se publica no depende de esta unión (#261).
 #
-# - Corre desde main, porque GitHub solo ejecuta las tareas programadas de la rama principal, pero solo escribe en
-#   laboratorio: no cambia nada del sitio publicado.
+# - Solo escribe en laboratorio: no cambia nada del sitio publicado.
 # - Une todo main y no solo datos/. Copiar los datos sueltos haría que las dos ramas cambien los mismos archivos por
 #   separado y dejaría en conflicto el PR del Laboratorio (#203).
 # - Si hay un conflicto o una prueba falla, no se sube nada: la rama queda como estaba, la ejecución queda como fallida y
 #   GitHub avisa por correo. Ese conflicto se resuelve a mano.
 # - GitHub no deja que una tarea suba cambios en .github/workflows. La sincronización diaria no los toca; cuando un PR los
 #   cambia en main, hay que unir main a laboratorio a mano al integrarlo. Si no se hizo, esta tarea avisa.
-# - Corre antes que las otras tareas del lunes, que leen de esa rama.
 name: Datos oficiales en el Laboratorio
 
 on:
-  schedule:
-    - cron: "17 8 * * 1" # lunes, 05:17 en Paraguay (UTC-3)
   workflow_dispatch:
 
 permissions:

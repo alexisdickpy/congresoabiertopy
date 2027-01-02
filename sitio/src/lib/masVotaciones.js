@@ -1,5 +1,5 @@
 // Votaciones que publica la Cámara de Diputados y no están en los datos abiertos del Congreso (#195). Sin HTML. Lee
-// datos/propios/votaciones-diputados.json, que arma cada semana .github/workflows/laboratorio-diputados.yml.
+// datos/propios/votaciones-diputados.json, que arma cada semana .github/workflows/semanal.yml.
 //
 // Criterios (docs/metodologia.md):
 // - Son otra fuente: no entran en rankings, porcentajes ni gráficos del resto del sitio.

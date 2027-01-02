@@ -34,17 +34,17 @@ No editar estos archivos a mano, salvo las notas manuales de `propios/notas.json
 | `propios/personas.json` | Identificador estable (slug) de cada persona y sus `idLegislador` por período. |
 | `propios/notas.json` | Problemas detectados en la fuente, como fechas mal formadas, totales que no coinciden o votos faltantes. |
 | `propios/partidos.json` | Una entrada por cada texto oficial de partido (`partidoPolitico`), con su partido unificado (los textos que corresponden al mismo partido comparten identificador) y el fundamento de la agrupación. Cada entrada lleva también una sigla corta y algunas, el nombre por el que se conoce al partido. Son agregados propios; el texto oficial no cambia. |
-| `propios/votaciones-diputados.json` | Votaciones de la Cámara de Diputados según sus planillas, con el voto de cada diputado, y las planillas que no se usaron. Lo actualiza cada lunes `.github/workflows/laboratorio-diputados.yml`. |
-| `propios/palabras-diputados.json` | Cuántas veces se dijo cada palabra en los debates de la Cámara de Diputados. Lo actualiza cada lunes `.github/workflows/laboratorio-diputados.yml`. |
+| `propios/votaciones-diputados.json` | Votaciones de la Cámara de Diputados según sus planillas, con el voto de cada diputado, y las planillas que no se usaron. Lo actualiza cada semana `.github/workflows/semanal.yml`. |
+| `propios/palabras-diputados.json` | Cuántas veces se dijo cada palabra en los debates de la Cámara de Diputados. Lo actualiza cada semana `.github/workflows/semanal.yml`. |
 | `propios/debates/` | Lo que dijo cada diputado, según el Diario de Sesiones, un archivo por diario. Se actualiza junto con el anterior. En el sitio se consulta en `/debate/`. |
 | `propios/palabras-senado.json` | Lo mismo para la Cámara de Senadores, y cuántas sesiones todavía no tienen diario. Lo actualiza la misma tarea. |
 | `propios/debates-senado/` | Lo que dijo cada senador, según los Diarios de Sesiones que publica SILpy, un archivo por sesión. En el sitio se consulta en `/debate/senado/`. |
-| `propios/audios-diputados.json` | Audios oficiales de las sesiones de Diputados, por orador y por tema. Son enlaces. Lo actualiza la misma tarea de los lunes. |
-| `propios/videos-diputados.json`, `propios/videos-senado.json` | Videos oficiales de las sesiones de cada cámara en YouTube. Los lee y los copia cada lunes `.github/workflows/laboratorio-diputados.yml`. Las condiciones de YouTube piden renovarlos o borrarlos a los 30 días. |
-| `propios/viajes.json` | Viajes oficiales de los legisladores, según la lista de cada cámara. Lo actualiza cada lunes `.github/workflows/viajes.yml`. |
-| `propios/declaraciones.json` | Declaraciones juradas de bienes de los legisladores en el portal de la Contraloría: fecha, motivo, cargo y número de cada documento, sin bienes ni montos. Se lee los domingos y lo copia cada lunes `.github/workflows/laboratorio-diputados.yml`. |
-| `propios/salarios.json` | Montos que figuran cada mes a nombre de cada legislador en la nómina de su cámara. Lo actualiza cada lunes `.github/workflows/laboratorio-diputados.yml`. |
-| `propios/asistencia-diputados.json` | Quiénes figuran presentes o ausentes en cada sesión de la Cámara de Diputados, según sus planillas en PDF, y las sesiones sin una planilla que se pueda usar. Lo actualiza cada lunes `.github/workflows/laboratorio-diputados.yml`. |
+| `propios/audios-diputados.json` | Audios oficiales de las sesiones de Diputados, por orador y por tema. Son enlaces. Lo actualiza la misma tarea semanal. |
+| `propios/videos-diputados.json`, `propios/videos-senado.json` | Videos oficiales de las sesiones de cada cámara en YouTube. Los lee y los copia cada semana `.github/workflows/semanal.yml`. Las condiciones de YouTube piden renovarlos o borrarlos a los 30 días. |
+| `propios/viajes.json` | Viajes oficiales de los legisladores, según la lista de cada cámara. Lo actualiza cada semana `.github/workflows/semanal.yml`. |
+| `propios/declaraciones.json` | Declaraciones juradas de bienes de los legisladores en el portal de la Contraloría: fecha, motivo, cargo y número de cada documento, sin bienes ni montos. Se lee los jueves y lo copia cada semana `.github/workflows/semanal.yml`. |
+| `propios/salarios.json` | Montos que figuran cada mes a nombre de cada legislador en la nómina de su cámara. Lo actualiza cada semana `.github/workflows/semanal.yml`. |
+| `propios/asistencia-diputados.json` | Quiénes figuran presentes o ausentes en cada sesión de la Cámara de Diputados, según sus planillas en PDF, y las sesiones sin una planilla que se pueda usar. Lo actualiza cada semana `.github/workflows/semanal.yml`. |
 | `propios/asistencia-senado.json` | Lo mismo de la Cámara de Senadores, según las actas que publica SILpy. Lo actualiza la misma tarea. |
 | `propios/afiliaciones.json` | Cambios de partido conocidos que la API todavía no registra, con fecha y fuentes. No se aplican a los votos. |
 | `propios/temas.json` | Temas de la clasificación temática propia, con la definición de cada uno y las palabras clave de sus reglas. |

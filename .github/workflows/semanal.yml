@@ -1,0 +1,193 @@
+# Actualización semanal de lo que este proyecto lee por su cuenta (#261): debates, palabras, asistencia y videos de las dos
+# cámaras, y votaciones, audios, viajes y salarios de Diputados. Los datos oficiales van aparte y a diario (sincronizacion.yml):
+# un problema en una de estas fuentes no los frena.
+#
+# - Los viernes, porque Diputados suele sesionar los martes y el Senado los miércoles. GitHub la empieza con horas de atraso.
+# - Corre desde main, porque GitHub solo ejecuta las tareas programadas de la rama principal. Los programas y su última
+#   lectura están en la rama laboratorio. Las copias que usa el sitio van a datos/propios, en main.
+# - Los viajes y los salarios del Senado y las declaraciones juradas los lee los jueves laboratorio.tarea_senado, desde una
+#   computadora: esas fuentes no le contestan a GitHub y no se intenta evitarlo. Aquí solo se copian.
+# - Los videos necesitan la clave de la API de YouTube, en el secreto YOUTUBE_CLAVE. Solo la recibe el paso que los lee.
+# - La lista de sesiones, los legisladores y las votaciones oficiales son los de main. Se usan para leer y comparar, y no se
+#   confirman en laboratorio.
+# - Lee las sesiones y los diarios nuevos y los de los últimos 60 días, y las nóminas nuevas y las de los últimos 2 meses.
+#   Lanzada a mano con "completa", vuelve a leer todo, menos el Senado. De este busca los diarios que faltaban de los últimos
+#   180 días, porque salen unos dos meses después.
+# - Las nóminas traen datos de todo el personal: los PDF quedan en la carpeta temporal, que se borra con la máquina.
+# - Cada dato va por separado: si una fuente falla, viene incompleta o no pasa las pruebas del sitio, queda su última copia y
+#   los demás se publican. La ejecución queda entonces como fallida y GitHub avisa por correo. También avisa si hay algo para
+#   revisar a mano.
+name: Actualización semanal
+
+on:
+  schedule:
+    - cron: "53 3 * * 5" # viernes, 00:53 en Paraguay (UTC-3)
+  workflow_dispatch:
+    inputs:
+      completa:
+        description: "Volver a leer todas las sesiones, los diarios y las nóminas"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: semanal
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: laboratorio
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: sitio/.node-version
+
+      # Hasta confirmar, se trabaja con los datos oficiales de main, que se sincronizan a diario.
+      - name: Traer los datos oficiales
+        run: |
+          git fetch -q --depth 1 origin main
+          git restore --source=FETCH_HEAD --worktree datos/fuente
+
+      # El de Ubuntu (Poppler) pega palabras y nombres en estos PDF. Este es el oficial de Xpdf, siempre la misma versión.
+      # Si no se puede instalar, los debates, la asistencia y los salarios quedan con su última copia y lo demás sigue.
+      - name: Instalar el pdftotext de Xpdf
+        continue-on-error: true
+        env:
+          ARCHIVO: xpdf-tools-linux-4.06
+          HUELLA: 940c137cbd1856e45813da1a25c12e8dd3dc8997b8ea735feb858684603031e3
+        run: |
+          cd "$RUNNER_TEMP"
+          # Las versiones viejas pasan a la carpeta old.
+          curl -sSfL -o xpdf.tar.gz "https://dl.xpdfreader.com/$ARCHIVO.tar.gz" || curl -sSfL -o xpdf.tar.gz "https://dl.xpdfreader.com/old/$ARCHIVO.tar.gz"
+          echo "$HUELLA  xpdf.tar.gz" | sha256sum --check
+          tar -xzf xpdf.tar.gz "$ARCHIVO/bin64/pdftotext"
+          echo "$RUNNER_TEMP/$ARCHIVO/bin64" >> "$GITHUB_PATH"
+
+      - name: Leer los debates, las votaciones, los audios, la asistencia, los viajes y los salarios
+        env:
+          RECIENTES: ${{ !inputs.completa && '--recientes' || '' }}
+        run: |
+          set -o pipefail
+          leer() { python3 -m "laboratorio.$@" 2>&1 | tee -a "$RUNNER_TEMP/resumen.txt" || echo "$1" >> "$RUNNER_TEMP/fallas.txt"; }
+          leer debates "$RUNNER_TEMP/diarios" $RECIENTES
+          leer palabras
+          leer votaciones "$RUNNER_TEMP/sesiones" $RECIENTES
+          leer audios "$RUNNER_TEMP/sesiones" $RECIENTES
+          leer asistencia "$RUNNER_TEMP/sesiones" $RECIENTES
+          leer viajes "$RUNNER_TEMP/viajes" --camara diputados
+          leer salarios "$RUNNER_TEMP/nominas" --camara diputados $RECIENTES
+          # Del Senado, los diarios que publica SILpy, de a uno y con pausa. También cuenta sus palabras. Siempre los recientes:
+          # leer todo tarda más que el límite de esta tarea y se hace a mano.
+          leer debates_senado "$RUNNER_TEMP/diarios-senado" --recientes
+          leer asistencia_senado "$RUNNER_TEMP/actas-senado" --recientes
+          cat "$RUNNER_TEMP/resumen.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Leer los videos de las dos cámaras
+        env:
+          YOUTUBE_CLAVE: ${{ secrets.YOUTUBE_CLAVE }}
+        run: |
+          set -o pipefail
+          leer() { python3 -m "laboratorio.$@" 2>&1 | tee -a "$RUNNER_TEMP/resumen.txt" "$GITHUB_STEP_SUMMARY" || echo "$1" >> "$RUNNER_TEMP/fallas.txt"; }
+          leer videos "$RUNNER_TEMP/videos"
+          leer videos_diputados "$RUNNER_TEMP/videos"
+
+      # Cada dato pasa las pruebas de su programa y las del sitio; si una falla, queda su última versión, aquí y en main, y los otros se
+      # publican igual. Los debates y sus palabras van juntos: la página los muestra como una sola lectura.
+      - name: Comprobar los datos
+        run: |
+          git fetch -q --depth 1 origin main
+          git worktree add -q --detach "$RUNNER_TEMP/main" FETCH_HEAD
+          (cd "$RUNNER_TEMP/main/sitio" && npm ci --silent)
+          propios="$RUNNER_TEMP/main/datos/propios"
+          lectura="$PWD/laboratorio/datos"
+          # copiar "PRUEBAS DEL PROGRAMA" PRUEBA_DEL_SITIO ARCHIVO…: los lleva a main si pasan la prueba; si no, vuelve a la versión anterior en los dos lados.
+          copiar() {
+            programa="$1"; prueba="$2"; shift 2
+            for archivo in "$@"; do rsync -a --delete "$lectura/$archivo" "$propios/"; done
+            # shellcheck disable=SC2086
+            if python3 -m unittest $(printf "laboratorio.pruebas.test_%s " $programa) && (cd "$RUNNER_TEMP/main/sitio" && node "pruebas/unidad/$prueba.test.js"); then
+              git -C "$propios" add -A -- "$@"
+              git -C "$lectura" add -A -- "$@"
+            else
+              for carpeta in "$propios" "$lectura"; do
+                git -C "$carpeta" checkout -q -- "$@"
+                git -C "$carpeta" clean -fdq -- "$@"
+              done
+              echo "copia-de-$prueba" >> "$RUNNER_TEMP/fallas.txt"
+              return 1
+            fi
+          }
+          copiar asistencia asistencia asistencia-diputados.json || true
+          copiar asistencia_senado asistenciaSenado asistencia-senado.json || true
+          copiar salarios salarios salarios.json || true
+          copiar viajes viajes viajes.json || true
+          copiar declaraciones declaraciones declaraciones.json || true
+          copiar votaciones masVotaciones votaciones-diputados.json || true
+          copiar "audios videos videos_diputados" grabaciones audios-diputados.json videos-diputados.json videos-senado.json || true
+          # El registro de lo leído acompaña a los debates: si no se confirman, se vuelven a leer la próxima vez.
+          if copiar "debates debates_senado palabras" debate palabras-diputados.json debates palabras-senado.json debates-senado; then
+            git add laboratorio/datos/*-lectura.json
+          else
+            git checkout -q -- laboratorio/datos/*-lectura.json
+          fi
+
+      - name: Confirmar en laboratorio y en main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git restore datos/fuente
+          # subir RAMA MENSAJE: confirma lo preparado en esta carpeta.
+          subir() {
+            if git diff --cached --quiet; then
+              echo "Nada que confirmar en $1."
+              return 0
+            fi
+            git commit -q -m "$2"
+            for intento in 1 2 3; do
+              git push origin "HEAD:$1" && return 0
+              git pull --rebase origin "$1"
+            done
+            return 1
+          }
+          subir laboratorio "Lectura semanal"
+          cd "$RUNNER_TEMP/main"
+          subir main "Actualización semanal de las lecturas propias"
+
+      # YouTube pide renovar o borrar sus datos a los 30 días. Los otros tres dependen de que la computadora haya corrido.
+      - name: Avisar si algo lleva más de 15 días sin leerse
+        run: |
+          python3 - <<'PY' | tee -a "$RUNNER_TEMP/resumen.txt"
+          import json
+          from datetime import date, timedelta
+          dato = lambda archivo: json.load(open(f"laboratorio/datos/{archivo}.json", encoding="utf-8"))
+          leidos = {
+              "los videos de Diputados": dato("videos-diputados"),
+              "los videos del Senado": dato("videos-senado"),
+              "los viajes del Senado": dato("viajes")["senado"],
+              "los salarios del Senado": dato("salarios")["senado"],
+              "las declaraciones juradas": dato("declaraciones"),
+          }
+          for nombre, d in leidos.items():
+              if date.fromisoformat(d["leido"]) < date.today() - timedelta(days=15):
+                  print(f"REVISAR, {nombre}: última lectura, {d['leido']}")
+          PY
+
+      - name: Avisar si algo falló o hay que revisarlo a mano
+        run: |
+          avisar=0
+          if [ -s "$RUNNER_TEMP/fallas.txt" ]; then
+            echo "::error::No se pudo leer y quedó la última copia: $(paste -sd' ' "$RUNNER_TEMP/fallas.txt"). El detalle está en el resumen."
+            avisar=1
+          fi
+          if grep '^REVISAR' "$RUNNER_TEMP/resumen.txt"; then
+            echo "::error::Hay datos para revisar a mano. El detalle está en el resumen."
+            avisar=1
+          fi
+          exit $avisar
