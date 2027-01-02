@@ -504,8 +504,15 @@ Se publica en `propios/asistencia-senado.json`.
 | `sesiones.contradichos` | propio | lista de enteros | `idLegislador` de quienes figuran en las dos listas. No se cuentan. |
 | `sesiones.sinUnir` | propio | lista de textos | Nombres del acta que no se pudieron unir a un único senador. |
 | `sesiones.votaron` | propio | lista de enteros | `idLegislador` de ausentes que figuran votando en esa sesión en los datos abiertos. |
+| `sesiones.sinQuorum` | propio | objeto | Si el acta dice que la sesión se levantó por falta de quórum, `hora` (`hh:mm`) y `texto` del acta. `null` si no lo dice. |
 | `excluidas` | propio | lista | Sesiones sin un acta que se pueda usar, con los campos `sesion`, `fecha`, `tipo`, `numero` y `url`. No se completan. |
 | `excluidas.motivo` | propio | texto | Por qué no se usa. |
+| `noComenzaron` | propio | lista | Sesiones ordinarias que no llegaron a comenzar según un documento oficial de ese día, revisadas a mano. El Senado no las lista: puede haber más. |
+| `noComenzaron.fecha` | propio | fecha | Fecha de la sesión. |
+| `noComenzaron.sesion` | propio | entero | Número en SILpy de la extraordinaria de ese día, donde consta. |
+| `noComenzaron.url` | propio | texto | Página oficial de esa extraordinaria. |
+| `noComenzaron.documento` | propio | texto | `acta` o `diario` (Diario de Sesiones, dicho por un senador). |
+| `noComenzaron.texto` | propio | texto | Lo que dice el documento, textual. |
 
 ## salarios
 

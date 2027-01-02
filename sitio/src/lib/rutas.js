@@ -41,6 +41,9 @@ export const asistenciaDatos = (camara) => `${asistencia(camara)}datos.json`;
 export const parametroQuien = "quien";
 export const asistenciaDe = (idLegislador, camara) => `${asistencia(camara)}?${parametroQuien}=${idLegislador}`;
 export const anclaSesionesEnEstadisticas = "sesiones-sin-quorum";
+/** Sesiones del Senado levantadas o sin comenzar por falta de quórum, en su página de asistencia (#201). */
+export const anclaQuorumSenado = "quorum";
+export const quorumSenado = () => `${asistencia("senadores")}#${anclaQuorumSenado}`;
 export const anclaAsistenciaEnEstadisticas = "asistencia-diputados";
 export const anclaCoberturaSesiones = "que-cubre";
 /** Listado oficial de sesiones de la Cámara de Diputados, fuente de esa página. */

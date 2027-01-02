@@ -1944,6 +1944,12 @@
           "descripcion": "`idLegislador` de ausentes que figuran votando en esa sesión en los datos abiertos."
         },
         {
+          "campo": "sesiones.sinQuorum",
+          "origen": "propio",
+          "tipo": "objeto",
+          "descripcion": "Si el acta dice que la sesión se levantó por falta de quórum, `hora` (`hh:mm`) y `texto` del acta. `null` si no lo dice."
+        },
+        {
           "campo": "excluidas",
           "origen": "propio",
           "tipo": "lista",
@@ -1954,6 +1960,42 @@
           "origen": "propio",
           "tipo": "texto",
           "descripcion": "Por qué no se usa."
+        },
+        {
+          "campo": "noComenzaron",
+          "origen": "propio",
+          "tipo": "lista",
+          "descripcion": "Sesiones ordinarias que no llegaron a comenzar según un documento oficial de ese día, revisadas a mano. El Senado no las lista: puede haber más."
+        },
+        {
+          "campo": "noComenzaron.fecha",
+          "origen": "propio",
+          "tipo": "fecha",
+          "descripcion": "Fecha de la sesión."
+        },
+        {
+          "campo": "noComenzaron.sesion",
+          "origen": "propio",
+          "tipo": "entero",
+          "descripcion": "Número en SILpy de la extraordinaria de ese día, donde consta."
+        },
+        {
+          "campo": "noComenzaron.url",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Página oficial de esa extraordinaria."
+        },
+        {
+          "campo": "noComenzaron.documento",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "`acta` o `diario` (Diario de Sesiones, dicho por un senador)."
+        },
+        {
+          "campo": "noComenzaron.texto",
+          "origen": "propio",
+          "tipo": "texto",
+          "descripcion": "Lo que dice el documento, textual."
         }
       ]
     },
