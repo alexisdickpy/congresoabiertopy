@@ -91,7 +91,7 @@ const horario = (s: any) => (s.fin ? fill(tx.horario, { inicio: s.inicio, fin: s
   <section aria-labelledby="como-se-hizo">
     <h2 id="como-se-hizo">{tx.metodo.titulo}</h2>
     <ul class="lectura chico otros">
-      {tx.metodo.puntos.map((x) => <li set:html={md(x, { canal: crudo(datos.canal), actas: crudo(datos.actas), audios: crudo(rutas.audios()), leido: fecha(datos.leido) })} />)}
+      {tx.metodo.puntos.map((x) => <li set:html={md(x, { canal: crudo(datos.canal), actas: crudo(datos.listado), audios: crudo(rutas.audios()), leido: fecha(datos.leido) })} />)}
     </ul>
   </section>
 </Base>

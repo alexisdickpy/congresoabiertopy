@@ -4,7 +4,7 @@
     python -m laboratorio.videos_diputados --horas CARPETA_DE_DIARIOS
 
 La primera forma escribe laboratorio/datos/videos-diputados.json, salvo que la lectura falle o venga incompleta. CARPETA no se
-usa: está para que laboratorio/tarea_senado.py la corra como a las demás. Necesita la clave de YouTube, igual que
+usa: está para correrlo como a los demás. Necesita la clave de YouTube, igual que
 laboratorio/videos.py, y con ella pide solo títulos, horarios y duraciones: no descarga videos.
 
 La segunda escribe laboratorio/datos/horas-diputados.json: la hora de apertura y de cierre que anotan los Diarios de Sesiones
@@ -168,7 +168,7 @@ def oficial(archivo):
 
 
 def renovar(carpeta, previo, recientes):
-    clave = os.environ.get("YOUTUBE_CLAVE")
+    clave = os.environ.get("YOUTUBE_CLAVE", "").strip()
     if not clave:
         raise RuntimeError("falta la variable de entorno YOUTUBE_CLAVE")
     videos = pedir_videos(clave, CANAL)

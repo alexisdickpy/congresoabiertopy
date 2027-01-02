@@ -2,34 +2,36 @@
 
     python -m laboratorio.videos CARPETA
 
-CARPETA guarda, fuera del repositorio, la página de actas del Senado: con una carpeta vacía se lee de nuevo. La lista de
-videos se pide a la API de YouTube con la clave de la variable de entorno YOUTUBE_CLAVE, que nunca se escribe.
-No descarga videos ni subtítulos. Escribe laboratorio/datos/videos-senado.json, salvo que la lectura falle o venga
-incompleta (#217). La corre cada domingo laboratorio/tarea_senado.py: YouTube pide renovar o borrar estos datos a los 30 días.
+CARPETA no se usa: está para correrlo como a los demás. La lista de videos se pide a la API de YouTube con la clave de la
+variable de entorno YOUTUBE_CLAVE, que nunca se escribe. No descarga videos ni subtítulos. Escribe
+laboratorio/datos/videos-senado.json, salvo que la lectura falle o venga incompleta (#217). La corre cada semana una tarea de
+GitHub (#255): YouTube pide renovar o borrar estos datos a los 30 días.
 
 Criterios:
 - Un video se une a una sesión solo si coinciden la fecha, el tipo y el número de su título ("2026 12 16 SO211").
-- Sesiones: la página de actas del Senado (las 50 más recientes) y, para las anteriores, las que figuran en las
-  votaciones nominales y en las decisiones del plenario de datos/, o en la última copia. Si las actas y las otras no
-  coinciden, se detiene.
+- Sesiones: el listado de SILpy del año parlamentario en curso y, para las anteriores, las que figuran en las votaciones
+  nominales y en las decisiones del plenario de datos/, o en la última copia. Si SILpy y las otras no coinciden, se detiene.
+- Hora: la de la página de cada sesión en SILpy. Solo se abre la de las sesiones de los últimos días que no la tengan completa.
 - Si ninguna trae la sesión, alcanza con que las tramitaciones de datos/ confirmen la fecha y el número, que no se repite
   en el período. En ese caso el tipo es el del título y la sesión lleva "tipoDelTitulo".
 - Los demás videos quedan sin unir, con el motivo y su título original.
 """
 
-import html
 import json
 import os
 import re
 import subprocess
 import sys
 
-from laboratorio.renovacion import MINIMO, ejecutar, hoy
-from laboratorio.viajes import bajar_lista
+from datetime import date, timedelta
+
+from importador import silpy
+from laboratorio.debates_senado import LISTADO, listar
+from laboratorio.renovacion import DIAS_ATRAS, MINIMO, ejecutar, hoy
 from laboratorio.votaciones import DATOS, RAIZ
 
 SALIDA = RAIZ / "laboratorio" / "datos" / "videos-senado.json"
-ACTAS = "https://www.senado.gov.py/index.php/menu-sesiones/sub-menu-actas.html"
+SESION = "https://silpy.congreso.gov.py/sesion/"
 CANAL = "UC2jP0uAygswKIUPqxG6Rw3A"
 YOUTUBE = "https://www.googleapis.com/youtube/v3/"
 DESDE = "2023-07-01"
@@ -37,9 +39,7 @@ TIPOS = {"O": "ORDINARIA", "E": "EXTRAORDINARIA", "P": "PREPARATORIA"}
 
 RE_TITULO = re.compile(r"\s*(20\d\d)[ ._/-]+(\d\d)[ ._/-]+(\d\d)\s+S\.?\s?([OEP])\.?\s*(?:N[°º.]*\s*)?\(?0*(\d+)\b", re.I)
 RE_FECHA = re.compile(r"\s*(20\d\d)[ ._/-]+(\d\d)[ ._/-]+(\d\d)\b")
-RE_ACTA = re.compile(
-    r'href="(https://silpy\.congreso\.gov\.py/sesion/\d+)" title="(\w+) (\d+)".*?'
-    r"Fecha: (\d\d)/(\d\d)/(\d{4}) Hora: (\d\d:\d\d)-(\d\d:\d\d)", re.S)
+RE_HORA = re.compile(r"Hora: ?(\d\d:\d\d) ?- ?(\d\d:\d\d)")
 
 
 def leer_titulo(titulo):
@@ -48,12 +48,26 @@ def leer_titulo(titulo):
     return (f"{m[1]}-{m[2]}-{m[3]}", TIPOS[m[4].upper()], int(m[5])) if m else None
 
 
-def leer_actas(pagina):
-    """{número: sesión} de la página de actas."""
-    return {
-        int(n): {"numero": int(n), "fecha": f"{a}-{m}-{d}", "tipo": tipo, "inicio": inicio, "fin": None if fin == "00:00" else fin, "url": url}
-        for url, tipo, n, d, m, a, inicio, fin in RE_ACTA.findall(html.unescape(pagina))
-    }
+def leer_horas(pagina):
+    """(apertura, cierre) de la página de una sesión en SILpy. "00:00" es una hora sin completar."""
+    m = RE_HORA.search(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", pagina)))
+    return tuple(None if h == "00:00" else h for h in m.groups()) if m else (None, None)
+
+
+def de_silpy(previo):
+    """{número: sesión} de SILpy, desde el año parlamentario de unos días antes de la última lectura."""
+    desde = (date.fromisoformat(previo["leido"]) - timedelta(days=DIAS_ATRAS)).isoformat() if previo.get("leido") else DESDE
+    guardadas = {s["numero"]: s for s in previo.get("sesiones", [])}
+    salida = {}
+    for s in listar(int(desde[:4]) - (desde[5:7] < "07")):
+        if s["fecha"] < DESDE:
+            continue
+        g = guardadas.get(s["numero"], {})
+        horas = (g.get("inicio"), g.get("fin")) if (g.get("fecha"), g.get("tipo")) == (s["fecha"], s["tipo"]) else (None, None)
+        if None in horas and s["fecha"] >= desde:
+            horas = leer_horas(silpy.descargar(f"sesion/{s['id']}"))
+        salida[s["numero"]] = {"numero": s["numero"], "fecha": s["fecha"], "tipo": s["tipo"], "inicio": horas[0], "fin": horas[1], "url": f"{SESION}{s['id']}"}
+    return salida
 
 
 def sesiones_de_datos(registros):
@@ -69,11 +83,11 @@ def sesiones_de_datos(registros):
     return salida
 
 
-def reunir(actas, votadas):
-    for n in actas.keys() & votadas.keys():
-        if any(actas[n][k] != votadas[n][k] for k in ("fecha", "tipo", "url")):
+def reunir(listadas, votadas):
+    for n in listadas.keys() & votadas.keys():
+        if any(listadas[n][k] != votadas[n][k] for k in ("fecha", "tipo", "url")):
             raise ValueError(f"Las fuentes no coinciden en la sesión {n}")
-    return {**votadas, **actas}
+    return {**votadas, **listadas}
 
 
 def confirmadas(tramitaciones):
@@ -130,7 +144,7 @@ def pedir_videos(clave, canal=CANAL):
 
 
 def anteriores(previo, votadas):
-    """{número: sesión} de la última copia: la página de actas solo trae las 50 más recientes y las que salen de ella se
+    """{número: sesión} de la última copia: de SILpy solo se leen las del último año y las anteriores se
     conservan. Si los datos abiertos dicen otra cosa, valen los datos abiertos."""
     guardadas = {s["numero"]: {k: x for k, x in s.items() if k != "videos"} for s in previo.get("sesiones", []) if not s.get("tipoDelTitulo")}
     return {n: s for n, s in guardadas.items() if all(votadas.get(n, s)[k] == s[k] for k in ("fecha", "tipo", "url"))}
@@ -138,23 +152,22 @@ def anteriores(previo, votadas):
 
 def renovar(carpeta, previo, recientes):
     """El contenido nuevo de SALIDA. Siempre se lee la lista entera: son unos pocos pedidos."""
-    clave = os.environ.get("YOUTUBE_CLAVE")
+    clave = os.environ.get("YOUTUBE_CLAVE", "").strip()
     if not clave:
         raise RuntimeError("falta la variable de entorno YOUTUBE_CLAVE")
-    carpeta.mkdir(parents=True, exist_ok=True)
-    actas = leer_actas(bajar_lista(ACTAS, carpeta / "actas.html", "silpy.congreso.gov.py/sesion/"))
-    if not actas:
-        raise ValueError("la página de actas no trae sesiones")
     videos = pedir_videos(clave)
+    listadas = de_silpy(previo)
+    if not listadas:
+        raise ValueError("SILpy no trae sesiones")
     datos = lambda archivo: json.loads((DATOS / archivo).read_text("utf-8"))
     votadas = sesiones_de_datos(datos("votaciones.json") + datos("decisiones-plenario.json")["decisiones"])
-    sesiones = {**reunir(actas, votadas), **anteriores(previo, votadas), **actas}
+    sesiones = {**reunir(listadas, votadas), **anteriores(previo, votadas), **listadas}
     unidas, sueltos = unir(videos, sesiones, confirmadas(datos("tramitaciones.json")))
     cuantos = lambda unidas, sueltos: sum(len(s["videos"]) for s in unidas) + len(sueltos)
     hay, habia = cuantos(unidas, sueltos), cuantos(previo.get("sesiones", []), previo.get("sinUnir", []))
     if not unidas or hay < habia * MINIMO or len(unidas) < len(previo.get("sesiones", [])) * MINIMO:
         raise ValueError(f"trae {hay} videos y {len(unidas)} sesiones; había {habia} y {len(previo.get('sesiones', []))}")
-    print(f"Videos: {hay} del período; {len(actas)} actas; {len(sesiones)} sesiones conocidas; {len(unidas)} con video")
+    print(f"Videos: {hay} del período; {len(listadas)} en el listado de SILpy; {len(sesiones)} sesiones conocidas; {len(unidas)} con video")
     antes = {s["numero"] for s in previo.get("sesiones", [])} - {s["numero"] for s in unidas}
     if antes:
         print("REVISAR, sesiones que tenían video y ahora no:", *sorted(antes))
@@ -163,7 +176,7 @@ def renovar(carpeta, previo, recientes):
         if (x["id"], x["motivo"]) not in conocidos:
             print("REVISAR, video sin unir:", x["motivo"], "|", x["titulo"])
     return json.dumps({
-        "canal": f"https://www.youtube.com/channel/{CANAL}", "actas": ACTAS, "leido": hoy(),
+        "canal": f"https://www.youtube.com/channel/{CANAL}", "listado": LISTADO, "leido": hoy(),
         "ultima": max(sesiones), "sesiones": unidas, "sinUnir": sueltos,
     }, ensure_ascii=False, indent=1)
 

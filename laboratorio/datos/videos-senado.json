@@ -1,7 +1,7 @@
 {
  "canal": "https://www.youtube.com/channel/UC2jP0uAygswKIUPqxG6Rw3A",
- "actas": "https://www.senado.gov.py/index.php/menu-sesiones/sub-menu-actas.html",
- "leido": "2026-12-27",
+ "listado": "https://silpy.congreso.gov.py/web/sesiones",
+ "leido": "2027-01-01",
  "ultima": 211,
  "sesiones": [
   {
