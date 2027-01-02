@@ -1,6 +1,6 @@
 {
  "fuente": "https://diputados.gov.py/sesiones/sesion-digital",
- "leido": "2026-12-28",
+ "leido": "2027-01-01",
  "sesiones": [
   {
    "id": "250122-SE",
@@ -13467,7 +13467,7 @@
    "tipo": "ORDINARIA",
    "titulo": "Sesión Ordinaria, 2 de diciembre de 2025",
    "url": "https://diario-sesiones.diputados.gov.py/251202SO/index.htm",
-   "diario": null,
+   "diario": "https://diputados.gov.py/storage/diarios/SO-02-12-2025.pdf",
    "audios": [
     {
      "url": "https://diario-sesiones.diputados.gov.py/251202SO/audio251202so/251202SOAC.mp3",
@@ -15314,7 +15314,7 @@
    "tipo": "ORDINARIA",
    "titulo": "Sesión Ordinaria, 17 de marzo de 2026",
    "url": "https://diario-sesiones.diputados.gov.py/260317SO/index.htm",
-   "diario": null,
+   "diario": "https://diputados.gov.py/storage/diarios/SO-17-03-2026.pdf",
    "audios": [
     {
      "url": "https://diario-sesiones.diputados.gov.py/260317SO/audio260317so/260317SOAC.mp3",
@@ -26782,7 +26782,7 @@
    "tipo": "EXTRAORDINARIA",
    "titulo": "Sesión Extraordinaria, 2 de diciembre de 2026",
    "url": "https://diario-sesiones.diputados.gov.py/261202SE/index.htm",
-   "diario": null,
+   "diario": "https://diputados.gov.py/storage/diarios/SE1-02-12-2026.pdf",
    "audios": [
     {
      "url": "https://diario-sesiones.diputados.gov.py/261202SE/audio261202se/261202SEAC.mp3",
