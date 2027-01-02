@@ -1,11 +1,11 @@
 # Actualización semanal de los debates, las palabras, las votaciones, los audios, la asistencia y los salarios de Diputados,
-# y de los debates y las palabras del Senado (#204), para la versión de prueba (#194, #195, #196, #198, #200, #217, #225).
+# de los debates y las palabras del Senado (#204) y de los videos de las dos cámaras (#255), para la versión de prueba (#194, #195, #196, #198, #200, #217, #225).
 #
 # - Corre desde main, porque GitHub solo ejecuta las tareas programadas de la rama principal, pero confirma en la rama
 #   laboratorio. Al sitio publicado llegan la asistencia (#200), los salarios (#52), las votaciones (#195),
 #   los debates con sus palabras (#194, #198) y los audios y videos de las sesiones (#196, #197, #236): si pasan las pruebas,
-#   se copian a main. Los videos y las declaraciones juradas (#46) los lee los domingos laboratorio.tarea_senado; aquí solo
-#   se copian.
+#   se copian a main. Las declaraciones juradas (#46) las lee los domingos laboratorio.tarea_senado; aquí solo se copian.
+# - Los videos necesitan la clave de la API de YouTube, en el secreto YOUTUBE_CLAVE. Solo la recibe el paso que los lee.
 # - La lista de sesiones, los legisladores y las votaciones oficiales son los de main, que se sincronizan a diario. Se usan
 #   para leer y comparar, y no se confirman en laboratorio.
 # - Lee las sesiones y los diarios nuevos y los de los últimos 60 días, y las nóminas nuevas y las de los últimos 2 meses.
@@ -85,9 +85,21 @@ jobs:
           cat "$RUNNER_TEMP/resumen.txt" >> "$GITHUB_STEP_SUMMARY"
           git restore datos/fuente
 
+      - name: Leer los videos de las dos cámaras
+        env:
+          YOUTUBE_CLAVE: ${{ secrets.YOUTUBE_CLAVE }}
+        run: |
+          set -o pipefail
+          git fetch -q --depth 1 origin main
+          git restore --source=FETCH_HEAD --worktree datos/fuente
+          leer() { python3 -m "laboratorio.$@" 2>&1 | tee -a "$RUNNER_TEMP/resumen.txt" "$GITHUB_STEP_SUMMARY" || echo "$1" >> "$RUNNER_TEMP/fallas.txt"; }
+          leer videos "$RUNNER_TEMP/videos"
+          leer videos_diputados "$RUNNER_TEMP/videos"
+          git restore datos/fuente
+
       - name: Comprobar los datos
         run: |
-          python3 -m unittest laboratorio.pruebas.test_debates laboratorio.pruebas.test_debates_senado laboratorio.pruebas.test_votaciones laboratorio.pruebas.test_audios laboratorio.pruebas.test_asistencia laboratorio.pruebas.test_asistencia_senado laboratorio.pruebas.test_salarios
+          python3 -m unittest laboratorio.pruebas.test_debates laboratorio.pruebas.test_debates_senado laboratorio.pruebas.test_votaciones laboratorio.pruebas.test_audios laboratorio.pruebas.test_asistencia laboratorio.pruebas.test_asistencia_senado laboratorio.pruebas.test_salarios laboratorio.pruebas.test_videos laboratorio.pruebas.test_videos_diputados
           cd sitio
           npm ci --silent
           node pruebas/unidad/laboratorio.test.js
@@ -100,12 +112,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add laboratorio/datos/debates laboratorio/datos/debates-lectura.json laboratorio/datos/debates-senado laboratorio/datos/debates-senado-lectura.json laboratorio/datos/palabras-senado.json laboratorio/datos/asistencia-senado.json laboratorio/datos/*-diputados.json laboratorio/datos/salarios.json
+          git add laboratorio/datos/debates laboratorio/datos/debates-lectura.json laboratorio/datos/debates-senado laboratorio/datos/debates-senado-lectura.json laboratorio/datos/palabras-senado.json laboratorio/datos/asistencia-senado.json laboratorio/datos/videos-senado.json laboratorio/datos/*-diputados.json laboratorio/datos/salarios.json
           if git diff --cached --quiet; then
             echo "Nada que confirmar."
             exit 0
           fi
-          git commit -q -m "Debates de las dos cámaras, y votaciones, audios y salarios de Diputados actualizados"
+          git commit -q -m "Debates y videos de las dos cámaras, y votaciones, audios y salarios de Diputados actualizados"
           for intento in 1 2 3; do
             git push origin HEAD:laboratorio && exit 0
             git pull --rebase origin laboratorio
