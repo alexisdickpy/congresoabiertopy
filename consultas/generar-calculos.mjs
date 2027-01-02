@@ -256,7 +256,7 @@ asunto("quorum_senado", {
   frase: `En el Senado, ${levantadas.length} de ${senado.sesiones.length} sesiones (${pct(levantadas.length, senado.sesiones.length)}) comenzaron y se levantaron por falta de quórum, según sus actas.`,
   que: "cuántas sesiones del SENADO se levantaron o se quedaron sin quórum",
   datos: [`Sesiones del Senado levantadas por falta de quórum, según sus actas: ${levantadas.length} de ${senado.sesiones.length}.`, `Ordinarias del Senado que no llegaron a comenzar y que menciona un documento oficial: ${senado.noComenzaron.length}. El Senado no publica una lista completa.`],
-  listas: [{ titulo: "Levantadas por falta de quórum, por año", elementos: asi.graficosDe(senado.sesiones).map((g) => fila(g.anio, `${g.levantadas} de ${g.sesiones.length} sesiones (${pct(g.levantadas, g.sesiones.length)})`, g.levantadas / g.sesiones.length)) }],
+  listas: [{ titulo: "Levantadas por falta de quórum, por año", elementos: asi.graficosDe(senado.sesiones).map((g) => fila(g.anio, `${g.estados.levantada} de ${g.total} sesiones (${pct(g.estados.levantada, g.total)})`, g.estados.levantada / g.total)) }],
   enlace: rutas.quorumSenado(), fuente: "Cámara de Senadores, actas de las sesiones", avisos: ["El acta no dice quiénes se retiraron. Una sesión levantada puede haber durado varias horas."], seguir: ["¿Cuántas sesiones de Diputados quedaron sin quórum?", "¿Qué senadores faltan más a las sesiones?"],
 });
 const { enEjercicio, noEjercen } = listados.listado(P);
@@ -325,6 +325,13 @@ for (const a of Object.values(asuntos)) {
   }
 }
 const salida = { actualizado: new Date().toISOString().slice(0, 10), asuntos, personas, cercanos, slugs, nombres: todos.map((l) => l.nombre), camaras: camaraDe, autores, sonLey: proy.filter((x) => esLey(x) && autores[x.id]).map((x) => x.id), temas: temasSalida };
-fs.writeFileSync(`${aqui}calculos.json`, JSON.stringify(salida) + "\n");
-console.log(Math.round(fs.statSync(`${aqui}calculos.json`).size / 1024), "KB");
+// Una cifra que no se pudo calcular no se escribe: se detiene acá. La prueba del sitio lo detecta en el PR.
+for (const [k, a] of Object.entries(asuntos)) {
+  const rota = JSON.stringify(a, (_, v) => (typeof v === "number" && !Number.isFinite(v) ? "NaN" : v)).match(/.{0,80}\b(undefined|NaN|Infinity)\b/);
+  if (rota) throw new Error(`Cifra sin calcular en "${k}": ${rota[0]}`);
+}
+// La prueba del sitio pasa otra ruta de salida.
+const destino = process.argv[2] ?? `${aqui}calculos.json`;
+fs.writeFileSync(destino, JSON.stringify(salida) + "\n");
+console.log(Math.round(fs.statSync(destino).size / 1024), "KB");
 for (const [k, a] of Object.entries(asuntos)) console.log(`- ${k}: ${a.datos.join(" ").slice(0, 330)}`);
