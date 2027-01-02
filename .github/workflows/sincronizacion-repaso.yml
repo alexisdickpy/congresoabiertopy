@@ -1,0 +1,53 @@
+# Segundo intento diario de la sincronización (#261): si la de hoy no salió bien, la vuelve a lanzar. Si ya está, no hace nada.
+# Casi todas las fallas son cortes de la API del Congreso que duran unas horas.
+name: Repaso de la sincronización
+
+on:
+  schedule:
+    - cron: "37 15 * * *" # todos los días, 12:37 en Paraguay (UTC-3); GitHub suele empezar horas después
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write # para lanzar la sincronización
+
+jobs:
+  repasar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Ver si falta la de hoy y lanzarla
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TZ: America/Asuncion
+        run: |
+          # Los domingos tiene que ser la completa. Los martes se piden también los expedientes.
+          faltan=$(python3 - <<'PY'
+          import json
+          from datetime import datetime
+          hoy = datetime.now().astimezone()
+          domingo = hoy.weekday() == 6
+          registro = json.load(open("datos/sincronizaciones.json", encoding="utf-8"))["sincronizaciones"]
+          hecha = any(
+              datetime.fromisoformat(r["fecha"].replace("Z", "+00:00")).astimezone().date() == hoy.date()
+              and r["resultado"] == "correcta" and (r["modo"] == "completo" or not domingo)
+              for r in registro
+          )
+          if not hecha:
+              print("-f modo=" + ("completo" if domingo else "incremental"), "-f expedientes=" + str(hoy.weekday() == 1).lower())
+          PY
+          )
+          if [ -z "$faltan" ]; then
+            echo "La sincronización de hoy ya salió bien." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ -n "$(gh run list --workflow sincronizacion.yml --json status -q '.[] | select(.status != "completed") | .status')" ]; then
+            echo "Ya hay una sincronización en curso." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh workflow run sincronizacion.yml --ref main $faltan
+          echo "Se lanzó de nuevo: $faltan" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -7,6 +7,8 @@
 #   correcciones en registros que ya existían.
 # - Martes, además, vuelve a descargar los expedientes de cada legislador (unas 140 consultas
 #   más, unos 20 minutos). Los demás días se reutiliza la copia guardada.
+# - Si la de un día no salió bien, sincronizacion-repaso.yml la vuelve a lanzar ese mismo día (#261).
+#   GitHub empieza las tareas programadas con horas de atraso; los horarios de abajo son los pedidos, no los reales.
 # - También se puede lanzar a mano desde la pestaña Actions ("Run workflow").
 # - Si la importación salió bien, envía los avisos del bot de Telegram (python -m importador.avisos,
 #   #66). Usa los secretos TELEGRAM_TOKEN, BOT_URL y BOT_CLAVE; sin ellos solo muestra los mensajes.
@@ -20,8 +22,8 @@ name: Sincronización de datos
 
 on:
   schedule:
-    - cron: "23 7 * * 1-6" # incremental: lunes a sábado, 04:23 en Paraguay (UTC-3)
-    - cron: "41 6 * * 0" # completa: domingos, 03:41 en Paraguay
+    - cron: "23 3 * * 1-6" # incremental: lunes a sábado, 00:23 en Paraguay (UTC-3)
+    - cron: "24 3 * * 0" # completa: domingos, 00:24 en Paraguay
   workflow_dispatch:
     inputs:
       modo:
@@ -63,7 +65,7 @@ jobs:
         id: importar
         continue-on-error: true
         env:
-          MODO: ${{ github.event.schedule == '41 6 * * 0' && 'completo' || inputs.modo || 'incremental' }}
+          MODO: ${{ github.event.schedule == '24 3 * * 0' && 'completo' || inputs.modo || 'incremental' }}
           PERMITIR: ${{ inputs.permitir_disminucion && '--permitir-disminucion' || '' }}
           EXPEDIENTES: ${{ inputs.expedientes && '--actualizar-expedientes' || '' }}
         run: |

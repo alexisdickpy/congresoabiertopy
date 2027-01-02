@@ -37,10 +37,13 @@ Lo que no detecta son las correcciones del Congreso en proyectos o votaciones ya
 
 La ejecuta GitHub Actions ([`.github/workflows/sincronizacion.yml`](../.github/workflows/sincronizacion.yml)):
 
-- **lunes a sábado, 04:23 (hora de Paraguay)**: incremental;
-- **domingos, 03:41**: completa;
+- **lunes a sábado, 00:23 (hora de Paraguay)**: incremental;
+- **domingos, 00:24**: completa;
+- **todos los días, 12:37**: repaso ([`sincronizacion-repaso.yml`](../.github/workflows/sincronizacion-repaso.yml)), que la vuelve a lanzar solo si la de ese día no salió bien (#261);
 - **los martes**, la incremental también vuelve a descargar los expedientes de cada legislador (`--actualizar-expedientes`, unas 140 consultas más);
 - a mano, desde la pestaña *Actions* del repositorio → *Sincronización de datos* → *Run workflow*.
+
+GitHub empieza las tareas programadas con varias horas de atraso: los horarios son los pedidos, no los reales.
 
 Las respuestas crudas se guardan entre ejecuciones en la caché de GitHub Actions. Si la caché se pierde, la incremental descarga todo, como una completa.
 

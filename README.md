@@ -24,7 +24,7 @@ Los indicadores calculados por este proyecto (porcentajes, agregados por bancada
 
 ## Datos abiertos
 
-La copia propia de los datos está en [`datos/`](datos/), en JSON y en CSV (para abrir en una planilla), y se actualiza todos los días.
+La copia propia de los datos está en [`datos/`](datos/), en JSON y en CSV (para abrir en una planilla). Los datos oficiales se actualizan todos los días; las lecturas propias de otras fuentes, cada semana.
 
 - [Leyes](datos/fuente/2023-2028/leyes.csv), [votaciones](datos/fuente/2023-2028/votaciones.csv), [votos individuales](datos/fuente/2023-2028/votos.csv), [legisladores](datos/fuente/2023-2028/legisladores.csv), [autores](datos/fuente/2023-2028/autores.csv) y [tramitaciones](datos/fuente/2023-2028/tramitaciones.csv) del período 2023-2028.
 - [Diccionario de datos](datos/diccionario.md), con lo que significa cada columna y si es un valor oficial o calculado por este proyecto (las columnas propias empiezan con `_propio`).
