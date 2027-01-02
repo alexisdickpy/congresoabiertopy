@@ -33,7 +33,7 @@ Las cifras de las dos cámaras se muestran por separado: no se suman.
 
 ## Fuente de los datos
 
-Las leyes, los proyectos, los legisladores y la mayoría de las votaciones provienen de la [API de Datos Abiertos Legislativos](https://datosv2.congreso.gov.py/web/api-doc/index.html) del Congreso Nacional de Paraguay y se muestran tal como allí se publican, con sus posibles errores. Se actualizan todos los días.
+Las leyes, los proyectos, los legisladores y buena parte de las votaciones provienen de la [API de Datos Abiertos Legislativos](https://datosv2.congreso.gov.py/web/api-doc/index.html) del Congreso Nacional de Paraguay y se muestran tal como allí se publican, con sus posibles errores. Se actualizan todos los días.
 
 Lo que la API no ofrece se lee de otras publicaciones oficiales, en general una vez por semana: las páginas de cada cámara, el sistema de información legislativa (SILpy), sus canales de YouTube y el portal de declaraciones juradas de la Contraloría General de la República. Cada sección del sitio indica su fuente.
 
