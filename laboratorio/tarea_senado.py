@@ -3,8 +3,8 @@ cámaras (#46), desde una computadora.
 
     python -m laboratorio.tarea_senado
 
-La corre el Programador de tareas de Windows, porque el sitio del Senado rechaza los pedidos de GitHub y el portal de la
-Contraloría no los contesta. Los videos los lee GitHub (#255). Usa una copia del repositorio solo para esto, nunca una donde se trabaja. Trae la última versión de la rama, lee lo nuevo,
+La corre los jueves el Programador de tareas de Windows, un día antes de la tarea semanal de GitHub que publica (#261), porque el sitio del Senado rechaza los pedidos de GitHub y el portal de la
+Contraloría no los contesta. Los videos los lee GitHub (#255). Usa una copia del repositorio solo para esto, nunca una donde se trabaja. Trae la última versión de la rama y los datos oficiales de main, lee lo nuevo,
 comprueba los datos y los sube. Si una de las lecturas falla, queda su última copia y las demás se suben igual. Los salarios
 necesitan el pdftotext de Xpdf, que viene con Git para Windows. Los PDF se
 borran al terminar. Deja el detalle en tmp/tarea-senado.log.
@@ -27,6 +27,7 @@ LECTURAS = [
     ("laboratorio/datos/declaraciones.json", ("declaraciones",), "test_declaraciones", "Declaraciones juradas actualizadas"),
 ]
 RAMA = "laboratorio"
+OFICIALES = "datos/fuente"  # se leen los de main, que se sincronizan a diario, y no se confirman en esta rama
 MARCA = "tarea.senado"  # configuración de git que identifica la copia propia de esta tarea
 
 
@@ -74,8 +75,10 @@ def actualizar():
     """(lo que pasó, si algo falló)."""
     if subprocess.run(["git", "config", "--get", MARCA], cwd=RAIZ, capture_output=True).returncode:
         raise RuntimeError("esta no es la copia propia de la tarea")
-    correr("git", "checkout", "--", *(datos for datos, *_ in LECTURAS))
+    correr("git", "checkout", "--", OFICIALES, *(datos for datos, *_ in LECTURAS))
     correr("git", "pull", "-q", "--rebase", "origin", RAMA)
+    correr("git", "fetch", "-q", "origin", "main")
+    correr("git", "restore", "--source=FETCH_HEAD", "--worktree", OFICIALES)
     textos, fallo = [], False
     for lectura in LECTURAS:
         try:
@@ -83,6 +86,7 @@ def actualizar():
         except Exception as e:
             textos.append(f"ERROR, queda la última copia. {e}")
             fallo = True
+    correr("git", "restore", OFICIALES)
     subir()
     return "\n".join(textos), fallo
 

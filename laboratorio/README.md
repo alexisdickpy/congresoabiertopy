@@ -36,14 +36,13 @@ Necesita `curl` y el `pdftotext` de [Xpdf](https://www.xpdfreader.com/download.h
 - **Reutilización:** el artículo 8 de la [Ley 1328/98](https://www.bacn.gov.py/leyes-paraguayas/908/ley-n-1328-de-derecho-de-autor-y-derechos-conexos) deja fuera de protección "los textos oficiales de carácter legislativo", con "la obligación de respetar los textos y citar la fuente". Por eso los fragmentos son literales y cada uno enlaza a su página.
 - **Antes de pasarla al sitio:** confirmar la reutilización con la cámara y decidir qué hacer con las personas particulares que se nombran en los debates, porque un buscador las hace más fáciles de encontrar.
 
-## Actualización automática (#217)
+## Actualización automática (#217, #261)
 
 | Prueba | Quién la renueva | Cuándo |
 |---|---|---|
-| Debates, palabras, votaciones, audios, asistencia y salarios de Diputados; debates, palabras y asistencia del Senado; videos de las dos cámaras (#255) | `.github/workflows/laboratorio-diputados.yml` | Lunes |
-| Datos oficiales y resto de la rama principal (#222) | `.github/workflows/laboratorio-datos.yml` | Lunes, antes que las demás |
-| Viajes de Diputados | `.github/workflows/viajes.yml` | Lunes |
-| Viajes y salarios del Senado; declaraciones juradas de las dos cámaras (#46) | `laboratorio.tarea_senado`, desde una computadora | Domingos |
+| Debates, palabras, votaciones, audios, asistencia, viajes y salarios de Diputados; debates, palabras y asistencia del Senado; videos de las dos cámaras (#255) | `.github/workflows/semanal.yml` | Viernes |
+| Datos oficiales y resto de la rama principal (#222) | `.github/workflows/laboratorio-datos.yml` | A mano, al trabajar en una prueba |
+| Viajes y salarios del Senado; declaraciones juradas de las dos cámaras (#46) | `laboratorio.tarea_senado`, desde una computadora | Jueves |
 
 La tarea de los datos oficiales une `main` a `laboratorio` y sube la unión solo si pasan todas las pruebas. Ante un conflicto o una prueba que falla no cambia nada y GitHub avisa por correo: la unión se hace a mano. También avisa si en `main` cambió alguna tarea de `.github/workflows`, porque GitHub no deja que otra tarea suba esos archivos: conviene unir `main` a mano al integrar un PR así.
 
@@ -108,7 +107,7 @@ Escribe `datos/videos-senado.json`. La clave es gratuita, no se guarda en el rep
 - **Unión:** fecha, tipo y número del título tienen que coincidir. Los demás videos se listan aparte, con su motivo.
 - **Tipo de sesión:** si ninguna de esas fuentes trae la sesión, alcanza con que las tramitaciones de `datos/` confirmen la fecha y el número. El tipo es entonces el del título (`tipoDelTitulo`) y la página lo avisa.
 - **No se usa el aviso RSS** del canal: el `robots.txt` de YouTube pide que los programas no lo lean.
-- **Renovación (#217):** las [políticas de la API](https://developers.google.com/youtube/terms/developer-policies) piden renovar o borrar a los 30 días lo que se guarda de ella. La lista se renueva cada lunes con `.github/workflows/laboratorio-diputados.yml`, que tiene la clave en un secreto. Si pasan más de 15 días sin leerla, la misma tarea avisa. Si llega a 30, hay que renovarla a mano o borrar `datos/videos-senado.json` y su página.
+- **Renovación (#217):** las [políticas de la API](https://developers.google.com/youtube/terms/developer-policies) piden renovar o borrar a los 30 días lo que se guarda de ella. La lista se renueva cada semana con `.github/workflows/semanal.yml`, que tiene la clave en un secreto. Si pasan más de 15 días sin leerla, la misma tarea avisa. Si llega a 30, hay que renovarla a mano o borrar `datos/videos-senado.json` y su página.
 - **Si una lectura falla** o trae menos del 95 % de los videos que había, se conserva la última copia.
 
 ## Videos de Diputados (#236)
@@ -133,7 +132,7 @@ python -m laboratorio.viajes CARPETA --camara senado --recientes   # con una car
 
 Escribe `datos/viajes.json`. El sitio del Senado falla a ratos: si se detiene, volver a correrlo sigue donde quedó.
 
-- **Actualización (#215):** `.github/workflows/viajes.yml` lee Diputados cada lunes y confirma en esta rama. El Senado rechaza los pedidos de GitHub (403, comprobado el 24/12/2026) y no se intenta evitarlo: lo lee cada domingo `laboratorio.tarea_senado`, desde una computadora, con su propia copia del repositorio. Si una cámara lleva más de 15 días sin leerse, la tarea del lunes falla y GitHub avisa por correo. Con `--recientes`, un cambio en un mes más viejo no se ve hasta la próxima lectura completa.
+- **Actualización (#215):** `.github/workflows/semanal.yml` lee Diputados cada semana y confirma en esta rama. El Senado rechaza los pedidos de GitHub (403, comprobado el 24/12/2026) y no se intenta evitarlo: lo lee cada jueves `laboratorio.tarea_senado`, desde una computadora, con su propia copia del repositorio. Si una cámara lleva más de 15 días sin leerse, la tarea semanal falla y GitHub avisa por correo. Con `--recientes`, un cambio en un mes más viejo no se ve hasta la próxima lectura completa.
 - **Si una cámara falla** o trae menos del 95 % de los viajes que había, se conserva su última copia y el programa termina con error.
 
 - **Fuentes:** las listas de transparencia de [Diputados](https://diputados.gov.py/transparencia/viajes-parlamentarios) y del [Senado](https://www.senado.gov.py/index.php/enlaces-adicionales/menu-transparencia-activa/sub-menu-detalles-de-viajes-nacionales-e-internacionales.html), esta desde julio de 2023. Van por separado: no se suman ni se comparan.
@@ -151,7 +150,7 @@ python -m laboratorio.salarios CARPETA --camara senado --recientes   # con una c
 
 Escribe `datos/salarios.json`. Necesita el `pdftotext` de Xpdf, que en Windows viene con Git.
 
-- **Actualización (#225):** las tareas semanales leen las nóminas nuevas, las que cambiaron de enlace y las de los últimos 2 meses. Los PDF van a una carpeta temporal y no se guardan. Si los salarios del Senado llevan más de 15 días sin leerse, falla la tarea del lunes de los viajes y GitHub avisa por correo.
+- **Actualización (#225):** las tareas semanales leen las nóminas nuevas, las que cambiaron de enlace y las de los últimos 2 meses. Los PDF van a una carpeta temporal y no se guardan. Si los salarios del Senado llevan más de 15 días sin leerse, falla la tarea semanal y GitHub avisa por correo.
 
 - **Fuentes:** las nóminas mensuales de la Ley 5189/2014 de [Diputados](https://diputados.gov.py/transparencia/ley-5189) y del [Senado](https://www.senado.gov.py/index.php/enlaces-adicionales/menu-transparencia-activa/sub-menu-nominas-y-listados.html), desde julio de 2023. Van por separado: no se suman ni se comparan.
 - **Datos personales:** los PDF traen a todo el personal, con su cédula. Quedan fuera del repositorio y solo se guarda, de cada legislador, el mes, el concepto y los montos. No copiar filas de los PDF en commits, Issues ni pruebas.
@@ -169,7 +168,7 @@ python -m laboratorio.asistencia_senado CARPETA   # CARPETA fuera del repositori
 python -m laboratorio.asistencia_senado CARPETA --recientes   # las sesiones nuevas y las de los últimos 120 días sin acta
 ```
 
-Escribe `datos/asistencia-senado.json` con las actas que publica SILPY, en Word o, si no hay, en PDF (necesita el `pdftotext` de Xpdf). Se pide una página a la vez, con pausa. No deduce la asistencia de nadie: los criterios están al comienzo de `asistencia_senado.py`. Corre cada lunes con los datos de Diputados y se publica en `/asistencia-senado/`. También anota la hora de las sesiones que el acta dice levantadas por falta de quórum (#201). Las que no llegaron a comenzar no están en SILPY: solo figuran las que un acta o un diario menciona, revisadas a mano. El programa avisa con "REVISAR" cuando un acta nueva parece mencionar otra.
+Escribe `datos/asistencia-senado.json` con las actas que publica SILPY, en Word o, si no hay, en PDF (necesita el `pdftotext` de Xpdf). Se pide una página a la vez, con pausa. No deduce la asistencia de nadie: los criterios están al comienzo de `asistencia_senado.py`. Corre cada semana con los datos de Diputados y se publica en `/asistencia-senado/`. También anota la hora de las sesiones que el acta dice levantadas por falta de quórum (#201). Las que no llegaron a comenzar no están en SILPY: solo figuran las que un acta o un diario menciona, revisadas a mano. El programa avisa con "REVISAR" cuando un acta nueva parece mencionar otra.
 
 ## Diario de Sesiones y actas del Senado (#204 y #201)
 
@@ -186,7 +185,7 @@ Escribe un archivo por sesión en `datos/debates-senado/`, las sesiones sin diar
 - **Formatos:** casi todos son .docx; unos pocos son del Word viejo (.doc), que lee `word_viejo.py`.
 - **Dos documentos en una sesión:** si son partes distintas se suman; si es el mismo cargado dos veces, cuenta una.
 - **Sin unir:** los diputados e invitados que hablan en el Senado, y quien habla como presidente de una comisión, porque el diario no da su nombre.
-- **Actualización (pendiente):** SILPY contesta a GitHub, que ya lee de ahí votaciones y leyes, así que va en `.github/workflows/laboratorio-diputados.yml`. Se suma al pasar la prueba al sitio, porque esa tarea corre desde `main`.
+- **Actualización (pendiente):** SILPY contesta a GitHub, que ya lee de ahí votaciones y leyes, así que va en `.github/workflows/semanal.yml`. Se suma al pasar la prueba al sitio, porque esa tarea corre desde `main`.
 - **Falta de quórum:** solo se cuenta si el acta o el diario dice en la misma frase que la sesión se levantó por eso.
 - **Lectura:** de a una página, con pausa y guardando copia. Si el sitio bloquea los pedidos, no se intenta evitarlo.
 

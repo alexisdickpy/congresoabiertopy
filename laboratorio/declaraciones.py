@@ -2,7 +2,7 @@
 
     python -m laboratorio.declaraciones [--completa]
 
-La corre los domingos laboratorio.tarea_senado, desde una computadora: el portal no contesta a los servidores de GitHub.
+La corre los jueves laboratorio.tarea_senado, desde una computadora: el portal no contesta a los servidores de GitHub.
 
 Busca a cada legislador del período por su nombre y guarda, de cada declaración presentada en el cargo: su número en el
 portal (con él se arma el enlace al PDF oficial), el día, el motivo, el cargo y la institución. Escribe
