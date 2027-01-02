@@ -751,14 +751,14 @@ Se publica en `propios/videos-senado.json`.
 | Campo | Origen | Tipo | Descripción |
 |---|---|---|---|
 | `canal` | propio | texto | Canal oficial. |
-| `actas` | propio | texto | Página de actas que confirma las sesiones recientes. |
+| `actas` | propio | texto | Listado de SILpy que confirma las sesiones recientes. |
 | `leido` | propio | fecha | Última lectura (`aaaa-mm-dd`). |
 | `ultima` | propio | entero | Número de la última sesión conocida. |
 | `sesiones` | propio | lista | Sesiones con video, de la más antigua a la más reciente. |
 | `sesiones.numero` | propio | entero | Número de sesión en el período. |
 | `sesiones.fecha` | propio | fecha | Fecha (`aaaa-mm-dd`). |
 | `sesiones.tipo` | propio | texto | Tipo de sesión. |
-| `sesiones.inicio` | propio | texto | Hora de inicio en la página de actas; `null` si no figura. |
+| `sesiones.inicio` | propio | texto | Hora de inicio en la página de la sesión en SILpy; `null` si no figura. |
 | `sesiones.fin` | propio | texto | Hora de cierre; `null` si no figura. |
 | `sesiones.url` | propio | texto | Sesión en SILpy; `null` si no se encontró. |
 | `sesiones.videos` | propio | lista | Identificadores de los videos en YouTube, en orden. |
