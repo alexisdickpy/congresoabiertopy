@@ -1612,13 +1612,13 @@ test("las declaraciones juradas enlazan al documento oficial y no traen cédulas
 });
 
 test("la asistencia separa las sesiones sin quórum y enlaza a fichas que existen (#200)", () => {
-  const html = leer(rutas.asistencia());
+  const html = leer(rutas.asistenciaLaboratorio());
   assert.match(html, /<meta name="robots" content="[^"]*noindex/);
   for (const grupo of ["comenzaron", "sinQuorum"]) assert.ok(html.includes(`data-grupo="${grupo}"`), grupo);
   for (const [, url] of html.matchAll(/href="(\/legisladores\/[^"]+\/)"/g)) assert.ok(existsSync(pagina(url)), url);
-  const datos = JSON.parse(readFileSync(join(dist, rutas.asistenciaDatos()), "utf-8"));
+  const datos = JSON.parse(readFileSync(join(dist, rutas.asistenciaLaboratorioDatos()), "utf-8"));
   for (const p of Object.values(datos.personas)) assert.equal(p.marcas.length, datos.sesiones.length);
-  assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.asistencia()}"`));
+  assert.ok(leer(rutas.laboratorio()).includes(`href="${rutas.asistenciaLaboratorio()}"`));
 });
 
 test("la página de consultas apunta al servicio y no se indexa (#169)", () => {

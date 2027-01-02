@@ -210,8 +210,8 @@ export const salariosDatos = () => `${salarios()}datos.json`;
 /** Declaraciones juradas de bienes (#46). Cámara: ?camara=… */
 export const declaraciones = () => `${laboratorio()}declaraciones/`;
 /** Asistencia a las sesiones de Diputados (#200) y sus datos. Diputado elegido: ?quien=… */
-export const asistencia = () => `${laboratorio()}asistencia/`;
-export const asistenciaDatos = () => `${asistencia()}datos.json`;
+export const asistenciaLaboratorio = () => `${laboratorio()}asistencia/`;
+export const asistenciaLaboratorioDatos = () => `${asistenciaLaboratorio()}datos.json`;
 /** Consultas en lenguaje natural (#169): página, servicio que responde y servicio local para probarla. */
 export const consultas = () => `${laboratorio()}consultas/`;
 /** Preguntale a un partido (#100). Lo elegido: ?partido=…&propuesta=… */

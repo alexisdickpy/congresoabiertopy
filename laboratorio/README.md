@@ -40,10 +40,10 @@ Necesita `curl` y el `pdftotext` de [Xpdf](https://www.xpdfreader.com/download.h
 
 | Prueba | Quién la renueva | Cuándo |
 |---|---|---|
-| Debates, palabras, votaciones, audios, asistencia y salarios de Diputados | `.github/workflows/laboratorio-diputados.yml` | Lunes |
+| Debates, palabras, votaciones, audios, asistencia y salarios de Diputados; debates, palabras y asistencia del Senado; videos de las dos cámaras (#255) | `.github/workflows/laboratorio-diputados.yml` | Lunes |
 | Datos oficiales y resto de la rama principal (#222) | `.github/workflows/laboratorio-datos.yml` | Lunes, antes que las demás |
 | Viajes de Diputados | `.github/workflows/viajes.yml` | Lunes |
-| Viajes, videos y salarios del Senado; videos de Diputados; declaraciones juradas de las dos cámaras (#46) | `laboratorio.tarea_senado`, desde una computadora | Domingos |
+| Viajes y salarios del Senado; declaraciones juradas de las dos cámaras (#46) | `laboratorio.tarea_senado`, desde una computadora | Domingos |
 
 La tarea de los datos oficiales une `main` a `laboratorio` y sube la unión solo si pasan todas las pruebas. Ante un conflicto o una prueba que falla no cambia nada y GitHub avisa por correo: la unión se hace a mano. También avisa si en `main` cambió alguna tarea de `.github/workflows`, porque GitHub no deja que otra tarea suba esos archivos: conviene unir `main` a mano al integrar un PR así.
 
@@ -104,11 +104,11 @@ python -m laboratorio.videos CARPETA   # con la clave de la API de YouTube en la
 
 Escribe `datos/videos-senado.json`. La clave es gratuita, no se guarda en el repositorio y solo hace falta para leer la lista de videos.
 
-- **Fuentes:** el [canal del Diario de Sesiones de la Cámara de Senadores](https://www.youtube.com/channel/UC2jP0uAygswKIUPqxG6Rw3A) y, para saber qué sesiones existen, la [página de actas](https://www.senado.gov.py/index.php/menu-sesiones/sub-menu-actas.html) (las 50 más recientes) y las votaciones nominales y decisiones del plenario de `datos/`.
+- **Fuentes:** el [canal del Diario de Sesiones de la Cámara de Senadores](https://www.youtube.com/channel/UC2jP0uAygswKIUPqxG6Rw3A) y, para saber qué sesiones existen, el [listado de SILpy](https://silpy.congreso.gov.py/web/sesiones) (desde el año parlamentario en curso) y las votaciones nominales y decisiones del plenario de `datos/`.
 - **Unión:** fecha, tipo y número del título tienen que coincidir. Los demás videos se listan aparte, con su motivo.
 - **Tipo de sesión:** si ninguna de esas fuentes trae la sesión, alcanza con que las tramitaciones de `datos/` confirmen la fecha y el número. El tipo es entonces el del título (`tipoDelTitulo`) y la página lo avisa.
 - **No se usa el aviso RSS** del canal: el `robots.txt` de YouTube pide que los programas no lo lean.
-- **Renovación (#217):** las [políticas de la API](https://developers.google.com/youtube/terms/developer-policies) piden renovar o borrar a los 30 días lo que se guarda de ella. La lista se renueva cada domingo con `laboratorio.tarea_senado`. Si pasan más de 15 días sin leerla, avisa la tarea del lunes de los viajes. Si llega a 30, hay que renovarla a mano o borrar `datos/videos-senado.json` y su página.
+- **Renovación (#217):** las [políticas de la API](https://developers.google.com/youtube/terms/developer-policies) piden renovar o borrar a los 30 días lo que se guarda de ella. La lista se renueva cada lunes con `.github/workflows/laboratorio-diputados.yml`, que tiene la clave en un secreto. Si pasan más de 15 días sin leerla, la misma tarea avisa. Si llega a 30, hay que renovarla a mano o borrar `datos/videos-senado.json` y su página.
 - **Si una lectura falla** o trae menos del 95 % de los videos que había, se conserva la última copia.
 
 ## Videos de Diputados (#236)
@@ -122,7 +122,7 @@ Escribe `datos/videos-diputados.json`. El [canal TV Cámara](https://www.youtube
 
 - **Horario de las sesiones:** desde 2025, `datos/fuente/2023-2028/sesiones-diputados.json`; antes, `datos/horas-diputados.json`, leído de los Diarios de Sesiones.
 - **Comprobación del 26/12/2026:** 201 de 226 sesiones con video. En una muestra de 20 se miró la miniatura: en las que muestran la fecha en pantalla, coincide.
-- **Renovación:** cada domingo, con `laboratorio.tarea_senado`, y con el mismo plazo de 30 días que los del Senado.
+- **Renovación:** en la misma tarea y con el mismo plazo de 30 días que los del Senado.
 
 ## Viajes oficiales (#199)
 

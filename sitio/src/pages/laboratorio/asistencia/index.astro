@@ -25,7 +25,7 @@ const metodo = { fuente: crudo("https://diputados.gov.py/sesiones/sesion-digital
   <p class="lectura">{fill(tx.intro, { desde: fecha(a.desde), hasta: fecha(a.hasta) })}</p>
   <p class="lectura" set:html={md(tx.aviso, { rankings: crudo(`${rutas.rankings()}#${rutas.anclasRankings.ausentes}`) })} />
 
-  <div class="asistencia" data-datos={rutas.asistenciaDatos()} data-quien={rutas.parametroQuien} data-textos={JSON.stringify({ ...tx.persona, tipos: tx.tipos, grupos: { comenzaron: tx.grafico.comenzaron, sinQuorum: tx.grafico.sinQuorum } })}>
+  <div class="asistencia" data-datos={rutas.asistenciaLaboratorioDatos()} data-quien={rutas.parametroQuien} data-textos={JSON.stringify({ ...tx.persona, tipos: tx.tipos, grupos: { comenzaron: tx.grafico.comenzaron, sinQuorum: tx.grafico.sinQuorum } })}>
     <section aria-labelledby="general">
       <h2 id="general">{tx.grafico.titulo}</h2>
       <p class="chico texto-suave lectura">{fill(tx.grafico.nota, { quorum: QUORUM, bancas: BANCAS })}</p>

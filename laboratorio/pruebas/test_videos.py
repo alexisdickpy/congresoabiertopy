@@ -134,12 +134,12 @@ class Tarea(unittest.TestCase):
             ordenes.append(orden)
             if "laboratorio.viajes" in orden:
                 raise RuntimeError("el Senado no responde")
-            return "Videos: bien" if "laboratorio.videos" in orden else "M x" if "status" in orden else ""
+            return "Salarios: bien" if "laboratorio.salarios" in orden else "M x" if "status" in orden else ""
 
         with mock.patch.object(tarea_senado, "correr", correr), mock.patch.object(tarea_senado.subprocess, "run", return_value=mock.Mock(returncode=0)):
             texto, fallo = tarea_senado.actualizar()
-        self.assertTrue(fallo and "el Senado no responde" in texto and "Videos: bien" in texto)
-        self.assertEqual([o[-1] for o in ordenes if "commit" in o], ["laboratorio/datos/videos-senado.json", "laboratorio/datos/videos-diputados.json", "laboratorio/datos/salarios.json", "laboratorio/datos/declaraciones.json"])
+        self.assertTrue(fallo and "el Senado no responde" in texto and "Salarios: bien" in texto)
+        self.assertEqual([o[-1] for o in ordenes if "commit" in o], ["laboratorio/datos/salarios.json", "laboratorio/datos/declaraciones.json"])
         self.assertIn(("git", "checkout", "--", "laboratorio/datos/viajes.json"), ordenes)
         self.assertIn("push", ordenes[-1])
 

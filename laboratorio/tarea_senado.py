@@ -1,14 +1,12 @@
-"""Actualización semanal de los viajes (#215), los videos (#217) y los salarios (#225) del Senado, de los videos de
-Diputados (#236) y de las declaraciones juradas de las dos cámaras (#46), desde una computadora.
+"""Actualización semanal de los viajes (#215) y los salarios (#225) del Senado y de las declaraciones juradas de las dos
+cámaras (#46), desde una computadora.
 
     python -m laboratorio.tarea_senado
 
-La corre el Programador de tareas de Windows, porque el sitio del Senado rechaza los pedidos de GitHub, el portal de la
-Contraloría no los contesta y la clave de
-YouTube está solo ahí. Usa una copia del
-repositorio solo para esto, nunca una donde se trabaja. Trae la última versión de la rama, lee lo nuevo,
-comprueba los datos y los sube. Si una de las lecturas falla, queda su última copia y las demás se suben igual. Los videos
-necesitan la variable de entorno YOUTUBE_CLAVE; los salarios, el pdftotext de Xpdf, que viene con Git para Windows. Los PDF se
+La corre el Programador de tareas de Windows, porque el sitio del Senado rechaza los pedidos de GitHub y el portal de la
+Contraloría no los contesta. Los videos los lee GitHub (#255). Usa una copia del repositorio solo para esto, nunca una donde se trabaja. Trae la última versión de la rama, lee lo nuevo,
+comprueba los datos y los sube. Si una de las lecturas falla, queda su última copia y las demás se suben igual. Los salarios
+necesitan el pdftotext de Xpdf, que viene con Git para Windows. Los PDF se
 borran al terminar. Deja el detalle en tmp/tarea-senado.log.
 """
 
@@ -25,8 +23,6 @@ REGISTRO = RAIZ / "tmp" / "tarea-senado.log"
 # (datos, lectura, pruebas, mensaje)
 LECTURAS = [
     ("laboratorio/datos/viajes.json", ("viajes", "--camara", "senado", "--recientes"), "test_viajes", "Viajes oficiales: datos del Senado actualizados"),
-    ("laboratorio/datos/videos-senado.json", ("videos",), "test_videos", "Videos del Senado actualizados"),
-    ("laboratorio/datos/videos-diputados.json", ("videos_diputados",), "test_videos_diputados", "Videos de Diputados actualizados"),
     ("laboratorio/datos/salarios.json", ("salarios", "--camara", "senado", "--recientes"), "test_salarios", "Salarios: datos del Senado actualizados"),
     ("laboratorio/datos/declaraciones.json", ("declaraciones",), "test_declaraciones", "Declaraciones juradas actualizadas"),
 ]
