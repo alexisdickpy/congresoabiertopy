@@ -67,19 +67,19 @@ function deDiputados() {
   const grupoDe = (id) => (oficiales.get(id).estado === "inicio" ? "sinQuorum" : "comenzaron");
   // Una planilla recién leída puede ser de una sesión que esta copia de los datos oficiales todavía no trae.
   const conocidas = (lista) => lista.filter((x) => oficiales.has(x.sesion));
-  const sesiones = conocidas(datos.sesiones).map((s) => ({ ...s, id: s.sesion, grupo: grupoDe(s.sesion), tipo: oficiales.get(s.sesion).tipo, inicio: oficiales.get(s.sesion).inicio ?? "" }))
+  const sesiones = conocidas(datos.sesiones).map((s) => ({ ...s, id: s.sesion, grupo: grupoDe(s.sesion), levantada: oficiales.get(s.sesion).estado === "levantada" ? { hora: oficiales.get(s.sesion).fin } : null, tipo: oficiales.get(s.sesion).tipo, inicio: oficiales.get(s.sesion).inicio ?? "" }))
     .sort((a, b) => a.fecha.localeCompare(b.fecha) || a.inicio.localeCompare(b.inicio));
   return { leido: datos.leido, sesiones, excluidas: conocidas(datos.excluidas).map((x) => ({ ...x, motivo: motivoDe(x.motivo), pagina: oficiales.get(x.sesion).url })) };
 }
 
-/** Lo mismo del Senado. A quien el acta pone en las dos listas no se lo cuenta. */
+/** Lo mismo del Senado. `levantada` es la hora y el texto del acta si se levantó por falta de quórum (#201). A quien el acta pone en las dos listas no se lo cuenta. */
 function deSenadores() {
   const datos = leerJson("propios/asistencia-senado.json");
-  const sesiones = datos.sesiones.map((s) => ({ id: s.sesion, fecha: s.fecha, tipo: s.tipo, grupo: "comenzaron", url: s.acta, presentes: s.presentes, ausentes: [...s.conAviso, ...s.otrosAusentes], contradichos: s.contradichos, numero: s.numero }))
+  const sesiones = datos.sesiones.map((s) => ({ id: s.sesion, fecha: s.fecha, tipo: s.tipo, grupo: "comenzaron", url: s.acta, presentes: s.presentes, ausentes: [...s.conAviso, ...s.otrosAusentes], contradichos: s.contradichos, numero: s.numero, levantada: s.sinQuorum ?? null }))
     .sort((a, b) => a.fecha.localeCompare(b.fecha) || a.numero - b.numero);
   const suma = (f) => datos.sesiones.reduce((n, s) => n + f(s), 0);
   const conVotos = { ausencias: suma((s) => s.conAviso.length + s.otrosAusentes.length), votaron: suma((s) => s.votaron.length) };
-  return { leido: datos.leido, conVotos, sesiones, excluidas: datos.excluidas.map((x) => ({ ...x, motivo: motivoDe(x.motivo), pagina: x.url })) };
+  return { leido: datos.leido, conVotos, sesiones, noComenzaron: datos.noComenzaron ?? [], excluidas: datos.excluidas.map((x) => ({ ...x, motivo: motivoDe(x.motivo), pagina: x.url })) };
 }
 
 const guardado = {};
@@ -87,7 +87,7 @@ const guardado = {};
 /** `camara`: "diputados" o "senadores". */
 export function asistencia(camara = "diputados") {
   if (guardado[camara]) return guardado[camara];
-  const { leido, sesiones, excluidas, conVotos } = camara === "senadores" ? deSenadores() : deDiputados();
+  const { leido, sesiones, excluidas, conVotos, noComenzaron } = camara === "senadores" ? deSenadores() : deDiputados();
   const personas = fichas(new Set(sesiones.flatMap((s) => [...s.presentes, ...s.ausentes])))
     .map((p) => ({ ...p, marcas: sesiones.map((s) => (s.presentes.includes(p.id) ? "P" : s.ausentes.includes(p.id) ? "A" : "-")).join("") }))
     .sort((a, b) => normalizar(a.nombre).localeCompare(normalizar(b.nombre), "es"));
@@ -108,7 +108,7 @@ export function asistencia(camara = "diputados") {
     };
   });
   guardado[camara] = {
-    leido, sesiones, grupos, personas, excluidas, conVotos,
+    leido, sesiones, grupos, personas, excluidas, conVotos, noComenzaron,
     bancas: BANCAS[camara],
     quorum: quorumDe(camara),
     desde: sesiones[0].fecha,
@@ -121,19 +121,24 @@ export function asistencia(camara = "diputados") {
   return guardado[camara];
 }
 
-/** Más columnas que estas no se distinguen en un gráfico: se separa por año. */
-const EN_UN_GRAFICO = 120;
+/** Qué pasó con el quórum, igual en las dos cámaras: no comenzó, comenzó y se levantó después, o ninguna de las dos. */
+export const ESTADOS = ["normal", "levantada", "sinQuorum"];
+export const estadoDe = (s) => (s.grupo === "sinQuorum" ? "sinQuorum" : s.levantada ? "levantada" : "normal");
+export const contarEstados = (sesiones) => Object.fromEntries(ESTADOS.map((e) => [e, sesiones.filter((s) => estadoDe(s) === e).length]));
 
-/** Un gráfico con todas las sesiones, o uno por año, del último al primero: [{ anio, sesiones: [{ …sesión, rotulo }], promedio }]. */
-export function graficosDe(sesiones) {
+/** Un gráfico por año, del último al primero. `promedio` es el de presentes en las que comenzaron: [{ anio, sesiones: [{ …sesión, rotulo }], promedio, total, estados }].
+ * `sinLista` son las que no comenzaron y no tienen lista de presentes: van en su fecha con `sinLista: true`, antes de la sesión de ese día, y no se cuentan. */
+export function graficosDe(sesiones, sinLista = []) {
   const anioDe = (s) => s.fecha.slice(0, 4);
   const mes = (s) => new Intl.DateTimeFormat("es", { month: "short", timeZone: "UTC" }).format(new Date(s.fecha));
   const trimestre = (s) => Math.floor((Number(s.fecha.slice(5, 7)) - 1) / 3);
   const rotular = (lista, parte, rotulo) => lista.map((s, i) => ({ ...s, rotulo: i === 0 || parte(lista[i - 1]) !== parte(s) ? rotulo(s) : null }));
-  if (sesiones.length <= EN_UN_GRAFICO) return [{ anio: null, sesiones: rotular(sesiones, anioDe, anioDe) }];
   return [...new Set(sesiones.map(anioDe))].reverse().map((anio) => {
     const suyas = sesiones.filter((s) => anioDe(s) === anio);
-    return { anio, sesiones: rotular(suyas, trimestre, mes), promedio: suyas.reduce((n, s) => n + s.presentes.length, 0) / suyas.length };
+    const comenzaron = suyas.filter((s) => s.grupo === "comenzaron");
+    const marcas = sinLista.filter((s) => anioDe(s) === anio).map((s) => ({ ...s, sinLista: true }));
+    const todas = [...marcas, ...suyas].sort((a, b) => a.fecha.localeCompare(b.fecha));
+    return { anio, sesiones: rotular(todas, trimestre, mes), total: suyas.length, comenzaron: comenzaron.length, promedio: comenzaron.reduce((n, s) => n + s.presentes.length, 0) / comenzaron.length, estados: contarEstados(suyas) };
   });
 }
 

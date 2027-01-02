@@ -232,7 +232,7 @@ function deCalculos(slug, p) {
     { etiqueta: "Salario mensual presupuestado", valor: c.salario?.[0] && `${c.salario[0]} (${c.salario[1]})` },
     { etiqueta: "Salario acumulado", valor: c.salario && `${c.salario[2]} (de ${c.salario[3]} a ${c.salario[4]})` },
     { etiqueta: "Viajes oficiales publicados por su cámara", valor: num(c.viajes ?? 0) },
-    { etiqueta: "Presente en sesiones que comenzaron", valor: deDiputados && c.asistencia ? `${c.asistencia[0]} de ${c.asistencia[1]} (${parte(...c.asistencia)})` : null },
+    { etiqueta: deDiputados ? "Presente en sesiones que comenzaron" : "Presente en sesiones, según las actas", valor: c.asistencia ? `${c.asistencia[0]} de ${c.asistencia[1]} (${parte(...c.asistencia)})` : null },
     { etiqueta: "Quienes votan más parecido", valor: cerca.length ? cerca.map(([n, s, a, b]) => `${n} (${s}), ${parte(a, b)}`).join("; ") : null },
     { etiqueta: "Palabras que usa más que el resto en las sesiones", valor: c.palabras?.join(", ") },
   ];
@@ -555,7 +555,8 @@ const RESPUESTAS = {
       ]),
       listas: [lista("De la más reciente a la más antigua", sin.length, sin.slice(0, MAXIMO).map((s) => ({ titulo: s.titulo, detalle: s._propio.estado, fecha: fecha(s._propio.fecha), enlace: s.url })))],
       enlace: ctx.web(RUTAS.sesiones),
-      avisos: ["Solo hay datos de la Cámara de Diputados, desde el 22/01/2025."],
+      avisos: ["Son las de la Cámara de Diputados, desde el 22/01/2025. El Senado se cuenta aparte."],
+      seguir: ["¿Cuántas sesiones del Senado se levantaron por falta de quórum?"],
     };
   },
 };

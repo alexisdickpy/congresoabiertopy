@@ -193,7 +193,7 @@ Decisión de alcance (#185). `/sesiones-sin-quorum/` (`lib/sesiones.js`) usa `se
 - **Lectura.** Los dos listados (año en curso y años anteriores) enlazan una página por sesión. Se guardan el título, las horas, el texto del primer control de quórum y el del cierre, sin cambios salvo los rótulos de columna que los cortan. En cada sincronización se piden los listados, las sesiones nuevas y las de los últimos 15 días. Una sesión guardada no se borra. Si la fuente falla, quedan las guardadas y un aviso; si una sesión se levanta por un motivo que el importador no reconoce, también se avisa.
 - **Estados** (`_propio.estado`, dato propio). "Sin quórum al inicio": el primer control dice que no reúne o no registra quórum. "Levantada por falta de quórum": comenzó y más adelante el texto dice que no hay quórum y que se levanta la sesión. "Ninguna de las dos": lo demás, incluidas las sesiones con un control intermedio sin quórum que continuaron.
 - **Presentación.** Ordinarias y extraordinarias van aparte. En las ordinarias sin quórum al inicio se indica si ese día hubo una extraordinaria que sí comenzó, porque un titular sin ese dato daría a entender que no se sesionó. No se nombran personas ni partidos.
-- **Cobertura.** Desde el 22/01/2025, la sesión más antigua que enlaza la fuente. Se probaron además las direcciones de los martes anteriores del período, con los dos formatos de código que usó la fuente (`250520SO` y `250513-SO`), y no existen. Un enlace con un código distinto genera un aviso, para no omitir sesiones. No incluye la sesión preparatoria ni la Comisión Permanente. En el sitio del Senado no se encontró un registro equivalente; sus actas y resultados, que están en SILpy, quedan por revisar.
+- **Cobertura.** Desde el 22/01/2025, la sesión más antigua que enlaza la fuente. Se probaron además las direcciones de los martes anteriores del período, con los dos formatos de código que usó la fuente (`250520SO` y `250513-SO`), y no existen. Un enlace con un código distinto genera un aviso, para no omitir sesiones. No incluye la sesión preparatoria ni la Comisión Permanente. El Senado no publica un control equivalente; lo que dicen sus actas está en `/asistencia-senado/` (sección siguiente).
 - **Verificación (24/12/2026).** Se leyó el texto oficial de las 29 sesiones sin quórum al inicio y de las 75 levantadas. Las 8 planillas de asistencia legibles de las primeras muestran 40 presentes o menos.
 - **Planillas de asistencia.** Esta página no las usa. Tienen su propia página y sus propios criterios (sección siguiente).
 
@@ -217,7 +217,11 @@ Decisión de alcance (#200). `/asistencia-diputados/` (`lib/asistencia.js`) usa 
 - **Nombres.** Cada uno se une a un senador solo si todas sus palabras son de esa única persona. Los demás quedan en `sinUnir`.
 - **Qué actas se usan.** Las que dicen la fecha de la sesión. Las demás figuran en la página con su motivo.
 - **Verificación (01/01/2027).** De 210 sesiones, 201 tienen un acta que se puede usar: 8 no tienen acta publicada y 1 enlaza la de otra fecha. De las 922 ausencias, solo una no dice «con aviso», y ninguna es de alguien que figure votando en esa sesión en los datos abiertos. 2 actas traen un nombre sin unir y otras 2 ponen a alguien en las dos listas.
-- **Quórum.** 23 de 45 (Constitución, artículo 185). Las sesiones que no comenzaron no tienen página propia en el Senado (#201).
+- **Quórum.** 23 de 45 (Constitución, artículo 185).
+- **Colores.** Los dos gráficos de asistencia y los cuadros de sesiones usan los mismos tres (`--color-sesion-*`): no comenzó por falta de quórum, comenzó y se levantó después por esa razón, y ninguna de las dos. En el Senado las que no comenzaron van con un punto en su fecha y no con una columna, porque no hay lista de presentes. No entran en los porcentajes.
+- **Levantadas por falta de quórum (#201).** Cuenta la sesión si un mismo párrafo del acta nombra la falta de quórum y el levantamiento. Una mención suelta del quórum no alcanza. Se guardan la hora y el texto del acta. El acta no dice quiénes se retiraron.
+- **Las que no llegaron a comenzar.** SILpy solo registra sesiones que comenzaron. `noComenzaron` reúne las ordinarias que el acta o el Diario de Sesiones de la extraordinaria de ese día menciona como no realizadas, revisadas a mano. No es una lista completa. Un miércoles con extraordinaria y sin ordinaria no alcanza para incluirlo. El lector avisa cuando un acta nueva puede mencionar otra.
+- **Verificación del quórum (02/01/2027).** 78 de las 201 actas lo dicen. Las actas que nombran el quórum sin decirlo se leyeron una por una. De las 68 con una hora de cierre en el Diario de Sesiones, 65 coinciden. En las otras 3 (26/03/2025, 23/04/2025 y 28/05/2025) se muestra la del acta.
 
 ## Salarios de los legisladores
 
@@ -275,9 +279,9 @@ Decisión de alcance (#196, #197, #236). Van al final de `/debate/`. Son enlaces
 - **Audios de Diputados.** Sesión Digital, desde enero de 2025. El orador se une a un diputado si hay una única opción; si el nombre del archivo lo contradice, queda sin unir. Un enlace que no responde no se ofrece.
 - **Videos de Diputados.** El título del canal TV Cámara no dice qué sesión es: se unen por horario. La transmisión y la sesión tienen que coincidir al menos 10 minutos, o la mitad de la sesión si duró menos de 20. Sin hora de cierre, vale la transmisión que estaba en el aire al abrir la sesión.
 - **Horario de Diputados.** Desde 2025, Sesión Digital; antes, la hora que anota el Diario de Sesiones. No se usa la apertura de SILpy, que muchas veces es la hora de la convocatoria.
-- **Videos del Senado.** El título lleva fecha, tipo y número, y tienen que coincidir con la página de actas, las votaciones o las tramitaciones. Los demás se listan aparte.
+- **Videos del Senado.** El título lleva fecha, tipo y número, y tienen que coincidir con el listado de sesiones de SILpy, las votaciones o las tramitaciones. Los demás se listan aparte.
 - **Qué se votó.** Votaciones nominales de los datos abiertos: en el Senado, por número de sesión; en Diputados, por fecha y tipo. Con dos sesiones del mismo tipo el mismo día no se muestran, porque no se sabe a cuál corresponden. En Diputados se suman los proyectos de "Más votaciones" (#195), por código de sesión.
-- **Renovación.** YouTube pide renovar o borrar estos datos a los 30 días. La clave de su API está solo en la computadora que hace la lectura.
+- **Renovación.** YouTube pide renovar o borrar estos datos a los 30 días. Los lee cada lunes `.github/workflows/laboratorio-diputados.yml` (#255), con la clave de la API en un secreto de GitHub.
 
 ## Declaraciones juradas de bienes
 

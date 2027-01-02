@@ -115,3 +115,18 @@ test("pedir proyectos sobre un tema no es preguntar quién los presentó", () =>
   assert.equal(pedir("proyectos sobre transporte público", { tipo: "autores_por_tema", texto: "transporte público" }), "buscar_proyectos");
   assert.equal(pedir("¿Alguien presentó algo sobre transporte?", { tipo: "autores_por_tema", texto: "transporte" }), "autores_por_tema");
 });
+
+test("la asistencia y el quórum se contestan con la cámara que nombra la pregunta (#201, #223)", () => {
+  const de = (pregunta, salida) => {
+    const c = interpretar(pregunta, salida, LISTA, HOY);
+    return [c.tipo, c.datos.asunto];
+  };
+  for (const salida of [{ tipo: "sin_datos" }, { tipo: "asunto", asunto: "asistencia_diputados" }, { tipo: "ranking_de_legisladores", metrica: "ausente", camara: "senadores" }]) {
+    assert.deepEqual(de("¿Qué senadores faltan más a las sesiones?", salida), ["asunto", "asistencia_senadores"]);
+    assert.deepEqual(de("Senadores con más ausencias a las sesiones", salida), ["asunto", "asistencia_senadores"]);
+  }
+  assert.deepEqual(de("asistencia de los senadores a las sesiones", { tipo: "sin_datos" }), ["asunto", "asistencia_senadores"]);
+  assert.deepEqual(de("¿Qué diputados faltan más a las sesiones?", { tipo: "sin_datos" }), ["asunto", "asistencia_diputados"]);
+  assert.deepEqual(de("¿Cuántas sesiones del Senado se levantaron por falta de quórum?", { tipo: "sesiones_sin_quorum" }), ["asunto", "quorum_senado"]);
+  assert.equal(de("¿Cuántas sesiones quedaron sin quórum?", { tipo: "sesiones_sin_quorum" })[0], "sesiones_sin_quorum");
+});

@@ -40,7 +40,7 @@ No editar estos archivos a mano, salvo las notas manuales de `propios/notas.json
 | `propios/palabras-senado.json` | Lo mismo para la Cámara de Senadores, y cuántas sesiones todavía no tienen diario. Lo actualiza la misma tarea. |
 | `propios/debates-senado/` | Lo que dijo cada senador, según los Diarios de Sesiones que publica SILpy, un archivo por sesión. En el sitio se consulta en `/debate/senado/`. |
 | `propios/audios-diputados.json` | Audios oficiales de las sesiones de Diputados, por orador y por tema. Son enlaces. Lo actualiza la misma tarea de los lunes. |
-| `propios/videos-diputados.json`, `propios/videos-senado.json` | Videos oficiales de las sesiones de cada cámara en YouTube. Los lee los domingos `laboratorio.tarea_senado`, desde una computadora, y la tarea de los lunes los copia. Las condiciones de YouTube piden renovarlos o borrarlos a los 30 días. |
+| `propios/videos-diputados.json`, `propios/videos-senado.json` | Videos oficiales de las sesiones de cada cámara en YouTube. Los lee y los copia cada lunes `.github/workflows/laboratorio-diputados.yml`. Las condiciones de YouTube piden renovarlos o borrarlos a los 30 días. |
 | `propios/viajes.json` | Viajes oficiales de los legisladores, según la lista de cada cámara. Lo actualiza cada lunes `.github/workflows/viajes.yml`. |
 | `propios/declaraciones.json` | Declaraciones juradas de bienes de los legisladores en el portal de la Contraloría: fecha, motivo, cargo y número de cada documento, sin bienes ni montos. Se lee los domingos y lo copia cada lunes `.github/workflows/laboratorio-diputados.yml`. |
 | `propios/salarios.json` | Montos que figuran cada mes a nombre de cada legislador en la nómina de su cámara. Lo actualiza cada lunes `.github/workflows/laboratorio-diputados.yml`. |

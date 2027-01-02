@@ -3,7 +3,8 @@
 // planillas, y las sesiones que no comenzaron por falta de quórum van aparte. En el Senado (#223) sale de sus actas.
 import Base from "../layouts/Base.astro";
 import ListaAsistencia from "./ListaAsistencia.astro";
-import { asistencia, EN_LISTA, graficosDe } from "../lib/asistencia.js";
+import QuorumSenado from "./QuorumSenado.astro";
+import { asistencia, contarEstados, EN_LISTA, ESTADOS, estadoDe, graficosDe } from "../lib/asistencia.js";
 import { crudo, fill, md } from "../lib/contenido.js";
 import * as rutas from "../lib/rutas.js";
 import { textosAsistencia } from "../lib/textosAsistencia.js";
@@ -13,10 +14,11 @@ interface Props {
 const { camara } = Astro.props;
 const tx = textosAsistencia(camara) as any;
 const a = asistencia(camara);
-const graficos = graficosDe(a.sesiones);
-const bajoQuorum = a.sesiones.some((s: any) => s.presentes.length < a.quorum);
+const graficos = graficosDe(a.sesiones, a.noComenzaron);
+const estados = contarEstados(a.sesiones) as Record<string, number>;
 const porcentaje = new Intl.NumberFormat("es-PY", { style: "percent", maximumFractionDigits: 0 });
 type Grupo = "comenzaron" | "sinQuorum";
+const parte = (n: number, total: number) => ({ n, total, porcentaje: porcentaje.format(n / total) });
 const fecha = (iso: string) => iso.split("-").reverse().join("/");
 const tipo = (t: string) => tx.tipos[t as keyof typeof tx.tipos];
 const lista = (partes: string[]) => new Intl.ListFormat("es", { type: "conjunction" }).format(partes);
@@ -37,9 +39,9 @@ const metodo = { fuente: crudo(camara === "senadores" ? "https://silpy.congreso.
   <div class="asistencia" data-datos={rutas.asistenciaDatos(camara)} data-quien={rutas.parametroQuien} data-textos={JSON.stringify({ ...tx.persona, tipos: tx.tipos, grupos: { comenzaron: tx.grafico.comenzaron, sinQuorum: tx.grafico.sinQuorum } })}>
     <section aria-labelledby="general">
       <h2 id="general">{tx.grafico.titulo}</h2>
-      <p class="chico texto-suave lectura">{fill(tx.grafico.nota, { quorum: a.quorum, bancas: a.bancas })}{!bajoQuorum && ` ${tx.grafico.ninguna}`}</p>
+      <p class="chico texto-suave lectura">{fill(tx.grafico.nota, { quorum: a.quorum, bancas: a.bancas })}</p>
       <ul class="leyenda">
-        {a.grupos.map((g: any) => <li><i class={`g-${g.id}`}></i><span><strong>{tx.grafico[g.id as Grupo]}</strong><span class="chico texto-suave">{fill(tx.grafico.promedio, { n: g.promedio, sesiones: g.cantidad })}</span></span></li>)}
+        {ESTADOS.map((e) => <li><i class:list={[`g-${e}`, { punto: !estados[e] }]}></i><span><strong>{tx.grafico.estados[e]}</strong><span class="chico texto-suave" set:html={estados[e] > 0 ? fill(tx.grafico.cuantas, parte(estados[e], a.sesiones.length)) : md(tx.grafico.sinColumnas, { n: a.noComenzaron?.length, url: crudo(`#${rutas.anclaQuorumSenado}`) })} /></span></li>)}
         <li><i class="linea"></i><strong>{fill(tx.grafico.quorum, { quorum: a.quorum })}</strong></li>
       </ul>
       {graficos.length > 1 && (
@@ -49,15 +51,24 @@ const metodo = { fuente: crudo(camara === "senadores" ? "https://silpy.congreso.
       )}
       {graficos.map((g: any) => (
       <div data-grafico={g.anio ?? ""}>
-      {g.anio && <p class="del-anio"><strong>{g.anio}:</strong> {fill(tx.grafico.delAnio, { n: Math.round(g.promedio), bancas: a.bancas, porcentaje: porcentaje.format(g.promedio / a.bancas), sesiones: g.sesiones.length })}</p>}
+      {g.anio && <p class="del-anio"><strong>{g.anio}:</strong> {fill(tx.grafico.delAnio, { n: Math.round(g.promedio), bancas: a.bancas, porcentaje: porcentaje.format(g.promedio / a.bancas), sesiones: g.comenzaron })} {fill(tx.grafico.delAnioLevantadas, parte(g.estados.levantada, g.total))}{g.estados.sinQuorum > 0 && ` ${fill(tx.grafico.delAnioSinQuorum, parte(g.estados.sinQuorum, g.total))}`}</p>}
       <div class="grafico" style={`--quorum:${(a.quorum / a.bancas) * 100}%`}>
         <ol class="sesiones">
           {g.sesiones.map((s: any) => {
+            if (s.sinLista) return (
+              <li data-globo={`${fecha(s.fecha)}, ${tipo("ORDINARIA")}\n${tx.grafico.estados.sinQuorum}\n${tx.grafico.sinLista}`}>
+                <span class="solo-lectores">{fecha(s.fecha)}, {tipo("ORDINARIA")}: {tx.grafico.estados.sinQuorum}. {tx.grafico.sinLista}</span>
+                <span class="punto g-sinQuorum" aria-hidden="true"></span>
+                {s.rotulo && <span class="anio" aria-hidden="true">{s.rotulo}</span>}
+              </li>
+            );
             const cuantos = fill(tx.grafico.globo, { presentes: s.presentes.length, ausentes: s.ausentes.length });
+            const estado = estadoDe(s);
+            const quePaso = s.levantada?.hora ? fill(tx.grafico.levantadaHora, { hora: s.levantada.hora }) : tx.grafico.estados[estado];
             return (
-              <li data-globo={`${fecha(s.fecha)}, ${tipo(s.tipo)}\n${cuantos}\n${tx.grafico[s.grupo as Grupo]}`}>
-                <span class="solo-lectores">{fecha(s.fecha)}, {tipo(s.tipo)}: {cuantos}</span>
-                <span class={`columna g-${s.grupo}`} aria-hidden="true" style={`height:${(s.presentes.length / a.bancas) * 100}%`}></span>
+              <li data-globo={`${fecha(s.fecha)}, ${tipo(s.tipo)}\n${cuantos}\n${quePaso}`}>
+                <span class="solo-lectores">{fecha(s.fecha)}, {tipo(s.tipo)}: {cuantos}. {quePaso}</span>
+                <span class={`columna g-${estado}`} aria-hidden="true" style={`height:${(s.presentes.length / a.bancas) * 100}%`}></span>
                 {s.rotulo && <span class="anio" aria-hidden="true">{s.rotulo}</span>}
               </li>
             );
@@ -74,6 +85,8 @@ const metodo = { fuente: crudo(camara === "senadores" ? "https://silpy.congreso.
         </ul>
       </details>
     </section>
+
+    {camara === "senadores" && <QuorumSenado />}
 
     <section aria-labelledby="diputados">
       <h2 id="diputados">{tx.listas.titulo}</h2>
@@ -234,8 +247,9 @@ const metodo = { fuente: crudo(camara === "senadores" ? "https://silpy.congreso.
 
 <style is:global>
   /* Global porque el detalle de cada diputado lo arma el navegador. */
-  .asistencia .g-comenzaron { --serie: var(--color-enlace); }
-  .asistencia .g-sinQuorum { --serie: var(--color-acento); }
+  .asistencia .g-normal { --serie: var(--color-sesion-ninguna); }
+  .asistencia .g-levantada { --serie: var(--color-sesion-levantada); }
+  .asistencia .g-sinQuorum { --serie: var(--color-sesion-inicio); }
   .asistencia .marca-P { --serie: var(--color-acento); }
   .asistencia .marca-A { --serie: var(--color-borde); }
   .asistencia :is(p, ol, ul, dl, dd) {
@@ -273,6 +287,9 @@ const metodo = { fuente: crudo(camara === "senadores" ? "https://silpy.congreso.
     border-radius: var(--radio);
     background: var(--serie);
   }
+  .asistencia .leyenda i.punto {
+    border-radius: 50%;
+  }
   .asistencia .grafico {
     position: relative;
     max-width: 60rem;
@@ -298,6 +315,20 @@ const metodo = { fuente: crudo(camara === "senadores" ? "https://silpy.congreso.
     width: 100%;
     border-radius: 3px 3px 0 0;
     background: var(--serie);
+  }
+  .asistencia .sesiones .punto {
+    position: absolute;
+    z-index: 1;
+    bottom: var(--espacio-1);
+    left: 50%;
+    width: var(--tamano-pip);
+    height: var(--tamano-pip);
+    background: var(--serie);
+    box-shadow: 0 0 0 2px var(--color-fondo);
+    transform: translateX(-50%);
+  }
+  .asistencia .punto {
+    border-radius: 50%;
   }
   .asistencia .anio {
     position: absolute;
