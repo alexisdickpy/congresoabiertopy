@@ -325,7 +325,7 @@ for (const a of Object.values(asuntos)) {
   }
 }
 const salida = { actualizado: new Date().toISOString().slice(0, 10), asuntos, personas, cercanos, slugs, nombres: todos.map((l) => l.nombre), camaras: camaraDe, autores, sonLey: proy.filter((x) => esLey(x) && autores[x.id]).map((x) => x.id), temas: temasSalida };
-// Una cifra que no se pudo calcular no se publica: se detiene acá y queda la versión anterior del chat.
+// Una cifra que no se pudo calcular no se escribe: se detiene acá. La prueba del sitio lo detecta en el PR.
 for (const [k, a] of Object.entries(asuntos)) {
   const rota = JSON.stringify(a, (_, v) => (typeof v === "number" && !Number.isFinite(v) ? "NaN" : v)).match(/.{0,80}\b(undefined|NaN|Infinity)\b/);
   if (rota) throw new Error(`Cifra sin calcular en "${k}": ${rota[0]}`);
