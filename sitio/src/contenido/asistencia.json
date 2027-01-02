@@ -120,7 +120,8 @@
       "comenzaron": "Presentes según el acta",
       "ver": "Ver las {n} sesiones y sus actas",
       "planilla": "acta",
-      "sinColumnas": "No tiene columnas: el Senado no publica quiénes estaban. [Ver las que encontramos]({url})"
+      "sinColumnas": "Encontramos {n}, marcadas con un punto: el Senado no publica cuántos estaban. Puede haber más. [Ver cuáles]({url})",
+      "sinLista": "El Senado no publica cuántos estaban"
     },
     "listas": {
       "titulo": "Senador por senador",

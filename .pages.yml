@@ -4771,9 +4771,12 @@ content:
                 label: "acta"
                 type: string
               - name: sinColumnas
-                label: "No tiene columnas: el Senado no publica quiénes estaban. [Ver …"
+                label: "Encontramos {n}, marcadas con un punto: el Senado no publica c…"
                 type: text
-                description: "Partes automáticas, no las borres ni les cambies el nombre: {url}."
+                description: "Partes automáticas, no las borres ni les cambies el nombre: {n}, {url}."
+              - name: sinLista
+                label: "El Senado no publica cuántos estaban"
+                type: string
           - name: listas
             label: "listas"
             type: object

@@ -53,6 +53,14 @@ test("las levantadas por falta de quórum llevan el texto del acta, y las que no
   for (const x of a.noComenzaron) assert.ok(!ordinarias.has(x.fecha) && /^(acta|diario)$/.test(x.documento), x.fecha);
 });
 
+test("las que no comenzaron se marcan en su fecha sin sumarse a las cuentas (#201)", () => {
+  const sin = graficosDe(a.sesiones);
+  const con = graficosDe(a.sesiones, a.noComenzaron);
+  assert.equal(con.flatMap((g) => g.sesiones).filter((s) => s.sinLista).length, a.noComenzaron.length);
+  assert.deepEqual(con.map((g) => [g.total, g.promedio, g.estados]), sin.map((g) => [g.total, g.promedio, g.estados]));
+  for (const g of con) assert.deepEqual(g.sesiones.map((s) => s.fecha), g.sesiones.map((s) => s.fecha).sort());
+});
+
 test("en Diputados, lo que pasó con el quórum sale del dato oficial de cada sesión (#201)", () => {
   const d = asistencia("diputados");
   const e = contarEstados(d.sesiones);

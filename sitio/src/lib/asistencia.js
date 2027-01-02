@@ -126,8 +126,9 @@ export const ESTADOS = ["normal", "levantada", "sinQuorum"];
 export const estadoDe = (s) => (s.grupo === "sinQuorum" ? "sinQuorum" : s.levantada ? "levantada" : "normal");
 export const contarEstados = (sesiones) => Object.fromEntries(ESTADOS.map((e) => [e, sesiones.filter((s) => estadoDe(s) === e).length]));
 
-/** Un gráfico por año, del último al primero. `promedio` es el de presentes en las que comenzaron: [{ anio, sesiones: [{ …sesión, rotulo }], promedio, estados }]. */
-export function graficosDe(sesiones) {
+/** Un gráfico por año, del último al primero. `promedio` es el de presentes en las que comenzaron: [{ anio, sesiones: [{ …sesión, rotulo }], promedio, total, estados }].
+ * `sinLista` son las que no comenzaron y no tienen lista de presentes: van en su fecha con `sinLista: true`, antes de la sesión de ese día, y no se cuentan. */
+export function graficosDe(sesiones, sinLista = []) {
   const anioDe = (s) => s.fecha.slice(0, 4);
   const mes = (s) => new Intl.DateTimeFormat("es", { month: "short", timeZone: "UTC" }).format(new Date(s.fecha));
   const trimestre = (s) => Math.floor((Number(s.fecha.slice(5, 7)) - 1) / 3);
@@ -135,7 +136,9 @@ export function graficosDe(sesiones) {
   return [...new Set(sesiones.map(anioDe))].reverse().map((anio) => {
     const suyas = sesiones.filter((s) => anioDe(s) === anio);
     const comenzaron = suyas.filter((s) => s.grupo === "comenzaron");
-    return { anio, sesiones: rotular(suyas, trimestre, mes), comenzaron: comenzaron.length, promedio: comenzaron.reduce((n, s) => n + s.presentes.length, 0) / comenzaron.length, estados: contarEstados(suyas) };
+    const marcas = sinLista.filter((s) => anioDe(s) === anio).map((s) => ({ ...s, sinLista: true }));
+    const todas = [...marcas, ...suyas].sort((a, b) => a.fecha.localeCompare(b.fecha));
+    return { anio, sesiones: rotular(todas, trimestre, mes), total: suyas.length, comenzaron: comenzaron.length, promedio: comenzaron.reduce((n, s) => n + s.presentes.length, 0) / comenzaron.length, estados: contarEstados(suyas) };
   });
 }
 
