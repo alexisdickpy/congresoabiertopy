@@ -1,0 +1,16 @@
+---
+// Aviso de versión de prueba, en todas las páginas del Laboratorio (#193).
+import { md } from "../lib/contenido.js";
+import textos from "./textos.json";
+---
+
+<p class="aviso-laboratorio chico" role="note" data-laboratorio set:html={md(textos.aviso)} />
+
+<style>
+  .aviso-laboratorio {
+    margin: 0 0 var(--espacio-4);
+    padding: var(--espacio-3) var(--espacio-4);
+    border-left: var(--foco-ancho) solid var(--color-acento);
+    background: var(--color-superficie);
+  }
+</style>

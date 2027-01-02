@@ -1,0 +1,38 @@
+---
+// Escuchar las sesiones de Diputados (#196): el audio oficial de cada orador y de cada tema. Versión de prueba: no se indexa.
+import Base from "../../../layouts/Base.astro";
+import Aviso from "../../../laboratorio/Aviso.astro";
+import Explorador from "../../../laboratorio/ExploradorAudios.astro";
+import { audios } from "../../../laboratorio/audios.js";
+import textos from "../../../laboratorio/textos.json";
+import { crudo, fill, md } from "../../../lib/contenido.js";
+import * as rutas from "../../../lib/rutas.js";
+const tx = textos.audios;
+const a = audios();
+const numero = (n: number) => n.toLocaleString("es-PY");
+const fecha = (iso: string) => iso.split("-").reverse().join("/");
+---
+
+<Base titulo={tx.titulo} descripcion={tx.descripcion} indexar={false}>
+  <Aviso />
+  <p class="chico"><a href={rutas.laboratorio()}>← {textos.portada.titulo}</a></p>
+  <h1>{tx.titulo}</h1>
+  <p class="lectura">{fill(tx.intro, { audios: numero(a.total), sesiones: numero(a.sesiones.length), desde: fecha(a.sesiones[0].fecha), hasta: fecha(a.sesiones.at(-1).fecha) })}</p>
+  {a.sinDiario > 0 && <p class="lectura" set:html={md(tx.paraQue, { sinDiario: numero(a.sinDiario) })} />}
+
+  <Explorador sesiones={a.sesiones} diputados={a.diputados} fuente={a.datos.fuente} />
+
+  <section aria-labelledby="como-se-hizo">
+    <h2 id="como-se-hizo">{tx.metodo.titulo}</h2>
+    <ul class="lectura chico metodo">
+      {tx.metodo.puntos.map((x) => <li set:html={md(x, { fuente: crudo(a.datos.fuente), leido: fecha(a.datos.leido) })} />)}
+    </ul>
+    <p class="chico"><a href={rutas.audiosDatos()} download="audios-diputados.json">{tx.metodo.descargar}</a></p>
+  </section>
+</Base>
+
+<style>
+  .metodo li {
+    margin-bottom: var(--espacio-2);
+  }
+</style>

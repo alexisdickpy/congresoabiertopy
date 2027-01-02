@@ -178,6 +178,46 @@ export const anclasMetodologia = {
   glosario: "glosario",
 };
 
+/** Laboratorio (#193): versión de prueba, solo en la rama `laboratorio`. Sin enlaces desde el sitio ni sitemap. */
+export const laboratorio = () => "/laboratorio/";
+/** Palabras de los debates de Diputados (#194), y los conteos que descarga su buscador. */
+export const palabras = () => `${laboratorio()}palabras/`;
+export const palabrasDatos = () => `${palabras()}datos.json`;
+export const palabrasSenado = () => `${laboratorio()}palabras-senado/`;
+export const palabrasSenadoDatos = () => `${palabrasSenado()}datos.json`;
+/** Palabra elegida en el buscador (?palabra=…). */
+export const parametroPalabra = "palabra";
+/** Más votaciones de Diputados (#195), los datos de su explorador y la votación abierta (?votacion=…). */
+export const votacionesLaboratorio = () => `${laboratorio()}votaciones/`;
+export const votacionesLaboratorioDatos = () => `${votacionesLaboratorio()}datos.json`;
+/** Buscador en los debates de Diputados (#198), que descarga los archivos de /debate/, y lo buscado (?buscar=…&quien=…). */
+export const debates = () => `${laboratorio()}debates/`;
+export const parametroBuscar = "buscar";
+/** Audios de las sesiones de Diputados (#196), sus datos y lo elegido (?sesion=… o ?quien=…). */
+export const audios = () => `${laboratorio()}audios/`;
+export const audiosDatos = () => `${audios()}datos.json`;
+export const parametroSesion = "sesion";
+/** Videos de las sesiones del Senado (#197). */
+export const videos = () => `${laboratorio()}videos/`;
+/** Año elegido (?anio=…); lo buscado va en parametroBuscar. */
+export const parametroAnio = "anio";
+/** Viajes oficiales de los legisladores (#199). Cámara elegida: ?camara=senado o ?camara=diputados. */
+export const viajes = () => `${laboratorio()}viajes/`;
+export const parametroCamaraViajes = "camara";
+/** Salarios de los legisladores (#52) y sus datos. Cámara: ?camara=…; legislador elegido: ?quien=… */
+export const salarios = () => `${laboratorio()}salarios/`;
+export const salariosDatos = () => `${salarios()}datos.json`;
+/** Declaraciones juradas de bienes (#46). Cámara: ?camara=… */
+export const declaraciones = () => `${laboratorio()}declaraciones/`;
+/** Asistencia a las sesiones de Diputados (#200) y sus datos. Diputado elegido: ?quien=… */
+export const asistenciaLaboratorio = () => `${laboratorio()}asistencia/`;
+export const asistenciaLaboratorioDatos = () => `${asistenciaLaboratorio()}datos.json`;
+/** Consultas en lenguaje natural (#169): página, servicio que responde y servicio local para probarla. */
+export const consultas = () => `${laboratorio()}consultas/`;
+/** Preguntale a un partido (#100). Lo elegido: ?partido=…&propuesta=… */
+export const preguntale = () => `${laboratorio()}preguntale/`;
+export const issue = (numero) => `${repositorio}/issues/${numero}`;
+
 /** Repositorio público del proyecto: código, datos y licencias. */
 const repositorio = "https://github.com/alexisdickpy/congresoabiertopy";
 export const codigoFuente = () => repositorio;
@@ -324,5 +364,6 @@ export const parametroEstadoVotos = "estado";
 export const parametroBusqueda = "q";
 
 /** Votación en SILpy, para las que no están en datos/ (otra legislatura o enlace no resuelto). */
+export const silpyExpediente = (idProyecto) => `https://silpy.congreso.gov.py/expediente/${idProyecto}`;
 export const expedienteSilpy = (idProyecto) => `https://silpy.congreso.gov.py/expediente/${idProyecto}`;
 export const votacionSilpy = (idVotacion) => `https://silpy.congreso.gov.py/votacion/${idVotacion}`;

@@ -18,6 +18,8 @@ jobs:
       - uses: actions/checkout@v7
       - name: Pruebas del importador
         run: python3 -m unittest discover -s importador/pruebas -t . -v
+      - name: Pruebas del Laboratorio
+        run: python3 -m unittest discover -s laboratorio/pruebas -t . -v
 
   bot:
     runs-on: ubuntu-latest

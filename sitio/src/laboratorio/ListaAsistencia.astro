@@ -1,0 +1,107 @@
+---
+// Lista de diputados por asistencia (#200), con el mismo aspecto que las listas de rankings (ListaRanking.astro).
+// `clave`: "ausentes" o "presentes". El anillo muestra la parte de las sesiones en que figura presente.
+import { fill, textos as textosSitio } from "../lib/contenido.js";
+import textos from "./textos.json";
+interface Props { filas: any[]; clave: "ausentes" | "presentes"; dosColumnas?: boolean }
+const { filas, clave, dosColumnas = false } = Astro.props;
+const txc = textosSitio.rankings.lista;
+const porcentaje = new Intl.NumberFormat("es-PY", { style: "percent", maximumFractionDigits: 1 });
+---
+
+<ol class:list={["lista-asistencia", { "dos-columnas": dosColumnas }]} style={`--filas:${Math.ceil(filas.length / 2)}`}>
+  {filas.map((p, i) => (
+    <li data-diputado={p.id}>
+      <span class="numero texto-suave">{i + 1}</span>
+      <span class="foto" style={`--presente:${((p.presentes / p.total) * 100).toFixed(1)}%`}>{p.foto ? <img src={p.foto} alt="" width="48" height="48" loading="lazy" /> : <span class="sin-foto" aria-hidden="true"></span>}</span>
+      <span class="persona">
+        <a href={p.url}>{p.nombre}</a>{!p.vigente && <span class="chico texto-suave"> {txc.yaNoEjerce}</span>}
+        <span class="partido chico texto-suave"><span class={`pip ${p.clase}`}></span> {p.partido ?? textosSitio.general.comunes.sinPartidoRegistrado}</span>
+      </span>
+      <span class="cifra">
+        <strong>{porcentaje.format(p[clave] / p.total)}</strong>
+        <span class="chico texto-suave">{fill(textos.asistencia.listas.sesiones, { n: p[clave], total: p.total })}</span>
+      </span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol {
+    max-width: var(--ancho-contenido);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dos-columnas {
+    display: grid;
+    grid-template-rows: repeat(var(--filas), auto);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column;
+    column-gap: var(--espacio-6);
+  }
+  li {
+    display: grid;
+    grid-template-columns: var(--ancho-numero-lista) auto 1fr auto;
+    gap: var(--espacio-3);
+    align-items: center;
+    padding: var(--espacio-3) 0;
+    border-bottom: var(--borde-ancho) solid var(--color-borde);
+  }
+  .numero {
+    text-align: center;
+  }
+  img,
+  .sin-foto {
+    display: block;
+    width: var(--tamano-foto-lista);
+    height: var(--tamano-foto-lista);
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--color-superficie);
+  }
+  .foto {
+    padding: var(--grosor-anillo);
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, var(--color-fondo) calc(100% - var(--grosor-anillo) + var(--borde-grueso)), transparent calc(100% - var(--grosor-anillo) + var(--borde-grueso) + 0.5px)),
+      conic-gradient(var(--color-anillo-voto) var(--presente), var(--color-anillo-ausente) 0);
+  }
+  .persona {
+    min-width: 0;
+  }
+  .partido {
+    display: block;
+  }
+  .cifra {
+    text-align: right;
+  }
+  .cifra strong {
+    display: block;
+    font-size: var(--tamano-cifra-lista);
+  }
+  .cifra span {
+    white-space: nowrap;
+  }
+  @media (max-width: 48rem) {
+    .dos-columnas {
+      display: block;
+    }
+    li {
+      grid-template-columns: var(--ancho-numero-lista) auto 1fr;
+      row-gap: var(--espacio-1);
+    }
+    .numero,
+    .foto {
+      grid-row: span 2;
+    }
+    .cifra {
+      grid-column: 3;
+      text-align: left;
+    }
+    .cifra strong {
+      display: inline;
+      margin-right: var(--espacio-2);
+    }
+  }
+</style>
