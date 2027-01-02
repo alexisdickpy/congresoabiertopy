@@ -317,11 +317,15 @@ const metodo = { fuente: crudo(camara === "senadores" ? "https://silpy.congreso.
     background: var(--serie);
   }
   .asistencia .sesiones .punto {
-    width: 100%;
-    max-width: var(--tamano-pip);
-    aspect-ratio: 1;
-    margin: 0 auto var(--espacio-1);
+    position: absolute;
+    z-index: 1;
+    bottom: var(--espacio-1);
+    left: 50%;
+    width: var(--tamano-pip);
+    height: var(--tamano-pip);
     background: var(--serie);
+    box-shadow: 0 0 0 2px var(--color-fondo);
+    transform: translateX(-50%);
   }
   .asistencia .punto {
     border-radius: 50%;
